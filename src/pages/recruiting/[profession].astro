@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecruitingPage from '../../components/pages/RecruitingPage.tsx';
+import { recruitingPages, getRecruitingData } from '../../data/recruitingData';
+import type { RecruitingPageData } from '../../data/recruitingData';
+
+export function getStaticPaths() {
+  return recruitingPages.map((page) => ({
+    params: { profession: page.profession },
+    props: { data: page },
+  }));
+}
+
+interface Props { data: RecruitingPageData; }
+const { data } = Astro.props;
+
+const faqSchema = data.faqs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": data.faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+  }))
+} : undefined;
+---
+
+<BaseLayout
+  title={`${data.displayName} Jobs Berlin – bis zu 60% über Tarif | Persos Personal`}
+  description={data.heroSub.replace(/\*/g, '').slice(0, 155)}
+  structuredData={faqSchema}
+>
+  <RecruitingPage data={data} client:load />
+</BaseLayout>

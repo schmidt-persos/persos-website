@@ -1,0 +1,291 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { ArrowRight, Layers, Heart } from "lucide-react";
+import { motion } from "framer-motion";
+import GradientButton from "@/components/ui/GradientButton";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import ThankYouModal from "@/components/ui/ThankYouModal";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { TempWorkIcon, PermanentIcon } from "@/components/icons/UtilityIcons";
+import { trackEvent } from "@/lib/analytics";
+import { useTrackingParams } from "@/hooks/useTrackingParams";
+
+const karriereBewerbungSchema = z.object({
+  vorname: z.string().trim().min(1, "Vorname ist erforderlich").max(50),
+  nachname: z.string().trim().min(1, "Nachname ist erforderlich").max(50),
+  telefon: z.string().trim().min(1, "Telefonnummer ist erforderlich").max(30),
+  email: z.string().trim().email("Bitte gültige E-Mail eingeben").max(255),
+  berufsgruppe: z.string().min(1, "Bitte Berufsgruppe wählen"),
+  arbeitsmodell: z.enum(["zeitarbeit", "vermittlung", "beides"]),
+  datenschutz: z.literal(true, { errorMap: () => ({ message: "Bitte Datenschutz akzeptieren" }) }),
+});
+
+type KarriereBewerbungData = z.infer<typeof karriereBewerbungSchema>;
+
+const berufsgruppen = [
+  "Pflegefachkraft (3-jährig examiniert)",
+  "Spezialfachkraft (OTA, ITS, AI, OP)",
+  "Hilfskraft (1–1,5 Jahre: APH, KPH, PFA)",
+  "Pflegehelfer/in (ohne Ausbildung)",
+  "Sozialassistent/in",
+  "Rettungskräfte",
+  "Medizinische/r Fachangestellte/r (MFA)",
+  "Interne Karriere bei Persos",
+  "Sonstiges",
+];
+
+const arbeitsmodelle = [
+  { value: "zeitarbeit", label: "Leasing (Zeitarbeit)", icon: TempWorkIcon, isCustom: true },
+  { value: "vermittlung", label: "Vermittlung", icon: PermanentIcon, isCustom: true },
+  { value: "beides", label: "Beides", icon: Layers, isCustom: false },
+] as const;
+
+const progressSteps = [
+  { label: "Basis", active: true, color: "hsl(27,96%,61%)" },
+  { label: "Beruf", active: true, color: "hsl(213,72%,39%)" },
+  { label: "Wünsche", active: false, color: "" },
+];
+
+const KarriereBewerbung = () => {
+  const [thankYouOpen, setThankYouOpen] = useState(false);
+  const tracking = useTrackingParams();
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    formState: { errors },
+  } = useForm<KarriereBewerbungData>({
+    resolver: zodResolver(karriereBewerbungSchema),
+    defaultValues: { arbeitsmodell: "zeitarbeit" },
+  });
+
+  const arbeitsmodell = watch("arbeitsmodell");
+  const datenschutz = watch("datenschutz");
+
+  const onSubmit = (_data: KarriereBewerbungData) => {
+    trackEvent("form_submit", { source: "karriere_bewerbung", ...tracking });
+    reset();
+    setThankYouOpen(true);
+  };
+
+  return (
+    <>
+      <div
+        className="relative bg-white overflow-hidden"
+        style={{
+          borderRadius: "24px",
+          boxShadow: "0 32px 80px rgba(0,0,0,0.50)",
+        }}
+      >
+        <div className="p-5 md:p-9">
+        {/* Orange accent line */}
+        <div
+          className="absolute top-0 left-0 right-0"
+          style={{
+            height: "4px",
+            background: "linear-gradient(90deg, hsl(27,96%,61%) 0%, hsl(25,95%,53%) 100%)",
+            borderRadius: "24px 24px 0 0",
+          }}
+        />
+
+        {/* Progress indicator */}
+        <div className="hidden md:flex items-center gap-2 mb-6">
+          {progressSteps.map((step, i) => (
+            <div key={step.label} className="flex items-center gap-2 flex-1">
+              <div className="flex flex-col items-center">
+                <div
+                  className="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-heading font-bold"
+                  style={step.active
+                    ? { background: step.color, color: "white" }
+                    : { background: "white", border: "2px solid hsl(214,32%,91%)", color: "hsl(215,20%,65%)" }
+                  }
+                >
+                  {step.active ? "✓" : i + 1}
+                </div>
+                <span
+                  className="text-[11px] font-heading font-semibold mt-1"
+                  style={{ color: step.active ? step.color : "hsl(214,32%,70%)" }}
+                >
+                  {step.label}
+                </span>
+              </div>
+              {i < progressSteps.length - 1 && (
+                <div
+                  className="h-[2px] flex-1 mb-4"
+                  style={{
+                    background: i === 0
+                      ? "linear-gradient(90deg, hsl(27,96%,61%), hsl(213,72%,39%))"
+                      : "hsl(214,32%,91%)",
+                  }}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Heading + Subtext */}
+        <div className="mb-6">
+          <h2 className="font-heading font-extrabold text-xl text-slate-900 mb-1">
+            Bereit durchzustarten?
+          </h2>
+          <p className="text-sm text-slate-500 leading-relaxed">
+            Bewirb dich jetzt kostenlos und unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-5">
+          {/* Name */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="persos-form-label">Vorname *</label>
+              <Input
+                id="k-vorname"
+                {...register("vorname")}
+                placeholder="Dein Vorname"
+                className="mt-1 h-12 rounded-xl border-slate-200 text-[15px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
+              />
+              {errors.vorname && <p className="text-sm text-red-500 mt-1">{errors.vorname.message}</p>}
+            </div>
+            <div>
+              <label className="persos-form-label">Nachname *</label>
+              <Input
+                id="k-nachname"
+                {...register("nachname")}
+                placeholder="Dein Nachname"
+                className="mt-1 h-12 rounded-xl border-slate-200 text-[15px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
+              />
+              {errors.nachname && <p className="text-sm text-red-500 mt-1">{errors.nachname.message}</p>}
+            </div>
+          </div>
+
+          {/* Telefon */}
+          <div>
+            <label className="persos-form-label">Telefon *</label>
+            <Input
+              id="k-telefon"
+              type="tel"
+              {...register("telefon")}
+              placeholder="+49 ..."
+              className="mt-1 h-12 rounded-xl border-slate-200 text-[15px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
+            />
+            {errors.telefon && <p className="text-sm text-red-500 mt-1">{errors.telefon.message}</p>}
+          </div>
+
+          {/* Email */}
+          <div>
+            <label className="persos-form-label">E-Mail *</label>
+            <Input
+              id="k-email"
+              type="email"
+              {...register("email")}
+              placeholder="deine@email.de"
+              className="mt-1 h-12 rounded-xl border-slate-200 text-[15px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
+            />
+            {errors.email && <p className="text-sm text-red-500 mt-1">{errors.email.message}</p>}
+            <p className="text-xs text-slate-400 mt-1.5 italic">
+              Deutschkenntnisse erforderlich / German language required
+            </p>
+          </div>
+
+          {/* Berufsgruppe */}
+          <div>
+            <label className="persos-form-label">Berufsgruppe *</label>
+            <Select onValueChange={(v) => setValue("berufsgruppe", v)}>
+              <SelectTrigger className="mt-1 h-12 rounded-xl border-slate-200 text-[15px]">
+                <SelectValue placeholder="Berufsgruppe wählen" />
+              </SelectTrigger>
+              <SelectContent>
+                {berufsgruppen.map((bg) => (
+                  <SelectItem key={bg} value={bg}>{bg}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {errors.berufsgruppe && <p className="text-sm text-red-500 mt-1">{errors.berufsgruppe.message}</p>}
+          </div>
+
+          {/* Arbeitsmodell */}
+          <div>
+            <label className="persos-form-label mb-2">Arbeitsmodell *</label>
+            <div className="grid grid-cols-3 gap-3">
+              {arbeitsmodelle.map((mod) => {
+                const Icon = mod.icon;
+                const isActive = arbeitsmodell === mod.value;
+                return (
+                  <button
+                    key={mod.value}
+                    type="button"
+                    onClick={() => setValue("arbeitsmodell", mod.value)}
+                    className={`p-3 md:p-4 rounded-2xl border text-center transition-all cursor-pointer ${
+                      isActive
+                        ? "ring-2 ring-sky-400 bg-sky-50 border-sky-300"
+                        : "border-slate-200 hover:border-slate-300"
+                    }`}
+                  >
+                    <div className="flex justify-center mb-1.5 md:mb-2">
+                      {mod.isCustom ? <Icon size={22} /> : <Icon className="w-[22px] h-[22px] text-sky-500" />}
+                    </div>
+                    <span className="text-xs md:text-sm font-heading font-semibold text-slate-700">{mod.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Zustimmung */}
+          <div className="space-y-3">
+            <h3 className="font-heading font-bold text-sm text-slate-800">Zustimmung</h3>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Wir verwenden deine Angaben ausschließlich zur Bearbeitung deiner Bewerbung und zur Kontaktaufnahme durch Persos Personal GmbH. Deine Daten werden vertraulich behandelt. Weitere Informationen findest du in unserer{" "}
+              <a href="/datenschutz" className="text-sky-500 hover:text-sky-600 underline">Datenschutzerklärung</a>.
+            </p>
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="k-datenschutz"
+                checked={datenschutz === true}
+                onCheckedChange={(checked) => setValue("datenschutz", checked === true ? true : false as any)}
+                className="mt-0.5"
+              />
+              <Label htmlFor="k-datenschutz" className="text-[13px] text-slate-500 leading-relaxed cursor-pointer">
+                Ich habe die{" "}
+                <a href="/datenschutz" className="text-sky-500 hover:text-sky-600 underline">Datenschutzerklärung</a>{" "}
+                gelesen und akzeptiere sie. *
+              </Label>
+            </div>
+            {errors.datenschutz && <p className="text-sm text-red-500">{errors.datenschutz.message}</p>}
+          </div>
+
+          {/* Submit */}
+          <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+            <GradientButton
+              variant="accent"
+              className="w-full !h-14 !text-[16px] mt-2"
+              type="submit"
+            >
+              <Heart className="w-5 h-5" />
+              Bewerbung jetzt absenden
+              <ArrowRight className="w-[18px] h-[18px]" />
+            </GradientButton>
+          </motion.div>
+        </form>
+        </div>
+      </div>
+
+      <ThankYouModal isOpen={thankYouOpen} onClose={() => setThankYouOpen(false)} />
+    </>
+  );
+};
+
+export default KarriereBewerbung;

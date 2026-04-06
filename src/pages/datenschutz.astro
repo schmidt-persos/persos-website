@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DatenschutzPage from '../components/pages/DatenschutzPage.tsx';
+---
+<BaseLayout
+  title="Datenschutzerklärung – Persos Personal Services"
+  description="Datenschutzerklärung der Persos Personal Services GmbH gemäß DSGVO."
+  noIndex={true}
+>
+  <DatenschutzPage client:load />
+</BaseLayout>

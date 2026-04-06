@@ -1,0 +1,171 @@
+---
+import Header from '../components/layout/Header.tsx';
+import Footer from '../components/layout/Footer.astro';
+import FloatingCTA from '../components/layout/FloatingCTA.tsx';
+import ScrollProgressBar from '../components/layout/ScrollProgressBar.tsx';
+import CookieConsent from '../components/shared/CookieConsent.tsx';
+import PayDisclaimerWrapper from '../components/shared/PayDisclaimerWrapper.tsx';
+import { Toaster } from '../components/ui/toaster.tsx';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  canonical?: string;
+  noIndex?: boolean;
+  structuredData?: object;
+}
+
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  ogImage = '/logo-persos.png',
+  canonical,
+  noIndex = false,
+  structuredData,
+} = Astro.props;
+
+const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "PERSOS Personal Services GmbH",
+  "url": "https://persos-personal.de",
+  "logo": "https://persos-personal.de/logo-persos.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Joachimsthaler Str. 17",
+    "addressLocality": "Berlin",
+    "postalCode": "10719",
+    "addressCountry": "DE"
+  },
+  "telephone": "+4930208475040",
+  "email": "persos@persos-personal.de",
+  "sameAs": []
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="color-scheme" content="light only" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="PERSOS Personal Services" />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="canonical" href={resolvedCanonical} />
+    <link rel="icon" type="image/png" href="/logo-persos.png" />
+    <link rel="apple-touch-icon" href="/logo-persos.png" />
+
+    <!-- Fonts – preconnect zuerst, dann stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={ogTitle ?? title} />
+    <meta property="og:description" content={ogDescription ?? description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={resolvedCanonical} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle ?? title} />
+    <meta name="twitter:description" content={ogDescription ?? description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Organization Schema (global auf jeder Seite) -->
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+
+    <!-- Page-spezifisches Structured Data (z.B. JobPosting, FAQPage) -->
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
+
+    <!-- Tracking Params vor React laden – inline, kein Bundle nötig -->
+    <script is:inline>
+      (function () {
+        try {
+          var keys = ["gclid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+          var params = new URLSearchParams(window.location.search);
+          keys.forEach(function (k) {
+            var v = params.get(k);
+            if (v) sessionStorage.setItem("persos_" + k, v);
+          });
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=REPLACE_GA4_MEASUREMENT_ID"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
+      gtag('config', 'REPLACE_GA4_MEASUREMENT_ID');
+    </script>
+
+    <!-- HubSpot -->
+    <script
+      type="text/javascript"
+      id="hs-script-loader"
+      async
+      defer
+      src="//js.hs-scripts.com/REPLACE_HUBSPOT_PORTAL_ID.js"
+    ></script>
+
+    <!-- PostHog -->
+    <script is:inline>
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]);t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.people.toString(1)+" (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchGroups".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('REPLACE_POSTHOG_API_KEY', {
+        api_host: 'REPLACE_POSTHOG_HOST',
+        person_profiles: 'identified_only'
+      });
+    </script>
+  </head>
+
+  <body>
+    <!-- Skip Link Accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-white focus:text-slate-900 focus:rounded-lg focus:shadow-lg focus:font-heading focus:font-semibold"
+    >
+      Zum Inhalt springen
+    </a>
+
+    <!-- PayDisclaimer Provider – muss als Island laufen damit Modal global verfügbar ist -->
+    <PayDisclaimerWrapper client:load />
+
+    <Header client:load />
+
+    <main id="main-content" class="flex-1 flex flex-col min-h-screen">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <FloatingCTA client:load />
+    <ScrollProgressBar client:load />
+    <CookieConsent client:load />
+    <Toaster client:load />
+  </body>
+</html>

@@ -1,0 +1,69 @@
+import { jobsData, jobCategories } from "@/data/jobsData";
+import { jobHeroImages } from "@/data/jobImages";
+import GlassCard from "@/components/ui/GlassCard";
+import AnimatedSection from "@/components/ui/AnimatedSection";
+import SectionLabel from "@/components/ui/SectionLabel";
+
+interface RelatedJobsProps {
+  currentSlug: string;
+  categorySlug: string;
+  category: string;
+}
+
+const RelatedJobs = ({ currentSlug, categorySlug, category }: RelatedJobsProps) => {
+  const related = jobsData
+    .filter((j) => j.categorySlug === categorySlug && j.slug !== currentSlug)
+    .slice(0, 3);
+
+  if (related.length === 0) return null;
+
+  return (
+    <section className="py-16 md:py-24 bg-slate-50/50">
+      <div className="container mx-auto px-4">
+        <AnimatedSection>
+          <SectionLabel>Ähnliche Stellen</SectionLabel>
+          <h2 className="font-heading font-bold text-2xl md:text-3xl text-slate-900 mb-10">
+            Weitere Jobs in {category}
+          </h2>
+        </AnimatedSection>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {related.map((job, i) => {
+            const img = jobHeroImages[job.slug] ?? job.unsplashImage;
+            return (
+              <AnimatedSection key={job.slug} delay={i * 80}>
+                <a
+                  href={`/jobs/${job.slug}`}
+                  className="block persos-card overflow-hidden group h-full"
+                >
+                  <div className="relative h-[180px] overflow-hidden">
+                    <img
+                      src={typeof img === "string" ? img : (img as any).src}
+                      alt={job.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[11px] font-heading font-semibold uppercase tracking-widest text-sky-500 mb-1">
+                      {job.category}
+                    </p>
+                    <h3 className="font-heading font-bold text-[16px] text-slate-900 mb-2 leading-snug">
+                      {job.title}
+                    </h3>
+                    <p className="text-[13px] text-slate-500 line-clamp-2 leading-relaxed">
+                      {job.heroTagline}
+                    </p>
+                  </div>
+                </a>
+              </AnimatedSection>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default RelatedJobs;

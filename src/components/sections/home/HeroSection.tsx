@@ -1,0 +1,66 @@
+import { trackEvent } from "@/lib/analytics";
+import { ArrowRight, Star } from "lucide-react";
+import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
+import AnimatedSection from "@/components/ui/AnimatedSection";
+import GradientButton from "@/components/ui/GradientButton";
+import SectionLabel from "@/components/ui/SectionLabel";
+import HeroBackground from "@/components/home/HeroBackground";
+
+const HeroSection = () => (
+  <section className="relative min-h-screen flex items-center overflow-hidden">
+    <HeroBackground />
+    <div className="relative z-10 container mx-auto px-4 pt-24 pb-16 lg:pt-0 lg:pb-0">
+      <div className="flex items-center gap-8 lg:gap-16">
+        <div className="flex-1 max-w-2xl">
+          <AnimatedSection>
+            <SectionLabel>Fachkräfte für Pflege & Medizin</SectionLabel>
+            <h1 className="font-heading font-extrabold text-[28px] md:text-[46px] lg:text-[60px] leading-[1.15] tracking-[-0.03em] text-white mb-5">
+              Pflege-Jobs in Berlin –<br />
+              <span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">
+                bis zu 60% über Tarif
+              </span>
+            </h1>
+          </AnimatedSection>
+
+          <AnimatedSection delay={120}>
+            <p className="font-heading font-bold text-[18px] md:text-[20px] text-white mb-4">
+              Mehr Lohn und mehr Lebensqualität!
+            </p>
+            <p className="text-[15px] md:text-[16px] text-white/75 max-w-[520px] leading-relaxed mb-3">
+              Außertarifliche Bezahlung<PayAsterisk />, zusätzlich Zuschläge für Feiertags-, Sonntags- &amp; Nachtarbeit, Fahrtkostenübernahme und vieles mehr.
+            </p>
+            <p className="text-[15px] md:text-[16px] text-white/75 max-w-[520px] leading-relaxed mb-6">
+              Bis zu 32 Urlaubstage ab Beginn &amp; maximale Flexibilität. Du entscheidest immer selbst, wann und wie oft du arbeiten möchtest.
+            </p>
+            <p className="text-[15px] md:text-[16px] text-white/60 italic mb-6">Klingt gut, oder?</p>
+            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+              <a href="/pflegekraefte" className="w-full sm:w-auto"
+                onClick={() => trackEvent("cta_click", { label: "hero_cta", category: "homepage" })}>
+                <GradientButton variant="blue" className="w-full sm:w-auto">
+                  Dann bewirb dich jetzt <ArrowRight className="w-4 h-4" />
+                </GradientButton>
+              </a>
+              <a href="/pflegekraefte" className="w-full sm:w-auto"
+                onClick={() => trackEvent("cta_click", { label: "hero_cta_job", category: "homepage" })}>
+                <GradientButton variant="accent" className="w-full sm:w-auto">
+                  Einen Job finden <ArrowRight className="w-4 h-4" />
+                </GradientButton>
+              </a>
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={300}>
+            <div className="flex items-center gap-2 text-sm text-white/70">
+              <div className="flex gap-0.5">
+                {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-sky-300 text-sky-300" />)}
+              </div>
+              <span>Bereits <strong className="text-white">120.000+ Schichten</strong> besetzt</span>
+            </div>
+          </AnimatedSection>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+export default HeroSection;

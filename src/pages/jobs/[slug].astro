@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JobDetailPage from '../../components/pages/JobDetailPage.tsx';
+import { jobsData } from '../../data/jobsData';
+import type { JobData } from '../../data/jobsData';
+
+export function getStaticPaths() {
+  return jobsData.map((job) => ({
+    params: { slug: job.slug },
+    props: { job },
+  }));
+}
+
+interface Props { job: JobData; }
+const { job } = Astro.props;
+
+const jobSchema = {
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": job.title,
+  "description": job.introText,
+  "datePosted": "2026-01-15",
+  "validThrough": "2026-12-31",
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "PERSOS Personal Services GmbH",
+    "sameAs": "https://persos-personal.de",
+    "logo": "https://persos-personal.de/logo-persos.png"
+  },
+  "jobLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Berlin",
+      "addressRegion": "Berlin",
+      "addressCountry": "DE"
+    }
+  },
+  "employmentType": ["FULL_TIME", "TEMPORARY", "CONTRACTOR"],
+  "industry": "Gesundheitswesen & Pflege",
+  "occupationalCategory": job.category
+};
+---
+
+<BaseLayout
+  title={`${job.title} in Berlin – Persos Personal`}
+  description={`${job.heroTagline} – ${job.introText.slice(0, 140)}…`}
+  structuredData={jobSchema}
+>
+  <JobDetailPage job={job} client:load />
+</BaseLayout>

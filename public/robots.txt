@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /jobs/
+Allow: /recruiting/
+Disallow: /pflegekraefte-v2
+Disallow: /prop-ed-med
+
+Sitemap: https://persos-personal.de/sitemap-index.xml

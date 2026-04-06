@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PropEdMedPage from '../components/pages/PropEdMedPage.tsx';
+---
+<BaseLayout
+  title="PROP ED MED – Persos Personal Services"
+  description="PROP ED MED – spezialisierte Personaldienstleistungen für den medizinischen Bereich."
+  noIndex={true}
+>
+  <PropEdMedPage client:load />
+</BaseLayout>

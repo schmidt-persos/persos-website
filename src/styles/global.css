@@ -1,0 +1,547 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@layer base {
+  :root {
+    color-scheme: light only;
+    /* PERSOS v2 – Canva Light Gradient */
+    --background: 210 40% 99%;
+
+    /* Motion System */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --duration-instant: 150ms;
+    --duration-quick: 300ms;
+    --duration-smooth: 600ms;
+    --duration-slow: 1000ms;
+    --duration-cinematic: 1800ms;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Royal-Blue Gradient Primary (Logo-Blau) */
+    --primary: 213 72% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Surface tones */
+    --secondary: 210 40% 98%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Warm Coral Accent */
+    --accent: 24 94% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 213 72% 50%;
+
+    --radius: 0.75rem;
+
+    /* Extended palette – Royal Blue scale */
+    --sky-50: 213 70% 97%;
+    --sky-100: 213 65% 92%;
+    --sky-200: 213 60% 82%;
+    --sky-300: 213 65% 65%;
+    --sky-400: 213 72% 50%;
+    --sky-500: 213 72% 39%;
+    --sky-900: 213 75% 20%;
+    --blue-500: 215 70% 45%;
+    --blue-600: 215 75% 35%;
+    --slate-50: 210 40% 98%;
+    --slate-200: 214 32% 91%;
+    --slate-400: 215 20% 65%;
+    --slate-700: 215 25% 27%;
+    --slate-800: 217 33% 17%;
+    --slate-900: 222 47% 11%;
+    --orange-50: 33 100% 96%;
+    --orange-400: 27 96% 61%;
+    --orange-500: 25 95% 53%;
+
+    /* PERSOS Brand Tokens */
+    --persos-navy:        215 40% 13%;
+    --persos-navy-mid:    215 38% 17%;
+    --persos-navy-deep:   217 45% 9%;
+    --card-radius:        20px;
+    --card-shadow-rest:   0 2px 8px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
+    --card-shadow-hover:  0 16px 48px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05);
+
+    /* Brand Gradient – Royal Blue → Orange */
+    --gradient-brand: linear-gradient(135deg, hsl(213,72%,39%) 0%, hsl(215,70%,45%) 50%, hsl(27,96%,61%) 100%);
+    --gradient-brand-sky: linear-gradient(135deg, hsl(213,72%,39%), hsl(215,70%,45%));
+    --gradient-brand-orange: linear-gradient(135deg, hsl(27,96%,61%), hsl(25,95%,53%));
+
+    /* Gradient Card Shadows */
+    --shadow-gradient-rest: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-gradient-hover: 0 12px 40px rgba(27,95,173,0.2), 0 4px 24px rgba(0,0,0,0.1);
+    --shadow-skill-rest: 0 2px 8px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.02);
+    --shadow-skill-hover: 0 16px 40px rgba(27,95,173,0.12), 0 0 0 1px rgba(0,0,0,0.02);
+    --section-py-desktop: 112px;
+    --section-py-mobile:  64px;
+
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* ── Persos Premium Card System ─────────────────────────────────────── */
+  .benefit-card {
+    @apply relative rounded-[20px] overflow-hidden p-6
+           transition-all duration-300 ease-out cursor-default;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .benefit-card:hover {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 40px rgba(255,255,255,0.06);
+    transform: translateY(-2px);
+  }
+
+  .benefit-section-bg {
+    @apply relative py-20 md:py-28;
+    background: var(--gradient-brand);
+  }
+
+  .benefit-icon-pill {
+    @apply w-12 h-12 rounded-full flex items-center justify-center
+           transition-transform duration-200;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .benefit-card:hover .benefit-icon-pill {
+    transform: scale(1.08);
+  }
+
+  .benefit-stat-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-[12px]
+           font-heading font-semibold mb-3;
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+
+  .benefit-display-number {
+    @apply font-heading font-extrabold leading-none text-white;
+    font-size: clamp(48px, 6vw, 68px);
+  }
+
+  .benefit-card-illustration {
+    @apply absolute bottom-0 right-0 pointer-events-none select-none;
+    transition: transform 0.3s ease-out;
+  }
+
+  .benefit-card:hover .benefit-card-illustration {
+    transform: scale(1.05);
+  }
+
+  .benefit-tag {
+    @apply text-[11px] font-heading font-semibold px-2.5 py-1 rounded-full;
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.80);
+  }
+
+  /* ── PERSOS Section System ────────────────────────────────────────────── */
+  .section-light {
+    @apply relative py-16 md:py-28 bg-white;
+  }
+
+  .section-surface {
+    @apply relative py-16 md:py-28;
+    background: linear-gradient(160deg, hsl(210,40%,99%) 0%, hsl(213,70%,97%) 50%, hsl(210,40%,99%) 100%);
+  }
+
+  .section-navy {
+    @apply relative py-20 md:py-28;
+    background: hsl(215, 40%, 13%);
+  }
+
+  .section-deep {
+    @apply relative py-16 md:py-28;
+    background: hsl(217, 45%, 9%);
+  }
+
+  /* ── PERSOS Card System ────────────────────────────────────────────────── */
+  .persos-card {
+    @apply relative bg-white rounded-[20px] border border-slate-100 overflow-hidden
+           transition-all duration-300 ease-out;
+    box-shadow: var(--card-shadow-rest);
+  }
+
+  .persos-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .persos-card-on-navy {
+    @apply relative bg-white rounded-[20px] overflow-hidden
+           transition-all duration-300 ease-out;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.06);
+  }
+
+  .persos-card-on-navy:hover {
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.1);
+    transform: translateY(-3px);
+  }
+
+  .persos-card-glass {
+    @apply relative rounded-[16px] overflow-hidden transition-all duration-300 ease-out;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .persos-card-glass:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  /* ── PERSOS Icon Container System ──────────────────────────────────────── */
+  .icon-pill-sm {
+    @apply w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center
+           transition-transform duration-200 shrink-0;
+  }
+
+  .icon-pill-md {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center shrink-0;
+    background: linear-gradient(135deg, hsl(213,65%,92%) 0%, hsl(213,60%,85%) 100%);
+    box-shadow: 0 2px 12px rgba(27,95,173,0.2);
+  }
+
+  .icon-pill-lg {
+    @apply w-[72px] h-[72px] rounded-3xl flex items-center justify-center shrink-0;
+    background: linear-gradient(135deg, hsl(27,96%,97%) 0%, hsl(27,96%,91%) 100%);
+    box-shadow: 0 4px 16px rgba(249,115,22,0.18);
+  }
+
+  .icon-pill-sm:hover, .icon-pill-md:hover, .icon-pill-lg:hover {
+    transform: scale(1.08);
+  }
+
+  .icon-pill-md-orange {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center shrink-0;
+    background: linear-gradient(135deg, hsl(27,96%,97%) 0%, hsl(27,96%,91%) 100%);
+    box-shadow: 0 2px 12px rgba(249,115,22,0.2);
+  }
+
+  /* ── PERSOS Badge System ─────────────────────────────────────────────────── */
+  .badge-orange {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-[12px]
+           font-heading font-semibold bg-orange-50 text-orange-500 border border-orange-100;
+  }
+
+  .badge-sky {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-[12px]
+           font-heading font-semibold bg-sky-50 text-sky-700 border border-sky-200;
+  }
+
+  .badge-emerald {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-[12px]
+           font-heading font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+
+  .badge-on-navy {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-[12px] font-heading font-semibold;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.80);
+  }
+
+  /* ── PERSOS Section Header on Navy ─────────────────────────────────────── */
+  .section-label-on-navy {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+
+  .section-label-on-navy span {
+    @apply text-[11px] font-heading font-semibold tracking-widest uppercase;
+    background: linear-gradient(90deg, hsl(213,65%,65%) 0%, hsl(213,72%,50%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── PERSOS Section Divider ──────────────────────────────────────────────── */
+  .section-divider {
+    @apply mx-auto;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, hsl(213,60%,82%) 50%, transparent 100%);
+    opacity: 0.5;
+  }
+
+  /* ── PERSOS Form Input Enhanced ─────────────────────────────────────────── */
+  .persos-input-enhanced {
+    @apply rounded-xl border border-slate-200 bg-white px-4 py-3 text-[15px]
+           font-body text-slate-800 placeholder:text-slate-400
+           transition-all duration-200 w-full;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  .persos-input-enhanced:focus {
+    border-color: hsl(213,72%,50%);
+    box-shadow: 0 0 0 3px rgba(27,95,173,0.12), 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  /* ── PERSOS Modal System ──────────────────────────────────────────────────── */
+  .persos-modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    background: rgba(9,15,30,0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .persos-modal-panel {
+    @apply relative bg-white rounded-3xl w-full overflow-hidden;
+    max-width: 560px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.05);
+  }
+
+  .persos-modal-panel-lg {
+    max-width: 740px;
+  }
+
+  /* ── PERSOS Gehaltsrechner ─────────────────────────────────────────────── */
+
+  /* ── PERSOS Process Connector ─────────────────────────────────────────── */
+  .process-connector-h {
+    @apply absolute h-[2px] top-7;
+    left: calc(50% + 28px);
+    right: calc(-50% + 28px);
+    background: linear-gradient(90deg, hsl(213,65%,65%) 0%, hsl(215,70%,45%) 100%);
+    opacity: 0.3;
+  }
+
+  .process-connector-v {
+    @apply w-[2px] mt-3;
+    height: 64px;
+    background: linear-gradient(180deg, hsl(213,65%,65%) 0%, hsl(215,70%,45%) 100%);
+    opacity: 0.3;
+  }
+
+  /* ── PERSOS Trust Check Items ────────────────────────────────────────── */
+  .trust-check-item {
+    @apply flex items-start gap-3;
+  }
+
+  .trust-check-icon {
+    @apply flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center mt-0.5;
+    background: linear-gradient(135deg, hsl(27,96%,61%) 0%, hsl(25,95%,53%) 100%);
+  }
+
+  /* ── PERSOS FAQ on Navy ──────────────────────────────────────────────── */
+  .faq-number-badge {
+    @apply flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center
+           text-[11px] font-heading font-bold;
+    background: rgba(27,95,173,0.15);
+    color: hsl(213,65%,65%);
+    border: 1px solid rgba(27,95,173,0.2);
+  }
+
+  .faq-answer-inner {
+    @apply pl-4;
+    border-left: 2px solid rgba(27,95,173,0.35);
+  }
+
+  /* ── PERSOS Gradient Card (filled) ─────────────────────────────────── */
+  .persos-gradient-card {
+    background: var(--gradient-brand);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-gradient-rest);
+    transition: all 300ms ease-out;
+  }
+  .persos-gradient-card:hover {
+    box-shadow: var(--shadow-gradient-hover);
+    transform: translateY(-4px);
+  }
+
+  .persos-gradient-card-sm {
+    background: var(--gradient-brand);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  /* ── PERSOS Gradient Border (wrapper + overlay + inner) ────────────── */
+  .persos-gradient-border {
+    position: relative;
+    background: var(--gradient-brand);
+    border-radius: var(--card-radius);
+    padding: 2px;
+    transition: all 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-skill-rest);
+  }
+  .persos-gradient-border:hover {
+    box-shadow: var(--shadow-skill-hover);
+  }
+
+  .persos-gradient-border-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--card-radius);
+    background: white;
+    opacity: 0.7;
+    transition: opacity 500ms ease;
+    pointer-events: none;
+  }
+  .persos-gradient-border:hover .persos-gradient-border-overlay {
+    opacity: 0;
+  }
+
+  .persos-gradient-border-inner {
+    position: relative;
+    background: white;
+    border-radius: calc(var(--card-radius) - 2px);
+    padding: 20px;
+    height: 100%;
+  }
+
+  /* ── Priority Badge ────────────────────────────────────────────────── */
+  .priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  /* ── Form Label ────────────────────────────────────────────────────── */
+  .persos-form-label {
+    font-size: 13px;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 600;
+    color: hsl(215, 25%, 27%);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* ── Section Label Bar ─────────────────────────────────────────────── */
+  .section-label-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label-bar::before {
+    content: "";
+    width: 3px;
+    height: 20px;
+    border-radius: 9999px;
+    background: hsl(213, 72%, 39%);
+    flex-shrink: 0;
+  }
+  .section-label-bar span {
+    font-size: 13px;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: hsl(215, 20%, 65%);
+  }
+}
+
+@layer utilities {
+  .text-gradient-sky {
+    @apply bg-gradient-to-r from-sky-400 to-blue-600 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-orange-400 to-orange-500 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-slate-200/30;
+  }
+
+  .glass-dark {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .shadow-sky {
+    box-shadow: 0 4px 24px -4px rgba(27, 95, 173, 0.08);
+  }
+
+  .shadow-sky-hover {
+    box-shadow: 0 8px 40px -8px rgba(27, 95, 173, 0.15);
+  }
+
+  .shadow-accent {
+    box-shadow: 0 4px 20px -4px rgba(249, 115, 22, 0.25);
+  }
+
+  .hover-lift {
+    transition: box-shadow var(--duration-quick) var(--ease-out-expo);
+  }
+
+  .hover-lift:hover {
+    box-shadow: 0 8px 40px -8px rgba(27, 95, 173, 0.15);
+  }
+
+  .bg-gradient-brand {
+    background: var(--gradient-brand);
+  }
+  .bg-gradient-brand-sky {
+    background: var(--gradient-brand-sky);
+  }
+  .bg-gradient-brand-orange {
+    background: var(--gradient-brand-orange);
+  }
+
+  /* Scroll offset for anchor targets (fixed header clearance) */
+  [id="hilfskraefte"],
+  [id="fachkraefte"],
+  [id="fachkraefte-wb"],
+  [id="sozialassistenz"],
+  [id="rettungskraefte"],
+  [id="mfa"],
+  [id="bewerbung"] {
+    scroll-margin-top: 100px;
+  }
+}
+
+/* Mobile: Prevent auto-zoom on input focus (all browsers) */
+@media screen and (max-width: 768px) {
+  input, select, textarea, [role="combobox"] {
+    font-size: 16px !important;
+  }
+}
