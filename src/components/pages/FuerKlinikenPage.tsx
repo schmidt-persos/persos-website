@@ -263,7 +263,7 @@ const processSteps = [
   { num: "01", title: "Anfrage", desc: "Schildern Sie uns Ihren Bedarf – telefonisch, per E-Mail oder über unser Formular.", icon: Send },
   { num: "02", title: "Bedarfsanalyse", desc: "Wir analysieren Ihre Anforderungen: Qualifikation, Einsatzort, Dauer, Teampassung.", icon: ClipboardList },
   { num: "03", title: "Personalvorschlag", desc: "Sie erhalten passende Kandidatenprofile – vorqualifiziert und geprüft.", icon: UserCheck },
-  { num: "04", title: "Einsatzstart", desc: "Ihr neues Personal startet – oft innerhalb von 48 Stunden. Wir bleiben Ihr Ansprechpartner.", icon: Rocket },
+  { num: "04", title: "Einsatzstart", desc: "Ihr neues Personal startet – i.d.R. taggleich bzw. innerhalb 48h im Rahmen der Arbeitnehmerüberlassung. Wir bleiben Ihr Ansprechpartner.", icon: Rocket },
 ];
 
 const ProcessSection = () => (

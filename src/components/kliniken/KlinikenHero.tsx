@@ -79,7 +79,7 @@ const KlinikenHero = () => {
                 Schnell. Zuverlässig. Passgenau.
               </p>
               <p className="text-[17px] text-white/70 max-w-[520px] leading-relaxed mb-8">
-                Qualifizierte Pflegefachkräfte und Hilfskräfte für Ihre Einrichtung – ob Arbeitnehmerüberlassung (Leasing), Direktvermittlung oder Team-Coaching. 24/7 erreichbar, Besetzung in unter 48 Stunden.
+                Qualifizierte Pflegefachkräfte und Hilfskräfte für Ihre Einrichtung – ob Arbeitnehmerüberlassung, Direktvermittlung oder Team-Coaching. 24/7 erreichbar, Besetzung i.d.R. taggleich bzw. innerhalb 48h im Rahmen der Arbeitnehmerüberlassung.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mb-6">
                 <GradientButton variant="accent" onClick={() => scrollTo("anfrage")}>
