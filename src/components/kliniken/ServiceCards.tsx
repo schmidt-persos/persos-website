@@ -26,7 +26,7 @@ const services = [
       "Examinierte Fachkräfte aller Qualifikationsstufen und Hilfskräfte",
       "Einsatz ab sofort möglich",
       "Flexible Einsatzdauer",
-      "Wir übernehmen Lohnabrechnung & Sozialabgaben",
+      "Keine versteckten Kosten neben dem Verrechnungssatz",
       "Bestmögliche Ersatzstellung bei Ausfall",
       "24/7 Notfall-Hotline",
     ],
