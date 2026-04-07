@@ -183,7 +183,7 @@ const JobDetailPage = ({ job }: Props) => {
               <div className="persos-gradient-border-inner p-5 md:p-6">
                 <p className="text-[12px] md:text-[13px] text-slate-500 leading-relaxed">
                   <span className="font-heading font-semibold text-slate-600">* Transparenz ist uns wichtig:</span>{" "}
-                  Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. Sie umfasst neben dem Grundgehalt auch steuerfreie Zuschläge (z.B. Verpflegungsmehraufwand gemäß § 9 Abs. 4a EStG), TVöD-konformes Urlaubs- und Weihnachtsgeld sowie Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen.
+                  Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. Sie umfasst neben dem Grundgehalt auch steuerfreie Zuschläge (z.B. Verpflegungsmehraufwand gemäß § 9 Abs. 4a EStG), TV GVP-konformes Urlaubs- und Weihnachtsgeld sowie Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen.
                 </p>
               </div>
             </div>
