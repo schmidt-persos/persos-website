@@ -14,7 +14,6 @@ import stepImg3 from "@/assets/process-step-3-einsatz.webp";
 import {
   TempWorkIcon, PermanentIcon, CheckmarkIcon,
 } from "@/components/icons/UtilityIcons";
-import GoogleReviewsSection from "@/components/shared/GoogleReviewsSection";
 import FachkraefteHeroV2 from "@/components/fachkraefte/FachkraefteHeroV2";
 import BenefitsShowcase from "@/components/fachkraefte/BenefitsShowcase";
 import QuickApplyModal from "@/components/ui/QuickApplyModal";
@@ -40,7 +39,6 @@ return (
       <BenefitsShowcase onOpenModal={() => setQuickApplyOpen(true)} />
       <LaraSection variant="primary" onOpenModal={() => setQuickApplyOpen(true)} />
       <BerufsgruppenTabs />
-      <GoogleReviewsSection onOpenModal={() => setQuickApplyOpen(true)} />
 
       <section id="bewerbung" className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-4">

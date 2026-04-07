@@ -19,7 +19,6 @@ import AnimatedCounter from "@/components/home/AnimatedCounter";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import RecruitingApplyModal from "@/components/recruiting/RecruitingApplyModal";
 import LaraSection from "@/components/shared/LaraSection";
-import GoogleReviewsSection from "@/components/shared/GoogleReviewsSection";
 import { GoogleLogoSVG } from "@/components/icons/HeroIcons";
 import SocialProofSection from "@/components/shared/SocialProofSection";
 import { AnimatedEuroIcon } from "@/components/icons/AnimatedBenefitIcons";
@@ -256,7 +255,6 @@ const RecruitingPage = ({ data }: Props) => {
       </section>
 
       {/* GOOGLE REVIEWS */}
-      <GoogleReviewsSection onOpenModal={() => setModalOpen(true)} />
 
       {/* LARA */}
       <LaraSection onOpenModal={() => setModalOpen(true)} variant="primary" />

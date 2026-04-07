@@ -15,7 +15,6 @@ import stepImg3 from "@/assets/process-step-3-einsatz.webp";
 import {
   TempWorkIcon, PermanentIcon, CheckmarkIcon,
 } from "@/components/icons/UtilityIcons";
-import GoogleReviewsSection from "@/components/shared/GoogleReviewsSection";
 import FachkraefteHero from "@/components/fachkraefte/FachkraefteHero";
 import BenefitsShowcase from "@/components/fachkraefte/BenefitsShowcase";
 import QuickApplyModal from "@/components/ui/QuickApplyModal";
@@ -54,7 +53,6 @@ return (
       <ProcessSection onOpenModal={() => setQuickApplyOpen(true)} />
 
       {/* SEKTION 13: GOOGLE REVIEWS */}
-      <GoogleReviewsSection onOpenModal={() => setQuickApplyOpen(true)} />
 
       {/* SEKTION 14: BEWERBUNGSFORMULAR */}
       <section id="bewerbung" className="py-20 md:py-28 bg-white">
