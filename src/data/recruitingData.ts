@@ -90,12 +90,12 @@ export const recruitingPages: RecruitingPageData[] = [
     ],
     faqs: [
       { q: "Was verdiene ich als GKP bei Persos?", a: "Bis zu 5.200€ brutto/Monat plus alle Zuschläge für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von deiner Qualifikation und Erfahrung ab – wir rechnen das transparent mit dir durch." },
-      { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Ja, zu 100%. Du gibst uns deine Verfügbarkeiten und wir finden passende Einsätze. Keine Überraschungen, keine aufgezwungenen Schichten." },
+      { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze." },
       { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara. Wir kümmern uns um alles." },
       { q: "In welchen Einrichtungen werde ich eingesetzt?", a: "Wir arbeiten mit über 100 Berliner Kliniken, Krankenhäusern und Pflegeeinrichtungen zusammen. Du kannst mitentscheiden, wo du arbeiten möchtest." },
       { q: "Was kostet mich die Vermittlung?", a: "Für dich als Pflegekraft ist unser gesamter Service komplett kostenlos – immer." },
       { q: "Brauche ich bestimmte Qualifikationen?", a: "Du brauchst eine abgeschlossene Ausbildung als GKP oder Pflegefachfrau/-mann und eine Berufserlaubnis in Deutschland. Berufserfahrung ist ein Plus, aber kein Muss." },
-      { q: "Bekomme ich einen unbefristeten Vertrag?", a: "Ja. Bei Persos erhältst du ab Tag 1 einen unbefristeten Arbeitsvertrag mit voller sozialer Absicherung." },
+      { q: "Bekomme ich einen unbefristeten Vertrag?", a: "Ein unbefristeter Vertrag ab Tag 1 ist möglich. Sprich einfach unser Team bei Persos darauf an." },
     ],
   },
   {
@@ -132,12 +132,12 @@ export const recruitingPages: RecruitingPageData[] = [
     ],
     faqs: [
       { q: "Was verdiene ich in der Altenpflege bei Persos?", a: "Bis zu 4.800€ brutto/Monat plus alle Zuschläge für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von deiner Qualifikation und Erfahrung ab." },
-      { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Ja, zu 100%. Du gibst uns deine Verfügbarkeiten und wir finden passende Einsätze. Keine Überraschungen." },
+      { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze." },
       { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara." },
       { q: "In welchen Einrichtungen werde ich eingesetzt?", a: "Berliner Pflegeheime, Seniorenresidenzen und ambulante Pflegedienste. Du kannst mitentscheiden." },
       { q: "Was kostet mich die Vermittlung?", a: "Für dich ist unser gesamter Service komplett kostenlos – immer." },
       { q: "Brauche ich bestimmte Qualifikationen?", a: "Du brauchst eine abgeschlossene Ausbildung in der Altenpflege und eine Berufserlaubnis in Deutschland. Berufserfahrung ist ein Plus, aber kein Muss." },
-      { q: "Bekomme ich einen unbefristeten Vertrag?", a: "Ja. Bei Persos erhältst du ab Tag 1 einen unbefristeten Arbeitsvertrag mit voller sozialer Absicherung." },
+      { q: "Bekomme ich einen unbefristeten Vertrag?", a: "Ein unbefristeter Vertrag ab Tag 1 ist möglich. Sprich einfach unser Team bei Persos darauf an." },
     ],
   },
   {
@@ -178,7 +178,7 @@ export const recruitingPages: RecruitingPageData[] = [
       { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara." },
       { q: "Was kostet mich die Vermittlung?", a: "Für dich ist unser gesamter Service komplett kostenlos – immer." },
       { q: "Brauche ich bestimmte Qualifikationen?", a: "Du brauchst eine abgeschlossene Ausbildung als Rettungssanitäter (mind. 520h). Ein Führerschein Klasse C1 ist wünschenswert." },
-      { q: "Bekomme ich einen unbefristeten Vertrag?", a: "Ja. Bei Persos erhältst du ab Tag 1 einen unbefristeten Arbeitsvertrag." },
+      { q: "Bekomme ich einen unbefristeten Vertrag?", a: "Ein unbefristeter Vertrag ab Tag 1 ist möglich. Sprich einfach unser Team bei Persos darauf an." },
       { q: "Wo werde ich eingesetzt?", a: "In Berliner Rettungswachen, auf RTW und KTW, sowie in Notaufnahmen. Du kannst mitentscheiden." },
     ],
   },
