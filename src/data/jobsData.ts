@@ -230,6 +230,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-pflegehelfer-in-ph",
     title: "Pflegehelfer/in (m/w/d)",
+    subtitle: "mit oder ohne Basiskurs",
     category: "Hilfskräfte & Pflegehilfskräfte",
     categorySlug: "hilfskraefte",
     heroTagline: "Grundpflege mit Herz • Pflegeteam unterstützen • Menschen Würde geben",
@@ -246,7 +247,7 @@ export const jobsData: JobData[] = [
       "Urlaubs- & Weihnachtsgeld",
       "Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
       "BVG-Karte / Benzin-Zuschuss möglich",
-      "Weiterbildungsförderung",
+      "Weiterbildungsförderung (ohne Basiskurs)",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
     ctaText: "Klingt gut, oder? Starte als Pflegehelfer/in bei Persos!",

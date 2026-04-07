@@ -90,6 +90,9 @@ const JobDetailPage = ({ job }: Props) => {
           </AnimatedSection>
           <AnimatedSection delay={150}>
             <h1 className="font-heading font-bold text-[28px] md:text-[48px] leading-tight text-white">{job.title}</h1>
+            {(job as any).subtitle && (
+              <p className="mt-2 text-white/70 text-[16px] font-heading font-medium">{(job as any).subtitle}</p>
+            )}
           </AnimatedSection>
         </div>
       </section>
