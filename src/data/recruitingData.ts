@@ -63,8 +63,9 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Gesundheits- und Krankenpflege in Berlin – mit außertariflicher Bezahlung, echten Benefits und einem Team, das dich kennt.",
     heroIntro: "Wir suchen dich: eine examinierte Pflegefachkraft mit Herz, Verstand und dem Wunsch nach fairen Bedingungen.",
     heroImages: [intensivBeatmungImg],
-    salary: "Bis zu 5.200€ brutto",
+    salary: "Bis zu 5.200€ brutto*",
     salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
+    salaryNote: "Im Bereich ITS/OP sogar noch mehr",
     jobIntroText: "Als Gesundheits- und Krankenpfleger/in bei Persos übernimmst du verantwortungsvolle Aufgaben in renommierten Berliner Kliniken und Einrichtungen. Du arbeitest auf Station, in der Notaufnahme oder im OP-Bereich – je nach deiner Erfahrung und deinen Wünschen. Wir matchen dich mit dem Einsatzort, der zu dir passt. Kein Blindflug, kein Zufall.",
     tasks: [
       { icon: "Stethoscope", title: "Patientenversorgung", description: "Du übernimmst die ganzheitliche pflegerische Versorgung deiner Patienten auf Station – von der Aufnahme bis zur Entlassung. Dazu gehören die Grundpflege, Wundversorgung, Infusionstherapie und die enge Abstimmung mit dem ärztlichen Team. Dein Einsatzbereich richtet sich nach deiner Erfahrung und deinen Wünschen.", image: taskPatientenversorgungImg },
@@ -82,14 +83,14 @@ export const recruitingPages: RecruitingPageData[] = [
       "Gute Deutschkenntnisse (mind. B2)",
     ],
     benefits: [
-      { icon: "money", title: "Bis zu 5.200€ brutto + Zuschläge", subtitle: "Top-Verdienst für Pflegeprofis.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen." },
+      { icon: "money", title: "Bis zu 5.200€ brutto* + Zuschläge", subtitle: "Im Bereich ITS/OP sogar noch mehr.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen. *Je nach Qualifikation, Erfahrung und Einsatzbereich." },
       { icon: "sun", title: "Bis zu 32 Urlaubstage", subtitle: "Erholung ist kein Luxus.", description: "Mehr Urlaub als im Tarifvertrag – damit du wirklich abschalten kannst, bevor der nächste Einsatz beginnt." },
       { icon: "user", title: "Dein Dienstplan, deine Regeln", subtitle: "Maximale Flexibilität, null Zwang.", description: "Du sagst uns, wann du arbeiten willst. Wir finden den Einsatz, der dazu passt. Kein aufgezwungener Dienstplan, kein schlechtes Gewissen." },
       { icon: "briefcase", title: "Festanstellung möglich", subtitle: "Perspektive von Anfang an.", description: "Eine Übernahme in eine Festanstellung ist möglich und wird aktiv angestrebt – nach einer erfolgreichen Zusammenarbeit." },
       { icon: "car", title: "Fahrtkostenübernahme*", subtitle: "BVG-Abo bei Vollzeit.", description: "Bei Vollzeit (151,67 Std./Monat) übernehmen wir das BVG-Abo vollständig. Bei weniger Stunden anteilig." },
     ],
     faqs: [
-      { q: "Was verdiene ich als GKP bei Persos?", a: "Bis zu 5.200€ brutto/Monat plus alle Zuschläge für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von deiner Qualifikation und Erfahrung ab – wir rechnen das transparent mit dir durch." },
+      { q: "Was verdiene ich als GKP bei Persos?", a: "Bis zu 5.200€ brutto/Monat plus alle Zuschläge – im Bereich ITS/OP sogar noch mehr. Die genaue Höhe hängt von deiner Qualifikation und Erfahrung ab – wir rechnen das transparent mit dir durch." },
       { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze." },
       { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara. Wir kümmern uns um alles." },
       { q: "In welchen Einrichtungen werde ich eingesetzt?", a: "Wir arbeiten mit über 100 Berliner Kliniken, Krankenhäusern und Pflegeeinrichtungen zusammen. Du kannst mitentscheiden, wo du arbeiten möchtest." },
