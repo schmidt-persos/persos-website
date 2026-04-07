@@ -1,0 +1,47 @@
+---
+// Featurable GMB Widget – im Persos Design eingebettet
+---
+
+<section class="relative py-20 md:py-28 overflow-hidden" style="background: var(--gradient-brand);">
+  <!-- Dekorative Glows -->
+  <div class="absolute top-[-80px] left-[-80px] w-[380px] h-[380px] rounded-full pointer-events-none"
+    style="background: radial-gradient(circle, hsla(198,93%,60%,0.12) 0%, transparent 70%)"></div>
+  <div class="absolute bottom-[-60px] right-[-60px] w-[320px] h-[320px] rounded-full pointer-events-none"
+    style="background: radial-gradient(circle, hsla(27,96%,61%,0.10) 0%, transparent 70%)"></div>
+
+  <div class="container mx-auto px-4 relative z-10">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="w-[3px] h-5 rounded-full" style="background: rgba(255,255,255,0.6)"></div>
+        <span class="text-[12px] font-heading font-semibold uppercase tracking-[0.15em]"
+          style="color: rgba(255,255,255,0.85)">Google Bewertungen</span>
+        <div class="w-[3px] h-5 rounded-full" style="background: rgba(255,255,255,0.6)"></div>
+      </div>
+      <h2 class="font-heading font-extrabold text-[28px] md:text-[44px] tracking-[-0.03em] text-white mb-3">
+        Was unsere Mitarbeiter wirklich sagen.
+      </h2>
+      <p class="text-[15px] mb-8" style="color: rgba(255,255,255,0.7)">
+        Direkt von Google Maps Berlin – ungefiltert.
+      </p>
+    </div>
+
+    <!-- Featurable Widget Container -->
+    <div class="featurable-wrapper" style="--featurable-hide-badge: 1;">
+      <div id="featurable-f34eb0b2-5a94-496a-ba7e-38381a9d33dd" data-featurable-async></div>
+    </div>
+  </div>
+</section>
+
+<script src="https://featurable.com/assets/v2/carousel_default.min.js" defer charset="UTF-8"></script>
+
+<style>
+  /* Badge verstecken */
+  .featurable-wrapper [class*="badge"],
+  .featurable-wrapper [class*="powered"],
+  .featurable-wrapper [class*="branding"],
+  .featurable-wrapper a[href*="featurable"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+</style>
