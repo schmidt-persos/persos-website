@@ -78,13 +78,13 @@ export const jobCategories: JobCategory[] = [
     { slug: "job-als-imc-intensiv-kraft", shortTitle: "Fachpfleger/in für Onkologie" },
   ]},
   { slug: "hilfskraefte-ohne", name: "Pflegehilfskräfte", jobs: [
+    { slug: "job-als-einzelbetreuer-in-sitzwache", shortTitle: "Einzelbetreuer/in – Sitzwache" },
     { slug: "job-als-pflegehelfer-in-ph", shortTitle: "Pflegehilfskraft mit Basiskurs" },
     { slug: "job-als-pflegehelfer-in-ph", shortTitle: "Pflegehilfskraft ohne Basiskurs" },
   ]},
   { slug: "hilfskraefte", name: "Pflegehilfskräfte (1–1,5 jährig examiniert)", jobs: [
     { slug: "job-als-einzelbetreuer-in-sitzwache", shortTitle: "Einzelbetreuer/in – Sitzwache" },
     { slug: "job-als-stationsassistent-in-stat", shortTitle: "Stationsassistent/in" },
-    { slug: "job-als-pflegehelfer-in-ph", shortTitle: "Pflegehelfer/in" },
     { slug: "job-als-alten-und-krankenpflegehelfer-in-aph-kph", shortTitle: "APH / KPH" },
   ]},
   { slug: "rettungskraefte", name: "Rettungskräfte", jobs: [
