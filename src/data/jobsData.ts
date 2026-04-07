@@ -127,7 +127,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
@@ -167,7 +167,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
     ctaText: "Klingt gut, oder? Starte als Einzelbetreuer/in bei Persos!",
@@ -206,7 +206,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
     ctaText: "Klingt gut, oder? Starte als Stationsassistent/in bei Persos!",
@@ -245,7 +245,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Weiterbildungsförderung",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
@@ -285,7 +285,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Weiterbildungsförderung zur Pflegefachkraft",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
@@ -325,7 +325,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Weiterbildungsförderung",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
@@ -405,7 +405,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt!",
@@ -446,7 +446,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt!",
@@ -487,7 +487,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt!",
@@ -529,7 +529,7 @@ export const jobsData: JobData[] = [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
       "OP-Zulage zusätzlich",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
@@ -571,7 +571,7 @@ export const jobsData: JobData[] = [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
       "Intensiv-Zulage zusätzlich",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Jede gearbeitete Minute wird bezahlt!",
     ],
@@ -612,7 +612,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kostenlose Fortbildungen – Beatmungsmanagement, LZB, Notfall",
       "Jede gearbeitete Minute wird bezahlt",
     ],
@@ -652,7 +652,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt!",
@@ -692,7 +692,7 @@ export const jobsData: JobData[] = [
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt!",
@@ -733,7 +733,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Homeoffice-Ausstattung wird gestellt",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Regelmäßige Teamevents",
     ],
@@ -772,7 +772,7 @@ export const jobsData: JobData[] = [
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Regelmäßige Teamevents",
       "Weiterbildungsbudget",
@@ -815,7 +815,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -857,7 +857,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -899,7 +899,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -941,7 +941,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -983,7 +983,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1025,7 +1025,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1067,7 +1067,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1109,7 +1109,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1151,7 +1151,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1193,7 +1193,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1235,7 +1235,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1277,7 +1277,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1320,7 +1320,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1362,7 +1362,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
@@ -1404,7 +1404,7 @@ export const jobsData: JobData[] = [
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
       "Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
-      "BVG-Abo-Übernahme bei Vollzeit (151,67 Std./M.)*",
+      "BVG-Karte / Benzin-Zuschuss möglich",
       "Kita-Zuschuss möglich",
       "Betriebliche Altersvorsorge",
       "Jede gearbeitete Minute wird bezahlt",
