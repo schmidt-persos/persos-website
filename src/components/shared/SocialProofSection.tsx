@@ -6,11 +6,6 @@ import {
   StatsNurseIcon, StatsPartnerIcon, StatsSpeedIcon, StatsHotlineIcon,
 } from "@/components/icons/StatsIcons";
 
-import vivantesLogo from "@/assets/logos/vivantes.png";
-import ukbLogo from "@/assets/logos/ukb.png";
-import chariteLogo from "@/assets/logos/charite.png";
-import kursanaLogo from "@/assets/logos/kursana.png";
-import sanaLogo from "@/assets/logos/sana.png";
 
 const statsData: Array<{
   end?: number; prefix?: string; suffix?: string; static?: string;
@@ -22,13 +17,6 @@ const statsData: Array<{
   { static: "24/7", label: "Notfall-Hotline", Icon: StatsHotlineIcon, iconBg: "bg-orange-50" },
 ];
 
-const clinicLogos = [
-  { src: chariteLogo, alt: "Charité Universitätsmedizin Berlin" },
-  { src: vivantesLogo, alt: "Vivantes" },
-  { src: ukbLogo, alt: "Unfallkrankenhaus Berlin" },
-  { src: kursanaLogo, alt: "Kursana" },
-  { src: sanaLogo, alt: "Sana Kliniken" },
-];
 
 interface SocialProofSectionProps {
   variant?: "b2c" | "b2b";
@@ -47,19 +35,6 @@ const SocialProofSection = ({ variant = "b2c" }: SocialProofSectionProps) => {
           <h2 className="font-heading font-bold text-[24px] md:text-[36px] tracking-[-0.02em] text-slate-900">
             Vor 8 Jahren gegründet und auf 100 Kooperationspartner angewachsen
           </h2>
-        </AnimatedSection>
-
-        <AnimatedSection delay={100}>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 mb-10">
-            {clinicLogos.map(logo => (
-              <img
-                key={logo.alt}
-                src={logo.src}
-                alt={logo.alt}
-                className="h-8 md:h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-              />
-            ))}
-          </div>
         </AnimatedSection>
 
         <AnimatedSection delay={150} className="text-center mb-10">
