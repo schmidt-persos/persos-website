@@ -149,7 +149,7 @@ export const recruitingPages: RecruitingPageData[] = [
     heroImages: [opChirurgieImg],
     salary: "Bis zu 4.200€ brutto",
     salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
-    jobIntroText: "Als Rettungssanitäter/in bei Persos bist du im Einsatz, wenn es zählt: auf dem RTW, im KTW oder in der Notaufnahme. Du sicherst die präklinische Versorgung, unterstützt Notärzte und bist die erste Anlaufstelle für Patienten in Notsituationen. Bei uns bekommst du planbare Schichten und faire Bezahlung – damit du dich voll auf deinen Job konzentrieren kannst.",
+    jobIntroText: "Als Rettungssanitäter/in bei Persos bist du im Einsatz, wenn es zählt: auf dem RTW, im KTW oder in der Notaufnahme. Du sicherst die präklinische Versorgung, unterstützt Notärzte und bist die erste Anlaufstelle für Patienten in Notsituationen. Bei uns bekommst du planbare Schichten und Top Bezahlung – damit du dich voll auf deinen Job konzentrieren kannst.",
     tasks: [
       { icon: "Siren", title: "Notfalleinsätze", description: "Du fährst zu Notfällen in ganz Berlin und versorgst Patienten professionell und schnell am Einsatzort. Ob Verkehrsunfall, Herzinfarkt oder Sturz – du behältst die Ruhe und handelst entschlossen.", image: krankenpflegerImg },
       { icon: "Ambulance", title: "Krankentransport", description: "Du beförderst Patienten sicher und einfühlsam im qualifizierten Krankentransport. Dabei überwachst du den Gesundheitszustand während der gesamten Fahrt und reagierst bei Veränderungen sofort.", image: opChirurgieImg },
@@ -166,7 +166,7 @@ export const recruitingPages: RecruitingPageData[] = [
       "Gute Deutschkenntnisse (mind. B2)",
     ],
     benefits: [
-      { icon: "money", title: "Bis zu 4.200€ brutto + Zuschläge", subtitle: "Faire Bezahlung für Lebensretter.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen." },
+      { icon: "money", title: "Bis zu 4.200€ brutto + Zuschläge", subtitle: "Top Bezahlung für Lebensretter.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen." },
       { icon: "sun", title: "Bis zu 32 Urlaubstage", subtitle: "Erholung ist kein Luxus.", description: "Mehr Urlaub als im Tarifvertrag – damit du wirklich abschalten kannst." },
       { icon: "user", title: "Planbare Schichten", subtitle: "Maximale Flexibilität, null Zwang.", description: "Du sagst uns, wann du arbeiten willst. Wir finden den Einsatz, der dazu passt." },
       { icon: "briefcase", title: "Festanstellung möglich", subtitle: "Perspektive von Anfang an.", description: "Eine Übernahme in eine Festanstellung ist möglich und wird aktiv angestrebt – nach einer erfolgreichen Zusammenarbeit." },
