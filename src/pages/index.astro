@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/sections/home/HeroSection.tsx';
 import TrustBadges from '../components/sections/home/TrustBadges.tsx';
 import ClinicsTeaser from '../components/sections/home/ClinicsTeaser.tsx';
-import TestimonialsSection from '../components/sections/home/TestimonialsSection.tsx';
+import FeaturableReviews from '../components/shared/FeaturableReviews.astro';
 import StatsSection from '../components/sections/home/StatsSection.tsx';
 import FinalCTA from '../components/sections/home/FinalCTA.tsx';
 
@@ -40,7 +40,7 @@ const localBusinessSchema = {
   <HeroSection client:load />
   <TrustBadges client:visible />
   <ClinicsTeaser client:visible />
-  <TestimonialsSection client:visible />
+  <FeaturableReviews />
   <StatsSection client:visible />
   <FinalCTA client:visible />
 </BaseLayout>
