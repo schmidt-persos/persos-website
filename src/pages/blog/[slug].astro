@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BlogProgressBar from '../../components/blog/BlogProgressBar.tsx';
+import BlogTableOfContents from '../../components/blog/BlogTableOfContents.tsx';
+import BlogSidebarCTA from '../../components/blog/BlogSidebarCTA.tsx';
+import BlogCard from '../../components/blog/BlogCard.tsx';
+import BjoernSection from '../../components/shared/BjoernSection.tsx';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -10,23 +15,20 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 
+// Related posts
+const allPosts = await getCollection('blog');
+const related = allPosts
+  .filter(p => p.slug !== post.slug && p.data.category === post.data.category)
+  .slice(0, 2);
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": post.data.title,
   "description": post.data.description,
   "datePublished": post.data.pubDate,
-  "dateModified": post.data.updatedDate ?? post.data.pubDate,
-  "author": {
-    "@type": "Organization",
-    "name": "PERSOS Personal Services GmbH",
-    "url": "https://persos-personal.de"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "PERSOS Personal Services GmbH",
-    "logo": { "@type": "ImageObject", "url": "https://persos-personal.de/logo-persos.png" }
-  },
+  "author": { "@type": "Organization", "name": "PERSOS Personal Services GmbH", "url": "https://persos-personal.de" },
+  "publisher": { "@type": "Organization", "name": "PERSOS Personal Services GmbH", "logo": { "@type": "ImageObject", "url": "https://persos-personal.de/logo-persos.png" } },
   "image": post.data.heroImage ?? "https://persos-personal.de/logo-persos.png",
   "mainEntityOfPage": { "@type": "WebPage", "@id": `https://persos-personal.de/blog/${post.slug}` }
 };
@@ -47,60 +49,295 @@ const breadcrumbSchema = {
   description={post.data.description}
   structuredData={[articleSchema, breadcrumbSchema] as any}
 >
-  <article class="py-16 md:py-24">
-    <div class="container mx-auto px-4 max-w-3xl">
+
+  <!-- Reading Progress Bar -->
+  <BlogProgressBar client:load />
+
+  <!-- Hero -->
+  <section class="relative pt-24 pb-0 overflow-hidden" style="background: var(--gradient-brand)">
+    <div class="absolute top-[-60px] left-[-60px] w-[300px] h-[300px] rounded-full pointer-events-none" style="background: radial-gradient(circle, hsla(198,93%,60%,0.15) 0%, transparent 70%)"></div>
+    <div class="absolute top-0 right-[-40px] w-[250px] h-[250px] rounded-full pointer-events-none" style="background: radial-gradient(circle, hsla(27,96%,61%,0.12) 0%, transparent 70%)"></div>
+
+    <div class="container mx-auto px-4 relative z-10 max-w-5xl">
       <!-- Breadcrumb -->
-      <nav class="flex items-center gap-2 text-[12px] text-slate-400 mb-8 font-heading">
-        <a href="/" class="hover:text-sky-600 transition-colors">Startseite</a>
+      <nav class="flex items-center gap-2 text-[12px] text-white/50 mb-8 font-heading">
+        <a href="/" class="hover:text-white transition-colors">Start</a>
         <span>/</span>
-        <a href="/blog" class="hover:text-sky-600 transition-colors">Ratgeber</a>
+        <a href="/blog" class="hover:text-white transition-colors">Ratgeber</a>
         <span>/</span>
-        <span class="text-slate-600">{post.data.title}</span>
+        <span class="text-white/80 line-clamp-1">{post.data.title}</span>
       </nav>
 
-      <!-- Header -->
-      <header class="mb-10">
-        <span class="inline-block text-[11px] font-heading font-bold uppercase tracking-widest text-sky-600 bg-sky-50 px-3 py-1 rounded-full mb-4">
+      <!-- Category + Meta -->
+      <div class="flex flex-wrap items-center gap-3 mb-5">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-heading font-bold uppercase tracking-widest bg-white/20 text-white backdrop-blur-sm border border-white/20">
           {post.data.category}
         </span>
-        <h1 class="font-heading font-extrabold text-[32px] md:text-[48px] tracking-[-0.03em] text-slate-900 mb-4 leading-tight">
-          {post.data.title}
-        </h1>
-        <p class="text-[18px] text-slate-500 leading-relaxed mb-6">{post.data.description}</p>
-        <div class="flex items-center gap-4 text-[13px] text-slate-400 pb-6 border-b border-slate-100">
-          <span>PERSOS Redaktion</span>
-          <span>·</span>
-          <span>{new Date(post.data.pubDate).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}</span>
-          <span>·</span>
-          <span>{post.data.readingTime ?? '5 Min.'} Lesezeit</span>
-        </div>
-      </header>
-
-      {post.data.heroImage && (
-        <img src={post.data.heroImage} alt={post.data.title} class="w-full h-64 md:h-96 object-cover rounded-2xl mb-10" loading="eager" />
-      )}
-
-      <!-- Content -->
-      <div class="prose prose-lg prose-slate max-w-none
-        prose-headings:font-heading prose-headings:font-bold prose-headings:tracking-tight
-        prose-h2:text-[28px] prose-h2:text-slate-900 prose-h2:mt-12 prose-h2:mb-4
-        prose-h3:text-[22px] prose-h3:text-slate-800 prose-h3:mt-8
-        prose-p:text-slate-600 prose-p:leading-relaxed prose-p:text-[16px]
-        prose-li:text-slate-600 prose-li:text-[16px]
-        prose-strong:text-slate-900 prose-strong:font-semibold
-        prose-a:text-sky-600 prose-a:no-underline hover:prose-a:underline
-        prose-blockquote:border-l-sky-500 prose-blockquote:bg-sky-50 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-xl prose-blockquote:not-italic">
-        <Content />
+        <span class="text-[13px] text-white/50 font-heading">
+          {new Date(post.data.pubDate).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}
+        </span>
+        {post.data.readingTime && (
+          <span class="text-[13px] text-white/50 font-heading">· {post.data.readingTime} Lesezeit</span>
+        )}
       </div>
 
-      <!-- CTA -->
-      <div class="mt-16 p-8 rounded-2xl text-white text-center" style="background: var(--gradient-brand)">
-        <h2 class="font-heading font-bold text-[24px] mb-3">Bereit für deinen nächsten Schritt?</h2>
-        <p class="text-white/80 mb-6">Bewirb dich jetzt bei Persos – kostenlos, schnell, unverbindlich.</p>
-        <a href="/pflegekraefte" class="inline-flex items-center gap-2 bg-white text-sky-700 font-heading font-bold px-6 py-3 rounded-xl hover:bg-sky-50 transition-colors">
-          Jetzt bewerben →
-        </a>
+      <!-- Title -->
+      <h1 class="font-heading font-extrabold text-[28px] md:text-[44px] lg:text-[52px] leading-[1.1] tracking-[-0.03em] text-white mb-6 max-w-4xl">
+        {post.data.title}
+      </h1>
+
+      <!-- Lead -->
+      <p class="text-[17px] md:text-[19px] text-white/70 leading-relaxed max-w-2xl mb-10">
+        {post.data.description}
+      </p>
+
+      <!-- Hero Image – floats out of hero -->
+      {post.data.heroImage && (
+        <div class="relative">
+          <div class="persos-gradient-border">
+            <div class="persos-gradient-border-overlay" />
+            <div class="persos-gradient-border-inner !p-2 overflow-hidden">
+              <img
+                src={post.data.heroImage}
+                alt={post.data.title}
+                class="w-full h-56 md:h-80 object-cover rounded-xl"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <section class="bg-slate-50 pt-12 pb-20 md:pb-28">
+    <div class="container mx-auto px-4 max-w-5xl">
+      <div class="grid lg:grid-cols-[1fr_300px] gap-10 items-start">
+
+        <!-- Article Content -->
+        <article id="article-content">
+          <div class="blog-prose">
+            <Content />
+          </div>
+        </article>
+
+        <!-- Sticky Sidebar -->
+        <aside class="space-y-5 lg:sticky lg:top-20">
+          <BlogSidebarCTA client:visible />
+          <BlogTableOfContents client:load />
+        </aside>
+
       </div>
     </div>
-  </article>
+  </section>
+
+  <!-- Related Articles -->
+  {related.length > 0 && (
+    <section class="py-16 md:py-20 bg-white">
+      <div class="container mx-auto px-4 max-w-5xl">
+        <div class="flex items-center gap-3 mb-10">
+          <div class="w-[3px] h-5 rounded-full" style="background: var(--gradient-brand)"></div>
+          <span class="text-[12px] font-heading font-bold uppercase tracking-[0.12em] text-slate-400">Weitere Artikel</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          {related.map(p => (
+            <BlogCard
+              client:visible
+              slug={p.slug}
+              title={p.data.title}
+              description={p.data.description}
+              category={p.data.category}
+              pubDate={p.data.pubDate}
+              readingTime={p.data.readingTime}
+              heroImage={p.data.heroImage}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Björn CTA -->
+  <BjoernSection client:visible variant="secondary" />
+
 </BaseLayout>
+
+<style is:global>
+/* ── Blog Prose Styles ── */
+.blog-prose {
+  @apply text-slate-700;
+}
+
+/* Paragraphs */
+.blog-prose p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: hsl(215, 25%, 28%);
+  margin-bottom: 1.4rem;
+}
+
+/* H2 – Abschnitts-Trenner */
+.blog-prose h2 {
+  font-family: var(--font-heading, sans-serif);
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.02em;
+  color: hsl(215, 25%, 12%);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  position: relative;
+}
+.blog-prose h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--gradient-brand);
+}
+
+/* H3 */
+.blog-prose h3 {
+  font-family: var(--font-heading, sans-serif);
+  font-weight: 700;
+  font-size: 19px;
+  color: hsl(215, 25%, 15%);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+/* Strong */
+.blog-prose strong {
+  font-weight: 700;
+  color: hsl(215, 25%, 12%);
+}
+
+/* Links */
+.blog-prose a {
+  color: hsl(213, 72%, 39%);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid hsl(213, 72%, 75%);
+  transition: color 200ms, border-color 200ms;
+}
+.blog-prose a:hover {
+  color: hsl(27, 96%, 50%);
+  border-color: hsl(27, 96%, 70%);
+}
+
+/* Lists */
+.blog-prose ul {
+  margin-bottom: 1.4rem;
+  padding-left: 0;
+  list-style: none;
+}
+.blog-prose ul li {
+  font-size: 15px;
+  color: hsl(215, 25%, 30%);
+  padding: 0.35rem 0 0.35rem 1.75rem;
+  position: relative;
+  line-height: 1.7;
+}
+.blog-prose ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+}
+
+/* HR – Gradient Divider */
+.blog-prose hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gradient-brand), transparent);
+  margin: 2.5rem 0;
+  border-radius: 99px;
+  opacity: 0.3;
+}
+
+/* Tables – Persos styled */
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              var(--gradient-brand) border-box;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+.blog-prose thead tr {
+  background: var(--gradient-brand);
+}
+.blog-prose thead th {
+  color: white;
+  font-family: var(--font-heading, sans-serif);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 14px 16px;
+  text-align: left;
+}
+.blog-prose tbody tr:nth-child(even) {
+  background: hsl(213, 60%, 98%);
+}
+.blog-prose tbody tr:hover {
+  background: hsl(213, 60%, 96%);
+}
+.blog-prose tbody td {
+  padding: 12px 16px;
+  color: hsl(215, 25%, 25%);
+  border-bottom: 1px solid hsl(213, 30%, 94%);
+  line-height: 1.5;
+}
+.blog-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Blockquote – Persos CTA Box */
+.blog-prose blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, hsl(213,72%,95%) 0%, hsl(27,96%,95%) 100%);
+  border: 1.5px solid hsl(213, 60%, 88%);
+  font-style: normal;
+}
+.blog-prose blockquote p {
+  margin: 0;
+  font-size: 15px;
+  color: hsl(215, 40%, 20%);
+  font-weight: 500;
+}
+.blog-prose blockquote strong {
+  color: hsl(213, 72%, 35%);
+}
+.blog-prose blockquote a {
+  color: hsl(27, 96%, 45%);
+  border-color: hsl(27, 96%, 70%);
+  font-weight: 700;
+}
+
+/* Code inline */
+.blog-prose code {
+  background: hsl(213, 60%, 96%);
+  color: hsl(213, 72%, 35%);
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  font-size: 0.88em;
+  font-family: monospace;
+}
+</style>
