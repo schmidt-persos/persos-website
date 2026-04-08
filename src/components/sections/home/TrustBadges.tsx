@@ -10,7 +10,7 @@ import {
 const benefitCards = [
   {
     Icon: TopPaymentHeroIcon, iconBg: "bg-orange-50",
-    highlight: "+150%", highlightGrad: "from-orange-400 to-orange-500",
+    highlight: "60% über Tarif", highlightGrad: "from-orange-400 to-orange-500",
     title: "Top-Bezahlung",
     desc: <><>Außertarifliche Vergütung</><PayAsterisk /> weit über dem Marktdurchschnitt</>,
   },

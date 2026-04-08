@@ -33,7 +33,7 @@ const SocialProofSection = ({ variant = "b2c" }: SocialProofSectionProps) => {
         <AnimatedSection className="text-center mb-10">
           <SectionLabel className="justify-center" withBar={false}>Persos in Zahlen</SectionLabel>
           <h2 className="font-heading font-bold text-[24px] md:text-[36px] tracking-[-0.02em] text-slate-900">
-            Vor 8 Jahren gegründet und auf 100 Kooperationspartner angewachsen
+            Vor 8 Jahren gegründet und auf 150+ aktive Fachkräfte angewachsen
           </h2>
         </AnimatedSection>
 

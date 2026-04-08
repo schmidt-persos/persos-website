@@ -99,7 +99,7 @@ const KlinikenHero = () => {
                   ))}
                 </div>
                 <span>
-                  Über <strong className="text-white">100 Kooperationspartner</strong> in Berlin
+                  Über <strong className="text-white">150 Fachkräfte</strong> aktiv in Berlin
                 </span>
               </div>
             </AnimatedSection>

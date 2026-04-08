@@ -93,7 +93,7 @@ export const recruitingPages: RecruitingPageData[] = [
       { q: "Was verdiene ich als GKP bei Persos?", a: "Bis zu 5.200€ brutto/Monat plus alle Zuschläge – im Bereich ITS/OP sogar noch mehr. Die genaue Höhe hängt von deiner Qualifikation und Erfahrung ab – wir rechnen das transparent mit dir durch." },
       { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze." },
       { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara. Wir kümmern uns um alles." },
-      { q: "In welchen Einrichtungen werde ich eingesetzt?", a: "Wir arbeiten mit über 100 Berliner Kliniken, Krankenhäusern und Pflegeeinrichtungen zusammen. Du kannst mitentscheiden, wo du arbeiten möchtest." },
+      { q: "In welchen Einrichtungen werde ich eingesetzt?", a: "Wir arbeiten mit Berlins führenden Kliniken, Krankenhäusern und Pflegeeinrichtungen zusammen. Du kannst mitentscheiden, wo du arbeiten möchtest." },
       { q: "Was kostet mich die Vermittlung?", a: "Für dich als Pflegekraft ist unser gesamter Service komplett kostenlos – immer." },
       { q: "Brauche ich bestimmte Qualifikationen?", a: "Du brauchst eine abgeschlossene Ausbildung als GKP oder Pflegefachfrau/-mann und eine Berufserlaubnis in Deutschland. Berufserfahrung ist ein Plus, aber kein Muss." },
       { q: "Bekomme ich einen unbefristeten Vertrag?", a: "Ein unbefristeter Vertrag ab Tag 1 ist möglich. Sprich einfach unser Team bei Persos darauf an." },
