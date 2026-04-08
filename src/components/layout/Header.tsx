@@ -66,9 +66,18 @@ const Header = () => {
   };
 
   // Get jobs for active group
-  const activeJobs = pflege2Stufen[activeGroup].slugs.flatMap(
-    (slug) => jobCategories.find((c) => c.slug === slug)?.jobs ?? []
-  );
+  const getJobsForGroup = (groupIndex: number) => {
+    const seen = new Set<string>();
+    return pflege2Stufen[groupIndex].slugs.flatMap(
+      (slug) => jobCategories.find((c) => c.slug === slug)?.jobs ?? []
+    ).filter((job) => {
+      const key = `${job.slug}|${job.shortTitle}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
+  const activeJobs = getJobsForGroup(activeGroup);
 
   const colorMap: Record<string, string> = {
     sky: "bg-sky-50 text-sky-700 border-sky-200",
@@ -144,7 +153,7 @@ const Header = () => {
 
                       {/* Stufe 2: Spezifische Jobs */}
                       <div className="p-4">
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 max-h-[280px] overflow-y-auto">
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 max-h-[280px] overflow-y-auto transition-all duration-150">
                           {activeJobs.map((job) => (
                             <a
                               key={`${job.slug}-${job.shortTitle}`}
@@ -287,8 +296,7 @@ const Header = () => {
               </div>
               {/* Jobs für aktiven Tab */}
               <div className="grid grid-cols-2 gap-x-3 gap-y-0.5">
-                {pflege2Stufen[mobileTab].slugs
-                  .flatMap((slug) => jobCategories.find((c) => c.slug === slug)?.jobs ?? [])
+                {getJobsForGroup(mobileTab)
                   .map((job) => (
                     <a
                       key={`mob-${job.slug}-${job.shortTitle}`}

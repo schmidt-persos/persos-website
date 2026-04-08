@@ -40,20 +40,15 @@ const HeroBackground = () => {
       <div className="absolute inset-0 hidden md:block">
         {SLIDES.map((slide, i) => (
           <div
-            key={slide.src}
+            key={`slide-${i}`}
             className="absolute inset-0 transition-opacity duration-[1800ms] ease-in-out"
             style={{ opacity: i === current ? 1 : 0 }}
           >
             <img
               src={imgSrc(slide.src as any)}
               alt={slide.alt}
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{
-                transform: `scale(${i === current ? 1.05 : 1})`,
-                transition: "transform 6s ease-out",
-                willChange: "transform",
-                objectPosition: "center center",
-              }}
+              className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[6000ms] ease-out ${i === current ? "scale-105" : "scale-100"}`}
+              style={{ objectPosition: "center center", willChange: "transform" }}
               loading={i === 0 ? "eager" : "lazy"}
             />
           </div>
