@@ -241,7 +241,7 @@ const TrustBadges = () => (
 
 /* ── Services ── */
 const ServicesSection = () => (
-  <section id="services" className="relative py-16 md:py-24">
+  <section id="arbeitnehmerueberlassung" className="relative py-16 md:py-24">
     <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full bg-sky-100/50 pointer-events-none" />
     <div className="container mx-auto px-4 relative z-10">
       <AnimatedSection className="text-center mb-0">
@@ -267,7 +267,7 @@ const processSteps = [
 ];
 
 const ProcessSection = () => (
-  <section className="relative py-16 md:py-24 bg-white" style={{ overflowX: "clip" as any }}>
+  <section id="coaching" className="relative py-16 md:py-24 bg-white" style={{ overflowX: "clip" as any }}>
     <div className="container mx-auto px-4 relative z-10">
       <AnimatedSection className="text-center mb-12">
         <SectionLabel className="justify-center" withBar={false}>Ihr Weg zu uns</SectionLabel>
