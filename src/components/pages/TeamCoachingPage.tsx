@@ -154,22 +154,7 @@ const TeamCoachingPage = () => {
               Kein Schema F –<br /><GradientText>jedes Coaching individuell</GradientText>
             </h2>
           </AnimatedSection>
-          <div className="grid md:grid-cols-4 gap-5 max-w-5xl mx-auto">
-            {ablauf.map((step, i) => (
-              <AnimatedSection key={step.num} delay={i * 80}>
-                <div className="persos-gradient-border h-full">
-                  <div className="persos-gradient-border-overlay" />
-                  <div className="persos-gradient-border-inner flex flex-col items-center text-center">
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-white font-heading font-extrabold text-[18px]" style={{ background: "var(--gradient-brand)" }}>
-                      {step.num}
-                    </div>
-                    <h3 className="font-heading font-bold text-[17px] text-slate-900 mb-2">{step.title}</h3>
-                    <p className="text-[13px] text-slate-500 leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
+          <AnimatedJourney steps={ablauf} />
         </div>
       </section>
 
