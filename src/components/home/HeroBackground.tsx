@@ -45,7 +45,7 @@ const HeroBackground = () => {
             style={{ opacity: i === current ? 1 : 0 }}
           >
             <img
-              src={slide.src}
+              src={imgSrc(slide.src as any)}
               alt={slide.alt}
               className="absolute inset-0 w-full h-full object-cover"
               style={{
