@@ -283,3 +283,146 @@ export const AlwaysAvailableIcon = ({ size = 40 }: IconProps) => (
     <circle cx="7" cy="4" r="1.2" fill="url(#aa-sky)" opacity="0.3" />
   </svg>
 );
+
+/* ── Leistungsseiten Icons ── */
+
+/** AUGShieldIcon – AÜG Schutzschild mit Paragraf */
+export const AUGShieldIcon = ({ size = 40 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="aug-sky" x1="0" y1="40" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(213,72%,39%)" />
+        <stop offset="100%" stopColor="hsl(215,70%,45%)" />
+      </linearGradient>
+    </defs>
+    <path d="M20 2l15 7v11c0 9-6 16-15 19C11 36 5 29 5 20V9L20 2z" stroke="url(#aug-sky)" strokeWidth="2" strokeLinejoin="round" fill="url(#aug-sky)" fillOpacity="0.1" />
+    <text x="20" y="24" textAnchor="middle" fontSize="14" fontWeight="900" fill="url(#aug-sky)" fontFamily="Plus Jakarta Sans, sans-serif" opacity="0.85">§</text>
+    <circle cx="33" cy="8" r="1.5" fill="url(#aug-sky)" opacity="0.4" />
+    <line x1="7" y1="6" x2="9" y2="8" stroke="url(#aug-sky)" strokeWidth="1.2" strokeLinecap="round" opacity="0.35" />
+  </svg>
+);
+
+/** NoRiskIcon – Schild mit X-Durchstreichung Risiko */
+export const NoRiskIcon = ({ size = 40 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="nr-sky" x1="0" y1="40" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(213,72%,39%)" />
+        <stop offset="100%" stopColor="hsl(215,70%,45%)" />
+      </linearGradient>
+    </defs>
+    <circle cx="20" cy="20" r="15" stroke="url(#nr-sky)" strokeWidth="2" fill="url(#nr-sky)" fillOpacity="0.08" />
+    <path d="M12 12l16 16M28 12L12 28" stroke="url(#nr-sky)" strokeWidth="2.5" strokeLinecap="round" opacity="0.25" />
+    <path d="M14 20l4 4 8-8" stroke="url(#nr-sky)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="32" cy="8" r="1.2" fill="url(#nr-sky)" opacity="0.4" />
+  </svg>
+);
+
+/** PersonMatchIcon – Zwei Personen mit Verbindungslinie */
+export const PersonMatchIcon = ({ size = 40 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="pm-sky" x1="0" y1="40" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(213,72%,39%)" />
+        <stop offset="100%" stopColor="hsl(215,70%,45%)" />
+      </linearGradient>
+    </defs>
+    <circle cx="10" cy="12" r="5" stroke="url(#pm-sky)" strokeWidth="1.8" fill="url(#pm-sky)" fillOpacity="0.1" />
+    <path d="M3 28c0-5 3-8 7-8s7 3 7 8" stroke="url(#pm-sky)" strokeWidth="1.8" strokeLinecap="round" fill="url(#pm-sky)" fillOpacity="0.06" />
+    <circle cx="30" cy="12" r="5" stroke="url(#pm-sky)" strokeWidth="1.8" fill="url(#pm-sky)" fillOpacity="0.1" />
+    <path d="M23 28c0-5 3-8 7-8s7 3 7 8" stroke="url(#pm-sky)" strokeWidth="1.8" strokeLinecap="round" fill="url(#pm-sky)" fillOpacity="0.06" />
+    <path d="M17 20h6" stroke="url(#pm-sky)" strokeWidth="2" strokeLinecap="round" />
+    <path d="M19 18l2 2-2 2" stroke="url(#pm-sky)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="35" cy="6" r="1" fill="url(#pm-sky)" opacity="0.35" />
+  </svg>
+);
+
+/** LockDiscreetIcon – Schloss mit Auge durchgestrichen */
+export const LockDiscreetIcon = ({ size = 40 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="ld-og" x1="0" y1="40" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(27,96%,61%)" />
+        <stop offset="100%" stopColor="hsl(25,95%,53%)" />
+      </linearGradient>
+    </defs>
+    <rect x="8" y="20" width="24" height="16" rx="4" stroke="url(#ld-og)" strokeWidth="2" fill="url(#ld-og)" fillOpacity="0.1" />
+    <path d="M13 20v-6c0-4 3.5-7 7-7s7 3 7 7v6" stroke="url(#ld-og)" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="20" cy="28" r="3" fill="url(#ld-og)" opacity="0.5" />
+    <line x1="20" y1="31" x2="20" y2="34" stroke="url(#ld-og)" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
+    <circle cx="34" cy="8" r="1.2" fill="url(#ld-og)" opacity="0.4" />
+    <line x1="7" y1="6" x2="9" y2="8" stroke="url(#ld-og)" strokeWidth="1.2" strokeLinecap="round" opacity="0.3" />
+  </svg>
+);
+
+/** SuccessFeeIcon – Handschlag mit Häkchen und Euro */
+export const SuccessFeeIcon = ({ size = 40 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="sf-og" x1="0" y1="40" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(27,96%,61%)" />
+        <stop offset="100%" stopColor="hsl(25,95%,53%)" />
+      </linearGradient>
+    </defs>
+    <path d="M4 22l6-4 5 2 5-2 6 4" stroke="url(#sf-og)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="url(#sf-og)" fillOpacity="0.06" />
+    <path d="M26 22l6-4 4 3" stroke="url(#sf-og)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M4 22l-1 8h6l1-8" stroke="url(#sf-og)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.5" />
+    <circle cx="28" cy="10" r="7" fill="url(#sf-og)" fillOpacity="0.12" stroke="url(#sf-og)" strokeWidth="1.8" />
+    <text x="28" y="14" textAnchor="middle" fontSize="10" fontWeight="900" fill="url(#sf-og)" fontFamily="Plus Jakarta Sans, sans-serif" opacity="0.85">€</text>
+    <path d="M25 10l2 2 4-4" stroke="url(#sf-og)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" opacity="0" />
+    <circle cx="35" cy="30" r="1.2" fill="url(#sf-og)" opacity="0.35" />
+  </svg>
+);
+
+/** BrainCoachIcon – Gehirn mit Blitz */
+export const BrainCoachIcon = ({ size = 40 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="bc-sky" x1="0" y1="40" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(213,72%,39%)" />
+        <stop offset="100%" stopColor="hsl(215,70%,45%)" />
+      </linearGradient>
+    </defs>
+    <path d="M20 8c-6 0-11 4-11 10 0 3 1.5 6 4 8v4h14v-4c2.5-2 4-5 4-8 0-6-5-10-11-10z" stroke="url(#bc-sky)" strokeWidth="2" strokeLinejoin="round" fill="url(#bc-sky)" fillOpacity="0.1" />
+    <line x1="20" y1="8" x2="20" y2="10" stroke="url(#bc-sky)" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+    <path d="M13 14c2-2 5-3 7-1" stroke="url(#bc-sky)" strokeWidth="1.3" strokeLinecap="round" opacity="0.4" />
+    <path d="M27 14c-2-2-5-3-7-1" stroke="url(#bc-sky)" strokeWidth="1.3" strokeLinecap="round" opacity="0.4" />
+    <path d="M22 16l-4 5h3l-1 5 4-5h-3l1-5z" fill="url(#bc-sky)" opacity="0.85" />
+    <circle cx="33" cy="7" r="1.2" fill="url(#bc-sky)" opacity="0.4" />
+    <line x1="7" y1="7" x2="9" y2="9" stroke="url(#bc-sky)" strokeWidth="1.2" strokeLinecap="round" opacity="0.35" />
+  </svg>
+);
+
+/** HeartResilienceIcon – Herz mit Puls-Linie */
+export const HeartResilienceIcon = ({ size = 40 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="hr-og" x1="0" y1="40" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(27,96%,61%)" />
+        <stop offset="100%" stopColor="hsl(25,95%,53%)" />
+      </linearGradient>
+    </defs>
+    <path d="M20 34C10 28 4 22 4 14c0-5 4-9 8.5-9 2.5 0 5 1.5 7.5 4 2.5-2.5 5-4 7.5-4 4.5 0 8.5 4 8.5 9 0 8-6 14-16 20z" stroke="url(#hr-og)" strokeWidth="2" strokeLinejoin="round" fill="url(#hr-og)" fillOpacity="0.12" />
+    <path d="M9 21h4l3-6 4 12 3-8 2 2h6" stroke="url(#hr-og)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="33" cy="7" r="1.2" fill="url(#hr-og)" opacity="0.4" />
+  </svg>
+);
+
+/** TeamBuildIcon – Drei Personen im Kreis */
+export const TeamBuildIcon = ({ size = 40 }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="tb-sky" x1="0" y1="40" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="hsl(213,72%,39%)" />
+        <stop offset="100%" stopColor="hsl(215,70%,45%)" />
+      </linearGradient>
+    </defs>
+    <circle cx="20" cy="11" r="5" stroke="url(#tb-sky)" strokeWidth="1.8" fill="url(#tb-sky)" fillOpacity="0.1" />
+    <circle cx="9" cy="29" r="4.5" stroke="url(#tb-sky)" strokeWidth="1.8" fill="url(#tb-sky)" fillOpacity="0.1" />
+    <circle cx="31" cy="29" r="4.5" stroke="url(#tb-sky)" strokeWidth="1.8" fill="url(#tb-sky)" fillOpacity="0.1" />
+    <path d="M15 19c1.5-2 3-3 5-3s3.5 1 5 3" stroke="url(#tb-sky)" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
+    <path d="M13 25c-1-1.5-3-2.5-4-2.5" stroke="url(#tb-sky)" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+    <path d="M27 25c1-1.5 3-2.5 4-2.5" stroke="url(#tb-sky)" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
+    <circle cx="35" cy="8" r="1" fill="url(#tb-sky)" opacity="0.35" />
+  </svg>
+);
