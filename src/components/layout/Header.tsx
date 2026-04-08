@@ -86,9 +86,10 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/60 shadow-sm">
+    <>
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/60 shadow-sm" id="main-header">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 md:h-[68px]">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <a href="/" className="flex items-center shrink-0">
             <img src={imgSrc(logoImg)} alt="Persos Personal" className="h-8 w-auto" />
@@ -256,9 +257,16 @@ const Header = () => {
         </div>
       </div>
 
+            <style>{`
+        @keyframes dropdownIn {
+          from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+      `}</style>
+    </header>
       {/* ── Mobile Menu ── */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-0 top-16 z-40 bg-white flex flex-col overflow-hidden">
+        <div className="md:hidden fixed inset-x-0 top-16 bottom-0 z-[60] bg-white flex flex-col overflow-hidden shadow-2xl">
           <div className="flex-1 overflow-y-auto">
 
             {/* Quick Actions */}
@@ -352,14 +360,7 @@ const Header = () => {
           </div>
         </div>
       )}
-
-      <style>{`
-        @keyframes dropdownIn {
-          from { opacity: 0; transform: translateY(-8px) scale(0.97); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-      `}</style>
-    </header>
+    </>
   );
 };
 
