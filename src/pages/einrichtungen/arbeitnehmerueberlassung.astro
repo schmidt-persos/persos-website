@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArbeitnehmerueberlassungPage from '../../components/pages/ArbeitnehmerueberlassungPage.tsx';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Arbeitnehmerüberlassung Pflege Berlin",
+  "serviceType": "Personaldienstleistung",
+  "provider": {
+    "@type": "Organization",
+    "name": "PERSOS Personal Services GmbH",
+    "url": "https://persos-personal.de"
+  },
+  "areaServed": { "@type": "City", "name": "Berlin" },
+  "description": "Kurzfristige Überlassung von examinierten Pflegefachkräften und Hilfskräften nach AÜG in Berlin. Taggleich bis 48h einsatzbereit.",
+  "url": "https://persos-personal.de/einrichtungen/arbeitnehmerueberlassung"
+};
+---
+<BaseLayout
+  title="Arbeitnehmerüberlassung Pflege Berlin – Risikofrei & Kurzfristig | PERSOS"
+  description="Qualifiziertes Pflegepersonal auf Abruf in Berlin. Rechtssicher nach AÜG, taggleich bis 48h einsatzbereit, alle Qualifikationen. Jetzt anfragen."
+  structuredData={schema}
+>
+  <ArbeitnehmerueberlassungPage client:load />
+</BaseLayout>

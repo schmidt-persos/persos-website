@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TeamCoachingPage from '../../components/pages/TeamCoachingPage.tsx';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Team-Coaching Pflege Berlin",
+  "serviceType": "Coaching & Beratung",
+  "provider": {
+    "@type": "Organization",
+    "name": "PERSOS Personal Services GmbH",
+    "url": "https://persos-personal.de"
+  },
+  "areaServed": { "@type": "City", "name": "Berlin" },
+  "description": "Praxisnahe Coachings für Pflegeteams in Berlin. Stressmanagement, Kommunikation, Resilienz, Führung – direkt in Ihrer Einrichtung.",
+  "url": "https://persos-personal.de/einrichtungen/team-coaching"
+};
+---
+<BaseLayout
+  title="Team-Coaching Pflege Berlin – Burnout-Prävention & Teamstärkung | PERSOS"
+  description="Coaching für Pflegeteams in Berlin: Stressmanagement, Kommunikation, Resilienz. Maßgeschneidert, vor Ort in Ihrer Einrichtung. Jetzt anfragen."
+  structuredData={schema}
+>
+  <TeamCoachingPage client:load />
+</BaseLayout>

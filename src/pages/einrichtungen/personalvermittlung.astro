@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PersonalvermittlungPage from '../../components/pages/PersonalvermittlungPage.tsx';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Personalvermittlung Pflege Berlin",
+  "serviceType": "Personalvermittlung",
+  "provider": {
+    "@type": "Organization",
+    "name": "PERSOS Personal Services GmbH",
+    "url": "https://persos-personal.de"
+  },
+  "areaServed": { "@type": "City", "name": "Berlin" },
+  "description": "Direktvermittlung von Pflegefachkräften in Berlin. Persönliches Matching, vorqualifizierte Kandidaten, 100% diskret. Erfolgsbasiert.",
+  "url": "https://persos-personal.de/einrichtungen/personalvermittlung"
+};
+---
+<BaseLayout
+  title="Personalvermittlung Pflege Berlin – Diskret & Erfolgsbasiert | PERSOS"
+  description="Pflegekräfte für Festanstellung in Berlin finden. Persönliches Matching, vorqualifiziert, diskret. Zahlen Sie nur bei erfolgreicher Einstellung."
+  structuredData={schema}
+>
+  <PersonalvermittlungPage client:load />
+</BaseLayout>

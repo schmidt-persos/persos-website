@@ -1,10 +1,10 @@
 // Alle Header-Daten ausgelagert damit Header.tsx <250 Zeilen bleibt
 
 export const einrichtungsLeistungen = [
-  { label: "Arbeitnehmerüberlassung", anchor: "#arbeitnehmerueberlassung" },
-  { label: "Personalvermittlung", anchor: "#personalvermittlung" },
-  { label: "Team-Coaching & Beratung", anchor: "#coaching" },
-  { label: "Personal anfragen", anchor: "#anfrage" },
+  { label: "Arbeitnehmerüberlassung", href: "/einrichtungen/arbeitnehmerueberlassung" },
+  { label: "Personalvermittlung", href: "/einrichtungen/personalvermittlung" },
+  { label: "Team-Coaching", href: "/einrichtungen/team-coaching" },
+  { label: "Personal anfragen", href: "/einrichtungen#anfrage" },
 ];
 
 export const ueberLinks = [

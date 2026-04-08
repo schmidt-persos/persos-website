@@ -183,7 +183,7 @@ const Header = () => {
                     <div className="p-5">
                       <p className="text-[10px] font-heading font-bold uppercase tracking-[0.12em] text-slate-400 mb-3">Unsere Leistungen</p>
                       {einrichtungsLeistungen.map((item) => (
-                        <a key={item.label} href={`/einrichtungen${item.anchor}`}
+                        <a key={item.label} href={(item as any).href ?? `/einrichtungen${(item as any).anchor}`}
                           className="block text-[13px] text-slate-600 transition-all duration-150 py-1 px-2 -mx-2 rounded-lg hover:bg-sky-50 hover:text-sky-600">
                           {item.label}
                         </a>
@@ -292,7 +292,7 @@ const Header = () => {
                       {link.hasDropdown === "einrichtungen" && (
                         <div className="pl-3 flex flex-col gap-1">
                           {einrichtungsLeistungen.map((item) => (
-                            <a key={item.label} href={`/einrichtungen${item.anchor}`} onClick={() => setMobileOpen(false)}
+                            <a key={item.label} href={(item as any).href ?? `/einrichtungen${(item as any).anchor}`} onClick={() => setMobileOpen(false)}
                               className="block text-[14px] text-slate-600 py-1.5 px-2 rounded-lg hover:bg-sky-50 hover:text-sky-600 transition-colors">
                               {item.label}
                             </a>
