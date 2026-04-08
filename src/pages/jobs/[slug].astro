@@ -21,6 +21,16 @@ const jobSchema = {
   "description": job.introText,
   "datePosted": "2026-01-15",
   "validThrough": "2026-12-31",
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "EUR",
+    "value": {
+      "@type": "QuantitativeValue",
+      "minValue": 2800,
+      "maxValue": 6200,
+      "unitText": "MONTH"
+    }
+  },
   "hiringOrganization": {
     "@type": "Organization",
     "name": "PERSOS Personal Services GmbH",
@@ -33,19 +43,71 @@ const jobSchema = {
       "@type": "PostalAddress",
       "addressLocality": "Berlin",
       "addressRegion": "Berlin",
+      "postalCode": "10719",
       "addressCountry": "DE"
     }
   },
   "employmentType": ["FULL_TIME", "TEMPORARY", "CONTRACTOR"],
   "industry": "Gesundheitswesen & Pflege",
-  "occupationalCategory": job.category
+  "occupationalCategory": job.category,
+  "workHours": "Vollzeit oder Teilzeit",
+  "jobBenefits": "Außertarifliche Bezahlung, Urlaubs- & Weihnachtsgeld, BVG-Zuschuss, 24/7 Ansprechpartner"
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://persos-personal.de" },
+    { "@type": "ListItem", "position": 2, "name": "Pflegekräfte", "item": "https://persos-personal.de/pflegekraefte" },
+    { "@type": "ListItem", "position": 3, "name": job.title, "item": `https://persos-personal.de/jobs/${job.slug}` }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": `Was verdiene ich als ${job.title} bei Persos?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": `Als ${job.title} bei Persos erhältst du eine außertarifliche Bezahlung deutlich über dem Branchendurchschnitt, plus steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste sowie Urlaubs- und Weihnachtsgeld nach TV GVP.`
+      }
+    },
+    {
+      "@type": "Question",
+      "name": `Wie schnell kann ich als ${job.title} bei Persos starten?`,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In der Regel kannst du innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit unserem Team starten. Wir kümmern uns um alle administrativen Schritte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gibt es bei Persos einen unbefristeten Vertrag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ein unbefristeter Vertrag ab Tag 1 ist möglich. Sprich einfach unser Team bei Persos darauf an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich meinen Dienstplan bei Persos selbst bestimmen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze. Keine aufgezwungenen Schichten."
+      }
+    }
+  ]
 };
 ---
 
 <BaseLayout
   title={`${job.title} in Berlin – Persos Personal`}
   description={`${job.heroTagline} – ${job.introText.slice(0, 140)}…`}
-  structuredData={jobSchema}
+  structuredData={[jobSchema, breadcrumbSchema, faqSchema] as any}
 >
   <JobDetailPage job={job} client:load />
 </BaseLayout>

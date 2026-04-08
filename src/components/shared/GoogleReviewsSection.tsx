@@ -266,7 +266,7 @@ const GoogleReviewsSection = ({ onOpenModal }: GoogleReviewsSectionProps) => {
             <span className="font-heading font-extrabold text-[20px] text-white">4,9</span>
             <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
             <div className="hidden sm:block w-px h-5 bg-white/30" />
-            <span className="text-[13px] text-white/70 font-heading font-medium">120+ Bewertungen</span>
+            <span className="text-[13px] text-white/70 font-heading font-medium">37 Bewertungen</span>
           </div>
         </AnimatedSection>
 

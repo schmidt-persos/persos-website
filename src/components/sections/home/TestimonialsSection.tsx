@@ -95,7 +95,7 @@ const TestimonialsSection = () => {
             <span className="font-heading font-extrabold text-[20px] text-white">4,9</span>
             <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
             <div className="hidden sm:block w-px h-5" style={{ background: "rgba(255,255,255,0.3)" }} />
-            <span className="text-[13px] font-heading font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>120+ Bewertungen</span>
+            <span className="text-[13px] font-heading font-medium" style={{ color: "rgba(255,255,255,0.7)" }}>37 Bewertungen</span>
           </div>
         </AnimatedSection>
 
