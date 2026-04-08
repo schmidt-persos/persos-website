@@ -7,6 +7,7 @@ import GradientButton from "@/components/ui/GradientButton";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import AnimatedCounter from "@/components/home/AnimatedCounter";
 import BjoernSection from "@/components/shared/BjoernSection";
+import AnimatedJourney from "@/components/ui/AnimatedJourney";
 import LeistungAnfrageForm from "@/components/kliniken/LeistungAnfrageForm";
 import {
   BrainCoachIcon, HeartResilienceIcon, TeamBuildIcon,

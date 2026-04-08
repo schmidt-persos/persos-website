@@ -6,6 +6,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import GradientButton from "@/components/ui/GradientButton";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import BjoernSection from "@/components/shared/BjoernSection";
+import AnimatedJourney from "@/components/ui/AnimatedJourney";
 import LeistungAnfrageForm from "@/components/kliniken/LeistungAnfrageForm";
 import {
   PersonMatchIcon, LockDiscreetIcon, SuccessFeeIcon,
