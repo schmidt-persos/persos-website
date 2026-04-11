@@ -15,6 +15,7 @@ export const ueberLinks = [
 export const navLinks = [
   { label: "Pflegekräfte", href: "/pflegekraefte", hasDropdown: "pflege" as const },
   { label: "Einrichtungen", href: "/einrichtungen", hasDropdown: "einrichtungen" as const },
+  { label: "💡 Gehalt-Quiz", href: "/quiz", hasDropdown: null },
   { label: "Ratgeber", href: "/blog", hasDropdown: null },
   { label: "Über uns", href: "/ueber-uns", hasDropdown: "ueber" as const },
   { label: "Kontakt", href: "/kontakt", hasDropdown: null },

@@ -34,6 +34,13 @@ const BlogSidebarCTA = () => (
       </a>
 
       <a
+        href="/quiz"
+        className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-[13px] font-heading font-bold text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-sky-600 hover:border-sky-200 transition-colors mb-3"
+      >
+        <span>💡</span> Gehalt berechnen
+      </a>
+
+      <a
         href="tel:+4930208475040"
         className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-[13px] font-heading font-bold text-sky-600 border border-sky-200 hover:bg-sky-50 transition-colors"
       >

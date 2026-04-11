@@ -341,6 +341,7 @@ const Header = () => {
               <div className="grid grid-cols-2 gap-2">
                 {[
                   { label: "Ratgeber", href: "/blog" },
+                  { label: "💡 Gehalt-Quiz", href: "/quiz" },
                   { label: "Über uns", href: "/ueber-uns" },
                   { label: "Kontakt", href: "/kontakt" },
                   { label: "PROP ED MED", href: "/prop-ed-med" },
