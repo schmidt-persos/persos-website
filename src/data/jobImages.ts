@@ -41,6 +41,7 @@ export const jobHeroImages: Record<string, string> = {
   "job-als-stationsassistent-in-stat": stationSchreibtImg,
   "job-als-pflegehelfer-in-ph": pflegekraefteOutdoorImg,
   "job-als-alten-und-krankenpflegehelfer-in-aph-kph": pflegekraftMappeImg,
+  "job-als-pflegefachassistent-in": pflegekraftMappeImg,
 
   // Sozialassistenz
   "job-als-sozialassistent-in": pflegekraftMappeImg,
