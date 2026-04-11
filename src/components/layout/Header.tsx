@@ -268,102 +268,161 @@ const Header = () => {
       `}</style>
     </header>
       {/* ── Mobile Menu ── */}
+      {/* ── MOBILE MENU – Dark Banger ─────────────────────────────────── */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-x-0 top-16 bottom-0 z-[60] bg-white flex flex-col overflow-hidden shadow-2xl">
-          <div className="flex-1 overflow-y-auto">
+        <div
+          className="md:hidden fixed inset-x-0 top-[64px] bottom-0 z-[60] flex flex-col overflow-hidden"
+          style={{
+            background: "hsl(217,45%,9%)",
+            animation: "slideInMobile 0.32s cubic-bezier(0.16, 1, 0.3, 1) both",
+          }}
+        >
+          {/* Ambient glows */}
+          <div className="pointer-events-none absolute top-0 left-0 w-72 h-72 rounded-full bg-blue-600/10 blur-[100px]" />
+          <div className="pointer-events-none absolute bottom-0 right-0 w-64 h-64 rounded-full bg-orange-500/8 blur-[80px]" />
+          <div className="pointer-events-none absolute inset-0"
+            style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
 
-            {/* Quick Actions */}
-            <div className="px-5 pt-4 pb-3 grid grid-cols-2 gap-3 border-b border-slate-100">
+          <div className="relative z-10 flex-1 overflow-y-auto flex flex-col">
+
+            {/* ── Hero CTAs ── */}
+            <div className="px-5 pt-5 pb-4 grid grid-cols-2 gap-3">
               <a href="/pflegekraefte#bewerbung" onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 py-3 rounded-xl text-[14px] font-heading font-bold text-white"
-                style={{ background: "var(--gradient-brand)" }}>
+                className="flex items-center justify-center gap-2 h-[52px] rounded-2xl text-[15px] font-heading font-bold text-white shadow-[0_4px_20px_rgba(249,115,22,0.35)] transition-all duration-200 active:scale-[0.97]"
+                style={{ background: "linear-gradient(135deg,hsl(27,96%,61%),hsl(25,95%,53%))" }}>
                 Jetzt bewerben
               </a>
               <a href="tel:+4930208475040"
-                className="flex items-center justify-center gap-2 py-3 rounded-xl text-[14px] font-heading font-bold text-slate-700 bg-slate-100">
-                <Phone className="w-4 h-4 text-sky-500" /> Anrufen
+                className="flex items-center justify-center gap-2 h-[52px] rounded-2xl text-[15px] font-heading font-bold text-white border border-white/15 hover:bg-white/10 transition-all duration-200 active:scale-[0.97]">
+                <Phone className="w-4 h-4" /> 030 …
               </a>
             </div>
 
-            {/* Pflegekräfte – Tab-basiert */}
-            <div className="px-5 pt-4 pb-3 border-b border-slate-100">
-              <p className="text-[11px] font-heading font-bold uppercase tracking-widest text-slate-400 mb-3">Pflegekräfte Jobs</p>
-              {/* Tabs */}
-              <div className="flex gap-2 mb-4 overflow-x-auto scrollbar-none pb-1">
+            {/* ── Quiz Featured Card ── */}
+            <div className="px-5 pb-4">
+              <a href="/quiz" onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 px-4 py-3.5 transition-all duration-200 active:scale-[0.98] relative overflow-hidden"
+                style={{ background: "rgba(255,255,255,0.05)", backdropFilter: "blur(12px)" }}>
+                <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at top right, rgba(249,115,22,0.12), transparent 60%)" }} />
+                <div className="relative flex items-center gap-3">
+                  <span className="text-xl">💡</span>
+                  <div>
+                    <p className="text-white font-heading font-bold text-[14px] leading-none mb-0.5">Gehaltspotenzial berechnen</p>
+                    <p className="text-white/40 text-[11px] font-body">2 Min. · Kostenlos · Außertariflich</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-orange-400 shrink-0 relative" />
+              </a>
+            </div>
+
+            {/* ── Pflegekräfte Jobs ── */}
+            <div className="px-5 pb-4">
+              <p className="text-[10px] font-heading font-bold uppercase tracking-[0.12em] text-white/30 mb-3">Pflegekräfte Jobs</p>
+
+              {/* Category tabs */}
+              <div className="flex gap-2 mb-3 overflow-x-auto scrollbar-none pb-1">
                 {pflege2Stufen.map((g, i) => (
                   <button
                     key={g.label}
                     onClick={() => setMobileTab(i)}
-                    className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-heading font-semibold transition-all border ${
+                    className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-heading font-semibold transition-all duration-200 border ${
                       mobileTab === i
-                        ? "text-white border-transparent shadow-sm"
-                        : "text-slate-500 bg-white border-slate-200"
+                        ? "text-white border-transparent"
+                        : "text-white/40 border-white/15 hover:border-white/30 hover:text-white/70"
                     }`}
                     style={mobileTab === i ? { background: "var(--gradient-brand)" } : {}}
                   >
-                    <span>{g.emoji}</span> {g.label}
+                    <span className="text-sm">{g.emoji}</span> {g.label}
                   </button>
                 ))}
               </div>
-              {/* Jobs für aktiven Tab */}
-              <div className="grid grid-cols-2 gap-x-3 gap-y-0.5">
-                {getJobsForGroup(mobileTab)
-                  .map((job) => (
-                    <a
-                      key={`mob-${job.slug}-${job.shortTitle}`}
-                      href={`/jobs/${job.slug}`}
-                      onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-1.5 text-[13px] text-slate-600 py-2 px-2 rounded-lg hover:bg-sky-50 hover:text-sky-600 transition-colors"
-                    >
-                      <ChevronRight className="w-3 h-3 text-slate-300 shrink-0" />
-                      {job.shortTitle}
-                    </a>
-                  ))}
-              </div>
-            </div>
 
-            {/* Einrichtungen */}
-            <div className="px-5 pt-4 pb-3 border-b border-slate-100">
-              <p className="text-[11px] font-heading font-bold uppercase tracking-widest text-slate-400 mb-2">Einrichtungen</p>
-              <div className="grid grid-cols-2 gap-2">
-                {einrichtungsLeistungen.map((item) => (
+              {/* Job pills */}
+              <div className="flex flex-wrap gap-2">
+                {getJobsForGroup(mobileTab).slice(0, 8).map((job) => (
                   <a
-                    key={item.label}
-                    href={(item as any).href ?? `/einrichtungen${(item as any).anchor}`}
+                    key={`mob-${job.slug}`}
+                    href={`/jobs/${job.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 text-[13px] text-slate-600 py-2 px-3 rounded-xl bg-slate-50 hover:bg-sky-50 hover:text-sky-600 transition-colors"
+                    className="flex items-center gap-1 text-[12px] font-heading font-semibold text-white/65 px-3 py-1.5 rounded-full border border-white/10 hover:border-sky-400/40 hover:text-sky-300 hover:bg-sky-500/10 transition-all duration-200"
                   >
-                    {item.label}
+                    <ChevronRight className="w-3 h-3 shrink-0 opacity-50" />
+                    {job.shortTitle}
                   </a>
                 ))}
+                <a href="/pflegekraefte" onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-1 text-[12px] font-heading font-semibold text-orange-400 px-3 py-1.5 rounded-full border border-orange-400/25 hover:bg-orange-500/10 transition-all duration-200">
+                  Alle Jobs →
+                </a>
               </div>
             </div>
 
-            {/* Weitere Links */}
-            <div className="px-5 pt-4 pb-6">
+            {/* ── Divider ── */}
+            <div className="mx-5 border-t border-white/8 mb-4" />
+
+            {/* ── Einrichtungen ── */}
+            <div className="px-5 pb-4">
+              <p className="text-[10px] font-heading font-bold uppercase tracking-[0.12em] text-white/30 mb-3">Für Einrichtungen</p>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { label: "Ratgeber", href: "/blog" },
+                  { label: "Personal anfragen", href: "/einrichtungen#anfrage", icon: "📋" },
+                  { label: "Bedarfsanalyse", href: "/quiz/einrichtung", icon: "📊" },
+                  { label: "Zeitarbeit", href: "/einrichtungen/arbeitnehmerueberlassung", icon: "⚡" },
+                  { label: "Vermittlung", href: "/einrichtungen/personalvermittlung", icon: "🤝" },
+                ].map((item) => (
+                  <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-white/8 hover:border-white/20 hover:bg-white/5 transition-all duration-200">
+                    <span className="text-base">{item.icon}</span>
+                    <span className="text-white/65 text-[13px] font-heading font-medium hover:text-white/90">{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* ── Berlin + Weitere ── */}
+            <div className="px-5 pb-4">
+              <div className="grid grid-cols-2 gap-2">
+                <a href="/berlin/pflege-zeitarbeit" onClick={() => setMobileOpen(false)}
+                  className="col-span-2 flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border border-sky-500/20 hover:border-sky-400/40 hover:bg-sky-500/8 transition-all duration-200">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base">🐻</span>
+                    <div>
+                      <p className="text-white/80 text-[13px] font-heading font-semibold leading-none">Pflege-Zeitarbeit Berlin</p>
+                      <p className="text-white/35 text-[11px] font-body mt-0.5">200+ Einrichtungen · alle 12 Bezirke</p>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-sky-400/60 shrink-0" />
+                </a>
+                {[
                   { label: "💡 Gehalt-Quiz", href: "/quiz" },
+                  { label: "📖 Ratgeber", href: "/blog" },
                   { label: "Über uns", href: "/ueber-uns" },
                   { label: "Kontakt", href: "/kontakt" },
-                  { label: "PROP ED MED", href: "/prop-ed-med" },
                 ].map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="text-[14px] text-slate-600 py-2 px-3 rounded-xl bg-slate-50 hover:bg-sky-50 hover:text-sky-600 transition-colors font-heading font-medium"
-                  >
+                  <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
+                    className="flex items-center px-3 py-2.5 rounded-xl border border-white/8 hover:border-white/20 hover:bg-white/5 text-white/55 hover:text-white/85 text-[13px] font-heading font-medium transition-all duration-200">
                     {item.label}
                   </a>
                 ))}
               </div>
+            </div>
+
+            {/* ── Bottom trust bar ── */}
+            <div className="mt-auto px-5 py-4 border-t border-white/8 flex items-center justify-center gap-6">
+              {["4,9 ★ Google", "Seit 2017", "24/7"].map(t => (
+                <span key={t} className="text-white/25 text-[11px] font-heading">{t}</span>
+              ))}
             </div>
 
           </div>
         </div>
       )}
+      <style>{`
+        @keyframes slideInMobile {
+          from { opacity: 0; transform: translateY(-12px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </>
   );
 };
