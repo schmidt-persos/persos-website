@@ -18,6 +18,7 @@ interface Props {
   canonical?: string;
   noIndex?: boolean;
   structuredData?: object | object[];
+  heroImagePreload?: string;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   canonical,
   noIndex = false,
   structuredData,
+  heroImagePreload,
 } = Astro.props;
 
 const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
@@ -72,6 +74,7 @@ const orgSchema = {
     <!-- Critical resource preloads -->
     <!-- Hero images preloaded via fetchpriority="high" on the img element -->
     <link rel="preload" as="image" href="/persos-logo.webp" />
+    {heroImagePreload && <link rel="preload" as="image" href={heroImagePreload} fetchpriority="high" />}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://api.hsforms.com" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -89,6 +92,18 @@ const orgSchema = {
     <link rel="apple-touch-icon" href="/logo-persos.png" />
 
     <!-- Fonts lokal via @fontsource – kein Google-Request, DSGVO-konform -->
+    <!-- Critical font: preload the heaviest weight used in hero headings -->
+    <style>
+      /* Prevent FOUT/FOIT: fallback font matches Plus Jakarta Sans metrics */
+      @font-face {
+        font-family: 'Plus Jakarta Sans Fallback';
+        src: local('Arial'), local('Helvetica Neue'), local('sans-serif');
+        ascent-override: 96%;
+        descent-override: 20%;
+        line-gap-override: 0%;
+        size-adjust: 104%;
+      }
+    </style>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

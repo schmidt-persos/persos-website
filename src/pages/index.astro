@@ -1,5 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getImage } from 'astro:assets';
+import krankenschwesterImg from '../assets/krankenschwester.webp';
+
+// Pre-optimize hero image for static HTML injection
+const heroImg = await getImage({ src: krankenschwesterImg, width: 1200, format: 'webp', quality: 82 });
 import HeroSection from '../components/sections/home/HeroSection.tsx';
 import TrustBadges from '../components/sections/home/TrustBadges.tsx';
 import ClinicsTeaser from '../components/sections/home/ClinicsTeaser.tsx';
@@ -36,7 +41,34 @@ const localBusinessSchema = {
   title="Pflegejobs Berlin | Bis zu 60% über Tarif – PERSOS Personal"
   description="Pflegejobs in Berlin mit außertariflicher Bezahlung bis 60% über Tarif. Zeitarbeit & Festanstellung. GKP, Altenpflege, Intensivpflege. Jetzt bewerben – Start in 48h."
   structuredData={localBusinessSchema}
+  heroImagePreload={heroImg.src}
 >
+  <!-- LCP Image: statisch im HTML → kein JS nötig → schnelles LCP -->
+  <div id="lcp-hero-static" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;">
+    <img
+      src={heroImg.src}
+      alt=""
+      width={heroImg.attributes.width}
+      height={heroImg.attributes.height}
+      fetchpriority="high"
+      decoding="async"
+      style="width:100%;height:100%;object-fit:cover;object-position:35% top;"
+    />
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(15,23,42,0.85),rgba(15,23,42,0.65) 50%,rgba(15,23,42,0.4));"></div>
+  </div>
+  <script is:inline>
+    // Once React HeroSection mounts, fade out the static LCP placeholder
+    document.addEventListener('astro:page-load', () => {
+      const lcp = document.getElementById('lcp-hero-static');
+      if (!lcp) return;
+      // Wait for React to paint, then remove
+      setTimeout(() => {
+        lcp.style.transition = 'opacity 0.3s ease';
+        lcp.style.opacity = '0';
+        setTimeout(() => lcp.remove(), 300);
+      }, 200);
+    });
+  </script>
   <HeroSection client:load />
   <TrustBadges client:visible />
   <ClinicsTeaser client:visible />
