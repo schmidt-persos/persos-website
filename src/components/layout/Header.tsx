@@ -307,8 +307,8 @@ const Header = () => {
                 <div className="relative flex items-center gap-3">
                   <span className="text-xl">💡</span>
                   <div>
-                    <p className="text-white font-heading font-bold text-[14px] leading-none mb-0.5">Gehaltspotenzial berechnen</p>
-                    <p className="text-white/40 text-[11px] font-body">2 Min. · Kostenlos · Außertariflich</p>
+                    <p style={{ color: "white" }} className="font-heading font-bold text-[14px] leading-none mb-0.5">Gehaltspotenzial berechnen</p>
+                    <p style={{ color: "rgba(255,255,255,0.45)" }} className="text-[11px] font-body">2 Min. · Kostenlos · Außertariflich</p>
                   </div>
                 </div>
                 <ArrowRight className="w-4 h-4 text-orange-400 shrink-0 relative" />
@@ -317,7 +317,7 @@ const Header = () => {
 
             {/* ── Pflegekräfte Jobs ── */}
             <div className="px-5 pb-4">
-              <p className="text-[10px] font-heading font-bold uppercase tracking-[0.12em] text-white/30 mb-3">Pflegekräfte Jobs</p>
+              <p className="text-[10px] font-heading font-bold uppercase tracking-[0.12em] mb-3" style={{ color: "rgba(255,255,255,0.55)", letterSpacing: "0.12em" }}>Pflegekräfte Jobs</p>
 
               {/* Category tabs */}
               <div className="flex gap-2 mb-3 overflow-x-auto scrollbar-none pb-1">
@@ -325,7 +325,7 @@ const Header = () => {
                   <button
                     key={g.label}
                     onClick={() => setMobileTab(i)}
-                    className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-heading font-semibold transition-all duration-200 border ${
+                    className={`shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-heading font-semibold transition-all duration-200 border ${
                       mobileTab === i
                         ? "text-white border-transparent"
                         : "text-white/40 border-white/15 hover:border-white/30 hover:text-white/70"
@@ -344,16 +344,14 @@ const Header = () => {
                     key={`mob-${job.slug}`}
                     href={`/jobs/${job.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-1 text-[12px] font-heading font-semibold text-white/65 px-3 py-1.5 rounded-full border border-white/10 hover:border-sky-400/40 hover:text-sky-300 hover:bg-sky-500/10 transition-all duration-200"
+                    className="flex items-center gap-1.5 text-[13px] font-heading font-semibold px-3 py-2 rounded-full border border-white/15 transition-all duration-200"
+                    style={{ color: "rgba(255,255,255,0.80)", background: "rgba(255,255,255,0.06)" }}
                   >
-                    <ChevronRight className="w-3 h-3 shrink-0 opacity-50" />
+                    <ChevronRight className="w-3 h-3 shrink-0" style={{ color: "rgba(255,255,255,0.35)" }} />
                     {job.shortTitle}
                   </a>
                 ))}
-                <a href="/pflegekraefte" onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-1 text-[12px] font-heading font-semibold text-orange-400 px-3 py-1.5 rounded-full border border-orange-400/25 hover:bg-orange-500/10 transition-all duration-200">
-                  Alle Jobs →
-                </a>
+
               </div>
             </div>
 
@@ -362,7 +360,7 @@ const Header = () => {
 
             {/* ── Einrichtungen ── */}
             <div className="px-5 pb-4">
-              <p className="text-[10px] font-heading font-bold uppercase tracking-[0.12em] text-white/30 mb-3">Für Einrichtungen</p>
+              <p className="text-[10px] font-heading font-bold uppercase tracking-[0.12em] mb-3" style={{ color: "rgba(255,255,255,0.55)", letterSpacing: "0.12em" }}>Für Einrichtungen</p>
               <div className="grid grid-cols-2 gap-2">
                 {[
                   { label: "Personal anfragen", href: "/einrichtungen#anfrage", icon: "📋" },
@@ -373,7 +371,7 @@ const Header = () => {
                   <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
                     className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-white/8 hover:border-white/20 hover:bg-white/5 transition-all duration-200">
                     <span className="text-base">{item.icon}</span>
-                    <span className="text-white/65 text-[13px] font-heading font-medium hover:text-white/90">{item.label}</span>
+                    <span className="text-[13px] font-heading font-medium" style={{ color: "rgba(255,255,255,0.75)" }}>{item.label}</span>
                   </a>
                 ))}
               </div>
@@ -387,8 +385,8 @@ const Header = () => {
                   <div className="flex items-center gap-2">
                     <span className="text-base">🐻</span>
                     <div>
-                      <p className="text-white/80 text-[13px] font-heading font-semibold leading-none">Pflege-Zeitarbeit Berlin</p>
-                      <p className="text-white/35 text-[11px] font-body mt-0.5">200+ Einrichtungen · alle 12 Bezirke</p>
+                      <p className="text-[13px] font-heading font-semibold leading-none" style={{ color: "rgba(255,255,255,0.9)" }}>Pflege-Zeitarbeit Berlin</p>
+                      <p className="text-[11px] font-body mt-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>200+ Einrichtungen · alle 12 Bezirke</p>
                     </div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-sky-400/60 shrink-0" />
@@ -400,7 +398,7 @@ const Header = () => {
                   { label: "Kontakt", href: "/kontakt" },
                 ].map((item) => (
                   <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
-                    className="flex items-center px-3 py-2.5 rounded-xl border border-white/8 hover:border-white/20 hover:bg-white/5 text-white/55 hover:text-white/85 text-[13px] font-heading font-medium transition-all duration-200">
+                    className="flex items-center px-3 py-2.5 rounded-xl border border-white/8 hover:border-white/20 hover:bg-white/5 text-[13px] font-heading font-medium transition-all duration-200" style={{ color: "rgba(255,255,255,0.65)" }}>
                     {item.label}
                   </a>
                 ))}
