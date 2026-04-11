@@ -170,6 +170,9 @@ const Header = () => {
                           <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
                             Alle Jobs ansehen <ArrowRight className="w-3 h-3" />
                           </a>
+                          <a href="/berlin/pflege-zeitarbeit" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
+                            🐻 Berlin-Seite <ArrowRight className="w-3 h-3" />
+                          </a>
                           <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-orange-500 hover:text-orange-600 transition-colors">
                             Jetzt bewerben <ArrowRight className="w-3 h-3" />
                           </a>

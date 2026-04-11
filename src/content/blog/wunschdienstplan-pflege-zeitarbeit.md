@@ -99,3 +99,9 @@ Niemand erklärt dir in einer Festanstellung was ein Wunschdienstplan ist. Bei P
 Ruf Lara an: **030 208 475 040**. Klingt gut, oder?
 
 *inkl. steuerfreier Zuschläge gem. §3 Nr.31 EStG, abhängig von Qualifikation, Einsatzort und einschlägiger Berufserfahrung.
+
+
+---
+
+> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
+> [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit)

@@ -99,9 +99,9 @@ const BerlinFAQ = () => {
 
           {/* Lara sticky sidebar */}
           <AnimatedSection delay={150} className="lg:sticky lg:top-28">
-            <div className="rounded-[24px] border border-slate-200 bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] overflow-hidden">
-              <div className="h-1.5 w-full bg-gradient-to-r from-sky-400 to-blue-600" />
-              <div className="p-6">
+            <div className="persos-gradient-border">
+              <div className="persos-gradient-border-overlay" />
+              <div className="persos-gradient-border-inner !p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="relative shrink-0">
                     <img src={imgSrc(laraImg)} alt="Lara" className="w-14 h-14 rounded-2xl object-cover" />

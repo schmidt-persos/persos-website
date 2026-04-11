@@ -53,3 +53,9 @@ Wenn du mehr als 2.900 € brutto im Monat verdienst UND keine Nacht-/Wochenendd
 Ruf uns an: **030 208 47 50 40**. Wir machen dir innerhalb von 24 Stunden ein konkretes Gehaltsangebot auf Basis deiner Qualifikation und deines Wunschdienstplans.
 
 > **Fazit:** Ein GKP in Berlin kann 2025 mit dem richtigen Arbeitgeber realistisch 4.500 – 6.000 € brutto verdienen. Der Schlüssel ist Zeitarbeit mit tarifgebundenem, qualitativem Arbeitgeber.
+
+
+---
+
+> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
+> [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit)
