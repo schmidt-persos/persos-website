@@ -55,6 +55,20 @@ return (
       {/* SEKTION 13: GOOGLE REVIEWS */}
 
       {/* SEKTION 14: BEWERBUNGSFORMULAR */}
+      {/* QUIZ NUDGE – vor Bewerbungsformular */}
+      <div className="bg-slate-50 py-6 border-y border-slate-100">
+        <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-[800px]">
+          <div>
+            <p className="font-heading font-bold text-slate-900 text-[15px]">💡 Noch unsicher ob sich der Wechsel lohnt?</p>
+            <p className="text-slate-500 text-[13px] font-body">Berechne in 2 Minuten dein persönliches Gehaltspotenzial bei Persos.</p>
+          </div>
+          <a href="/quiz"
+            className="shrink-0 inline-flex items-center gap-2 px-5 h-[44px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-200 shadow-sm whitespace-nowrap">
+            Gehalt berechnen →
+          </a>
+        </div>
+      </div>
+
       <section id="bewerbung" className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-4">
           <AnimatedSection className="text-center mb-10">

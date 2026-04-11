@@ -36,6 +36,7 @@ return (
     <main>
       <KlinikenHero />
       <BerlinIntroSection />
+      <QuizTeaserEinrichtung />
       <WhyPersosSection />
       <TrustBadges />
       <BjoernSection variant="primary" />
@@ -44,7 +45,6 @@ return (
       <BjoernSection variant="secondary" />
       <ProcessSection />
       <ServicesSection />
-      <QuizTeaserEinrichtung />
       <AnfrageSection />
     </main>
   );
@@ -642,34 +642,63 @@ const FacilityTypesSection = () => {
 /* ── Anfrage-Formular ── */
 
 const QuizTeaserEinrichtung = () => (
-  <section className="py-14 md:py-20 bg-slate-50">
+  <section className="py-16 md:py-24" style={{ background: "linear-gradient(135deg, hsl(215,38%,17%) 0%, hsl(217,45%,12%) 100%)" }}>
     <div className="container mx-auto px-4">
-      <div className="max-w-2xl mx-auto">
-        <div className="relative rounded-[24px] overflow-hidden p-8 md:p-10 text-center"
-          style={{ background: "hsl(217,45%,9%)", boxShadow: "0 24px 60px rgba(0,0,0,0.12)" }}>
-          <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-blue-600/10 blur-[80px] pointer-events-none" />
-          <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-orange-500/8 blur-[80px] pointer-events-none" />
-          <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5 text-white/70 text-xs font-heading font-semibold uppercase tracking-widest mb-5">
-              <span>📋</span> Bedarfsanalyse
-            </div>
-            <h2 className="font-heading font-extrabold text-[22px] md:text-[30px] text-white leading-tight mb-3">
-              Wie viele Fachkräfte fehlen Ihnen –{" "}
-              <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
-                und wie schnell liefern wir?
-              </span>
-            </h2>
-            <p className="text-white/55 text-[14px] font-body mb-7 max-w-md mx-auto leading-relaxed">
-              Unser 3-Minuten-Quiz analysiert Ihren Bedarf und verbindet Sie direkt mit Björn – kostenlos, unverbindlich, diskret.
-            </p>
-            <a href="/quiz/einrichtung"
-              className="inline-flex items-center justify-center gap-2 h-[52px] px-8 rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 shadow-[0_4px_20px_rgba(37,99,235,0.3)]">
-              <span>📋</span> Bedarfsanalyse starten – 3 Minuten
-            </a>
-            <div className="flex items-center justify-center gap-5 mt-5">
-              {["🔒 Diskret", "⚡ Kostenlos", "📞 Björn antwortet in 2h"].map(t => (
-                <span key={t} className="text-white/30 text-[11px] font-heading">{t}</span>
+      <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+        {/* Left: Text */}
+        <div>
+          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5 text-white/70 text-xs font-heading font-semibold uppercase tracking-widest mb-5">
+            <span>📋</span> Online-Bedarfsanalyse
+          </div>
+          <h2 className="font-heading font-extrabold text-[24px] md:text-[34px] text-white leading-tight mb-4">
+            Wie viele Fachkräfte fehlen Ihnen –{" "}
+            <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
+              und wie schnell liefern wir?
+            </span>
+          </h2>
+          <p className="text-white/60 text-[15px] font-body leading-relaxed mb-6">
+            Beantworten Sie 4 kurze Fragen. Björn erstellt Ihnen auf dieser Basis ein individuelles Angebot – innerhalb von 2 Stunden.
+          </p>
+          <div className="space-y-2.5 mb-7">
+            {[
+              { icon: "🏥", text: "Einrichtungstyp & Bedarfsbereiche" },
+              { icon: "⚡", text: "Dringlichkeit & Zeitrahmen" },
+              { icon: "📞", text: "Björn meldet sich direkt bei Ihnen" },
+            ].map(item => (
+              <div key={item.text} className="flex items-center gap-3">
+                <span className="text-lg w-7 text-center shrink-0">{item.icon}</span>
+                <span className="text-white/75 text-[14px] font-heading">{item.text}</span>
+              </div>
+            ))}
+          </div>
+          <a href="/quiz/einrichtung"
+            className="inline-flex items-center gap-2 h-[52px] px-7 rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
+            Bedarfsanalyse starten – 3 Min. <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+        {/* Right: Visual card */}
+        <div className="relative">
+          <div className="rounded-[20px] border border-white/10 overflow-hidden p-6" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(20px)" }}>
+            <p className="text-white/40 text-xs font-heading uppercase tracking-widest mb-4">Beispiel-Ergebnis</p>
+            <div className="space-y-3">
+              {[
+                { label: "Einrichtungstyp", value: "Krankenhaus / Klinik", icon: "🏥" },
+                { label: "Bedarf", value: "GKP + ITS-Fachkräfte", icon: "👩‍⚕️" },
+                { label: "Dringlichkeit", value: "Sofort – diese Woche", icon: "🔴" },
+                { label: "Reaktionszeit", value: "Björn meldet sich in 2h", icon: "⚡" },
+              ].map(row => (
+                <div key={row.label} className="flex items-center justify-between py-2.5 border-b border-white/8 last:border-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm">{row.icon}</span>
+                    <span className="text-white/40 text-[12px] font-heading">{row.label}</span>
+                  </div>
+                  <span className="text-white/85 text-[13px] font-heading font-semibold">{row.value}</span>
+                </div>
               ))}
+            </div>
+            <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-emerald-400 text-[12px] font-heading font-semibold">Kandidatenprofile werden vorbereitet</span>
             </div>
           </div>
         </div>

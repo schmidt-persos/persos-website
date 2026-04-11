@@ -81,7 +81,7 @@ const KlinikenHero = () => {
               <p className="text-[17px] text-white/70 max-w-[520px] leading-relaxed mb-8">
                 Qualifizierte Pflegefachkräfte und Hilfskräfte für Ihre Einrichtung – ob Arbeitnehmerüberlassung, Direktvermittlung oder Team-Coaching. 24/7 erreichbar, Besetzung i.d.R. taggleich bzw. innerhalb 48h im Rahmen der Arbeitnehmerüberlassung.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 mb-6">
+              <div className="flex flex-col sm:flex-row gap-3 mb-4">
                 <GradientButton variant="accent" onClick={() => scrollTo("anfrage")}>
                   Kostenlose Beratung <ArrowRight className="w-4 h-4" />
                 </GradientButton>
@@ -89,6 +89,12 @@ const KlinikenHero = () => {
                   Unsere Services
                 </GradientButton>
               </div>
+              <a href="/quiz/einrichtung"
+                className="inline-flex items-center gap-2 text-white/55 hover:text-white/85 text-[13px] font-heading transition-colors duration-200 group">
+                <span className="text-base">📋</span>
+                Erst Bedarf analysieren – 3 Minuten
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+              </a>
             </AnimatedSection>
 
             <AnimatedSection delay={300}>
