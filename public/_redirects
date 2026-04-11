@@ -1,0 +1,17 @@
+# Alte WordPress-URLs → neue Astro-URLs
+/jobs                           /pflegekraefte                  301
+/karriere                       /pflegekraefte                  301
+/fuer-fachkraefte               /pflegekraefte                  301
+/entleiher-kunden               /einrichtungen                  301
+/entleiher-kunden/              /einrichtungen                  301
+/fuer-kliniken-einrichtungen    /einrichtungen                  301
+/coachings                      /einrichtungen/team-coaching    301
+/coachings-weiterbildung        /einrichtungen/team-coaching    301
+/coachings/                     /einrichtungen/team-coaching    301
+
+# Alte Job-URLs Sicherheitsnetz
+/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/  /jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp  301
+/jobs/job-als-examinierte-altenpfleger-in-ap/                    /jobs/job-als-examinierte-altenpfleger-in-ap  301
+
+# Fallback
+/404                            /                               301

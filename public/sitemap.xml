@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- ── Core ── -->
+  <url><loc>https://persos-personal.de/</loc><priority>1.0</priority><changefreq>weekly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/pflegekraefte</loc><priority>0.95</priority><changefreq>weekly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/einrichtungen</loc><priority>0.90</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/kontakt</loc><priority>0.80</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/ueber-uns</loc><priority>0.70</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Einrichtungs-Unterseiten ── -->
+  <url><loc>https://persos-personal.de/einrichtungen/arbeitnehmerueberlassung</loc><priority>0.88</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/einrichtungen/personalvermittlung</loc><priority>0.88</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/einrichtungen/team-coaching</loc><priority>0.85</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Recruiting Funnel ── -->
+  <url><loc>https://persos-personal.de/recruiting/gesundheits-und-krankenpfleger</loc><priority>0.90</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/recruiting/altenpfleger</loc><priority>0.88</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/recruiting/rettungssanitaeter</loc><priority>0.85</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Blog ── -->
+  <url><loc>https://persos-personal.de/blog</loc><priority>0.80</priority><changefreq>weekly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/blog/gkp-gehalt-berlin-2025</loc><priority>0.75</priority><changefreq>monthly</changefreq><lastmod>2026-04-01</lastmod></url>
+  <url><loc>https://persos-personal.de/blog/wunschdienstplan-pflege-zeitarbeit</loc><priority>0.75</priority><changefreq>monthly</changefreq><lastmod>2026-04-08</lastmod></url>
+  <url><loc>https://persos-personal.de/blog/gehalt-gesundheits-krankenpfleger-berlin</loc><priority>0.70</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Pflegefachkräfte ── -->
+  <url><loc>https://persos-personal.de/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp</loc><priority>0.90</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-examinierte-altenpfleger-in-ap</loc><priority>0.88</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-krankenschwester-und-krankenpfleger</loc><priority>0.87</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp</loc><priority>0.86</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── FGKP ── -->
+  <url><loc>https://persos-personal.de/jobs/fgkp-its</loc><priority>0.88</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-imc</loc><priority>0.87</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-op-pflege</loc><priority>0.87</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-notfallpflege</loc><priority>0.86</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-neurologie-rehabilitation</loc><priority>0.85</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-psychiatrie</loc><priority>0.85</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-onkologie</loc><priority>0.85</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-geriatrie</loc><priority>0.84</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-gerontopsychiatrie</loc><priority>0.84</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-palliativ-hospiz</loc><priority>0.83</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-stroke-unit</loc><priority>0.83</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/fgkp-rehabilitation-langzeit</loc><priority>0.82</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── GKKP ── -->
+  <url><loc>https://persos-personal.de/jobs/gkkp-its-erwachsene</loc><priority>0.86</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/gkkp-anaesthesie</loc><priority>0.85</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/gkkp-imc</loc><priority>0.84</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Spezialisierung ── -->
+  <url><loc>https://persos-personal.de/jobs/job-als-ota-op-schwester</loc><priority>0.85</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-imc-intensiv-kraft</loc><priority>0.84</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-in-wachkoma-beatmung</loc><priority>0.83</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Hilfskräfte ── -->
+  <url><loc>https://persos-personal.de/jobs/job-als-einzelbetreuer-in-sitzwache</loc><priority>0.82</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-stationsassistent-in-stat</loc><priority>0.81</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-pflegehelfer-in-ph</loc><priority>0.81</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-alten-und-krankenpflegehelfer-in-aph-kph</loc><priority>0.80</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-sozialassistent-in</loc><priority>0.78</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Rettung ── -->
+  <url><loc>https://persos-personal.de/jobs/job-als-rettungssanitaeter-in</loc><priority>0.82</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/job-als-rettungsassistent-in-bzw-notfallsanitaeter-in</loc><priority>0.81</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── MFA ── -->
+  <url><loc>https://persos-personal.de/jobs/medizinische-fachangestellte-mfa</loc><priority>0.78</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Intern/Admin ── -->
+  <url><loc>https://persos-personal.de/jobs/buchhaltung-sachbearbeitung</loc><priority>0.60</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/jobs/intern-bei-persos-personalmanagement</loc><priority>0.60</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+  <!-- ── Legal ── -->
+  <url><loc>https://persos-personal.de/impressum</loc><priority>0.30</priority><changefreq>yearly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/datenschutz</loc><priority>0.30</priority><changefreq>yearly</changefreq><lastmod>2026-04-11</lastmod></url>
+
+</urlset>

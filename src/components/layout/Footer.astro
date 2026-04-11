@@ -78,6 +78,13 @@ import logoPersos from "@/assets/persos-logo.webp";
       <div class="flex gap-4">
         <a href="/impressum" class="hover:text-slate-900 transition-colors">Impressum</a>
         <a href="/datenschutz" class="hover:text-slate-900 transition-colors">Datenschutz</a>
+        <button
+          onclick="localStorage.removeItem('persos_cookie_consent'); window.location.reload();"
+          class="hover:text-slate-900 transition-colors cursor-pointer"
+          aria-label="Cookie-Einstellungen zurücksetzen"
+        >
+          Cookies widerrufen
+        </button>
       </div>
     </div>
   </div>
