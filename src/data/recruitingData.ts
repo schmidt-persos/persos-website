@@ -19,6 +19,20 @@ import taskDokumentationImg from "@/assets/tasks/pflegedokumentation.webp";
 import taskVitalzeichenImg from "@/assets/tasks/vitalzeichen.webp";
 import taskTeamarbeitImg from "@/assets/tasks/teamarbeit.webp";
 import taskHygieneImg from "@/assets/tasks/hygiene.webp";
+// Altenpflege Task Images
+import taskGrundpflegeImg from "@/assets/tasks/grundpflege-betreuung.webp";
+import taskMedikamenteAltenpflegeImg from "@/assets/tasks/medikamente-altenpflege.webp";
+import taskPflegeplanungImg from "@/assets/tasks/pflegeplanung-dokumentation.webp";
+import taskAngehoerigenImg from "@/assets/tasks/angehoerigenkommunikation.webp";
+import taskAktivierungImg from "@/assets/tasks/aktivierung-alltag.webp";
+import taskHygieneProphylaxeImg from "@/assets/tasks/hygiene-prophylaxe.webp";
+// Rettung Task Images
+import taskNotfalleinsatzImg from "@/assets/tasks/notfalleinsatz.webp";
+import taskKrankentransportImg from "@/assets/tasks/krankentransport.webp";
+import taskVitalzeichenRettungImg from "@/assets/tasks/vitalzeichen-rettung.webp";
+import taskEinsatzdokumentationImg from "@/assets/tasks/einsatzdokumentation.webp";
+import taskFahrzeugPflegeImg from "@/assets/tasks/fahrzeug-geraetepflege.webp";
+import taskTeamarbeitRettungImg from "@/assets/tasks/teamarbeit-rettung.webp";
 
 export interface BenefitItem {
   icon: "money" | "sun" | "user" | "briefcase" | "car";
@@ -110,12 +124,12 @@ export const recruitingPages: RecruitingPageData[] = [
     salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
     jobIntroText: "Als Altenpfleger/in bei Persos betreust du Seniorinnen und Senioren in Berliner Pflegeheimen, Seniorenresidenzen und in der ambulanten Pflege. Du bist ihre Vertrauensperson, ihr Anker im Alltag. Ob Grundpflege, Medikamentengabe oder einfach ein gutes Gespräch – bei uns stehst du im Mittelpunkt, nicht die Bürokratie.",
     tasks: [
-      { icon: "Heart", title: "Grundpflege & Betreuung", description: "Du unterstützt Seniorinnen und Senioren bei der täglichen Körperpflege, Ernährung und Mobilität – immer mit Würde, Geduld und Empathie. Jeder Mensch ist anders, und du gehst individuell auf die Bedürfnisse deiner Bewohner ein.", image: einzelbetreuerSeniorImg },
-      { icon: "Pill", title: "Medikamentenmanagement", description: "Du bereitest Medikamente nach ärztlicher Verordnung vor und verabreichst sie zuverlässig. Die korrekte Dokumentation und das Monitoring von Wechselwirkungen gehören zu deinem Alltag.", image: altenpflegeImg },
-      { icon: "ClipboardList", title: "Pflegeplanung & Dokumentation", description: "Du erstellst und aktualisierst individuelle Pflegepläne, die auf die Bedürfnisse jedes einzelnen Bewohners zugeschnitten sind. Alle Maßnahmen dokumentierst du digital und transparent.", image: stationSchreibtImg },
-      { icon: "MessageCircle", title: "Angehörigenkommunikation", description: "Du führst einfühlsame Gespräche mit Angehörigen, berätst sie zu Pflegeverläufen und bist eine verlässliche Ansprechperson. Dein Kommunikationsgeschick schafft Vertrauen und Sicherheit.", image: pflegekraefteOutdoorImg },
-      { icon: "Activity", title: "Aktivierung & Alltagsgestaltung", description: "Du planst und führst Beschäftigungsangebote durch, die die kognitive und körperliche Fitness fördern. Von Gedächtnistraining über Spaziergänge bis hin zu gemeinsamen Aktivitäten – du bereicherst den Alltag deiner Bewohner.", image: einzelbetreuerSeniorImg },
-      { icon: "ShieldPlus", title: "Hygiene & Prophylaxe", description: "Du setzt prophylaktische Maßnahmen wie Dekubitusprophylaxe und Sturzprävention konsequent um. Hygienestandards werden von dir zuverlässig eingehalten und aktiv weiterentwickelt.", image: fachkraefteStationImg },
+      { icon: "Heart", title: "Grundpflege & Betreuung", description: "Du unterstützt Seniorinnen und Senioren bei der täglichen Körperpflege, Ernährung und Mobilität – immer mit Würde, Geduld und Empathie. Jeder Mensch ist anders, und du gehst individuell auf die Bedürfnisse deiner Bewohner ein.", image: taskGrundpflegeImg },
+      { icon: "Pill", title: "Medikamentenmanagement", description: "Du bereitest Medikamente nach ärztlicher Verordnung vor und verabreichst sie zuverlässig. Die korrekte Dokumentation und das Monitoring von Wechselwirkungen gehören zu deinem Alltag.", image: taskMedikamenteAltenpflegeImg },
+      { icon: "ClipboardList", title: "Pflegeplanung & Dokumentation", description: "Du erstellst und aktualisierst individuelle Pflegepläne, die auf die Bedürfnisse jedes einzelnen Bewohners zugeschnitten sind. Alle Maßnahmen dokumentierst du digital und transparent.", image: taskPflegeplanungImg },
+      { icon: "MessageCircle", title: "Angehörigenkommunikation", description: "Du führst einfühlsame Gespräche mit Angehörigen, berätst sie zu Pflegeverläufen und bist eine verlässliche Ansprechperson. Dein Kommunikationsgeschick schafft Vertrauen und Sicherheit.", image: taskAngehoerigenImg },
+      { icon: "Activity", title: "Aktivierung & Alltagsgestaltung", description: "Du planst und führst Beschäftigungsangebote durch, die die kognitive und körperliche Fitness fördern. Von Gedächtnistraining über Spaziergänge bis hin zu gemeinsamen Aktivitäten – du bereicherst den Alltag deiner Bewohner.", image: taskAktivierungImg },
+      { icon: "ShieldPlus", title: "Hygiene & Prophylaxe", description: "Du setzt prophylaktische Maßnahmen wie Dekubitusprophylaxe und Sturzprävention konsequent um. Hygienestandards werden von dir zuverlässig eingehalten und aktiv weiterentwickelt.", image: taskHygieneProphylaxeImg },
     ],
     requirements: [
       "Abgeschlossene Ausbildung als Altenpfleger/in oder Pflegefachfrau/-mann",
@@ -152,12 +166,12 @@ export const recruitingPages: RecruitingPageData[] = [
     salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
     jobIntroText: "Als Rettungssanitäter/in bei Persos bist du im Einsatz, wenn es zählt: auf dem RTW, im KTW oder in der Notaufnahme. Du sicherst die präklinische Versorgung, unterstützt Notärzte und bist die erste Anlaufstelle für Patienten in Notsituationen. Bei uns bekommst du planbare Schichten und Top Bezahlung – damit du dich voll auf deinen Job konzentrieren kannst.",
     tasks: [
-      { icon: "Siren", title: "Notfalleinsätze", description: "Du fährst zu Notfällen in ganz Berlin und versorgst Patienten professionell und schnell am Einsatzort. Ob Verkehrsunfall, Herzinfarkt oder Sturz – du behältst die Ruhe und handelst entschlossen.", image: krankenpflegerImg },
-      { icon: "Ambulance", title: "Krankentransport", description: "Du beförderst Patienten sicher und einfühlsam im qualifizierten Krankentransport. Dabei überwachst du den Gesundheitszustand während der gesamten Fahrt und reagierst bei Veränderungen sofort.", image: opChirurgieImg },
-      { icon: "HeartPulse", title: "Vitalzeichen & Erstversorgung", description: "Blutdruck, Puls, Sauerstoffsättigung – du erfasst alle relevanten Vitalparameter und führst lebensrettende Sofortmaßnahmen durch. Dein schnelles Handeln kann den Unterschied machen.", image: intensivBeatmungImg },
-      { icon: "ClipboardList", title: "Einsatzdokumentation", description: "Jeden Einsatz dokumentierst du lückenlos nach aktuellen Standards. Deine Protokolle sind die Grundlage für die Weiterbehandlung in der Klinik und die interne Qualitätssicherung.", image: pflegekraftMappeImg },
-      { icon: "Wrench", title: "Fahrzeug & Gerätepflege", description: "Du überprüfst und pflegst Einsatzfahrzeuge, Defibrillatoren, Beatmungsgeräte und das gesamte medizinische Material. Ein einsatzbereites Fahrzeug kann Leben retten – dafür sorgst du.", image: intensivpflegeImg },
-      { icon: "Users", title: "Teamarbeit im Rettungsteam", description: "Du arbeitest eng mit Notärzten, der Leitstelle und dem Klinikpersonal zusammen. Klare Kommunikation und eingespieltes Teamwork sind im Rettungsdienst unverzichtbar.", image: pflegerBlauKlemmbrettImg },
+      { icon: "Siren", title: "Notfalleinsätze", description: "Du fährst zu Notfällen in ganz Berlin und versorgst Patienten professionell und schnell am Einsatzort. Ob Verkehrsunfall, Herzinfarkt oder Sturz – du behältst die Ruhe und handelst entschlossen.", image: taskNotfalleinsatzImg },
+      { icon: "Ambulance", title: "Krankentransport", description: "Du beförderst Patienten sicher und einfühlsam im qualifizierten Krankentransport. Dabei überwachst du den Gesundheitszustand während der gesamten Fahrt und reagierst bei Veränderungen sofort.", image: taskKrankentransportImg },
+      { icon: "HeartPulse", title: "Vitalzeichen & Erstversorgung", description: "Blutdruck, Puls, Sauerstoffsättigung – du erfasst alle relevanten Vitalparameter und führst lebensrettende Sofortmaßnahmen durch. Dein schnelles Handeln kann den Unterschied machen.", image: taskVitalzeichenRettungImg },
+      { icon: "ClipboardList", title: "Einsatzdokumentation", description: "Jeden Einsatz dokumentierst du lückenlos nach aktuellen Standards. Deine Protokolle sind die Grundlage für die Weiterbehandlung in der Klinik und die interne Qualitätssicherung.", image: taskEinsatzdokumentationImg },
+      { icon: "Wrench", title: "Fahrzeug & Gerätepflege", description: "Du überprüfst und pflegst Einsatzfahrzeuge, Defibrillatoren, Beatmungsgeräte und das gesamte medizinische Material. Ein einsatzbereites Fahrzeug kann Leben retten – dafür sorgst du.", image: taskFahrzeugPflegeImg },
+      { icon: "Users", title: "Teamarbeit im Rettungsteam", description: "Du arbeitest eng mit Notärzten, der Leitstelle und dem Klinikpersonal zusammen. Klare Kommunikation und eingespieltes Teamwork sind im Rettungsdienst unverzichtbar.", image: taskTeamarbeitRettungImg },
     ],
     requirements: [
       "Abgeschlossene Ausbildung als Rettungssanitäter/in (mind. 520h)",
