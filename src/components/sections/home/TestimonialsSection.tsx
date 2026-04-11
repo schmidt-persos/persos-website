@@ -60,7 +60,7 @@ const GoogleReviewCard = ({ review, isLast }: { review: typeof googleReviews[0];
     </div>
     {isLast && (
       <div className="flex justify-center mt-4 -mb-1">
-        <div className="animate-bounce w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, hsl(198,93%,60%), hsl(217,91%,60%))" }}>
+        <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ animation: "float-subtle 2s ease-in-out infinite", willChange: "transform" }} style={{ background: "linear-gradient(135deg, hsl(198,93%,60%), hsl(217,91%,60%))" }}>
           <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M5 10l4 4 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </div>
       </div>
@@ -124,7 +124,7 @@ const TestimonialsSection = () => {
             </button>
             <div className="flex-1 flex items-center justify-center gap-1.5">
               {googleReviews.map((_, i) => (
-                <button key={i} onClick={() => setMobileIndex(i)} className="rounded-full transition-all duration-200"
+                <button key={i} onClick={() => setMobileIndex(i)} aria-label={`Bewertung ${i+1} anzeigen`} className="rounded-full transition-all duration-200"
                   style={{ width: i === mobileIndex ? 18 : 7, height: 7, background: i === mobileIndex ? "white" : "rgba(255,255,255,0.3)" }} />
               ))}
             </div>

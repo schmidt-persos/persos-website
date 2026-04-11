@@ -5,7 +5,6 @@ import { navLinks, einrichtungsLeistungen, ueberLinks } from "./headerData";
 import { headerJobSlugs } from "@/data/headerJobs";
 import logoImg from "@/assets/persos-logo.webp";
 import { imgSrc } from "@/lib/imageHelper";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 // Qualifikations-Gruppen für das neue 2-Stufen-Menü
 const pflege2Stufen = [

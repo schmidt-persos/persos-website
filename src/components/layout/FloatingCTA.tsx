@@ -1,7 +1,8 @@
 import { Phone, FileText } from "lucide-react";
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
-import QuickApplyModal from "@/components/ui/QuickApplyModal";
+
+const QuickApplyModal = lazy(() => import("@/components/ui/QuickApplyModal"));
 
 const FloatingCTA = () => {
   const [visible, setVisible] = useState(false);

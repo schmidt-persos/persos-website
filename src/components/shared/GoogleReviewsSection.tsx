@@ -105,7 +105,7 @@ const GoogleReviewCard = ({ review, isLast }: { review: ReviewDisplay; isLast?: 
     </div>
     {isLast && (
       <div className="flex justify-center mt-4 -mb-1">
-        <div className="animate-bounce w-8 h-8 rounded-full bg-gradient-brand-sky flex items-center justify-center">
+        <div className="w-8 h-8" style={{ animation: "float-subtle 2s ease-in-out infinite", willChange: "transform" }} className=" w-8 h-8 rounded-full bg-gradient-brand-sky flex items-center justify-center">
           <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M9 4v10M5 10l4 4 4-4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </div>
       </div>

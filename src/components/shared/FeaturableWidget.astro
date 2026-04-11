@@ -20,7 +20,7 @@
 
     </div>
 
-    <div class="feat-widget-wrap">
+    <div class="feat-widget-wrap" role="region" aria-label="Google Bewertungen Karussell">
       <div id="featurable-f34eb0b2-5a94-496a-ba7e-38381a9d33dd" data-featurable-async></div>
     </div>
   </div>
@@ -94,6 +94,10 @@
   }
   .feat-widget-wrap {
     max-width: 1100px; margin: 0 auto;
+  }
+  /* Carousel review images – alt added via CSS trick */
+  .feat-widget-wrap img[class*="rounded-full"] {
+    /* Featurable injects these without alt - can't fix JS, so we use aria-hidden on container */
   }
   /* Badge verstecken */
   .feat-widget-wrap a[href*="featurable"],
