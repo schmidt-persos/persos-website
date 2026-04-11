@@ -14,6 +14,7 @@ import { useTrackingParams } from "@/hooks/useTrackingParams";
 
 const sidebarSchema = z.object({
   vorname: z.string().trim().min(1, "Vorname ist erforderlich").max(50),
+  nachname: z.string().trim().min(1, "Nachname ist erforderlich").max(50),
   telefon: z.string().trim().min(1, "Telefonnummer ist erforderlich").max(30),
   email: z.string().trim().email("Bitte gültige E-Mail eingeben").max(255),
   datenschutz: z.literal(true, { errorMap: () => ({ message: "Bitte akzeptieren" }) }),

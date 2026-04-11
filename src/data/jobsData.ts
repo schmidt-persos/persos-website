@@ -119,7 +119,7 @@ export const jobsData: JobData[] = [
     introText: "Als Sozialassistent/in bei Persos bist du mehr als nur Betreuer/in – du bist Ansprechpartner, Vertrauensperson und Alltagsbegleiter für Menschen, die deine Unterstützung brauchen. Besonders Kinder und Jugendliche profitieren von deiner Empathie und Kreativität.",
     unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
-      "💰 Außertarifliche Bezahlung – überdurchschnittlich für deine Qualifikation",
+      "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
       "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
@@ -159,7 +159,7 @@ export const jobsData: JobData[] = [
     introText: "Als Einzelbetreuer/in (Sitzwache) übernimmst du eine verantwortungsvolle Aufgabe: Du bist die konstante, schützende Präsenz für Patienten, die besondere Aufmerksamkeit benötigen. Deine Wachsamkeit kann Leben retten – täglich.",
     unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
-      "💰 Außertarifliche Bezahlung – überdurchschnittlich für deine Qualifikation",
+      "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
       "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
@@ -198,7 +198,7 @@ export const jobsData: JobData[] = [
     introText: "Als Stationsassistent/in bist du das Rückgrat jeder Station. Du entlastest Pflegefachkräfte, hältst die Station organisiert und sorgst dafür, dass alles reibungslos läuft. Ohne dich würde der Stationsalltag nicht funktionieren.",
     unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
-      "💰 Außertarifliche Bezahlung – überdurchschnittlich für deine Qualifikation",
+      "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
       "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
@@ -238,7 +238,7 @@ export const jobsData: JobData[] = [
     introText: "Als Pflegehelfer/in bist du täglich für Menschen da, die auf Unterstützung angewiesen sind. Du übernimmst die Grundpflege, gibst Würde und Lebensqualität zurück. Eine sinnvolle Tätigkeit, die wirklich einen Unterschied macht.",
     unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
-      "💰 Außertarifliche Bezahlung – überdurchschnittlich für deine Qualifikation",
+      "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
       "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
@@ -278,7 +278,7 @@ export const jobsData: JobData[] = [
     introText: "Als Alten- oder Krankenpflegehelfer/in mit abgeschlossener 1-jähriger Ausbildung bist du qualifizierte Assistenz für Pflegefachkräfte. Du übernimmst eigenverantwortlich Aufgaben und bist ein unverzichtbarer Teil des Pflegeteams.",
     unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
-      "💰 Außertarifliche Bezahlung – überdurchschnittlich für deine Qualifikation",
+      "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
       "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
@@ -304,6 +304,53 @@ export const jobsData: JobData[] = [
       { icon: "🔍", name: "SORGFALT", percentage: 90, hint: "Medikamentengabe und Dokumentation erfordern höchste Sorgfalt", priority: "important" },
       { icon: "👥", name: "TEAMFÄHIG", percentage: 90, hint: "Enge Zusammenarbeit mit Pflegefachkräften und Ärzten ist täglich", priority: "important" },
       { icon: "💪", name: "BELASTBAR", percentage: 80, hint: "Körperlich und emotional fordernde Arbeit – du hältst durch", priority: "important" },
+    ],
+  },
+
+  // Pflegefachassistent/in
+  {
+    slug: "job-als-pflegefachassistent-in",
+    title: "Pflegefachassistent/in (m/w/d)",
+    category: "Hilfskräfte & Pflegehilfskräfte",
+    categorySlug: "hilfskraefte",
+    heroTagline: "1,5-jährige Ausbildung • Mehr Verantwortung • Top Bezahlung",
+    heroStats: "Anerkannte Ausbildung • Top Bezahlung • Entwicklungsmöglichkeiten",
+    introText: "Als Pflegefachassistent/in mit abgeschlossener 1,5-jähriger Ausbildung bist du deutlich mehr als Grundpflege. Du übernimmst qualifizierte Pflegeaufgaben, unterstützt Pflegefachkräfte auf einem höheren Niveau und bist ein unverzichtbarer Teil des Teams – in Kliniken, Pflegeheimen und ambulanten Diensten.",
+    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
+    highlights: [
+      "💰 Top Bezahlung – deine 1,5-jährige Ausbildung wird fair vergütet",
+      "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
+      "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
+      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+    ],
+    expandableBenefits: [
+      "Urlaubs- & Weihnachtsgeld",
+      "Zuschläge für Nacht-, Sonn- und Feiertagsdienste",
+      "BVG-Karte / Benzin-Zuschuss möglich",
+      "Jede gearbeitete Minute wird bezahlt!",
+    ],
+    ctaText: "Klingt gut, oder? Starte als Pflegefachassistent/in bei Persos!",
+    benefitsIntro: "Du hast deine 1,5-jährige Ausbildung als Pflegefachassistent/in abgeschlossen und willst endlich die Anerkennung, die du verdienst?",
+    aufgaben: [
+      { icon: "🩺", title: "Qualifizierte Grundpflege", description: "Du führst Körperpflege, Mobilisation und Lagerung eigenverantwortlich durch – fachgerecht und einfühlsam." },
+      { icon: "💊", title: "Medikamentengabe", description: "Du verabreichst Medikamente nach ärztlicher Anordnung und dokumentierst korrekt." },
+      { icon: "📝", title: "Pflegedokumentation", description: "Du dokumentierst Pflegemaßnahmen und Beobachtungen sorgfältig – digital oder analog." },
+      { icon: "👥", title: "Assistenz bei Behandlungspflege", description: "Du assistierst Pflegefachkräften bei medizinischen Maßnahmen und Verbandswechseln." },
+    ],
+    skills: [
+      { icon: "🎓", name: "AUSBILDUNG", percentage: 100, hint: "Abgeschlossene 1,5-jährige Ausbildung als Pflegefachassistent/in – staatlich anerkannt", priority: "required" },
+      { icon: "🩺", name: "FACHWISSEN", percentage: 100, hint: "Qualifizierte Pflegekenntnisse über die Grundpflege hinaus", priority: "required" },
+      { icon: "⭐", name: "VERANTWORTUNG", percentage: 90, hint: "Du arbeitest selbstständig und zuverlässig", priority: "required" },
+      { icon: "💬", name: "KOMMUNIKATION", percentage: 85, hint: "Gute Kommunikation mit Patienten, Angehörigen und Team", priority: "important" },
+      { icon: "👥", name: "TEAMFÄHIG", percentage: 90, hint: "Enge Zusammenarbeit mit Pflegefachkräften und Ärzten", priority: "important" },
+      { icon: "💪", name: "BELASTBAR", percentage: 80, hint: "Körperlich und emotional fordernde Arbeit", priority: "important" },
+    ],
+    faqs: [
+      { q: "Was verdiene ich als Pflegefachassistent/in bei Persos?", a: "Deutlich über dem Durchschnitt – deine 1,5-jährige Ausbildung wird bei uns fair vergütet. Die genaue Höhe hängt von Erfahrung und Einsatzort ab – wir rechnen das transparent mit dir durch." },
+      { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze." },
+      { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara." },
+      { q: "Was kostet mich die Vermittlung?", a: "Für dich ist unser gesamter Service komplett kostenlos – immer." },
+      { q: "Bekomme ich einen unbefristeten Vertrag?", a: "Ein unbefristeter Vertrag ab Tag 1 ist möglich." },
     ],
   },
   // 6. Rettungssanitäter/in
@@ -683,7 +730,7 @@ export const jobsData: JobData[] = [
     introText: "Als Medizinische Fachangestellte (MFA) bist du das Herzstück jeder Arztpraxis oder Klinik-Ambulanz. Du betreust Patienten einfühlsam, assistierst bei medizinischen Maßnahmen und organisierst den Praxisablauf. Eine abwechslungsreiche und sinnvolle Tätigkeit, die medizinisches Wissen mit menschlicher Nähe verbindet.",
     unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
-      "💰 Außertarifliche Bezahlung – überdurchschnittlich für deine Qualifikation",
+      "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
       "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",

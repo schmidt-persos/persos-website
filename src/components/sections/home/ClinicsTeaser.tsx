@@ -45,7 +45,7 @@ const ClinicsTeaser = () => (
                     </li>
                   ))}
                 </ul>
-                <a href="/pflegekraefte" onClick={() => trackEvent("cta_click", { label: "clinics_teaser_mitarbeiter" })}>
+                <a href="/pflegekraefte#bewerbung" onClick={() => trackEvent("cta_click", { label: "clinics_teaser_mitarbeiter" })}>
                   <GradientButton variant="primary" className="w-full">
                     Dann bewirb dich jetzt <ArrowRight className="w-4 h-4" />
                   </GradientButton>

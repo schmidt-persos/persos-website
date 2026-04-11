@@ -83,7 +83,7 @@ const JobDetailPage = ({ job }: Props) => {
               <button onClick={() => history.back()} className="hover:text-white/80 transition-colors" aria-label="Zurück">
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <a href="/pflegekraefte" className="hover:text-white/80 transition-colors">Pflegekräfte</a>
+              <a href="/pflegekraefte#bewerbung" className="hover:text-white/80 transition-colors">Pflegekräfte</a>
               <ChevronRight className="w-3.5 h-3.5" />
               <span className="text-white/80">{job.title.replace(" (m/w/d)", "").split(" – ")[0].split(" - ")[0]}</span>
             </nav>

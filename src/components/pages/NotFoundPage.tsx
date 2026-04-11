@@ -32,7 +32,7 @@ const NotFoundPage = () => {
               <Home className="w-4 h-4" /> Zur Startseite
             </GradientButton>
           </a>
-          <a href="/pflegekraefte">
+          <a href="/pflegekraefte#bewerbung">
             <GradientButton variant="accent">
               Jobs ansehen <ArrowRight className="w-4 h-4" />
             </GradientButton>

@@ -17,6 +17,7 @@ import { imgSrc } from "@/lib/imageHelper";
 
 const schema = z.object({
   vorname: z.string().trim().min(1, "Vorname ist erforderlich").max(50),
+  nachname: z.string().trim().min(1, "Nachname ist erforderlich").max(50),
   telefon: z.string().trim().min(1, "Telefonnummer ist erforderlich").max(30),
   email: z.string().trim().email("Bitte gültige E-Mail eingeben").max(255),
   datenschutz: z.literal(true, { errorMap: () => ({ message: "Bitte akzeptieren" }) }),
@@ -71,6 +72,18 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
               className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
             />
             {errors.vorname && <p className="text-xs text-red-500 mt-1">{errors.vorname.message}</p>}
+          </div>
+
+          <div>
+            <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+              Dein Nachname *
+            </label>
+            <Input
+              {...register("nachname")}
+              placeholder="Dein Nachname"
+              className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
+            />
+            {errors.nachname && <p className="text-xs text-red-500 mt-1">{errors.nachname.message}</p>}
           </div>
 
           <div>

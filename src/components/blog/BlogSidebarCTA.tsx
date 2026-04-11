@@ -27,7 +27,7 @@ const BlogSidebarCTA = () => (
         Du hast Fragen? Ruf Lara direkt an – kostenlos, unverbindlich, kein Lebenslauf nötig.
       </p>
 
-      <a href="/pflegekraefte" className="block mb-3">
+      <a href="/pflegekraefte#bewerbung" className="block mb-3">
         <GradientButton variant="accent" className="w-full text-[13px]">
           Jetzt bewerben <ArrowRight className="w-3.5 h-3.5" />
         </GradientButton>

@@ -404,7 +404,7 @@ useEffect(() => {
                 Bereit für den nächsten Schritt?
               </h2>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/pflegekraefte">
+                <a href="/pflegekraefte#bewerbung">
                   <GradientButton variant="accent">
                     Teil unseres Teams werden
                     <ArrowRight className="w-4 h-4" />

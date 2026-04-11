@@ -167,7 +167,7 @@ const Header = () => {
                           ))}
                         </div>
                         <div className="border-t border-slate-100 pt-3 mt-3 flex items-center justify-between">
-                          <a href="/pflegekraefte" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
+                          <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
                             Alle Jobs ansehen <ArrowRight className="w-3 h-3" />
                           </a>
                           <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-orange-500 hover:text-orange-600 transition-colors">

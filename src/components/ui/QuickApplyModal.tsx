@@ -23,6 +23,7 @@ import { imgSrc } from "@/lib/imageHelper";
 
 const quickApplySchema = z.object({
   vorname: z.string().trim().min(1, "Vorname ist erforderlich").max(50),
+  nachname: z.string().trim().min(1, "Nachname ist erforderlich").max(50),
   telefon: z.string().trim().min(1, "Telefonnummer ist erforderlich").max(30),
   email: z.string().trim().max(255).optional().or(z.literal("")),
   berufsgruppe: z.string().optional().or(z.literal("")),
@@ -71,13 +72,13 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
     formState: { errors },
   } = useForm<QuickApplyData>({
     resolver: zodResolver(quickApplySchema),
-    defaultValues: { vorname: "", telefon: "", email: "", berufsgruppe: "", datenschutz: false as any },
+    defaultValues: { vorname: "", nachname: "", telefon: "", email: "", berufsgruppe: "", datenschutz: false as any },
   });
 
   const datenschutz = watch("datenschutz");
 
   const handleNext = async () => {
-    const valid = await trigger(["vorname", "telefon"]);
+    const valid = await trigger(["vorname", "nachname", "telefon"]);
     if (valid) {
       trackEvent("form_start", { source: "quick_apply_modal", step: 1, ...tracking });
       setStep(2);
@@ -145,6 +146,20 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
               />
               {errors.vorname && (
                 <p className="text-xs text-destructive mt-1">{errors.vorname.message}</p>
+              )}
+            </div>
+
+            <div>
+              <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+                Dein Nachname *
+              </label>
+              <Input
+                {...register("nachname")}
+                placeholder="Dein Nachname"
+                className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
+              />
+              {errors.nachname && (
+                <p className="text-xs text-destructive mt-1">{errors.nachname.message}</p>
               )}
             </div>
 
