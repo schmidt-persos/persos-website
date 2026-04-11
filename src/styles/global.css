@@ -409,6 +409,27 @@
     box-shadow: 0 2px 12px rgba(0,0,0,0.06);
   }
 
+  /* ── PERSOS Reveal Line (Brand-Gradient Bottom Border on Hover) ─────── */
+  .persos-reveal-line {
+    position: relative;
+    overflow: hidden;
+  }
+  .persos-reveal-line::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, hsl(213,72%,39%), hsl(27,96%,61%));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .persos-reveal-line:hover::after {
+    transform: scaleX(1);
+  }
+
   /* ── PERSOS Gradient Border (wrapper + overlay + inner) ────────────── */
   .persos-gradient-border {
     position: relative;
