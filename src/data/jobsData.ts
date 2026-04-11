@@ -86,6 +86,7 @@ export const jobCategories: JobCategory[] = [
     { slug: "job-als-einzelbetreuer-in-sitzwache", shortTitle: "Einzelbetreuer/in – Sitzwache" },
     { slug: "job-als-stationsassistent-in-stat", shortTitle: "Stationsassistent/in" },
     { slug: "job-als-alten-und-krankenpflegehelfer-in-aph-kph", shortTitle: "APH / KPH" },
+    { slug: "job-als-pflegefachassistent-in", shortTitle: "Pflegefachassistent/in" },
   ]},
   { slug: "rettungskraefte", name: "Rettungskräfte", jobs: [
     { slug: "job-als-rettungssanitaeter-in", shortTitle: "Rettungssanitäter/in (RS)" },
