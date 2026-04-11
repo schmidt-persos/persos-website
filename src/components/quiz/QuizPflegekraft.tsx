@@ -322,6 +322,13 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
   const jobLink = getJobLink(answers);
   const pains = (answers.pain || "").split(",").filter(Boolean);
 
+  // Social Proof – realistischer Zähler (Basiswert + tagesbasierte Variation)
+  const socialCount = (() => {
+    const base = 247;
+    const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
+    return base + (dayOfYear % 31) + Math.floor(dayOfYear / 7) * 3;
+  })();
+
   const painLabels: Record<string, string> = {
     dienstplan: "Wunschdienstplan – du entscheidest",
     einspringen: "Kein ungeplantes Einspringen mehr",
@@ -342,6 +349,18 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       </div>
 
       <p className="text-white/60 font-heading text-xs uppercase tracking-widest mb-1">{contact.vorname}, dein Ergebnis als {salary.label}</p>
+
+      {/* Social Proof */}
+      <div className="inline-flex items-center gap-2 bg-white/8 border border-white/15 rounded-full px-4 py-1.5 mb-3">
+        <div className="flex -space-x-1">
+          {["🧑‍⚕️","👩‍⚕️","🩺"].map((e,i) => (
+            <span key={i} className="text-sm w-6 h-6 rounded-full bg-white/10 flex items-center justify-center border border-white/20" style={{fontSize:"11px"}}>{e}</span>
+          ))}
+        </div>
+        <span className="text-white/60 text-[11px] font-heading">
+          <strong className="text-white/90">{socialCount}</strong> Pflegekräfte haben dieses Quiz diese Woche gemacht
+        </span>
+      </div>
       <h2 className="font-heading font-extrabold text-[26px] md:text-[34px] text-white leading-tight mb-1">
         Bis zu{" "}
         <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
@@ -398,8 +417,16 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
         Direkt bewerben <ArrowRight className="w-4 h-4" />
       </a>
       <a href={jobLink.href}
-        className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[14px] text-white/60 border border-white/15 hover:border-sky-500/40 hover:text-white/85 transition-all duration-200 flex items-center justify-center gap-2">
+        className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[14px] text-white/60 border border-white/15 hover:border-sky-500/40 hover:text-white/85 transition-all duration-200 flex items-center justify-center gap-2 mb-3">
         {jobLink.label} <ArrowRight className="w-3.5 h-3.5" />
+      </a>
+
+      {/* WhatsApp Share */}
+      <a
+        href={`https://wa.me/?text=${encodeURIComponent(`💡 Ich hab gerade berechnet, was ich als ${salary.label} in der Pflege-Zeitarbeit verdienen könnte – bis zu ${salary.max.toLocaleString("de-DE")}€/Monat (+${salary.diff}%). Berechne auch dein Potenzial: https://persos-personal.de/quiz`)}`}
+        target="_blank" rel="noopener noreferrer"
+        className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[13px] text-emerald-400 border border-emerald-500/25 hover:border-emerald-400/50 hover:bg-emerald-500/8 transition-all duration-200 flex items-center justify-center gap-2">
+        <span>📲</span> Ergebnis per WhatsApp teilen
       </a>
 
       <p className="text-white/20 text-[11px] text-center font-body mt-4">

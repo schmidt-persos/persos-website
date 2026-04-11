@@ -150,6 +150,14 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
               <Phone className="w-3.5 h-3.5" /> +49 30 208475040
             </a>
           </div>
+
+          {/* Quiz-Link */}
+          <a href="/quiz"
+            className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-[13px] font-heading font-semibold text-slate-500 border border-slate-200 hover:border-sky-300 hover:text-sky-600 hover:bg-sky-50/50 transition-all duration-200 group">
+            <span className="text-base">💡</span>
+            Erst Gehaltspotenzial berechnen
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+          </a>
         </div>
       </div>
 
