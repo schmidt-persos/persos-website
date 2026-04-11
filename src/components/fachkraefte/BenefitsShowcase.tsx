@@ -262,11 +262,52 @@ export {
   WeitereVorteileSection };
 
 
+// ─── Quiz Teaser Section ─────────────────────────────────────────────────────
+const QuizTeaserSection = () => (
+  <section className="py-14 md:py-20 bg-white">
+    <div className="container mx-auto px-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="relative rounded-[24px] overflow-hidden p-8 md:p-10 text-center"
+          style={{ background: "hsl(217,45%,9%)", boxShadow: "0 24px 60px rgba(0,0,0,0.15)" }}>
+          {/* Ambient glow */}
+          <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-orange-500/10 blur-[80px] pointer-events-none" />
+          <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-blue-600/10 blur-[80px] pointer-events-none" />
+
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5 text-white/70 text-xs font-heading font-semibold uppercase tracking-widest mb-5">
+              <span>💡</span> Noch unsicher?
+            </div>
+            <h2 className="font-heading font-extrabold text-[22px] md:text-[30px] text-white leading-tight mb-3">
+              Berechne in 2 Minuten,{" "}
+              <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
+                was du wirklich verdienen könntest
+              </span>
+            </h2>
+            <p className="text-white/55 text-[14px] font-body mb-7 max-w-md mx-auto leading-relaxed">
+              Unser Gehaltspotenzial-Quiz berechnet auf Basis deines Berufs und deiner Erfahrung, was für dich bei Persos drin ist. Kostenlos. Unverbindlich.
+            </p>
+            <a href="/quiz"
+              className="inline-flex items-center justify-center gap-2 h-[52px] px-8 rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
+              <span>✨</span> Quiz starten – 2 Minuten
+            </a>
+            <div className="flex items-center justify-center gap-5 mt-5">
+              {["🔒 Vertraulich", "⚡ Kostenlos", "📊 Individuell"].map(t => (
+                <span key={t} className="text-white/30 text-[11px] font-heading">{t}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 const BenefitsShowcase = ({ onOpenModal }: {onOpenModal: () => void;}) =>
 <>
     <DetailBenefits onOpenModal={onOpenModal} />
     <QualifikationsKarten />
     <WeitereVorteileSection onOpenModal={onOpenModal} />
+    <QuizTeaserSection />
   </>;
 
 

@@ -33,7 +33,7 @@ const HeroSection = () => (
               Bis zu 32 Urlaubstage ab Beginn &amp; maximale Flexibilität. Du entscheidest immer selbst, wann und wie oft du arbeiten möchtest.
             </p>
             <p className="text-[15px] md:text-[16px] text-white/60 italic mb-6">Klingt gut, oder?</p>
-            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+            <div className="flex flex-col sm:flex-row gap-3 mb-4">
               <a href="/pflegekraefte#bewerbung" className="w-full sm:w-auto"
                 onClick={() => trackEvent("cta_click", { label: "hero_cta", category: "homepage" })}>
                 <GradientButton variant="blue" className="w-full sm:w-auto">
@@ -47,6 +47,13 @@ const HeroSection = () => (
                 </GradientButton>
               </a>
             </div>
+            <a href="/quiz"
+              onClick={() => trackEvent("cta_click", { label: "hero_quiz", category: "homepage" })}
+              className="inline-flex items-center gap-2 text-white/55 hover:text-white/85 text-[13px] font-heading transition-colors duration-200 group">
+              <span className="text-base">💡</span>
+              Erst herausfinden was du verdienen könntest
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+            </a>
           </AnimatedSection>
 
           <AnimatedSection delay={300}>

@@ -73,6 +73,9 @@
   <url><loc>https://persos-personal.de/jobs/buchhaltung-sachbearbeitung</loc><priority>0.60</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
   <url><loc>https://persos-personal.de/jobs/intern-bei-persos-personalmanagement</loc><priority>0.60</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
 
+  <!-- ── Quiz ── -->
+  <url><loc>https://persos-personal.de/quiz</loc><priority>0.90</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+
   <!-- ── Legal ── -->
   <url><loc>https://persos-personal.de/impressum</loc><priority>0.30</priority><changefreq>yearly</changefreq><lastmod>2026-04-11</lastmod></url>
   <url><loc>https://persos-personal.de/datenschutz</loc><priority>0.30</priority><changefreq>yearly</changefreq><lastmod>2026-04-11</lastmod></url>

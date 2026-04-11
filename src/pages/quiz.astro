@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuizPflegekraft from '../components/quiz/QuizPflegekraft.tsx';
+
+const quizSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "Gehaltspotenzial-Quiz für Pflegekräfte Berlin",
+  "description": "Berechne kostenlos dein Gehaltspotenzial als Pflegekraft in Berlin – individuell auf deinen Beruf und deine Erfahrung zugeschnitten.",
+  "mainEntity": [
+    { "@type": "Question", "name": "Was verdient ein GKP in der Zeitarbeit in Berlin?", "acceptedAnswer": { "@type": "Answer", "text": "Als GKP mit 3–5 Jahren Erfahrung kannst du in der Zeitarbeit bei Persos bis zu 5.200€ brutto pro Monat verdienen – inkl. steuerfreier Zuschläge. Das sind bis zu 38% mehr als im Festanstellungs-Durchschnitt." }},
+    { "@type": "Question", "name": "Lohnt sich Zeitarbeit in der Pflege?", "acceptedAnswer": { "@type": "Answer", "text": "Für viele Pflegekräfte ja: höheres Gehalt, selbst gewählter Dienstplan, keine unfreiwilligen Einspringer. Berechne dein persönliches Potenzial in 2 Minuten kostenlos." }},
+  ]
+};
+---
+
+<BaseLayout
+  title="Was verdienst du wirklich? Gehaltspotenzial-Quiz für Pflegekräfte Berlin | Persos"
+  description="Berechne in 2 Minuten dein individuelles Gehaltspotenzial als Pflegekraft in Berlin. Kostenlos, unverbindlich, auf deinen Beruf zugeschnitten."
+  structuredData={quizSchema}
+  noIndex={false}
+>
+  <QuizPflegekraft client:load />
+</BaseLayout>
