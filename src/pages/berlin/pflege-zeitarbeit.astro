@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BerlinHero from '../../components/berlin/BerlinHero.tsx';
+import KlinikenTicker from '../../components/berlin/KlinikenTicker.tsx';
+import GehaltsSplit from '../../components/berlin/GehaltsSplit.tsx';
+import BezirkGrid from '../../components/berlin/BezirkGrid.tsx';
+import DreiWahrheiten from '../../components/berlin/DreiWahrheiten.tsx';
+import BerlinBerufeTabs from '../../components/berlin/BerlinBerufeTabs.tsx';
+import BerlinQuizTeaser from '../../components/berlin/BerlinQuizTeaser.tsx';
+import BerlinFAQ from '../../components/berlin/BerlinFAQ.tsx';
+import KarriereBewerbung from '../../components/karriere/KarriereBewerbung.tsx';
+import AnimatedSection from '../../components/ui/AnimatedSection.tsx';
+import SectionLabel from '../../components/ui/SectionLabel.tsx';
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "PERSOS Personal Services GmbH",
+  "description": "Pflege-Zeitarbeit und Personalvermittlung in Berlin. Außertarifliche Bezahlung, Wunschdienstplan, 200+ Berliner Einrichtungen.",
+  "url": "https://persos-personal.de/berlin/pflege-zeitarbeit",
+  "telephone": "+4930208475040",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Joachimsthaler Str. 17",
+    "addressLocality": "Berlin",
+    "postalCode": "10719",
+    "addressCountry": "DE"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 52.5019, "longitude": 13.3298 },
+  "areaServed": { "@type": "City", "name": "Berlin" },
+  "openingHours": "Mo-Su 00:00-24:00",
+  "priceRange": "Kostenlos für Pflegekräfte",
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "89" }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Was verdiene ich als GKP in der Berliner Zeitarbeit?", "acceptedAnswer": { "@type": "Answer", "text": "Als GKP mit 3–5 Jahren Erfahrung verdienst du bei Persos außertariflich bis zu 5.200€ brutto im Monat – inkl. steuerfreier Zuschläge. Das sind bis zu 38% mehr als im Berliner Festanstellungs-Durchschnitt." }},
+    { "@type": "Question", "name": "Kostet mich die Vermittlung etwas?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Komplett kostenlos. Immer. Wir werden von den Einrichtungen bezahlt, nicht von dir." }},
+    { "@type": "Question", "name": "Kann ich meinen Berliner Bezirk wählen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Du sagst uns welchen Bezirk du bevorzugst. Wohnortnahe Einsätze haben Vorrang. Mit 200+ Berliner Einrichtungen finden wir fast immer einen Match in deiner Nähe." }},
+    { "@type": "Question", "name": "Wann kann ich anfangen?", "acceptedAnswer": { "@type": "Answer", "text": "Oft innerhalb von 48 Stunden nach deinem ersten Gespräch. Wir brauchen nur deinen Wunschdienstplan und deine Qualifikation." }},
+  ]
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://persos-personal.de" },
+    { "@type": "ListItem", "position": 2, "name": "Pflegekräfte", "item": "https://persos-personal.de/pflegekraefte" },
+    { "@type": "ListItem", "position": 3, "name": "Pflege-Zeitarbeit Berlin", "item": "https://persos-personal.de/berlin/pflege-zeitarbeit" },
+  ]
+};
+---
+
+<BaseLayout
+  title="Pflege-Zeitarbeit Berlin – Außertariflich, Wunschdienstplan, 200+ Einrichtungen | Persos"
+  description="Als GKP, AP oder FGKP in Berlin: Außertarifliche Bezahlung bis zu 60% über Tarif. Wunschdienstplan. 200+ Berliner Einrichtungen. Kein ungeplantes Einspringen. Jetzt kostenlos bewerben."
+  structuredData={[localBusinessSchema, faqSchema, breadcrumbSchema] as any}
+>
+  <!-- S1: Hero -->
+  <BerlinHero client:load />
+
+  <!-- S2: Kliniken-Ticker -->
+  <KlinikenTicker client:load />
+
+  <!-- S3: Gehalts-Split -->
+  <GehaltsSplit client:load />
+
+  <!-- S4: Drei Wahrheiten -->
+  <DreiWahrheiten client:visible />
+
+  <!-- S5: Bezirk-Grid -->
+  <BezirkGrid client:visible />
+
+  <!-- S6: Berufsgruppen -->
+  <BerlinBerufeTabs client:visible />
+
+  <!-- S7: Quiz Teaser -->
+  <BerlinQuizTeaser client:visible />
+
+  <!-- S8: FAQ -->
+  <BerlinFAQ client:visible />
+
+  <!-- S9: Bewerbungsformular -->
+  <section id="bewerbung" class="py-20 md:py-28 bg-white">
+    <div class="container mx-auto px-4">
+      <AnimatedSection className="text-center mb-10" client:visible>
+        <SectionLabel className="justify-center">In 30 Sekunden bewerben</SectionLabel>
+        <h2 class="font-heading font-bold text-[28px] md:text-[40px] tracking-[-0.02em] text-slate-900 mb-3">
+          Berlin wartet.<br />
+          <span class="text-slate-400 font-normal">Du auch noch?</span>
+        </h2>
+        <p class="text-slate-500 text-[17px] max-w-md mx-auto font-body">
+          Kein Lebenslauf. Kein Anschreiben. Lara meldet sich innerhalb von 24h.
+        </p>
+      </AnimatedSection>
+      <div class="max-w-[560px] mx-auto">
+        <KarriereBewerbung client:visible />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
