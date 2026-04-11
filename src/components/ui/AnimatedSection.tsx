@@ -27,7 +27,7 @@ const AnimatedSection = ({
           observer.disconnect();
         }
       },
-      { threshold, rootMargin: "200px 0px" }
+      { threshold, rootMargin: "100px 0px" }
     );
     observer.observe(el);
     const fallback = setTimeout(() => setVisible(true), 1500);
@@ -51,7 +51,8 @@ const AnimatedSection = ({
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? "translate3d(0, 0, 0)" : transforms[direction],
-        transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${cappedDelay}ms, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${cappedDelay}ms`,
+        transition: `opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${cappedDelay}ms, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${cappedDelay}ms`,
+        willChange: visible ? 'auto' : 'opacity, transform',
       }}
     >
       {children}

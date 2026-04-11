@@ -33,6 +33,7 @@ const HeroBackground = () => {
           style={{ objectPosition: "35% top" }}
           loading="eager"
           fetchPriority="high"
+          fetchPriority="high"
         />
       </div>
 

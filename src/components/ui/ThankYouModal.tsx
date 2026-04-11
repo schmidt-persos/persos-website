@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Phone } from "lucide-react";
 import PersosModal from "./PersosModal";
 import GradientButton from "./GradientButton";
-import persosLogo from "@/assets/logo-persos.png";
+import persosLogo from "@/assets/persos-logo.webp";
 
 interface ThankYouModalProps {
   isOpen: boolean;

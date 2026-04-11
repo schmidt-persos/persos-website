@@ -47,7 +47,7 @@ const BezirkGrid = () => {
                 key={b.name}
                 onMouseEnter={() => setHovered(i)}
                 onMouseLeave={() => setHovered(null)}
-                className="relative bg-slate-900 p-5 md:p-6 cursor-default transition-colors duration-200 group"
+                className="relative bg-slate-900 p-5 md:p-6 cursor-default transition-all duration-200 group card-lift"
                 style={{ background: hovered === i ? "rgba(255,255,255,0.05)" : "hsl(217,45%,9%)" }}
               >
                 {/* Bottom reveal line – das visuelle Pattern */}

@@ -38,6 +38,8 @@ const BerlinHero = () => (
         src={imgSrc(berlinSkylineImg)}
         alt="Berlin Skyline"
         className="w-full h-full object-cover"
+        fetchPriority="high"
+        loading="eager"
         style={{ objectPosition: "center 60%" }}
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[hsl(217,45%,7%)] via-[hsl(217,45%,9%)]/90 to-[hsl(217,45%,9%)]/60" />
