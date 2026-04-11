@@ -75,6 +75,8 @@
 
   <!-- ── Quiz ── -->
   <url><loc>https://persos-personal.de/quiz</loc><priority>0.90</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <url><loc>https://persos-personal.de/quiz/einrichtung</loc><priority>0.88</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
+  <!-- duplicate removed --><priority>0.90</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
 
   <!-- ── Legal ── -->
   <url><loc>https://persos-personal.de/impressum</loc><priority>0.30</priority><changefreq>yearly</changefreq><lastmod>2026-04-11</lastmod></url>

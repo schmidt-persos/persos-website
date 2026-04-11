@@ -3,10 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, ChevronLeft, Loader2, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { ProgressDots, OptionCard, Counter, QuizShell, type AnswerMap, type Option, type Step } from "./QuizShared";
 
-type AnswerMap = Record<string, string>;
-interface Option { value: string; label: string; icon: string; sub?: string; }
-interface Step { id: string; question: string; sub?: string; options: Option[]; }
 
 const STEPS: Step[] = [
   {
@@ -69,55 +67,10 @@ function calcSalary(beruf: string, erfahrung: string) {
   return { min: bMin + add, max: bMax + add, diff: diffPct };
 }
 
-function Counter({ target }: { target: number }) {
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    const dur = 1800; const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min((now - start) / dur, 1);
-      const ease = 1 - Math.pow(1 - t, 4);
-      setVal(Math.round(ease * target));
-      if (t < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, [target]);
-  return <>{val.toLocaleString("de-DE")}</>;
-}
 
-const TOTAL = STEPS.length + 1;
+const TOTAL = STEPS.length + 1; // still needed locally
 
-function ProgressDots({ current }: { current: number }) {
-  return (
-    <div className="flex items-center gap-2 justify-center mb-8">
-      {Array.from({ length: TOTAL }).map((_, i) => (
-        <div key={i} className={cn("rounded-full transition-all duration-500",
-          i < current  ? "w-6 h-2 bg-gradient-to-r from-blue-500 to-orange-400" :
-          i === current ? "w-6 h-2 bg-white/80" : "w-2 h-2 bg-white/20")} />
-      ))}
-      <span className="text-white/40 text-xs font-heading ml-2">{current + 1} / {TOTAL}</span>
-    </div>
-  );
-}
 
-function OptionCard({ option, selected, onClick }: { option: Option; selected: boolean; onClick: () => void }) {
-  return (
-    <motion.button type="button" onClick={onClick} whileTap={{ scale: 0.98 }}
-      className={cn("w-full text-left rounded-2xl border-2 transition-all duration-300 p-4 flex items-center gap-4 group",
-        selected
-          ? "border-transparent bg-gradient-to-r from-blue-600/30 to-orange-500/20 shadow-[0_0_0_2px_rgba(249,115,22,0.6),0_8px_32px_rgba(249,115,22,0.15)]"
-          : "border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/25")}>
-      <span className="text-2xl shrink-0 w-10 text-center">{option.icon}</span>
-      <div className="flex-1 min-w-0">
-        <p className={cn("font-heading font-semibold text-[15px] leading-snug", selected ? "text-white" : "text-white/90")}>{option.label}</p>
-        {option.sub && <p className="text-[12px] text-white/40 mt-0.5 font-body">{option.sub}</p>}
-      </div>
-      <div className={cn("w-6 h-6 rounded-full border-2 shrink-0 flex items-center justify-center transition-all duration-300",
-        selected ? "border-orange-400 bg-orange-400" : "border-white/25 group-hover:border-white/50")}>
-        {selected && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
-      </div>
-    </motion.button>
-  );
-}
 
 function LeadForm({ answers, onSubmit, loading }: {
   answers: AnswerMap;
@@ -326,7 +279,7 @@ export default function QuizPflegekraft() {
           <div className="p-6 md:p-8">
             {!done ? (
               <>
-                <ProgressDots current={step} />
+                <ProgressDots current={step} total={TOTAL} />
                 <AnimatePresence mode="wait" custom={dir}>
                   <motion.div key={step} custom={dir} variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}>
                     {isLeadStep ? (

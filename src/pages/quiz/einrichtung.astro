@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuizEinrichtung from '../../components/quiz/QuizEinrichtung.tsx';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "Personalbedarfs-Analyse für Pflegeeinrichtungen Berlin",
+  "description": "Analysieren Sie Ihren Personalbedarf in 3 Minuten – individuell, kostenlos und unverbindlich.",
+  "mainEntity": [
+    { "@type": "Question", "name": "Wie schnell kann Persos Personal Fachkräfte stellen?", "acceptedAnswer": { "@type": "Answer", "text": "Bei dringendem Bedarf meldet sich Björn innerhalb von 2 Stunden. Einsatzstart in der Regel innerhalb von 48h." }},
+    { "@type": "Question", "name": "Für welche Einrichtungen arbeitet Persos Personal?", "acceptedAnswer": { "@type": "Answer", "text": "Krankenhäuser, Pflegeheime, ambulante Dienste, Rehakliniken und Arztpraxen in Berlin." }},
+  ]
+};
+---
+<BaseLayout
+  title="Personalbedarfs-Analyse – Wie viele Fachkräfte brauchen Sie? | Persos Personal"
+  description="3-Minuten-Bedarfsanalyse für Pflegeeinrichtungen in Berlin. Kostenlos, unverbindlich – Björn meldet sich innerhalb von 24h."
+  structuredData={schema}
+>
+  <QuizEinrichtung client:load />
+</BaseLayout>

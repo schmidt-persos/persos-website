@@ -44,6 +44,7 @@ return (
       <BjoernSection variant="secondary" />
       <ProcessSection />
       <ServicesSection />
+      <QuizTeaserEinrichtung />
       <AnfrageSection />
     </main>
   );
@@ -639,6 +640,44 @@ const FacilityTypesSection = () => {
 
 
 /* ── Anfrage-Formular ── */
+
+const QuizTeaserEinrichtung = () => (
+  <section className="py-14 md:py-20 bg-slate-50">
+    <div className="container mx-auto px-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="relative rounded-[24px] overflow-hidden p-8 md:p-10 text-center"
+          style={{ background: "hsl(217,45%,9%)", boxShadow: "0 24px 60px rgba(0,0,0,0.12)" }}>
+          <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-blue-600/10 blur-[80px] pointer-events-none" />
+          <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-orange-500/8 blur-[80px] pointer-events-none" />
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-1.5 text-white/70 text-xs font-heading font-semibold uppercase tracking-widest mb-5">
+              <span>📋</span> Bedarfsanalyse
+            </div>
+            <h2 className="font-heading font-extrabold text-[22px] md:text-[30px] text-white leading-tight mb-3">
+              Wie viele Fachkräfte fehlen Ihnen –{" "}
+              <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
+                und wie schnell liefern wir?
+              </span>
+            </h2>
+            <p className="text-white/55 text-[14px] font-body mb-7 max-w-md mx-auto leading-relaxed">
+              Unser 3-Minuten-Quiz analysiert Ihren Bedarf und verbindet Sie direkt mit Björn – kostenlos, unverbindlich, diskret.
+            </p>
+            <a href="/quiz/einrichtung"
+              className="inline-flex items-center justify-center gap-2 h-[52px] px-8 rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 shadow-[0_4px_20px_rgba(37,99,235,0.3)]">
+              <span>📋</span> Bedarfsanalyse starten – 3 Minuten
+            </a>
+            <div className="flex items-center justify-center gap-5 mt-5">
+              {["🔒 Diskret", "⚡ Kostenlos", "📞 Björn antwortet in 2h"].map(t => (
+                <span key={t} className="text-white/30 text-[11px] font-heading">{t}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 const AnfrageSection = () => (
   <section id="anfrage" className="relative py-16 md:py-24">
     <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full bg-sky-100/50 pointer-events-none" />
