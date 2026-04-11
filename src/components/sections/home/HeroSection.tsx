@@ -7,9 +7,9 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import HeroBackground from "@/components/home/HeroBackground";
 
 const HeroSection = () => (
-  <section className="relative min-h-screen flex items-center overflow-hidden">
+  <section className="relative min-h-[100svh] max-h-[100svh] flex items-center overflow-hidden">
     <HeroBackground />
-    <div className="relative z-10 container mx-auto px-4 pt-24 pb-16 lg:pt-0 lg:pb-0">
+    <div className="relative z-10 container mx-auto px-4 pt-20 pb-10 lg:pt-0 lg:pb-0">
       <div className="flex items-center gap-8 lg:gap-16">
         <div className="flex-1 max-w-2xl">
           <AnimatedSection>

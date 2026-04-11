@@ -30,7 +30,7 @@ const HeroBackground = () => {
           src={imgSrc(krankenschwester)}
           alt="Pflegefachkraft"
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: "35% center" }}
+          style={{ objectPosition: "35% top" }}
           loading="eager"
           fetchPriority="high"
         />
