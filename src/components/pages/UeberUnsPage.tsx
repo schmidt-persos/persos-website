@@ -180,7 +180,7 @@ useEffect(() => {
           >
             <img
               src={imgSrc(img as any)}
-              alt=""
+              alt="" role="presentation"
               className="w-full h-full object-cover"
               style={{ transform: i === currentSlide ? "scale(1.05)" : "scale(1)", transition: "transform 6s ease-out" }}
             />

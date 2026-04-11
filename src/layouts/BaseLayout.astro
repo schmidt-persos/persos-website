@@ -72,7 +72,7 @@ const orgSchema = {
     <meta name="view-transition" content="same-origin" />
 
     <!-- Critical resource preloads -->
-    <!-- Hero images preloaded via fetchpriority="high" on the img element -->
+    <link rel="preload" as="image" href="/hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/persos-logo.webp" />
     {heroImagePreload && <link rel="preload" as="image" href={heroImagePreload} fetchpriority="high" />}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -154,6 +154,20 @@ const orgSchema = {
 
     <!-- PostHog – API Key eintragen wenn verfügbar -->
     <!-- posthog.init('DEIN_POSTHOG_KEY', { api_host: 'https://eu.posthog.com' }) -->
+
+    <style>
+      /* CRITICAL CSS - inlined to prevent render-blocking */
+      *,::before,::after{box-sizing:border-box}
+      html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+      body{margin:0;font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif;
+           background:#fff;color:hsl(222,47%,11%)}
+      /* Nav height reservation to prevent CLS */
+      #main-content{min-height:100vh}
+      /* Hero section above fold */
+      .min-h-\[100svh\]{min-height:100svh}
+      /* Prevent FOUC on dark sections */
+      [style*="hsl(217,45%,9%)"]{background:hsl(217,45%,9%)}
+    </style>
     <ViewTransitions />
 
     <!-- Page Transition Styles -->
@@ -228,9 +242,9 @@ const orgSchema = {
 
     <Footer />
 
-    <FloatingCTA client:load />
-    <ScrollProgressBar client:load />
-    <CookieConsent client:load />
-    <Toaster client:load />
+    <FloatingCTA client:idle />
+    <ScrollProgressBar client:idle />
+    <CookieConsent client:idle />
+    <Toaster client:idle />
   </body>
 </html>

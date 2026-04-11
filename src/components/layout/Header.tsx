@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { useEffect } from "react";
 import { Menu, X, ChevronDown, ArrowRight, Phone, MessageCircle, ChevronRight } from "lucide-react";
 import { navLinks, einrichtungsLeistungen, ueberLinks } from "./headerData";
-import { jobCategories } from "@/data/jobsData";
+import { headerJobSlugs } from "@/data/headerJobs";
 import logoImg from "@/assets/persos-logo.webp";
 import { imgSrc } from "@/lib/imageHelper";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -67,10 +67,25 @@ const Header = () => {
 
   // Get jobs for active group
   const getJobsForGroup = (groupIndex: number) => {
+    // Category slug → which job slugs belong to it (static mapping, no jobsData import)
+    const categoryJobMap: Record<string, string[]> = {
+      fachkraefte: ["job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp","job-als-examinierte-altenpfleger-in-ap","job-als-krankenschwester-und-krankenpfleger","job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp","job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp"],
+      "fachkraefte-wb": ["job-als-ota-op-schwester","job-als-imc-intensiv-kraft"],
+      fgkp: ["fgkp-geriatrie","fgkp-gerontopsychiatrie","fgkp-imc","fgkp-its","fgkp-neurologie-rehabilitation","fgkp-notfallpflege","fgkp-onkologie","fgkp-op-pflege","fgkp-palliativ-hospiz","fgkp-psychiatrie","fgkp-rehabilitation-langzeit","fgkp-stroke-unit"],
+      "gkkp-spezialisierung": ["gkkp-anaesthesie","gkkp-imc","gkkp-its-erwachsene"],
+      "fachkraefte-erfahrung": ["job-als-ota-op-schwester","job-als-imc-intensiv-kraft","job-als-rettungssanitaeter-in","job-in-wachkoma-beatmung"],
+      hilfskraefte: ["job-als-einzelbetreuer-in-sitzwache","job-als-stationsassistent-in-stat","job-als-pflegehelfer-in-ph","job-als-alten-und-krankenpflegehelfer-in-aph-kph"],
+      "hilfskraefte-ohne": ["job-als-pflegehelfer-in-ph"],
+      sozialassistenz: ["job-als-sozialassistent-in"],
+      mfa: ["medizinische-fachangestellte-mfa","job-als-sozialassistent-in"],
+      rettungskraefte: ["job-als-rettungssanitaeter-in","job-als-rettungsassistent-in-bzw-notfallsanitaeter-in"],
+    };
     const seen = new Set<string>();
-    return pflege2Stufen[groupIndex].slugs.flatMap(
-      (slug) => jobCategories.find((c) => c.slug === slug)?.jobs ?? []
-    ).filter((job) => {
+    return pflege2Stufen[groupIndex].slugs.flatMap(catSlug => {
+      const slugs = categoryJobMap[catSlug] || [];
+      return slugs.map(s => headerJobSlugs.find(j => j.slug === s)).filter(Boolean);
+    }).filter((job): job is NonNullable<typeof job> => {
+      if (!job) return false;
       const key = `${job.slug}|${job.shortTitle}`;
       if (seen.has(key)) return false;
       seen.add(key);
@@ -413,7 +428,7 @@ const Header = () => {
           {/* ── Bottom trust bar ── */}
           <div className="border-t border-slate-100 px-4 py-3 flex items-center justify-center gap-6 bg-white">
             {["4,9 ★ Google", "Seit 2017", "24/7"].map(t => (
-              <span key={t} className="text-slate-300 text-[11px] font-heading">{t}</span>
+              <span key={t} className="text-slate-400 text-[11px] font-heading">{t}</span>
             ))}
           </div>
         </div>

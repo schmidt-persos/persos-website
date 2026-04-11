@@ -37,7 +37,7 @@ const BerlinQuizTeaser = () => {
           {/* Animated question */}
           <div className="mb-3 h-[52px] flex items-center justify-center">
             <p
-              className="font-heading font-extrabold text-[26px] md:text-[38px] text-white/30 tracking-[-0.02em] transition-all duration-500"
+              className="font-heading font-extrabold text-[26px] md:text-[38px] text-white/50 tracking-[-0.02em] transition-all duration-500"
               style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(-8px)" }}
             >
               {QUESTIONS[qi]}

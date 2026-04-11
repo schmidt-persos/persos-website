@@ -31,12 +31,14 @@ const ScrollProgressBar = () => {
       className="fixed right-0 top-0 h-screen w-[3px] z-50 pointer-events-none transition-opacity duration-300"
       style={{ opacity: visible ? 1 : 0 }}
     >
+      {/* Use scaleY instead of height - GPU composited, no layout recalc */}
       <div
-        className="w-full rounded-b-full"
+        className="w-full h-full origin-top"
         style={{
-          height: `${percent}%`,
           background: "linear-gradient(to bottom, hsl(199 89% 48%), hsl(24 95% 53%))",
-          transition: "height 100ms linear",
+          transform: `scaleY(${percent / 100})`,
+          transition: "transform 100ms linear",
+          willChange: "transform",
         }}
       />
     </div>

@@ -85,7 +85,7 @@ const BezirkGrid = () => {
                   </span>
                 </div>
 
-                <p className="text-white/35 text-[11px] font-heading uppercase tracking-wider mb-3">{b.type}</p>
+                <p className="text-white/55 text-[11px] font-heading uppercase tracking-wider mb-3">{b.type}</p>
 
                 {/* Highlights – appear on hover */}
                 <div className="overflow-hidden transition-all duration-400"
@@ -105,7 +105,7 @@ const BezirkGrid = () => {
         </AnimatedSection>
 
         <AnimatedSection delay={200} className="text-center mt-8">
-          <p className="text-white/30 text-[13px] font-body">
+          <p className="text-white/50 text-[13px] font-body">
             Nicht in deinem Bezirk? Kein Problem.{" "}
             <a href="tel:+4930208475040" className="text-sky-400/70 hover:text-sky-400 transition-colors">030 208 475 040</a>
           </p>

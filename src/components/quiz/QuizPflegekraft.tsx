@@ -306,7 +306,7 @@ function LeadForm({ answers, onSubmit, loading }: {
             {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
           </div>
         ))}
-        <button type="submit" disabled={loading}
+        <button type="submit" aria-label="Weiter" disabled={loading}
           className="w-full h-[54px] rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Wird berechnet…</> : <><Sparkles className="w-4 h-4" /> Mein Ergebnis jetzt anzeigen</>}
         </button>

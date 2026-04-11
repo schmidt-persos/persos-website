@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getImage } from 'astro:assets';
-import krankenschwesterImg from '../assets/krankenschwester.webp';
-
-// Pre-optimize hero image for static HTML injection
-const heroImg = await getImage({ src: krankenschwesterImg, width: 1200, format: 'webp', quality: 82 });
 import HeroSection from '../components/sections/home/HeroSection.tsx';
 import TrustBadges from '../components/sections/home/TrustBadges.tsx';
 import ClinicsTeaser from '../components/sections/home/ClinicsTeaser.tsx';
 import StatsSection from '../components/sections/home/StatsSection.tsx';
 import FinalCTA from '../components/sections/home/FinalCTA.tsx';
 import FeaturableWidget from '../components/shared/FeaturableWidget.astro';
+import { getImage } from 'astro:assets';
+import krankenschwesterImg from '../assets/krankenschwester.webp';
+
+// Pre-render hero image URL at build time → no JS needed for LCP
+const heroImg = await getImage({ src: krankenschwesterImg, width: 1200, format: 'webp', quality: 80 });
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -43,13 +43,14 @@ const localBusinessSchema = {
   structuredData={localBusinessSchema}
   heroImagePreload={heroImg.src}
 >
-  <!-- LCP Image: statisch im HTML → kein JS nötig → schnelles LCP -->
+  <!-- Static LCP image in HTML → Google sieht es sofort, kein JS-Wait für LCP -->
   <div id="lcp-hero-static" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;">
     <img
       src={heroImg.src}
       alt=""
-      width={heroImg.attributes.width}
-      height={heroImg.attributes.height}
+      role="presentation"
+      width="1200"
+      height="800"
       fetchpriority="high"
       decoding="async"
       style="width:100%;height:100%;object-fit:cover;object-position:35% top;"
@@ -57,16 +58,15 @@ const localBusinessSchema = {
     <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(15,23,42,0.85),rgba(15,23,42,0.65) 50%,rgba(15,23,42,0.4));"></div>
   </div>
   <script is:inline>
-    // Once React HeroSection mounts, fade out the static LCP placeholder
+    // Remove static placeholder once React hydrates hero
     document.addEventListener('astro:page-load', () => {
       const lcp = document.getElementById('lcp-hero-static');
       if (!lcp) return;
-      // Wait for React to paint, then remove
       setTimeout(() => {
         lcp.style.transition = 'opacity 0.3s ease';
         lcp.style.opacity = '0';
         setTimeout(() => lcp.remove(), 300);
-      }, 200);
+      }, 150);
     });
   </script>
   <HeroSection client:load />

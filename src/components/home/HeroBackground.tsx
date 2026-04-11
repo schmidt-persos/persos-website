@@ -27,12 +27,13 @@ const HeroBackground = () => {
       {/* ── Mobile: Festes Bild (blonde Frau, perfekt geframet) ── */}
       <div className="absolute inset-0 md:hidden">
         <img
-          src={imgSrc(krankenschwester)}
+          src="/hero-mobile.webp"
           alt="Pflegefachkraft"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ objectPosition: "35% top" }}
           loading="eager"
           fetchPriority="high"
+          decoding="sync"
         />
       </div>
 

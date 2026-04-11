@@ -98,7 +98,7 @@ const RecruitingPage = ({ data }: Props) => {
           <motion.div key={i} className="absolute inset-0" initial={false}
             animate={{ opacity: i === current ? 1 : 0, scale: i === current ? 1 : 1.05 }}
             transition={{ opacity: { duration: 1.2, ease: "easeInOut" }, scale: { duration: 8, ease: "linear" } }}>
-            <img src={typeof img === "string" ? img : (img as any).src} alt="" className="w-full h-full object-cover" />
+            <img src={typeof img === "string" ? img : (img as any).src} alt="" role="presentation" className="w-full h-full object-cover" />
           </motion.div>
         ))}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40" />
