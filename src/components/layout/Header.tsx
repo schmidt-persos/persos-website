@@ -313,7 +313,7 @@ const Header = () => {
                     <span className="text-lg">💡</span>
                   </div>
                   <div>
-                    <p className="font-heading font-bold text-[14px] text-white leading-none">Gehaltspotenzial berechnen</p>
+                    <p className="font-heading font-bold text-[14px] text-white leading-none">Deine Vorteile berechnen</p>
                     <p className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.5)" }}>2 Min. · Kostenlos · Außertariflich</p>
                   </div>
                 </div>

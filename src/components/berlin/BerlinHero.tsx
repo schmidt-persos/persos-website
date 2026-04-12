@@ -92,7 +92,7 @@ const BerlinHero = () => (
             </a>
             <a href="/quiz" onClick={() => trackEvent("cta_click", { label: "berlin_hero_quiz" })}
               className="inline-flex items-center justify-center gap-2 h-[54px] px-7 rounded-xl font-heading font-semibold text-[15px] text-white border border-white/25 hover:bg-white/10 hover:border-white/40 transition-all duration-200">
-              <span>💡</span> Gehalt berechnen
+              <span>💡</span> Vorteile berechnen
             </a>
           </div>
 

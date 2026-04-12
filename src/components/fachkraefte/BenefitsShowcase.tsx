@@ -280,11 +280,11 @@ const QuizTeaserSection = () => (
             <h2 className="font-heading font-extrabold text-[22px] md:text-[30px] text-white leading-tight mb-3">
               Berechne in 2 Minuten,{" "}
               <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
-                was du wirklich verdienen könntest
+                was dir als Pflegekraft wirklich zusteht
               </span>
             </h2>
             <p className="text-white/55 text-[14px] font-body mb-7 max-w-md mx-auto leading-relaxed">
-              Unser Gehaltspotenzial-Quiz berechnet auf Basis deines Berufs und deiner Erfahrung, was für dich bei Persos drin ist. Kostenlos. Unverbindlich.
+              Unser Vorteils-Quiz zeigt dir auf Basis deines Berufs und deiner Erfahrung, was dir bei Persos wirklich zusteht. Kostenlos. Unverbindlich.
             </p>
             <a href="/quiz"
               className="inline-flex items-center justify-center gap-2 h-[52px] px-8 rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">

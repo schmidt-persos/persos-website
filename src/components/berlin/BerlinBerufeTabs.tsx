@@ -120,7 +120,7 @@ const BerlinBerufeTabs = () => {
 
                   <div className="mb-5">
                     <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-slate-400 mb-1">
-                      Gehaltspotenzial Berlin
+                      Deine Vorteile in Berlin
                     </div>
                     <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}</div>
                     <div className="text-[13px] font-body text-slate-400">brutto/Monat* inkl. steuerfreier Zuschläge</div>

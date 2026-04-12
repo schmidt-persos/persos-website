@@ -37,7 +37,7 @@ const NotFoundPage = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
           <a href="/quiz">
             <GradientButton variant="accent">
-              <span>💡</span> Gehalt berechnen <ArrowRight className="w-4 h-4" />
+              <span>💡</span> Vorteile berechnen <ArrowRight className="w-4 h-4" />
             </GradientButton>
           </a>
           <a href="/pflegekraefte">

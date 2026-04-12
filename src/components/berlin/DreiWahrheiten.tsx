@@ -77,7 +77,7 @@ const DreiWahrheiten = () => (
                 {w.cta && (
                   <a href={w.cta}
                     className="inline-flex items-center gap-1.5 text-[13px] font-heading font-semibold text-sky-600 hover:text-sky-700 transition-colors">
-                    Gehalt berechnen <ArrowRight className="w-3.5 h-3.5" />
+                    Vorteile entdecken <ArrowRight className="w-3.5 h-3.5" />
                   </a>
                 )}
               </div>

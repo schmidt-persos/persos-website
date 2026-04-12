@@ -133,7 +133,7 @@ const GehaltsSplit = () => {
             </p>
             <a href="/quiz"
               className="shrink-0 inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl px-5 py-2.5 text-white text-[13px] font-heading font-semibold transition-all duration-200 whitespace-nowrap">
-              Mein Potenzial berechnen <ArrowRight className="w-3.5 h-3.5" />
+              Mein Vorteilsprofil berechnen <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </AnimatedSection>
