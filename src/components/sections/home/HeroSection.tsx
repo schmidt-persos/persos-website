@@ -40,7 +40,7 @@ const HeroSection = () => (
                   Dann bewirb dich jetzt <ArrowRight className="w-4 h-4" />
                 </GradientButton>
               </a>
-              <a href="/pflegekraefte#bewerbung" className="w-full sm:w-auto"
+              <a href="/pflegekraefte" className="w-full sm:w-auto"
                 onClick={() => trackEvent("cta_click", { label: "hero_cta_job", category: "homepage" })}>
                 <GradientButton variant="accent" className="w-full sm:w-auto">
                   Einen Job finden <ArrowRight className="w-4 h-4" />
