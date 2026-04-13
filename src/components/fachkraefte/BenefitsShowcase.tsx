@@ -212,11 +212,9 @@ const weitereVorteile = [
 const WeitereVorteileSection = ({ onOpenModal }: {onOpenModal: () => void;}) =>
 <section className="py-10 md:py-16 bg-slate-50">
     <div className="container mx-auto px-4 max-w-4xl">
-      <AnimatedSection className="mb-8">
-        <h3 className="font-heading font-bold text-[22px] md:text-[28px] tracking-[-0.02em] text-slate-900">
-          Weitere Vorteile bei Persos
-        </h3>
-      </AnimatedSection>
+      <h3 className="font-heading font-bold text-[22px] md:text-[28px] tracking-[-0.02em] text-slate-900 mb-8">
+        Weitere Vorteile bei Persos
+      </h3>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {weitereVorteile.map((v, i) =>
