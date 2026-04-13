@@ -433,24 +433,23 @@
     background: var(--gradient-brand);
     border-radius: var(--card-radius);
     padding: 2px;
-    transition: all 500ms cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: var(--shadow-skill-rest);
+    /* NO transition on mobile - prevents touch-hover flash */
   }
-  .persos-gradient-border:hover {
-    box-shadow: var(--shadow-skill-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .persos-gradient-border {
+      transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .persos-gradient-border:hover {
+      box-shadow: var(--shadow-skill-hover);
+      transform: translateY(-2px);
+    }
   }
 
+  /* Overlay: hidden permanently – no more touch-triggered flash */
   .persos-gradient-border-overlay {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--card-radius);
-    background: white;
-    opacity: 0;
-    transition: opacity 500ms ease;
-    pointer-events: none;
-  }
-  .persos-gradient-border:hover .persos-gradient-border-overlay {
-    opacity: 0;
+    display: none;
   }
 
   .persos-gradient-border-inner {
@@ -627,15 +626,6 @@
   box-shadow: 0 20px 60px rgba(0,0,0,0.12);
 }
 
-/* ── GRADIENT BORDER ANIMATE-IN ─────────────────────────────────────── */
-.persos-gradient-border {
-  /* Override: faster hover transition for snappier feel */
-  transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-.persos-gradient-border:hover {
-  transform: translateY(-2px);
-}
 
 /* ── BUTTON MICRO-INTERACTIONS ──────────────────────────────────────── */
 .btn-press {

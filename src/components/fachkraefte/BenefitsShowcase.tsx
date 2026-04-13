@@ -220,9 +220,7 @@ const WeitereVorteileSection = ({ onOpenModal }: {onOpenModal: () => void;}) =>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {weitereVorteile.map((v, i) =>
-      <AnimatedSection key={i} delay={Math.min(i * 60, 240)}>
-            <div className="persos-gradient-border h-full">
-              <div className="persos-gradient-border-overlay" />
+          <div key={i} className="persos-gradient-border h-full">
               <div className="persos-gradient-border-inner p-4 md:p-5 flex flex-col">
                 <span className="text-2xl mb-3">{v.emoji}</span>
                 <h4 className="font-heading font-bold text-[13px] md:text-[15px] text-slate-900 mb-2 leading-tight">
@@ -233,7 +231,6 @@ const WeitereVorteileSection = ({ onOpenModal }: {onOpenModal: () => void;}) =>
                 </p>
               </div>
             </div>
-          </AnimatedSection>
       )}
       </div>
 
