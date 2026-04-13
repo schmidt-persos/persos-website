@@ -220,17 +220,20 @@ const WeitereVorteileSection = ({ onOpenModal }: {onOpenModal: () => void;}) =>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {weitereVorteile.map((v, i) =>
-          <div key={i} className="persos-gradient-border h-full">
-              <div className="persos-gradient-border-inner p-4 md:p-5 flex flex-col">
-                <span className="text-2xl mb-3">{v.emoji}</span>
-                <h4 className="font-heading font-bold text-[13px] md:text-[15px] text-slate-900 mb-2 leading-tight">
-                  {v.title}
-                </h4>
-                <p className="text-[11px] md:text-[13px] text-slate-500 leading-relaxed">
-                  {v.desc}
-                </p>
-              </div>
+          <div key={i} className="h-full bg-white rounded-[20px] flex flex-col overflow-hidden"
+            style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04)" }}>
+            {/* Gradient top bar – clearly visible on mobile */}
+            <div style={{ height: 4, background: "linear-gradient(90deg, hsl(213,72%,39%), hsl(27,96%,61%))", flexShrink: 0 }} />
+            <div className="p-4 md:p-5 flex flex-col flex-1">
+              <span className="text-2xl mb-3">{v.emoji}</span>
+              <h4 className="font-heading font-bold text-[13px] md:text-[15px] text-slate-900 mb-2 leading-tight">
+                {v.title}
+              </h4>
+              <p className="text-[11px] md:text-[13px] text-slate-500 leading-relaxed">
+                {v.desc}
+              </p>
             </div>
+          </div>
       )}
       </div>
 
