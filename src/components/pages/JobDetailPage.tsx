@@ -113,16 +113,13 @@ const JobDetailPage = ({ job }: Props) => {
               </AnimatedSection>
               <StickyCardStack className="grid sm:grid-cols-2 gap-4">
                 {job.aufgaben.map((a, i) => (
-                  <AnimatedSection key={i} delay={Math.min(i * 80, 160)}>
-                    <div className="persos-gradient-border group h-full">
-                      <div className="persos-gradient-border-overlay" />
-                      <div className="persos-gradient-border-inner p-5 h-full">
-                        <span className="text-2xl mb-3 block">{a.icon}</span>
-                        <h3 className="font-heading font-bold text-slate-900 mb-1.5">{a.title}</h3>
-                        <p className="text-sm text-slate-500 leading-relaxed">{a.description}</p>
-                      </div>
+                  <div key={i} className="persos-gradient-border group h-full">
+                    <div className="persos-gradient-border-inner p-5 h-full">
+                      <span className="text-2xl mb-3 block">{a.icon}</span>
+                      <h3 className="font-heading font-bold text-slate-900 mb-1.5">{a.title}</h3>
+                      <p className="text-sm text-slate-500 leading-relaxed">{a.description}</p>
                     </div>
-                  </AnimatedSection>
+                  </div>
                 ))}
               </StickyCardStack>
             </div>
@@ -145,9 +142,7 @@ const JobDetailPage = ({ job }: Props) => {
           </AnimatedSection>
           <StickyCardStack className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {job.skills.map((skill, i) => (
-              <AnimatedSection key={i} delay={Math.min(i * 80, 240)}>
-                <SkillBar {...skill} />
-              </AnimatedSection>
+              <SkillBar key={i} {...skill} />
             ))}
           </StickyCardStack>
         </div>

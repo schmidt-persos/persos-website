@@ -26,9 +26,7 @@ const StickyCardStack = ({
     return <div className={className}>{children}</div>;
   }
 
-  const isGlass = variant === "glass";
   const isGradient = variant === "gradient";
-  const isDark = variant === "dark";
 
   return (
     <div className={cn("flex flex-col", mobileClassName)} style={{ overflow: "visible", gap: 16 }}>
@@ -40,22 +38,16 @@ const StickyCardStack = ({
             top: stickyTop + i * stickyIncrement,
             zIndex: 10 + i,
             borderRadius: 20,
-            background: isDark
-              ? "transparent"
-              : isGradient
-                ? "var(--gradient-brand)"
-                : isGlass ? "rgba(255,255,255,0.12)" : "transparent",
-            backdropFilter: isGlass ? "blur(16px)" : undefined,
-            WebkitBackdropFilter: isGlass ? "blur(16px)" : undefined,
+            // glass + dark + light: transparent wrapper – let the child card style itself
+            // gradient: apply the brand gradient as background
+            background: isGradient ? "var(--gradient-brand)" : "transparent",
             border: "none",
-            boxShadow: isDark
-              ? "0 -4px 20px rgba(0,0,0,0.2)"
-              : isGlass
-                ? "0 8px 32px rgba(0,0,0,0.1)"
-                : i > 0
-                  ? "0 -8px 30px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04)"
-                  : "0 2px 12px rgba(0,0,0,0.06)",
             overflow: "visible",
+            boxShadow: isGradient
+              ? "0 8px 32px rgba(0,0,0,0.15)"
+              : i > 0
+                ? "0 -8px 30px rgba(0,0,0,0.08)"
+                : "none",
           }}
         >
           {child}

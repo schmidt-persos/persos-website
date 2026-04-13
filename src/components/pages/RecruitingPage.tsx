@@ -182,8 +182,7 @@ const RecruitingPage = ({ data }: Props) => {
             {data.benefits.map((benefit, i) => {
               const va = benefitVisualAccents[benefit.icon];
               return (
-                <AnimatedSection key={benefit.title} delay={i * 80}>
-                  <div className="benefit-card h-full">
+                <div key={benefit.title} className="benefit-card h-full">
                     <div className="benefit-icon-pill mb-4">
                       {va?.type === "svg" ? <BenefitAccentSVG icon={benefit.icon} /> : benefit.icon === "money" ? <AnimatedEuroIcon /> : (
                         <span className="font-heading font-extrabold text-[22px] text-white">{va?.accent}</span>
@@ -193,7 +192,6 @@ const RecruitingPage = ({ data }: Props) => {
                     <p className="text-[13px] text-white/70 mb-2">{benefit.subtitle}</p>
                     <p className="text-[13px] text-white/60 leading-relaxed">{benefit.description}</p>
                   </div>
-                </AnimatedSection>
               );
             })}
           </StickyCardStack>
