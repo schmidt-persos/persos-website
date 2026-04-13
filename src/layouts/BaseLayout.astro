@@ -7,7 +7,6 @@ import CookieConsent from '../components/shared/CookieConsent.tsx';
 import PayDisclaimerWrapper from '../components/shared/PayDisclaimerWrapper.tsx';
 import { Toaster } from '../components/ui/toaster.tsx';
 import '../styles/global.css';
-import { ViewTransitions } from 'astro:transitions';
 
 interface Props {
   title: string;
@@ -66,9 +65,6 @@ const orgSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light only" />
 
-    <!-- View Transitions API – smooth page-to-page animation -->
-    <meta name="view-transition" content="same-origin" />
-
     <!-- Critical resource preloads -->
     <link rel="preload" as="image" href="/hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/persos-logo.webp" />
@@ -88,18 +84,6 @@ const orgSchema = {
     <link rel="apple-touch-icon" href="/logo-persos.png" />
 
     <!-- Fonts lokal via @fontsource – kein Google-Request, DSGVO-konform -->
-    <!-- Critical font: preload the heaviest weight used in hero headings -->
-    <style>
-      /* Prevent FOUT/FOIT: fallback font matches Plus Jakarta Sans metrics */
-      @font-face {
-        font-family: 'Plus Jakarta Sans Fallback';
-        src: local('Arial'), local('Helvetica Neue'), local('sans-serif');
-        ascent-override: 96%;
-        descent-override: 20%;
-        line-gap-override: 0%;
-        size-adjust: 104%;
-      }
-    </style>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -151,38 +135,9 @@ const orgSchema = {
     <!-- PostHog – API Key eintragen wenn verfügbar -->
     <!-- posthog.init('DEIN_POSTHOG_KEY', { api_host: 'https://eu.posthog.com' }) -->
 
-    <style>
-      /* CRITICAL CSS - inlined to prevent render-blocking */
-      *,::before,::after{box-sizing:border-box}
-      html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-      body{margin:0;font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif;
-           background:#fff;color:hsl(222,47%,11%)}
-      /* Nav height reservation to prevent CLS */
-      #main-content{min-height:100vh}
-      /* Hero section above fold */
-      .min-h-\[100svh\]{min-height:100svh}
-      /* Prevent FOUC on dark sections */
-      [style*="hsl(217,45%,9%)"]{background:hsl(217,45%,9%)}
-    </style>
-    <ViewTransitions />
-
     <!-- Page Transition Styles -->
     <style>
-      /* View Transition – fade between pages */
-      @keyframes fade-in {
-        from { opacity: 0; transform: translateY(6px); }
-      }
-      @keyframes fade-out {
-        to { opacity: 0; transform: translateY(-6px); }
-      }
-      ::view-transition-old(root) {
-        animation: 220ms cubic-bezier(0.4, 0, 1, 1) both fade-out;
-      }
-      ::view-transition-new(root) {
-        animation: 320ms cubic-bezier(0, 0, 0.2, 1) 120ms both fade-in;
-      }
-
-      /* Scroll behavior */
+            /* Scroll behavior */
       html { scroll-behavior: smooth; }
 
       /* Prevent layout shift on font load */
@@ -206,10 +161,6 @@ const orgSchema = {
 
       /* Reduced motion */
       @media (prefers-reduced-motion: reduce) {
-        ::view-transition-old(root),
-        ::view-transition-new(root) {
-          animation: none;
-        }
         * {
           animation-duration: 0.01ms !important;
           transition-duration: 0.01ms !important;
