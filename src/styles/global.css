@@ -445,7 +445,7 @@
     inset: 0;
     border-radius: var(--card-radius);
     background: white;
-    opacity: 0.7;
+    opacity: 0;
     transition: opacity 500ms ease;
     pointer-events: none;
   }

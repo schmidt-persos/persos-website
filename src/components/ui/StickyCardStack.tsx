@@ -55,7 +55,7 @@ const StickyCardStack = ({
                 : i > 0
                   ? "0 -8px 30px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04)"
                   : "0 2px 12px rgba(0,0,0,0.06)",
-            overflow: "hidden",
+            overflow: "visible",
           }}
         >
           {child}
