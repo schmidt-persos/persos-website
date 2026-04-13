@@ -121,7 +121,7 @@ const BerlinIntroSection = () => (
                         <Phone className="w-3.5 h-3.5" /> Anrufen
                       </a>
                       <span className="text-slate-300">|</span>
-                      <a href="mailto:bjoern@persos.de" className="flex items-center gap-1 text-[13px] text-sky-500 hover:text-sky-600 transition-colors">
+                      <a href="mailto:bjoern@persos-personal.de" className="flex items-center gap-1 text-[13px] text-sky-500 hover:text-sky-600 transition-colors">
                         <Mail className="w-3.5 h-3.5" /> E-Mail
                       </a>
                     </div>
