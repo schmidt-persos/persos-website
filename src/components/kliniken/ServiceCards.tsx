@@ -30,8 +30,8 @@ const services = [
       "Bestmögliche Ersatzstellung bei Ausfall",
       "24/7 Notfall-Hotline",
     ],
-    cta: "Zeitarbeit anfragen",
-    link: null,
+    cta: "Mehr erfahren",
+    link: "/einrichtungen/arbeitnehmerueberlassung",
     ctaBtnClass: "bg-gradient-to-r from-sky-400 to-blue-500",
   },
   {
@@ -57,8 +57,8 @@ const services = [
       "Erfolgsbasierte Vergütung",
       "Von Pflegehilfskraft bis PDL",
     ],
-    cta: "Vermittlung anfragen",
-    link: null,
+    cta: "Mehr erfahren",
+    link: "/einrichtungen/personalvermittlung",
     ctaBtnClass: "bg-gradient-to-r from-blue-500 to-blue-600",
   },
   {
@@ -86,7 +86,7 @@ const services = [
       "Messbare Ergebnisse",
     ],
     cta: "Coaching entdecken",
-    link: "/einrichtungen",
+    link: "/einrichtungen/team-coaching",
     ctaBtnClass: "bg-gradient-to-r from-orange-400 to-orange-500",
   },
 ];

@@ -37,8 +37,13 @@ import logoPersos from "@/assets/persos-logo.webp";
       <div>
         <h4 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-600 mb-5">Für Einrichtungen</h4>
         <ul class="space-y-3 text-[15px]">
-          {["Arbeitnehmerüberlassung", "Personalvermittlung", "Weiterbildung & Coaching", "Personal anfragen"].map((item) => (
-            <li><a href="/einrichtungen" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">{item}</a></li>
+          {[
+            { label: "Arbeitnehmerüberlassung", href: "/einrichtungen/arbeitnehmerueberlassung" },
+            { label: "Personalvermittlung", href: "/einrichtungen/personalvermittlung" },
+            { label: "Weiterbildung & Coaching", href: "/einrichtungen/team-coaching" },
+            { label: "Personal anfragen", href: "/einrichtungen#anfrage" },
+          ].map((item) => (
+            <li><a href={item.href} class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">{item.label}</a></li>
           ))}
           <li><a href="/prop-ed-med" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block font-semibold">PROP ED MED</a></li>
         </ul>
