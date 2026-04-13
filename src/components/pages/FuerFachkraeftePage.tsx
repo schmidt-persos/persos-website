@@ -54,23 +54,6 @@ return (
 
       {/* SEKTION 13: GOOGLE REVIEWS */}
 
-      {/* BERLIN LINK */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 py-5">
-        <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-[800px]">
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">🐻</span>
-            <div>
-              <p className="font-heading font-bold text-white text-[14px]">Du arbeitest in Berlin?</p>
-              <p className="text-white/50 text-[12px] font-body">200+ Berliner Einrichtungen · alle 12 Bezirke · außertariflich</p>
-            </div>
-          </div>
-          <a href="/berlin/pflege-zeitarbeit"
-            className="shrink-0 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl px-5 py-2.5 text-white text-[13px] font-heading font-semibold transition-all duration-200 whitespace-nowrap">
-            Berlin-Seite ansehen →
-          </a>
-        </div>
-      </div>
-
       {/* SEKTION 14: BEWERBUNGSFORMULAR */}
       {/* QUIZ NUDGE – vor Bewerbungsformular */}
       <div className="bg-slate-50 py-6 border-y border-slate-100">

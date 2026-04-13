@@ -184,9 +184,6 @@ const Header = () => {
                           <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
                             Alle Jobs ansehen <ArrowRight className="w-3 h-3" />
                           </a>
-                          <a href="/berlin/pflege-zeitarbeit" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
-                            🐻 Berlin-Seite <ArrowRight className="w-3 h-3" />
-                          </a>
                           <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-orange-500 hover:text-orange-600 transition-colors">
                             Jetzt bewerben <ArrowRight className="w-3 h-3" />
                           </a>
@@ -373,26 +370,6 @@ const Header = () => {
                   </a>
                 ))}
               </div>
-            </div>
-
-            {/* ── Divider ── */}
-            <div className="mx-4 border-t border-slate-100 my-2" />
-
-            {/* ── Berlin – Full Featured Row ── */}
-            <div className="px-4 pb-3">
-              <a href="/berlin/pflege-zeitarbeit" onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-slate-900 text-white">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                    <span className="text-lg">🐻</span>
-                  </div>
-                  <div>
-                    <p className="font-heading font-bold text-[14px] text-white leading-none">Pflege-Zeitarbeit Berlin</p>
-                    <p className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.45)" }}>200+ Einrichtungen · alle 12 Bezirke</p>
-                  </div>
-                </div>
-                <ArrowRight className="w-4 h-4 shrink-0" style={{ color: "rgba(255,255,255,0.4)" }} />
-              </a>
             </div>
 
             {/* ── Divider ── */}

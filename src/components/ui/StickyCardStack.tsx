@@ -44,10 +44,10 @@ const StickyCardStack = ({
               ? "transparent"
               : isGradient
                 ? "var(--gradient-brand)"
-                : isGlass ? "rgba(255,255,255,0.12)" : "white",
+                : isGlass ? "rgba(255,255,255,0.12)" : "transparent",
             backdropFilter: isGlass ? "blur(16px)" : undefined,
             WebkitBackdropFilter: isGlass ? "blur(16px)" : undefined,
-            border: (isGlass || isGradient || isDark) ? "none" : undefined,
+            border: "none",
             boxShadow: isDark
               ? "0 -4px 20px rgba(0,0,0,0.2)"
               : isGlass

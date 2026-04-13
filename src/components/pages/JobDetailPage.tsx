@@ -85,8 +85,6 @@ const JobDetailPage = ({ job }: Props) => {
               </button>
               <a href="/pflegekraefte#bewerbung" className="hover:text-white/80 transition-colors">Pflegekräfte</a>
               <ChevronRight className="w-3.5 h-3.5" />
-              <a href="/berlin/pflege-zeitarbeit" className="hover:text-white/80 transition-colors">Berlin</a>
-              <ChevronRight className="w-3.5 h-3.5" />
               <span className="text-white/80">{job.title.replace(" (m/w/d)", "").split(" – ")[0].split(" - ")[0]}</span>
             </nav>
           </AnimatedSection>
