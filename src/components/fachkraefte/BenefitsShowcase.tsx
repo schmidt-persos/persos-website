@@ -147,81 +147,109 @@ const QUAL_GROUPS = [
   },
 ];
 
+// Shared easing
+const QUAL_EASE = [0.32, 0.72, 0, 1] as const;
+const QUAL_SPRING = { type: "spring", stiffness: 420, damping: 42, mass: 0.75 } as const;
+
 const QualifikationsKarten = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [dir, setDir] = useState<1 | -1>(1);
   const active = QUAL_GROUPS.find(g => g.id === activeId) ?? null;
 
-  const accentText = (a: "sky" | "orange") =>
-    a === "sky" ? "text-sky-600" : "text-orange-500";
-  const accentBorder = (a: "sky" | "orange") =>
-    a === "sky" ? "border-sky-200 hover:border-sky-400" : "border-orange-200 hover:border-orange-400";
-  const accentBg = (a: "sky" | "orange") =>
-    a === "sky" ? "bg-sky-50 hover:bg-sky-100" : "bg-orange-50 hover:bg-orange-100";
-  const accentNum = (a: "sky" | "orange") =>
-    a === "sky" ? "text-sky-400" : "text-orange-400";
+  const goTo = (id: string | null) => { setDir(id ? 1 : -1); setActiveId(id); };
+
+  const skyText = "text-sky-600";
+  const orangeText = "text-orange-500";
+  const accentText = (a: "sky" | "orange") => a === "sky" ? skyText : orangeText;
 
   return (
   <section className="py-10 md:py-16 bg-white lg:hidden">
     <div className="container mx-auto px-4 max-w-2xl">
 
-      {/* Header */}
-      <AnimatedSection>
-        <div className="flex items-center gap-3 mb-6">
+      {/* Header – sanfter Titel-Wechsel */}
+      <div className="flex items-center gap-3 mb-6 min-h-[36px]">
+        <AnimatePresence mode="popLayout" initial={false}>
           {active && (
-            <button
-              onClick={() => setActiveId(null)}
-              className="flex items-center gap-1 text-slate-400 hover:text-slate-600 transition-colors text-[13px] font-heading"
+            <motion.button
+              key="back-btn"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -10 }}
+              transition={{ duration: 0.18, ease: QUAL_EASE }}
+              onClick={() => goTo(null)}
+              className="flex items-center gap-1 text-slate-400 hover:text-slate-600 transition-colors text-[13px] font-heading shrink-0"
             >
               <ChevronLeft className="w-4 h-4" /> Zurück
-            </button>
+            </motion.button>
           )}
-          <h3 className="font-heading font-bold text-[20px] md:text-[24px] text-slate-900">
-            {active ? active.label : "Nicht ganz sicher?"}
-          </h3>
+        </AnimatePresence>
+        <div className="relative flex-1 overflow-hidden h-[32px]">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.h3
+              key={active?.id ?? "root"}
+              initial={{ opacity: 0, y: dir > 0 ? 14 : -14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: dir > 0 ? -14 : 14 }}
+              transition={{ duration: 0.24, ease: QUAL_EASE }}
+              className="font-heading font-bold text-[20px] md:text-[24px] text-slate-900 absolute inset-0 flex items-center"
+            >
+              {active ? active.label : "Nicht ganz sicher?"}
+            </motion.h3>
+          </AnimatePresence>
         </div>
-      </AnimatedSection>
+      </div>
 
-      <div className="relative overflow-hidden">
+      {/* Content mit layout-animation für height */}
+      <motion.div layout transition={QUAL_SPRING} className="overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
 
           {/* VIEW A – Kategorien */}
           {!active && (
             <motion.div
               key="categories"
-              initial={{ opacity: 0, x: -12 }}
+              initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -8 }}
-              transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
-              className="space-y-3"
+              exit={{ opacity: 0, x: -16 }}
+              transition={{ duration: 0.24, ease: QUAL_EASE }}
+              className="space-y-3 pb-1"
             >
               {QUAL_GROUPS.map((g, i) => (
                 <motion.button
                   key={g.id}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.04, duration: 0.18 }}
-                  onClick={() => setActiveId(g.id)}
+                  transition={{ delay: i * 0.06, duration: 0.22, ease: QUAL_EASE }}
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.99 }}
+                  onClick={() => goTo(g.id)}
                   className="w-full text-left group"
                 >
                   <div className="persos-gradient-border w-full">
                     <div className="persos-gradient-border-overlay" />
-                    <div className="persos-gradient-border-inner p-4 md:p-5 flex items-center gap-4 transition-colors duration-200">
-                      <span className="text-2xl shrink-0">{g.emoji}</span>
+                    <div className="persos-gradient-border-inner p-4 md:p-5 flex items-center gap-4">
+                      <span className="text-2xl shrink-0 transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
+                        {g.emoji}
+                      </span>
                       <div className="flex-1 min-w-0">
                         <p className="font-heading font-bold text-[15px] text-slate-900 leading-tight">{g.label}</p>
                         <p className="text-[12px] text-slate-400 mt-0.5">{g.sublabel}</p>
                       </div>
-                      <div className={`shrink-0 text-[12px] font-heading font-bold px-2.5 py-1 rounded-full transition-all ${accentText(g.accent)} opacity-0 group-hover:opacity-100`}>
-                        {g.jobs.length} Jobs →
-                      </div>
-                      <ArrowRight className={`w-4 h-4 shrink-0 ${accentText(g.accent)} group-hover:translate-x-0.5 transition-transform`} />
+                      <span className={`shrink-0 text-[11px] font-heading font-semibold ${accentText(g.accent)} opacity-0 group-hover:opacity-100 transition-opacity duration-150`}>
+                        {g.jobs.length}×
+                      </span>
+                      <ArrowRight className={`w-4 h-4 shrink-0 ${accentText(g.accent)} group-hover:translate-x-1 transition-transform duration-200`} />
                     </div>
                   </div>
                 </motion.button>
               ))}
-              <p className="text-slate-400 text-[11px] text-center pt-1 font-body">
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.25, duration: 0.3 }}
+                className="text-slate-400 text-[11px] text-center pt-1 font-body"
+              >
                 Wähle deine Qualifikation für alle passenden Stellen
-              </p>
+              </motion.p>
             </motion.div>
           )}
 
@@ -229,12 +257,21 @@ const QualifikationsKarten = () => {
           {active && (
             <motion.div
               key={active.id}
-              initial={{ opacity: 0, x: 12 }}
+              initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 8 }}
-              transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
+              exit={{ opacity: 0, x: 16 }}
+              transition={{ duration: 0.24, ease: QUAL_EASE }}
+              className="pb-1"
             >
-              <p className="text-slate-400 text-[13px] mb-4 font-body">{active.sublabel}</p>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.06, duration: 0.2 }}
+                className="text-slate-400 text-[13px] mb-4 font-body"
+              >
+                {active.sublabel}
+              </motion.p>
+
               <div className="space-y-2">
                 {active.jobs.map((job, i) => (
                   <motion.a
@@ -242,33 +279,48 @@ const QualifikationsKarten = () => {
                     href={`/jobs/${job.slug}`}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.03, duration: 0.18 }}
-                    className={`group flex items-center gap-3 rounded-2xl px-4 py-3.5 border transition-all duration-200 ${accentBorder(active.accent)} ${accentBg(active.accent)}`}
+                    transition={{ delay: i * 0.045, duration: 0.2, ease: QUAL_EASE }}
+                    whileHover={{ x: 3 }}
+                    whileTap={{ scale: 0.98 }}
+                    className={`group flex items-center gap-3 rounded-2xl px-4 py-3.5 border transition-colors duration-150 ${
+                      active.accent === "sky"
+                        ? "border-sky-200 hover:border-sky-400 bg-sky-50 hover:bg-sky-100"
+                        : "border-orange-200 hover:border-orange-400 bg-orange-50 hover:bg-orange-100"
+                    }`}
                   >
-                    <span className={`text-[12px] font-heading font-bold shrink-0 w-6 ${accentNum(active.accent)}`}>
+                    <span className={`text-[12px] font-heading font-bold shrink-0 w-6 tabular-nums ${
+                      active.accent === "sky" ? "text-sky-400" : "text-orange-400"
+                    }`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <p className="flex-1 font-heading font-semibold text-[14px] text-slate-800 leading-snug group-hover:text-slate-900 transition-colors">
+                    <p className="flex-1 font-heading font-semibold text-[14px] text-slate-800 leading-snug group-hover:text-slate-900 transition-colors duration-150">
                       {job.short}
                     </p>
-                    <ArrowRight className={`w-4 h-4 shrink-0 ${accentText(active.accent)} opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-200`} />
+                    <ArrowRight className={`w-4 h-4 shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-150 ${accentText(active.accent)}`} />
                   </motion.a>
                 ))}
               </div>
 
-              {/* Direkt bewerben CTA */}
-              <a
+              <motion.a
                 href="/pflegekraefte#bewerbung"
-                className="mt-5 flex items-center justify-center gap-2 w-full h-[52px] rounded-2xl font-heading font-bold text-[15px] text-white transition-all duration-200 shadow-[0_4px_20px_-4px_rgba(27,95,173,0.35)]"
-                style={{ background: "linear-gradient(135deg, hsl(213,72%,39%), hsl(27,96%,61%))" }}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: active.jobs.length * 0.045 + 0.06, duration: 0.2, ease: QUAL_EASE }}
+                whileHover={{ scale: 1.02, boxShadow: "0 8px 28px -4px rgba(27,95,173,0.45)" }}
+                whileTap={{ scale: 0.98 }}
+                className="mt-5 flex items-center justify-center gap-2 w-full h-[52px] rounded-2xl font-heading font-bold text-[15px] text-white"
+                style={{
+                  background: "linear-gradient(135deg, hsl(213,72%,39%) 0%, hsl(27,96%,61%) 100%)",
+                  boxShadow: "0 4px 20px -4px rgba(27,95,173,0.35)",
+                }}
               >
                 Direkt bewerben <ArrowRight className="w-4 h-4" />
-              </a>
+              </motion.a>
             </motion.div>
           )}
 
         </AnimatePresence>
-      </div>
+      </motion.div>
     </div>
   </section>
   );
