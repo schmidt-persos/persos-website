@@ -28,8 +28,8 @@ const specialistCards = [
     emoji: "🎓",
     label: "Du bist Spezialist",
     sublabel: "ITS, AI oder Fachweiterbildung",
-    action: "scroll" as const,
-    scrollTarget: "fachkraefte-wb",
+    action: "link" as const,
+    href: "/jobs/fgkp-its",
     ctaText: "passende Stellen ansehen",
     gradient: "sky",
   },
@@ -45,20 +45,12 @@ export const SpecialistSidebar = () => (
       const isOrange = card.gradient === "orange";
       const content = (
         <div
-          className="group rounded-2xl p-4 transition-all duration-300 cursor-pointer"
+          className="group rounded-2xl p-4 transition-all duration-300"
           style={{
             background: "rgba(255,255,255,0.10)",
             backdropFilter: "blur(12px)",
             WebkitBackdropFilter: "blur(12px)",
             border: "1px solid rgba(255,255,255,0.15)",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = "rgba(255,255,255,0.15)";
-            e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = "rgba(255,255,255,0.10)";
-            e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)";
           }}
         >
           <div className="flex items-start gap-3">
