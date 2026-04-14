@@ -48,13 +48,8 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
 };
 
 export const PayAsterisk = () => {
+  // Immer Custom Event – SSR-sicher, funktioniert in jedem Island-Kontext
   const handleClick = () => {
-    // Versuche zuerst Context (wenn innerhalb Provider-Baum)
-    try {
-      const ctx = useContext(PayDisclaimerContext);
-      if (ctx) { ctx.open(); return; }
-    } catch {}
-    // Fallback: Custom Event für Islands außerhalb
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("persos:pay-disclaimer"));
     }

@@ -106,7 +106,7 @@ const JobDetailPage = ({ job }: Props) => {
             <div className="md:col-span-3">
               <AnimatedSection>
                 <SectionLabel>Das erwartet dich</SectionLabel>
-                <p className="text-lg text-slate-600 leading-relaxed mb-10">{job.introText}</p>
+                <p className="text-lg text-slate-600 leading-relaxed mb-10">{job.introText.replace(/\*/g, "")}<PayAsterisk /></p>
               </AnimatedSection>
               <AnimatedSection delay={100}>
                 <h2 className="font-heading font-bold text-2xl text-slate-900 mb-6">Dein Aufgabenfeld</h2>
