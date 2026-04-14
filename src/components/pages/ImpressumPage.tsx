@@ -22,7 +22,7 @@ const ImpressumPage = () => (
         <section>
           <h2 className="font-heading font-bold text-[20px] text-slate-900 mb-3">Kontakt</h2>
           <p>Telefon: <a href="tel:+4930208475040" className="text-sky-600 hover:underline">+49 30 208475040</a></p>
-          <p>Telefax: +49 30 208475041</p>
+          <p>Telefax: +49 30 208475040</p>
           <p>E-Mail: <a href="mailto:persos@persos-personal.de" className="text-sky-600 hover:underline">persos@persos-personal.de</a></p>
         </section>
 

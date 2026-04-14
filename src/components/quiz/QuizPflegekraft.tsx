@@ -127,7 +127,7 @@ function getProfil(answers: AnswerMap): Profil {
         vergütung: "Höchste außertarifliche Vergütung*",
         headline: "Die höchste außertarifliche\nVergütung in Berlin.*",
         subline: "Als ITS-Fachkraft bist du das gefragteste Profil auf dem Berliner Pflegemarkt.",
-        vorteile: ["Außertariflich – weit über dem TV GVP-Minimum", "Charité, Vivantes & alle großen ITS-Kliniken", "Wunschdienstplan: Nacht, Tag oder gemischt", "Kein ungeplantes Einspringen – garantiert"],
+        vorteile: ["Außertariflich – weit über dem TV GVP-Minimum", "Charité, Vivantes & alle großen ITS-Kliniken", "Wunschdienstplan: Nacht, Tag oder gemischt", "Kein ungeplantes Einspringen"],
         jobHref: "/jobs/fgkp-its", jobLabel: "ITS-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-anaesthesie": {
@@ -225,7 +225,7 @@ function getProfil(answers: AnswerMap): Profil {
       vergütung: "Bis zu 60% über Tariflohn*",
       headline: "Außertariflich.\nAltenpflege ohne Dauerstress.*",
       subline: "Dein Plan, deine Einrichtung, deine Bedingungen. Ab Tag 1.",
-      vorteile: ["Außertariflich – bis zu 60% über TV GVP", "Pflegeheime & ambulant: deine Wahl", "Wunschdienstplan garantiert", "Kein ungeplantes Einspringen"],
+      vorteile: ["Außertariflich – bis zu 60% über TV GVP", "Pflegeheime & ambulant: deine Wahl", "Wunschdienstplan – du entscheidest", "Kein ungeplantes Einspringen"],
       jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap", jobLabel: "AP-Jobs ansehen", isFachkraft: true,
     },
     ota: {

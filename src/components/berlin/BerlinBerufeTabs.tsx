@@ -7,7 +7,7 @@ const BERUFE = [
   {
     id: "gkp", label: "GKP", icon: "🩺",
     full: "Gesundheits- & Krankenpfleger/in",
-    gehalt: "bis 5.200€", diff: "+38%",
+    gehalt: "bis 5.200€*", diff: "+38%",
     color: "bg-sky-500",
     highlights: ["Alle Berliner Kliniken", "Wunschdienstplan ab Tag 1", "ITS/ZNA-Einsätze möglich"],
     jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
@@ -16,7 +16,7 @@ const BERUFE = [
   {
     id: "ap", label: "AP", icon: "🤝",
     full: "Altenpfleger/in",
-    gehalt: "bis 4.800€", diff: "+35%",
+    gehalt: "bis 4.800€*", diff: "+35%",
     color: "bg-blue-600",
     highlights: ["Pflegeheime & ambulant Berlin", "Wohnortnah eingesetzt", "Dauereinsätze möglich"],
     jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap",
@@ -25,7 +25,7 @@ const BERUFE = [
   {
     id: "fgkp", label: "FGKP", icon: "🎓",
     full: "Fachkraft mit Weiterbildung",
-    gehalt: "bis 5.800€", diff: "+48%",
+    gehalt: "bis 5.800€*", diff: "+48%",
     color: "bg-indigo-600",
     highlights: ["ITS, Anästhesie, IMC, OP", "Höchste außertarifliche Vergütung", "Charité & Vivantes"],
     jobHref: "/jobs/fgkp-its",
@@ -34,7 +34,7 @@ const BERUFE = [
   {
     id: "ota", label: "OTA", icon: "🔬",
     full: "Operationstechnische/r Assistent/in",
-    gehalt: "bis 5.400€", diff: "+42%",
+    gehalt: "bis 5.400€*", diff: "+42%",
     color: "bg-sky-600",
     highlights: ["OP-Pflege & Funktionsdienst", "Alle Berliner Klinik-Verbünde", "Direkteinsatz möglich"],
     jobHref: "/jobs/job-als-ota-op-schwester",
@@ -43,7 +43,7 @@ const BERUFE = [
   {
     id: "rettung", label: "Rettung", icon: "🚑",
     full: "RS / Notfallsanitäter/in",
-    gehalt: "bis 4.500€", diff: "+32%",
+    gehalt: "bis 4.500€*", diff: "+32%",
     color: "bg-orange-500",
     highlights: ["Berliner Rettungsdienst", "Notaufnahmen & ZNA", "Flexible Einsatzplanung"],
     jobHref: "/jobs/job-als-rettungssanitaeter-in",
@@ -52,7 +52,7 @@ const BERUFE = [
   {
     id: "hilfe", label: "Hilfskräfte", icon: "🧑‍⚕️",
     full: "Pflegefachassistent/in & Helfer",
-    gehalt: "bis 3.600€", diff: "+28%",
+    gehalt: "bis 3.600€*", diff: "+28%",
     color: "bg-emerald-600",
     highlights: ["Top Bezahlung über Markt", "Alle Einrichtungstypen", "Einstieg auch ohne Vorerfahrung"],
     jobHref: "/jobs/job-als-pflegehelfer-in-ph",
