@@ -616,7 +616,7 @@ export default function QuizPflegekraft() {
   );
 
   return (
-    <QuizShell title={title} subtitle="3 Minuten · Kostenlos · Unverbindlich" done={done}>
+    <QuizShell title={title} subtitle="2 Minuten · Kostenlos · Unverbindlich" done={done}>
       {!done ? (
         <>
           <ProgressDots current={stepIdx} total={TOTAL} />

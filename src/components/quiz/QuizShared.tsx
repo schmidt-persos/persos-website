@@ -99,7 +99,7 @@ export function QuizShell({ children, title, subtitle, done }: {
         {/* Trust badges */}
         {!done && (
           <div className="flex items-center justify-center gap-6 mt-6">
-            {["🔒 Vertraulich", "⚡ 3 Min.", "📊 Kostenlos"].map(t => (
+            {["🔒 Vertraulich", "⚡ 2 Min.", "📊 Kostenlos"].map(t => (
               <span key={t} className="text-white/30 text-[11px] font-heading">{t}</span>
             ))}
           </div>
