@@ -41,7 +41,8 @@ const ImpressumPage = () => (
 
         <section>
           <h2 className="font-heading font-bold text-[20px] text-slate-900 mb-3">Erlaubnis zur Arbeitnehmerüberlassung</h2>
-          <p>Die unbefristete Erlaubnis zur Arbeitnehmerüberlassung gemäß § 1 AÜG wurde erteilt durch die Bundesagentur für Arbeit, Regionaldirektion Berlin-Brandenburg.</p>
+          <p>Die Erlaubnis zur Arbeitnehmerüberlassung gemäß § 1 AÜG wurde erteilt durch die Bundesagentur für Arbeit, Agentur für Arbeit Kiel, ausgestellt am 07.06.2022.</p>
+          <p className="mt-1 text-slate-500">Gültig seit 27. Juli 2017, seit 27. Juli 2020 unbefristet.</p>
         </section>
 
         <section>
