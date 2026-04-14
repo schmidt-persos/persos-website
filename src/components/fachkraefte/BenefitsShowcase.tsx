@@ -188,10 +188,10 @@ const QualifikationsKarten = () => {
           {!active && (
             <motion.div
               key="categories"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, x: -8 }}
+              transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
               className="space-y-3"
             >
               {QUAL_GROUPS.map((g, i) => (
@@ -199,7 +199,7 @@ const QualifikationsKarten = () => {
                   key={g.id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.07, duration: 0.22 }}
+                  transition={{ delay: i * 0.04, duration: 0.18 }}
                   onClick={() => setActiveId(g.id)}
                   className="w-full text-left group"
                 >
@@ -229,10 +229,10 @@ const QualifikationsKarten = () => {
           {active && (
             <motion.div
               key={active.id}
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, x: 8 }}
+              transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
             >
               <p className="text-slate-400 text-[13px] mb-4 font-body">{active.sublabel}</p>
               <div className="space-y-2">
@@ -242,7 +242,7 @@ const QualifikationsKarten = () => {
                     href={`/jobs/${job.slug}`}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05, duration: 0.2 }}
+                    transition={{ delay: i * 0.03, duration: 0.18 }}
                     className={`group flex items-center gap-3 rounded-2xl px-4 py-3.5 border transition-all duration-200 ${accentBorder(active.accent)} ${accentBg(active.accent)}`}
                   >
                     <span className={`text-[12px] font-heading font-bold shrink-0 w-6 ${accentNum(active.accent)}`}>

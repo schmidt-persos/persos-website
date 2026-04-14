@@ -11,7 +11,7 @@ interface AnimatedSectionProps {
 }
 
 const AnimatedSection = ({
-  children, className, delay = 0, direction = "up", threshold = 0.1, id
+  children, className, delay = 0, direction = "up", threshold = 0, id
 }: AnimatedSectionProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -19,41 +19,49 @@ const AnimatedSection = ({
     const el = ref.current;
     if (!el) return;
 
-    // Check immediately if already visible — no animation needed
+    // Bereits sichtbar → sofort zeigen, keine Animation
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
+    if (rect.top < window.innerHeight + 100) {
       el.style.opacity = "1";
       el.style.transform = "none";
       return;
     }
 
-    // Below fold: set invisible, then animate in via IntersectionObserver
+    // Unter fold: initial unsichtbar
     el.style.opacity = "0";
+    el.style.willChange = "opacity, transform";
     el.style.transform = direction === "up"
-      ? "translateY(20px)"
+      ? "translateY(16px)"
       : direction === "left"
-        ? "translateX(-20px)"
-        : "translateX(20px)";
-    el.style.transition = `opacity 0.5s ease ${delay}ms, transform 0.5s ease ${delay}ms`;
+        ? "translateX(-16px)"
+        : "translateX(16px)";
+    el.style.transition = `opacity 0.4s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.4s cubic-bezier(0.16,1,0.3,1) ${delay}ms`;
+
+    const show = () => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      // willChange nach Animation entfernen – GPU-Speicher freigeben
+      setTimeout(() => { el.style.willChange = "auto"; }, 400 + delay);
+    };
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        el.style.opacity = "1";
-        el.style.transform = "none";
+        show();
         observer.disconnect();
       }
-    }, { threshold, rootMargin: "0px 0px -40px 0px" });
+    }, {
+      threshold: 0,           // Sofort beim ersten Pixel
+      rootMargin: "0px",      // Kein Offset – kein Versatz
+    });
 
     observer.observe(el);
-    const fallback = setTimeout(() => {
-      el.style.opacity = "1";
-      el.style.transform = "none";
-    }, 1000);
+
+    // Kürzerer Fallback: 600ms – verhindert dauerhaft unsichtbare Elemente
+    const fallback = setTimeout(show, 600);
 
     return () => { observer.disconnect(); clearTimeout(fallback); };
   }, []);
 
-  // Render fully visible — JS applies hiding only if below fold
   return (
     <div ref={ref} id={id} className={cn(className)}>
       {children}

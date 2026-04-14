@@ -87,10 +87,10 @@ export const SpecialistSidebar = () => {
           {!active && (
             <motion.div
               key="categories"
-              initial={{ opacity: 0, x: -16 }}
+              initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -16 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, x: -8 }}
+              transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
               className="space-y-2"
             >
               {GROUPS.map((g) => (
@@ -138,10 +138,10 @@ export const SpecialistSidebar = () => {
           {active && (
             <motion.div
               key={active.id}
-              initial={{ opacity: 0, x: 16 }}
+              initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 16 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, x: 8 }}
+              transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
               className="space-y-1.5"
             >
               {/* Sublabel */}
@@ -153,7 +153,7 @@ export const SpecialistSidebar = () => {
                   href={`/jobs/${job.slug}`}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.04, duration: 0.2 }}
+                  transition={{ delay: i * 0.03, duration: 0.18 }}
                   className={`group flex items-center gap-2.5 rounded-xl px-3 py-2.5 border transition-all duration-200 ${accentBorder(active.accent)}`}
                   style={{ background: "rgba(255,255,255,0.05)" }}
                 >
