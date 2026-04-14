@@ -274,6 +274,12 @@ function getProfil(answers: AnswerMap): Profil {
 }
 
 // ── Pain → Vorteil Mapping ────────────────────────────────────────────────────
+
+function injectPayAsterisk(text: string): React.ReactNode {
+  if (!text.endsWith("*")) return text;
+  return <>{text.slice(0, -1)}<PayAsterisk /></>;
+}
+
 const PAIN_ANTWORTEN: Record<string, string> = {
   dienstplan:     "Dein Dienstplan. Deine Regeln. Ab Tag 1.",
   einspringen:    "Kein Anruf mehr wenn du frei hast. Garantiert.",
