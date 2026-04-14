@@ -6,6 +6,7 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 import GradientButton from "@/components/ui/GradientButton";
 import { SpecialistSidebar } from "./SpecialistSidebar";
+import { SpecialistSidebarMobile } from "./SpecialistSidebarMobile";
 import QuickApplyModal from "@/components/ui/QuickApplyModal";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -142,6 +143,7 @@ const FachkraefteHero = ({ onOpenModal }: FachkraefteHeroProps) => {
           </div>
         </div>
       </div>
+      <SpecialistSidebarMobile />
     </section>
   );
 };
