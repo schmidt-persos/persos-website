@@ -132,7 +132,7 @@ function getProfil(answers: AnswerMap): Profil {
       },
       "fgkp-anaesthesie": {
         label: "FGKP Anästhesie",
-        vergütung: "Außertariflich · Spezialistenbonus*",
+        vergütung: "Außertariflich · Fachweiterbildung anerkannt*",
         headline: "Anästhesie-Fachkraft.\nAußertariflich bezahlt.*",
         subline: "Berliner OP-Kliniken suchen dich dauerhaft. Dein Profil setzt Bedingungen – nicht umgekehrt.",
         vorteile: ["Außertarifliche Vergütung über TV GVP", "Alle Berliner OP- & Anästhesie-Kliniken", "Wunschdienstplan ab Tag 1", "Kein Einspringen, kein Druck"],
@@ -148,10 +148,10 @@ function getProfil(answers: AnswerMap): Profil {
       },
       "fgkp-op": {
         label: "FGKP OP-Pflege",
-        vergütung: "Außertariflich · OP-Fachzulage*",
+        vergütung: "Außertariflich · Fachweiterbildung anerkannt*",
         headline: "OP-Pflege.\nAußertariflich in Bestlage.*",
         subline: "Alle großen Berliner OP-Kliniken. Dein Wunschdienstplan, deine Einrichtung.",
-        vorteile: ["Außertarifliche Vergütung + OP-Zulage", "Alle Berliner OP-Kliniken zur Wahl", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
+        vorteile: ["Außertarifliche Vergütung", "Alle Berliner OP-Kliniken zur Wahl", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
         jobHref: "/jobs/fgkp-op-pflege", jobLabel: "OP-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-notfall": {
@@ -185,10 +185,10 @@ function getProfil(answers: AnswerMap): Profil {
       },
       "gkkp-anaesthesie": {
         label: "GKKP Anästhesie",
-        vergütung: "Außertariflich · Spezialistenbonus*",
+        vergütung: "Außertariflich · Fachweiterbildung anerkannt*",
         headline: "GKKP Anästhesie.\nAußertariflich bezahlt.*",
         subline: "Anästhesie-Erfahrung als GKKP – in Berlin dauerhaft gefragt.",
-        vorteile: ["Außertarifliche Vergütung + Zulage", "Alle Berliner Anästhesie-Kliniken", "Wunschdienstplan", "Kein Einspringen"],
+        vorteile: ["Außertarifliche Vergütung", "Alle Berliner Anästhesie-Kliniken", "Wunschdienstplan", "Kein Einspringen"],
         jobHref: "/jobs/gkkp-anaesthesie", jobLabel: "GKKP Anästhesie-Jobs", isFachkraft: true,
       },
       "gkkp-imc": {
@@ -233,7 +233,7 @@ function getProfil(answers: AnswerMap): Profil {
       vergütung: "Außertariflich · Funktionsdienst*",
       headline: "OTA.\nAußertariflich in Berlin.*",
       subline: "Alle Berliner OP-Kliniken. Wunschdienstplan. Du wählst die Einrichtung.",
-      vorteile: ["Außertarifliche Vergütung + OTA-Zulage", "Alle Berliner OP-Kliniken", "Wunschdienstplan ab Tag 1", "Kein Einspringen"],
+      vorteile: ["Außertarifliche Vergütung", "Alle Berliner OP-Kliniken", "Wunschdienstplan ab Tag 1", "Kein Einspringen"],
       jobHref: "/jobs/job-als-ota-op-schwester", jobLabel: "OTA-Jobs ansehen", isFachkraft: true,
     },
     rettung: {
