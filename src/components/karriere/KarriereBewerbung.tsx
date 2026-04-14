@@ -19,6 +19,7 @@ import {
 import { TempWorkIcon, PermanentIcon } from "@/components/icons/UtilityIcons";
 import { trackEvent } from "@/lib/analytics";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
+import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
 
 const karriereBewerbungSchema = z.object({
   vorname: z.string().trim().min(1, "Vorname ist erforderlich").max(50),

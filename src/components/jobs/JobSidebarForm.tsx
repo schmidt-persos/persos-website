@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import ThankYouModal from "@/components/ui/ThankYouModal";
 import { trackEvent } from "@/lib/analytics";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
+import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
 
 const sidebarSchema = z.object({
   vorname: z.string().trim().min(1, "Vorname ist erforderlich").max(50),

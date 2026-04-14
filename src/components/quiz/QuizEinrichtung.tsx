@@ -263,6 +263,17 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
 }
 
 // ── Main Component ───────────────────────────────────────────────────────────
+
+// ── Zod-Schema für Einrichtungs-LeadForm ──────────────────────────────────
+const leadSchemaEinrichtung = z.object({
+  anrede:       z.string().optional(),
+  vorname:      z.string().trim().min(1).max(50).refine(v => sanitizeField(v, 50) !== null, { message: "Ungültige Eingabe" }),
+  nachname:     z.string().trim().min(1).max(50).refine(v => sanitizeField(v, 50) !== null, { message: "Ungültige Eingabe" }),
+  einrichtung:  z.string().trim().min(1).max(100).refine(v => sanitizeField(v, 100) !== null, { message: "Ungültige Eingabe" }),
+  telefon:      z.string().trim().min(5).max(30).refine(v => validateTelefon(v), { message: "Ungültige Telefonnummer" }),
+  email:        z.string().trim().refine(v => validateEmail(v), { message: "Ungültige E-Mail-Adresse" }),
+});
+
 export default function QuizEinrichtung() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<AnswerMap>({});

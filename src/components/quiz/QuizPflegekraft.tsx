@@ -1,4 +1,8 @@
 import React, { useState, useEffect } from "react";
+import { z } from "zod";
+import { sanitizeField, validateEmail, validateTelefon } from "@/lib/sanitize";
+import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
+import { canSubmit, recordSubmit } from "@/lib/submitGuard";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, Loader2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -280,6 +284,15 @@ function injectPayAsterisk(text: string): React.ReactNode {
   return <>{text.slice(0, -1)}<PayAsterisk /></>;
 }
 
+
+// ── Zod-Schema für LeadForm ────────────────────────────────────────────────
+const leadSchema = z.object({
+  vorname:  z.string().trim().min(1).max(50).refine(v => sanitizeField(v, 50) !== null, { message: "Ungültige Eingabe" }),
+  nachname: z.string().trim().min(1).max(50).refine(v => sanitizeField(v, 50) !== null, { message: "Ungültige Eingabe" }),
+  telefon:  z.string().trim().min(5).max(30).refine(v => validateTelefon(v), { message: "Ungültige Telefonnummer" }),
+  email:    z.string().trim().refine(v => validateEmail(v), { message: "Ungültige E-Mail-Adresse" }),
+});
+
 const PAIN_ANTWORTEN: Record<string, string> = {
   dienstplan:     "Dein Dienstplan. Deine Regeln. Ab Tag 1.",
   einspringen:    "Kein Anruf mehr wenn du frei hast. Garantiert.",
@@ -326,20 +339,27 @@ function LeadForm({ answers, onSubmit, loading }: {
   loading: boolean;
 }) {
   const [f, setF] = useState({ vorname: "", nachname: "", telefon: "", email: "" });
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const profil = getProfil(answers);
 
   const validate = () => {
+    const result = leadSchema.safeParse(f);
+    if (result.success) return {};
     const e: Record<string, string> = {};
-    if (!f.vorname.trim())  e.vorname  = "Vorname eingeben";
-    if (!f.nachname.trim()) e.nachname = "Nachname eingeben";
-    if (!f.telefon.trim())  e.telefon  = "Telefon eingeben";
-    if (!f.email.trim() || !f.email.includes("@")) e.email = "Gültige E-Mail eingeben";
+    for (const issue of result.error.issues) {
+      const field = issue.path[0] as string;
+      if (!e[field]) e[field] = issue.message === "Ungültige Eingabe" ? "Ungültige Eingabe" :
+        field === "email" ? "Gültige E-Mail eingeben" :
+        field === "telefon" ? "Gültige Telefonnummer eingeben" :
+        `${field.charAt(0).toUpperCase() + field.slice(1)} eingeben`;
+    }
     return e;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isBot(honeypot)) return; // Bot erkannt – still ignorieren
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     onSubmit(f);
@@ -400,6 +420,7 @@ function LeadForm({ answers, onSubmit, loading }: {
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Wird vorbereitet…</> : <>Mein Angebot anzeigen <ArrowRight className="w-4 h-4" /></>}
         </button>
         <p className="text-white/30 text-[11px] text-center font-body">Deine Daten werden vertraulich behandelt · Datenschutzerklärung</p>
+        <HoneypotField value={honeypot} onChange={setHoneypot} />
       </form>
     </div>
   );
@@ -581,6 +602,7 @@ export default function QuizPflegekraft() {
   const goBack = () => { if (stepIdx === 0) return; setDir(-1); setStepIdx(i => i - 1); };
 
   const handleLeadSubmit = async (data: typeof contact & {}) => {
+    if (!canSubmit("quiz-pflegekraft")) return; // Throttle
     setLoading(true);
     trackEvent("quiz_lead_submit", { beruf: answers.beruf, fgkp: answers.fgkp_typ, gkkp: answers.gkkp_typ });
     try {
@@ -603,7 +625,7 @@ export default function QuizPflegekraft() {
         }),
       });
     } catch (_) {}
-    setContact(data); setLoading(false); setDone(true);
+    recordSubmit("quiz-pflegekraft"); setContact(data); setLoading(false); setDone(true);
   };
 
   const slideVariants = {

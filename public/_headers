@@ -1,20 +1,52 @@
-# Immutable cache for hashed Astro assets
+# ═══════════════════════════════════════════════════════════════════
+# PERSOS PERSONAL – SECURITY HEADERS
+# Schützt gegen: XSS, Clickjacking, MIME-Sniffing, Downgrade-Attacks,
+# Script-Injection, Data-Exfiltration, Cross-Origin-Angriffe
+# ═══════════════════════════════════════════════════════════════════
+
+# ── Astro hashed assets (1 Jahr immutable) ───────────────────────
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
 
-# Images
+# ── Images ───────────────────────────────────────────────────────
 /assets/*
   Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff
 
-# Fonts
+# ── Fonts (kein Wildcard-CORS mehr) ──────────────────────────────
 /*.woff2
   Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Origin: https://persos-personal.de
 
-# HTML: no cache (always fresh)
+# ── Alle HTML-Seiten ─────────────────────────────────────────────
 /*
   Cache-Control: public, max-age=0, must-revalidate
+
+  # [1] Clickjacking verhindern
   X-Frame-Options: DENY
+
+  # [2] MIME-Sniffing verhindern (verhindert Content-Type Confusion Angriffe)
   X-Content-Type-Options: nosniff
+
+  # [3] Kein Referrer zu externen Domains
   Referrer-Policy: strict-origin-when-cross-origin
+
+  # [4] HSTS – erzwingt HTTPS für 2 Jahre inkl. Subdomains + preload-Liste
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+  # [5] Permissions-Policy – alle unbenutzten APIs deaktivieren
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), ambient-light-sensor=(), battery=(), display-capture=(), document-domain=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), identity-credentials-get=(), idle-detection=(), local-fonts=(), screen-wake-lock=(), serial=(), speaker-selection=(), web-share=(), xr-spatial-tracking=()
+
+  # [6] XSS-Filter Legacy (moderner Schutz via CSP)
+  X-XSS-Protection: 1; mode=block
+
+  # [7] CSP – Schützt gegen Script-Injection, Data-Exfiltration, XSS
+  # Erlaubt: eigene Scripts, featurable.com (Reviews), HubSpot (Forms), GA4, PostHog
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://featurable.com https://js.hs-scripts.com https://www.googletagmanager.com https://eu.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://featurable.com https://lh3.googleusercontent.com https://maps.googleapis.com; font-src 'self' data:; connect-src 'self' https://api.hsforms.com https://eu.posthog.com https://www.google-analytics.com https://analytics.google.com https://featurable.com; media-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.hsforms.com; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests
+
+  # [8] Cross-Origin-Opener-Policy – Isoliert das Browser-Tab
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+  # [9] Cross-Origin-Resource-Policy – Verhindert Cross-Origin-Reads
+  Cross-Origin-Resource-Policy: same-site

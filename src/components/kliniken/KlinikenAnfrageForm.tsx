@@ -16,6 +16,7 @@ import {
 import { TempWorkIcon, PermanentIcon, CareerIcon } from "@/components/icons/UtilityIcons";
 import { trackEvent } from "@/lib/analytics";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
+import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
 
 const klinikenFormSchema = z.object({
   anrede: z.enum(["frau", "herr", "divers"]),

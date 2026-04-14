@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { trackEvent } from "@/lib/analytics";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import {
+import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
   Hotline247Icon, FastResponseIcon, AlwaysAvailableIcon,
   QualifiedShieldIcon, RegionalExpertIcon, PartnershipIcon,
 } from "@/components/kliniken/KlinikenTrustIcons";

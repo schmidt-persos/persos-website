@@ -22,7 +22,8 @@ export function captureTrackingParams(): void {
     const params = new URLSearchParams(window.location.search);
     for (const key of TRACKING_KEYS) {
       const value = params.get(key);
-      if (value) {
+      // Länge begrenzen + Script-Patterns blockieren (URL-Injection Schutz)
+      if (value && value.length < 200 && !/[<>"'\x00]/.test(value)) {
         sessionStorage.setItem(`${STORAGE_PREFIX}${key}`, value);
       }
     }

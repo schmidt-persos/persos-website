@@ -16,6 +16,7 @@ import { useTrackingParams } from "@/hooks/useTrackingParams";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 import GradientText from "@/components/ui/GradientText";
+import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
 
 const schema = z.object({
   vorname: z.string().trim().min(1, "Vorname erforderlich"),
