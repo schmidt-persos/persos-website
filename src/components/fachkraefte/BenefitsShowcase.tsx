@@ -286,7 +286,7 @@ const QuizTeaserSection = () => (
             </p>
             <a href="/quiz"
               className="inline-flex items-center justify-center gap-2 h-[52px] px-8 rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
-              <span>✨</span> Quiz starten – 2 Minuten
+              <span>✨</span> In 2 Minuten zum passenden Job
             </a>
             <div className="flex items-center justify-center gap-5 mt-5">
               {["🔒 Vertraulich", "⚡ Kostenlos", "📊 Individuell"].map(t => (

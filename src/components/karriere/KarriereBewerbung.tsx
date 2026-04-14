@@ -142,7 +142,7 @@ const KarriereBewerbung = () => {
             Bereit durchzustarten?
           </h2>
           <p className="text-sm text-slate-500 leading-relaxed">
-            Bewirb dich jetzt kostenlos und unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.
+            Ohne Lebenslauf. Ohne Anschreiben. 100% unverbindlich.
           </p>
         </div>
 

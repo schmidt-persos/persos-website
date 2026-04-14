@@ -59,12 +59,12 @@ return (
       <div className="bg-slate-50 py-6 border-y border-slate-100">
         <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-[800px]">
           <div>
-            <p className="font-heading font-bold text-slate-900 text-[15px]">💡 Noch unsicher ob sich der Wechsel lohnt?</p>
-            <p className="text-slate-500 text-[13px] font-body">Finde in 3 Minuten heraus was dir als Pflegekraft bei Persos wirklich zusteht.</p>
+            <p className="font-heading font-bold text-slate-900 text-[15px]">💡 Bist du GKP, OTA, FGKP oder Altenpfleger/in?</p>
+            <p className="text-slate-500 text-[13px] font-body">Finde in 2 Minuten deinen passenden Job – und was dir wirklich zusteht.</p>
           </div>
           <a href="/quiz"
             className="shrink-0 inline-flex items-center gap-2 px-5 h-[44px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-200 shadow-sm whitespace-nowrap">
-            Mein Vorteilsprofil →
+            Passende Jobs finden →
           </a>
         </div>
       </div>
@@ -76,8 +76,11 @@ return (
             <h2 className="font-heading font-bold text-[28px] md:text-[40px] tracking-[-0.02em] text-slate-900 mb-3">
               Bereit durchzustarten?
             </h2>
-            <p className="text-slate-500 text-[17px] max-w-[520px] mx-auto">
-              Bewirb dich jetzt kostenlos und unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.
+            <p className="text-slate-500 text-[17px] max-w-[520px] mx-auto mb-2">
+              Ohne Lebenslauf. Ohne Anschreiben. 100% unverbindlich.
+            </p>
+            <p className="text-slate-400 text-[14px] max-w-[520px] mx-auto">
+              Wir melden uns persönlich innerhalb von 24 Stunden. Kurzes Telefonat, ca. 5 Minuten.
             </p>
           </AnimatedSection>
           <div className="max-w-[560px] mx-auto">

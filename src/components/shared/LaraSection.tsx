@@ -10,13 +10,13 @@ interface LaraSectionProps {
 }
 
 const LaraSection = ({ onOpenModal, variant }: LaraSectionProps) => {
-  const ctaText = variant === "primary" ? "Gespräch mit Lara buchen" : "Jetzt mit Lara sprechen";
+  const ctaText = variant === "primary" ? "Kostenlos beraten lassen" : "Kostenlos beraten lassen";
   const subtitle = variant === "primary"
-    ? "Deine persönliche Recruiting-Beraterin. Kostenlos, vertraulich und unverbindlich."
-    : "Du hast Fragen? Lara nimmt sich persönlich Zeit für dich.";
+    ? "Kurzes Telefonat, ca. 5 Minuten. Wir melden uns persönlich innerhalb von 24 Stunden."
+    : "Kurzes Telefonat, ca. 5 Minuten. Wir melden uns persönlich innerhalb von 24 Stunden.";
   const h2Text = variant === "primary"
-    ? "Buche dir jetzt dein Gespräch mit Lara"
-    : "Jetzt mit Lara sprechen";
+    ? "Wir rufen dich kostenlos zurück"
+    : "Kostenlos beraten lassen";
 
   return (
     <section className="relative py-20 md:py-28 overflow-hidden bg-gradient-brand">
