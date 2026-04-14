@@ -105,7 +105,7 @@ return (
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href="tel:+4930208475040">
                 <GradientButton variant="primary">
-                  <Phone className="w-4 h-4" /> +49 30 208475040
+                  <Phone className="w-4 h-4" /> +49 30 208 475 040
                 </GradientButton>
               </a>
               <a href="https://wa.me/4930208475040" target="_blank" rel="noopener noreferrer">

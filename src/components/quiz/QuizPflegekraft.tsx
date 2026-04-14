@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, Loader2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import { ProgressDots, QuizShell, type AnswerMap } from "./QuizShared";
 
 interface Option { value: string; label: string; icon: string; sub?: string; }
@@ -347,7 +348,7 @@ function LeadForm({ answers, onSubmit, loading }: {
           Dein Profil als {profil.label}
         </p>
         <p className="text-white font-heading font-extrabold text-[20px] leading-tight mb-3">
-          {profil.vergütung}
+          {injectPayAsterisk(profil.vergütung)}
         </p>
         <div className="space-y-1.5">
           {profil.vorteile.slice(0, 3).map(v => (

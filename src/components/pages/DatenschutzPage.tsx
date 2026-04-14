@@ -17,7 +17,7 @@ const sections = [
         <div>
           <p className="font-semibold text-slate-700 mb-1">Verantwortliche Stelle</p>
           <p>Persos Personal Services GmbH<br />Joachimsthaler Str. 17<br />10719 Berlin</p>
-          <p className="mt-2">Telefon: +49 30 208475040<br />E-Mail: persos@persos-personal.de</p>
+          <p className="mt-2">Telefon: +49 30 208 475 040<br />E-Mail: persos@persos-personal.de</p>
         </div>
         <div>
           <p className="font-semibold text-slate-700 mb-1">Widerruf Ihrer Einwilligung zur Datenverarbeitung</p>

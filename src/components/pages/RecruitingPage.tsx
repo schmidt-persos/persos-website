@@ -125,7 +125,7 @@ const RecruitingPage = ({ data }: Props) => {
             <AnimatedSection delay={350}>
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-5 py-3 inline-flex flex-col gap-1 mb-8">
                 <div className="flex items-center gap-3">
-                  <span className="font-heading font-extrabold text-[22px] md:text-[26px] text-white">{data.salary}</span>
+                  <span className="font-heading font-extrabold text-[22px] md:text-[26px] text-white">{data.salary}<PayAsterisk /></span>
                   <span className="text-[13px] text-white/60">{data.salaryDetail}</span>
                 </div>
                 {(data as any).salaryNote && (
@@ -303,7 +303,7 @@ const RecruitingPage = ({ data }: Props) => {
                 <Clock className="w-4 h-4" /> Jetzt in 60 Sekunden bewerben <ArrowRight className="w-4 h-4" />
               </GradientButton>
               <a href="tel:+4930208475040" className="flex items-center gap-2 text-white font-heading font-semibold text-[16px] hover:text-white/80 transition-colors">
-                <Phone className="w-5 h-5" /> +49 30 208475040
+                <Phone className="w-5 h-5" /> +49 30 208 475 040
               </a>
             </div>
           </AnimatedSection>

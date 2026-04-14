@@ -1,14 +1,16 @@
 import { useState } from "react";
+import { ReactNode } from "react";
 import { Plus, Minus } from "lucide-react";
+import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { imgSrc } from "@/lib/imageHelper";
 import laraImg from "@/assets/team/lara.webp";
 
-const FAQS = [
+const FAQS: { q: string; a: ReactNode }[] = [
   {
     q: "Was verdiene ich als GKP in der Berliner Zeitarbeit?",
-    a: "Als GKP mit 3–5 Jahren Erfahrung verdienst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich nach Qualifikation und Erfahrung. Das sind bis zu 38% mehr als im Berliner Festanstellungs-Durchschnitt.",
+    a: <>Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat<PayAsterisk /> erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich nach Qualifikation und Erfahrung. Das sind bis zu 38% mehr als im Berliner Festanstellungs-Durchschnitt.</>,
   },
   {
     q: "Kostet mich die Vermittlung etwas?",
@@ -131,7 +133,7 @@ const BerlinFAQ = () => {
                 </a>
                 <a href="tel:+4930208475040"
                   className="block w-full h-[42px] rounded-xl border border-slate-200 hover:border-sky-300 text-slate-500 hover:text-sky-600 text-[13px] font-heading font-semibold text-center flex items-center justify-center gap-1.5 transition-all duration-200">
-                  📞 030 208 475 040
+                  📞 +49 30 208 475 040
                 </a>
               </div>
             </div>

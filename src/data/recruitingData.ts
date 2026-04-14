@@ -77,7 +77,7 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Gesundheits- und Krankenpflege in Berlin – mit außertariflicher Bezahlung, echten Benefits und einem Team, das dich kennt.",
     heroIntro: "Wir suchen dich: eine examinierte Pflegefachkraft mit Herz, Verstand und dem Wunsch nach fairen Bedingungen.",
     heroImages: [intensivBeatmungImg],
-    salary: "Bis zu 5.200€ brutto*",
+    salary: "Bis zu 5.200€ brutto",
     salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
     salaryNote: "Im Bereich ITS/OP sogar noch mehr",
     jobIntroText: "Als Gesundheits- und Krankenpfleger/in bei Persos übernimmst du verantwortungsvolle Aufgaben in renommierten Berliner Kliniken und Einrichtungen. Du arbeitest auf Station, in der Notaufnahme oder im OP-Bereich – je nach deiner Erfahrung und deinen Wünschen. Wir matchen dich mit dem Einsatzort, der zu dir passt. Kein Blindflug, kein Zufall.",
@@ -120,7 +120,7 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Altenpflege mit Wertschätzung: außertarifliches Gehalt, maximal flexible Dienstpläne und ein Team, das zuhört.",
     heroIntro: "Wir suchen examinierte Altenpfleger/innen, die mehr wollen als den Standard.",
     heroImages: [pflegekraefteOutdoorImg],
-    salary: "Bis zu 4.800€ brutto*",
+    salary: "Bis zu 4.800€ brutto",
     salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
     jobIntroText: "Als Altenpfleger/in bei Persos betreust du Seniorinnen und Senioren in Berliner Pflegeheimen, Seniorenresidenzen und in der ambulanten Pflege. Du bist ihre Vertrauensperson, ihr Anker im Alltag. Ob Grundpflege, Medikamentengabe oder einfach ein gutes Gespräch – bei uns stehst du im Mittelpunkt, nicht die Bürokratie.",
     tasks: [
@@ -162,7 +162,7 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Rettungsdienst in Berlin mit außertariflicher Bezahlung, planbaren Schichten und einem Arbeitgeber, der deine Leistung wertschätzt.",
     heroIntro: "Wir suchen Rettungssanitäter/innen mit Nervenstärke, Teamgeist und dem Willen, Leben zu retten.",
     heroImages: [opChirurgieImg],
-    salary: "Bis zu 4.200€ brutto*",
+    salary: "Bis zu 4.200€ brutto",
     salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
     jobIntroText: "Als Rettungssanitäter/in bei Persos bist du im Einsatz, wenn es zählt: auf dem RTW, im KTW oder in der Notaufnahme. Du sicherst die präklinische Versorgung, unterstützt Notärzte und bist die erste Anlaufstelle für Patienten in Notsituationen. Bei uns bekommst du planbare Schichten und Top Bezahlung – damit du dich voll auf deinen Job konzentrieren kannst.",
     tasks: [

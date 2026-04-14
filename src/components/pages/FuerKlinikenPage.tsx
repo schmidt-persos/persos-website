@@ -725,9 +725,9 @@ const AnfrageSection = () => (
         <KlinikenAnfrageForm />
         <div className="flex items-center justify-center gap-3 mt-8 text-slate-500 text-sm">
           <span>Oder rufen Sie uns direkt an:</span>
-          <a href="tel:+493020847504" className="inline-flex items-center gap-1.5 text-sky-500 font-heading font-semibold hover:text-sky-600 transition-colors">
+          <a href="tel:+4930208475040" className="inline-flex items-center gap-1.5 text-sky-500 font-heading font-semibold hover:text-sky-600 transition-colors">
             <Phone className="w-4 h-4" />
-            +49 30 208475040
+            +49 30 208 475 040
           </a>
           <span>– 24/7 erreichbar</span>
         </div>

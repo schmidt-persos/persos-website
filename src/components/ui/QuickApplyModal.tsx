@@ -336,10 +336,10 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
             <p className="text-sm text-muted-foreground">
               Oder ruf uns direkt an:{" "}
               <a
-                href="tel:+493020847504"
+                href="tel:+4930208475040"
                 className="font-semibold text-primary underline"
               >
-                +49 30 208475040
+                +49 30 208 475 040
               </a>
             </p>
           </motion.div>

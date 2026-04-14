@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 
@@ -7,7 +8,7 @@ const BERUFE = [
   {
     id: "gkp", label: "GKP", icon: "🩺",
     full: "Gesundheits- & Krankenpfleger/in",
-    gehalt: "bis 5.200€*", diff: "+38%",
+    gehalt: "bis 5.200€", diff: "+38%",
     color: "bg-sky-500",
     highlights: ["Alle Berliner Kliniken", "Wunschdienstplan ab Tag 1", "ITS/ZNA-Einsätze möglich"],
     jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
@@ -16,7 +17,7 @@ const BERUFE = [
   {
     id: "ap", label: "AP", icon: "🤝",
     full: "Altenpfleger/in",
-    gehalt: "bis 4.800€*", diff: "+35%",
+    gehalt: "bis 4.800€", diff: "+35%",
     color: "bg-blue-600",
     highlights: ["Pflegeheime & ambulant Berlin", "Wohnortnah eingesetzt", "Dauereinsätze möglich"],
     jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap",
@@ -25,7 +26,7 @@ const BERUFE = [
   {
     id: "fgkp", label: "FGKP", icon: "🎓",
     full: "Fachkraft mit Weiterbildung",
-    gehalt: "bis 5.800€*", diff: "+48%",
+    gehalt: "bis 5.800€", diff: "+48%",
     color: "bg-indigo-600",
     highlights: ["ITS, Anästhesie, IMC, OP", "Höchste außertarifliche Vergütung", "Charité & Vivantes"],
     jobHref: "/jobs/fgkp-its",
@@ -34,7 +35,7 @@ const BERUFE = [
   {
     id: "ota", label: "OTA", icon: "🔬",
     full: "Operationstechnische/r Assistent/in",
-    gehalt: "bis 5.400€*", diff: "+42%",
+    gehalt: "bis 5.400€", diff: "+42%",
     color: "bg-sky-600",
     highlights: ["OP-Pflege & Funktionsdienst", "Alle Berliner Klinik-Verbünde", "Direkteinsatz möglich"],
     jobHref: "/jobs/job-als-ota-op-schwester",
@@ -43,7 +44,7 @@ const BERUFE = [
   {
     id: "rettung", label: "Rettung", icon: "🚑",
     full: "RS / Notfallsanitäter/in",
-    gehalt: "bis 4.500€*", diff: "+32%",
+    gehalt: "bis 4.500€", diff: "+32%",
     color: "bg-orange-500",
     highlights: ["Berliner Rettungsdienst", "Notaufnahmen & ZNA", "Flexible Einsatzplanung"],
     jobHref: "/jobs/job-als-rettungssanitaeter-in",
@@ -52,7 +53,7 @@ const BERUFE = [
   {
     id: "hilfe", label: "Hilfskräfte", icon: "🧑‍⚕️",
     full: "Pflegefachassistent/in & Helfer",
-    gehalt: "bis 3.600€*", diff: "+28%",
+    gehalt: "bis 3.600€", diff: "+28%",
     color: "bg-emerald-600",
     highlights: ["Top Bezahlung über Markt", "Alle Einrichtungstypen", "Einstieg auch ohne Vorerfahrung"],
     jobHref: "/jobs/job-als-pflegehelfer-in-ph",
@@ -122,8 +123,8 @@ const BerlinBerufeTabs = () => {
                     <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-slate-400 mb-1">
                       Deine Vorteile in Berlin
                     </div>
-                    <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}</div>
-                    <div className="text-[13px] font-body text-slate-400">brutto/Monat* inkl. steuerfreier Zuschläge</div>
+                    <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}<PayAsterisk /></div>
+                    <div className="text-[13px] font-body text-slate-400">brutto/Monat<PayAsterisk /> inkl. steuerfreier Zuschläge</div>
                   </div>
 
                   <div className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-heading font-bold mb-6 ${b.color} text-white`}>

@@ -45,7 +45,7 @@ const BlogSidebarCTA = () => (
         className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-[13px] font-heading font-bold text-sky-600 border border-sky-200 hover:bg-sky-50 transition-colors"
       >
         <Phone className="w-3.5 h-3.5" />
-        030 208 475 040
+        +49 30 208 475 040
       </a>
 
       <p className="text-[11px] text-slate-400 text-center mt-3">

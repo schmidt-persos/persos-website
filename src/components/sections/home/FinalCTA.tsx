@@ -32,7 +32,7 @@ const FinalCTA = () => (
           </a>
           <a href="tel:+4930208475040" className="flex items-center gap-2 text-white font-heading font-semibold text-lg group">
             <Phone className="w-5 h-5 transition-transform group-hover:rotate-12" />
-            +49 30 208475040
+            +49 30 208 475 040
           </a>
         </div>
         <p className="text-sm text-white/70">24/7 erreichbar – auch am Wochenende</p>

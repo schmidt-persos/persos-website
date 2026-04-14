@@ -107,7 +107,7 @@ const BezirkGrid = () => {
         <AnimatedSection delay={200} className="text-center mt-8">
           <p className="text-white/50 text-[13px] font-body">
             Nicht in deinem Bezirk? Kein Problem.{" "}
-            <a href="tel:+4930208475040" className="text-sky-400/70 hover:text-sky-400 transition-colors">030 208 475 040</a>
+            <a href="tel:+4930208475040" className="text-sky-400/70 hover:text-sky-400 transition-colors">+49 30 208 475 040</a>
           </p>
         </AnimatedSection>
       </div>

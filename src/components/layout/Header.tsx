@@ -247,7 +247,7 @@ const Header = () => {
           {/* Desktop CTAs */}
           <div className="hidden md:flex items-center gap-2">
             <a href="tel:+4930208475040" className="flex items-center gap-1.5 text-[13px] font-heading font-semibold text-slate-600 hover:text-sky-600 transition-colors px-2">
-              <Phone className="w-4 h-4" /> +49 30 208475040
+              <Phone className="w-4 h-4" /> +49 30 208 475 040
             </a>
             <a href="/pflegekraefte#bewerbung"
               className="flex items-center gap-1.5 px-4 py-2.5 text-[14px] font-heading font-semibold text-white rounded-xl transition-all hover:opacity-90 shadow-sm"
@@ -384,7 +384,7 @@ const Header = () => {
                   { label: "Bedarfsanalyse starten", href: "/quiz/einrichtung", sub: "3 Min. · Björn antwortet in 2h", icon: "📊" },
                   { label: "Ratgeber & Blog", href: "/blog", sub: "TV GVP, Gehälter, Zeitarbeit", icon: "📖" },
                   { label: "Über Persos", href: "/ueber-uns", sub: "Team & Geschichte seit 2017", icon: "🏢" },
-                  { label: "Kontakt", href: "/kontakt", sub: "030 208 475 040 · 24/7", icon: "📞" },
+                  { label: "Kontakt", href: "/kontakt", sub: "+49 30 208 475 040 · 24/7", icon: "📞" },
                 ].map((item) => (
                   <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 group transition-colors">

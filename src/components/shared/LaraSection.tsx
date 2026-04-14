@@ -70,7 +70,7 @@ const LaraSection = ({ onOpenModal, variant }: LaraSectionProps) => {
           <div className="flex items-center gap-2 mt-4">
             <Phone className="w-[18px] h-[18px] text-white/70" />
             <a href="tel:+4930208475040" className="font-heading font-semibold text-[15px] text-white hover:text-white/80">
-              +49 30 208475040
+              +49 30 208 475 040
             </a>
           </div>
         </div>
@@ -130,7 +130,7 @@ const LaraSection = ({ onOpenModal, variant }: LaraSectionProps) => {
                     <div className="flex items-center gap-2">
                       <Phone className="w-[18px] h-[18px] text-white/70" />
                       <a href="tel:+4930208475040" className="font-heading font-semibold text-[15px] text-white hover:text-white/80">
-                        +49 30 208475040
+                        +49 30 208 475 040
                       </a>
                     </div>
                   </div>
