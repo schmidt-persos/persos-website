@@ -217,7 +217,7 @@ const BerufsgruppenTabs = () => {
         </AnimatedSection>
 
         {/* ── Alle Jobs der aktiven Kategorie ── */}
-        <AnimatedSection delay={100} key={activeKat}>
+        <div key={activeKat}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {jobs.map((job, i) => (
               <a
@@ -260,7 +260,7 @@ const BerufsgruppenTabs = () => {
               </div>
             </button>
           </div>
-        </AnimatedSection>
+        </div>
       </div>
     </section>
   );
