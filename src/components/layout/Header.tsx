@@ -82,7 +82,8 @@ const Header = () => {
     const seen = new Set<string>();
     return pflege2Stufen[groupIndex].slugs.flatMap(catSlug => {
       const slugs = categoryJobMap[catSlug] || [];
-      return slugs.map(s => headerJobSlugs.find(j => j.slug === s)).filter(Boolean);
+      // filter() statt find() – gibt ALLE Einträge pro slug zurück (z.B. mit/ohne Basiskurs)
+      return slugs.flatMap(s => headerJobSlugs.filter(j => j.slug === s));
     }).filter((job): job is NonNullable<typeof job> => {
       if (!job) return false;
       const key = `${job.slug}|${job.shortTitle}`;
