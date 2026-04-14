@@ -36,6 +36,7 @@ export const headerJobSlugs: { slug: string; shortTitle: string }[] = [
   { slug: "job-als-stationsassistent-in-stat", shortTitle: "Stationsassistent/in" },
   { slug: "job-als-alten-und-krankenpflegehelfer-in-aph-kph", shortTitle: "APH / KPH" },
   { slug: "job-als-pflegefachassistent-in", shortTitle: "Pflegefachassistent/in" },
+  { slug: "job-als-sozialassistent-in", shortTitle: "Sozialassistent/in" },
   { slug: "rettungskraefte", shortTitle: "Rettungssanitäter/in (RS)" },
   { slug: "job-als-rettungsassistent-in-bzw-notfallsanitaeter-in", shortTitle: "Notfallsanitäter/in (NotSan/RA)" },
   { slug: "mfa", shortTitle: "MFA / Arzthelfer/in" },
