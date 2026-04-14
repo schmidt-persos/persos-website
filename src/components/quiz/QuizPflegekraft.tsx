@@ -374,13 +374,13 @@ function LeadForm({ answers, onSubmit, loading }: {
         <span className="text-white/35">Kostenlos. Kein Spam. Versprochen.</span>
       </p>
 
-      <form onSubmit={handleSubmit} className="space-y-3">
+      <form onSubmit={handleSubmit} className="space-y-2">
         <div className="grid grid-cols-2 gap-3">
           {[{ key: "vorname", label: "Vorname", ph: "Max" }, { key: "nachname", label: "Nachname", ph: "Mustermann" }].map(({ key, label, ph }) => (
             <div key={key}>
               <label className="text-xs text-white/50 font-heading font-semibold uppercase tracking-wider mb-1.5 block">{label} *</label>
               <input value={f[key as keyof typeof f]} onChange={e => setF(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
-                className={cn("w-full bg-white/8 border rounded-xl px-4 py-3 text-white placeholder-white/25 font-body text-[14px] outline-none transition-all duration-200 focus:bg-white/12",
+                className={cn("w-full bg-white/8 border rounded-xl px-3 py-2.5 text-white placeholder-white/25 font-body text-[13px] outline-none transition-all duration-200 focus:bg-white/12",
                   errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} />
               {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
             </div>
@@ -390,13 +390,13 @@ function LeadForm({ answers, onSubmit, loading }: {
           <div key={key}>
             <label className="text-xs text-white/50 font-heading font-semibold uppercase tracking-wider mb-1.5 block">{label} *</label>
             <input type={type} value={f[key as keyof typeof f]} onChange={e => setF(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
-              className={cn("w-full bg-white/8 border rounded-xl px-4 py-3 text-white placeholder-white/25 font-body text-[14px] outline-none transition-all duration-200 focus:bg-white/12",
+              className={cn("w-full bg-white/8 border rounded-xl px-3 py-2.5 text-white placeholder-white/25 font-body text-[13px] outline-none transition-all duration-200 focus:bg-white/12",
                 errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} />
             {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
           </div>
         ))}
         <button type="submit" aria-label="Ergebnis anzeigen" disabled={loading}
-          className="w-full h-[54px] rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
+          className="w-full h-[46px] rounded-xl font-heading font-bold text-[14px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Wird vorbereitet…</> : <>Mein Angebot anzeigen <ArrowRight className="w-4 h-4" /></>}
         </button>
         <p className="text-white/30 text-[11px] text-center font-body">Deine Daten werden vertraulich behandelt · Datenschutzerklärung</p>
@@ -423,7 +423,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
 
       {/* BLOCK 1 – Identität + Social Proof */}
-      <div className="text-center mb-6">
+      <div className="text-center mb-4">
         <div className="relative w-16 h-16 mx-auto mb-4">
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500 to-orange-400 opacity-20 animate-pulse" />
           <div className="absolute inset-[3px] rounded-full flex items-center justify-center" style={{ background: "hsl(217,45%,9%)" }}>
@@ -446,9 +446,9 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       </div>
 
       {/* BLOCK 2 – Starke Headline ohne € */}
-      <div className="rounded-2xl border border-white/12 p-6 mb-4 text-center"
+      <div className="rounded-2xl border border-white/12 p-4 mb-3 text-center"
         style={{ background: "linear-gradient(135deg, rgba(37,99,235,0.12), rgba(249,115,22,0.06))" }}>
-        <h2 className="font-heading font-extrabold text-[24px] md:text-[28px] text-white leading-tight mb-2">
+        <h2 className="font-heading font-extrabold text-[20px] md:text-[24px] text-white leading-tight mb-1.5">
           {headlineLines[0]}<br />
           <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
             {headlineLines[1]}
@@ -459,7 +459,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
 
       {/* BLOCK 3 – Pain Mirror */}
       {pains.length > 0 && (
-        <div className="bg-white/5 rounded-2xl p-4 mb-4 border border-white/10">
+        <div className="bg-white/5 rounded-2xl p-3.5 mb-3 border border-white/10">
           <p className="text-white/40 text-[10px] font-heading uppercase tracking-widest mb-3">
             Was das für dich konkret bedeutet
           </p>
@@ -477,7 +477,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       )}
 
       {/* BLOCK 4 – Vorteile des Berufs */}
-      <div className="bg-white/5 rounded-2xl p-4 mb-4 border border-white/10">
+      <div className="bg-white/5 rounded-2xl p-3.5 mb-3 border border-white/10">
         <p className="text-white/40 text-[10px] font-heading uppercase tracking-widest mb-3">
           Deine Vorteile bei Persos als {profil.label}
         </p>
@@ -510,11 +510,11 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
 
       {/* CTAs */}
       <a href="/pflegekraefte#bewerbung"
-        className="block w-full h-[52px] rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(37,99,235,0.3)] mb-3">
+        className="block w-full h-[46px] rounded-xl font-heading font-bold text-[14px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(37,99,235,0.3)] mb-3">
         Jetzt bewerben <ArrowRight className="w-4 h-4" />
       </a>
       <a href={profil.jobHref}
-        className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[14px] text-white/60 border border-white/15 hover:border-sky-500/40 hover:text-white/85 transition-all duration-200 flex items-center justify-center gap-2 mb-3">
+        className="block w-full h-[42px] rounded-xl font-heading font-semibold text-[13px] text-white/60 border border-white/15 hover:border-sky-500/40 hover:text-white/85 transition-all duration-200 flex items-center justify-center gap-2 mb-3">
         {profil.jobLabel} <ArrowRight className="w-3.5 h-3.5" />
       </a>
 
@@ -633,11 +633,11 @@ export default function QuizPflegekraft() {
                 <LeadForm answers={answers} onSubmit={handleLeadSubmit} loading={loading} />
               ) : (
                 <>
-                  <div className="mb-5">
-                    <h2 className="font-heading font-bold text-[18px] md:text-[22px] text-white leading-snug mb-1">{currentStep.question}</h2>
+                  <div className="mb-4">
+                    <h2 className="font-heading font-bold text-[17px] md:text-[20px] text-white leading-snug mb-1">{currentStep.question}</h2>
                     {currentStep.sub && <p className="text-white/45 text-[13px] font-body">{currentStep.sub}</p>}
                   </div>
-                  <div className="space-y-2.5 mb-5">
+                  <div className="space-y-2 mb-4">
                     {currentStep.options.map((opt, i) => (
                       <motion.div key={opt.value} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, duration: 0.25 }}>
                         <OptionCard
@@ -662,7 +662,7 @@ export default function QuizPflegekraft() {
                       </button>
                     )}
                     <button type="button" onClick={goNext} disabled={!canNext}
-                      className={cn("flex-1 h-[52px] rounded-xl font-heading font-bold text-[15px] text-white transition-all duration-300 flex items-center justify-center gap-2",
+                      className={cn("flex-1 h-[46px] rounded-xl font-heading font-bold text-[14px] text-white transition-all duration-300 flex items-center justify-center gap-2",
                         canNext ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 shadow-[0_4px_20px_rgba(37,99,235,0.3)]" : "bg-white/10 cursor-not-allowed text-white/30")}>
                       Weiter <ArrowRight className="w-4 h-4" />
                     </button>
