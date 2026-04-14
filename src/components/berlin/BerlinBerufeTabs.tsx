@@ -28,7 +28,7 @@ const BERUFE = [
     full: "Fachkraft mit Weiterbildung",
     gehalt: "bis 5.800€", diff: "+48%",
     color: "bg-indigo-600",
-    highlights: ["ITS, Anästhesie, IMC, OP", "Höchste außertarifliche Vergütung", "Charité & Vivantes"],
+    highlights: ["ITS, Anästhesie, IMC, OP", "Höchste außertarifliche Vergütung", "Berlins Top-Kliniken"],
     jobHref: "/jobs/fgkp-its",
     offene: 6,
   },

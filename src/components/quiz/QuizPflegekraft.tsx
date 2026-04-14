@@ -128,7 +128,7 @@ function getProfil(answers: AnswerMap): Profil {
         vergütung: "Höchste außertarifliche Vergütung*",
         headline: "Die höchste außertarifliche\nVergütung in Berlin.*",
         subline: "Als ITS-Fachkraft bist du das gefragteste Profil auf dem Berliner Pflegemarkt.",
-        vorteile: ["Außertariflich – weit über dem TV GVP-Minimum", "Charité, Vivantes & alle großen ITS-Kliniken", "Wunschdienstplan: Nacht, Tag oder gemischt", "Kein ungeplantes Einspringen"],
+        vorteile: ["Außertariflich – weit über dem TV GVP-Minimum", "Berlins führende ITS-Kliniken & Unikliniken", "Wunschdienstplan: Nacht, Tag oder gemischt", "Kein ungeplantes Einspringen"],
         jobHref: "/jobs/fgkp-its", jobLabel: "ITS-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-anaesthesie": {
@@ -143,7 +143,7 @@ function getProfil(answers: AnswerMap): Profil {
         label: "FGKP IMC",
         vergütung: "Außertariflich · IMC-Spezialist*",
         headline: "IMC-Fachkraft.\nAußertariflich in Berlin.*",
-        subline: "Charité, Vivantes, DRK – alle suchen IMC-Fachkräfte. Du wählst, wo du arbeitest.",
+        subline: "Berlins größte Klinikverbünde suchen IMC-Fachkräfte. Du wählst, wo du arbeitest.",
         vorteile: ["Außertarifliche Vergütung", "Alle großen Berliner Kliniken", "Wunschdienstplan", "Wohnortnahe Einsätze möglich"],
         jobHref: "/jobs/fgkp-imc", jobLabel: "IMC-Jobs ansehen", isFachkraft: true,
       },

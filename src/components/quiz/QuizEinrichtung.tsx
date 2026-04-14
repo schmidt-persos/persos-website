@@ -161,7 +161,7 @@ function LeadForm({ answers, onSubmit, loading }: {
         </div>
 
         {[
-          { key: "einrichtung", label: "Einrichtungsname", ph: "Charité – Universitätsmedizin Berlin", type: "text" },
+          { key: "einrichtung", label: "Einrichtungsname", ph: "z.B. Klinikum Berlin-Mitte", type: "text" },
           { key: "position", label: "Ihre Position (optional)", ph: "PDL, Pflegedienstleitung…", type: "text" },
           { key: "telefon", label: "Telefon", ph: "+49 30 …", type: "tel" },
           { key: "email", label: "E-Mail", ph: "max@einrichtung.de", type: "email" },

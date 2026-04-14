@@ -3,18 +3,18 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 
 const BEZIRKE = [
-  { name: "Mitte", count: "18+", type: "Kliniken & Pflegeheime", highlights: ["Charité – CCM", "DRK Kliniken Mitte", "Vivantes Am Urban"] },
-  { name: "Charlottenburg", count: "14+", type: "Kliniken & ambulant", highlights: ["Charité – CVK", "Caritas-Klinik St. Anna", "DRK Westend"] },
-  { name: "Neukölln", count: "12+", type: "Kliniken & Pflegeheime", highlights: ["Vivantes Klinikum Neukölln", "Pflegeheime Neukölln", "Ambulante Dienste"] },
-  { name: "Friedrichshain", count: "10+", type: "Kliniken & Reha", highlights: ["Vivantes Friedrichshain", "Reha-Einrichtungen", "Pflegeheime"] },
-  { name: "Wedding", count: "9+", type: "Uni-Kliniken", highlights: ["Charité – Virchow-Klinikum", "Ambulante Dienste", "Pflegeeinrichtungen"] },
-  { name: "Spandau", count: "9+", type: "Kliniken & Pflegeheime", highlights: ["Vivantes Klinikum Spandau", "Ev. Waldkrankenhaus", "Pflegeheime Spandau"] },
-  { name: "Köpenick", count: "7+", type: "Kliniken & ambulant", highlights: ["DRK Kliniken Köpenick", "Ambulante Pflege", "Seniorenresidenzen"] },
-  { name: "Prenzlauer Berg", count: "7+", type: "Praxen & Pflegeheime", highlights: ["Park-Klinik Weißensee", "MVZ Prenzlauer Berg", "Pflegeeinrichtungen"] },
-  { name: "Steglitz", count: "8+", type: "Kliniken & Reha", highlights: ["Helios Emil von Behring", "MEDIAN Kliniken", "Pflegeheime Steglitz"] },
-  { name: "Reinickendorf", count: "6+", type: "Kliniken & Pflegeheime", highlights: ["Caritas-Klinik Dominikus", "Pflegeheime", "Ambulante Dienste"] },
-  { name: "Pankow", count: "7+", type: "Kliniken & Heime", highlights: ["Helios Klinikum Berlin-Buch", "Ev. Krankenhaus Herzberge", "Pflegeheime"] },
-  { name: "Lichtenberg", count: "6+", type: "Kliniken & Pflege", highlights: ["Sana Klinikum Lichtenberg", "Pflegeeinrichtungen Ost", "Ambulante Dienste"] },
+  { name: "Mitte", count: "18+", type: "Kliniken & Pflegeheime", highlights: ["Universitätsklinikum", "Klinikverbund Mitte", "Pflegezentren Mitte"] },
+  { name: "Charlottenburg", count: "14+", type: "Kliniken & ambulant", highlights: ["Universitätsklinik West", "Klinik Charlottenburg", "Klinikum Westend"] },
+  { name: "Neukölln", count: "12+", type: "Kliniken & Pflegeheime", highlights: ["Klinikum Neukölln", "Pflegeheime Neukölln", "Ambulante Dienste"] },
+  { name: "Friedrichshain", count: "10+", type: "Kliniken & Reha", highlights: ["Klinikum Friedrichshain", "Reha-Einrichtungen", "Pflegeheime"] },
+  { name: "Wedding", count: "9+", type: "Uni-Kliniken", highlights: ["Universitätsklinikum Wedding", "Ambulante Dienste", "Pflegeeinrichtungen"] },
+  { name: "Spandau", count: "9+", type: "Kliniken & Pflegeheime", highlights: ["Klinikum Spandau", "Krankenhaus Spandau", "Pflegeheime Spandau"] },
+  { name: "Köpenick", count: "7+", type: "Kliniken & ambulant", highlights: ["Klinikum Köpenick", "Ambulante Pflege", "Seniorenresidenzen"] },
+  { name: "Prenzlauer Berg", count: "7+", type: "Praxen & Pflegeheime", highlights: ["Klinik Weißensee", "MVZ Prenzlauer Berg", "Pflegeeinrichtungen"] },
+  { name: "Steglitz", count: "8+", type: "Kliniken & Reha", highlights: ["Klinikum Steglitz", "Reha-Kliniken", "Pflegeheime Steglitz"] },
+  { name: "Reinickendorf", count: "6+", type: "Kliniken & Pflegeheime", highlights: ["Klinik Reinickendorf", "Pflegeheime", "Ambulante Dienste"] },
+  { name: "Pankow", count: "7+", type: "Kliniken & Heime", highlights: ["Klinikum Pankow", "Klinik Lichtenberg-Ost", "Pflegeheime"] },
+  { name: "Lichtenberg", count: "6+", type: "Kliniken & Pflege", highlights: ["Klinikum Lichtenberg", "Pflegeeinrichtungen Ost", "Ambulante Dienste"] },
 ];
 
 const BezirkGrid = () => {
