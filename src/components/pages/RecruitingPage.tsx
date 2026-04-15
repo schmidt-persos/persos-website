@@ -24,6 +24,7 @@ import SocialProofSection from "@/components/shared/SocialProofSection";
 import { AnimatedEuroIcon } from "@/components/icons/AnimatedBenefitIcons";
 import TaskShowcase from "@/components/recruiting/TaskShowcase";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import bewerbungImg from "@/assets/jobs/bewerbung-persos.webp";
 import stepImg1 from "@/assets/process-step-1-bewerbung.webp";
 import stepImg2 from "@/assets/process-step-2-gespraech.webp";
 import stepImg3 from "@/assets/process-step-3-einsatz.webp";
@@ -194,51 +195,67 @@ const RecruitingPage = ({ data }: Props) => {
               );
             })}
 
-            {/* ── 6. Karte: Jetzt bewerben ─────────────────────────────── */}
-            <a
-              href="/pflegekraefte#bewerben"
-              className="benefit-card h-full flex flex-col items-center justify-center text-center group cursor-pointer no-underline"
+            {/* ── 6. Karte: Jetzt bewerben – dunkle CTA-Karte ─────────── */}
+            <button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              className="relative rounded-[20px] overflow-hidden h-full text-left group cursor-pointer w-full"
               style={{
-                background: "linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.08) 100%)",
-                border: "1px solid rgba(255,255,255,0.35)",
-                boxShadow: "0 0 0 0 rgba(255,255,255,0)",
+                background: "linear-gradient(145deg, hsl(217,45%,7%) 0%, hsl(217,45%,11%) 100%)",
+                border: "1px solid rgba(255,255,255,0.12)",
                 transition: "all 0.3s ease",
+                minHeight: "220px",
               }}
             >
-              {/* Icon */}
-              <div
-                className="w-14 h-14 rounded-full flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300"
-                style={{ background: "rgba(255,255,255,0.22)", border: "1px solid rgba(255,255,255,0.3)" }}
-              >
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                  <path d="M12 11v4M10 13h4" />
-                </svg>
+              {/* Foto – links, füllt halbe Karte */}
+              <div className="absolute inset-y-0 left-0 w-[45%] overflow-hidden">
+                <img
+                  src={bewerbungImg.src}
+                  alt="Jetzt bei Persos bewerben"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  style={{ filter: "brightness(0.7)" }}
+                />
+                {/* Gradient-Fade von links nach rechts */}
+                <div
+                  className="absolute inset-0"
+                  style={{ background: "linear-gradient(to right, transparent 40%, hsl(217,45%,9%) 100%)" }}
+                />
               </div>
 
-              {/* Text */}
-              <p className="text-[11px] font-heading font-semibold uppercase tracking-[0.15em] text-white/60 mb-2">
-                Kostenlos & Unverbindlich
-              </p>
-              <h3 className="font-heading font-extrabold text-[20px] text-white mb-3 leading-tight">
-                Jetzt bewerben –<br />in 2 Minuten
-              </h3>
-              <p className="text-[13px] text-white/65 leading-relaxed mb-5">
-                Lara meldet sich innerhalb von 24h. Kein Lebenslauf nötig. Einfach Kontakt aufnehmen.
-              </p>
-
-              {/* CTA Pill */}
+              {/* Glow oben rechts */}
               <div
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-heading font-semibold text-[13px] text-white group-hover:gap-3 transition-all duration-300"
-                style={{ background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.35)" }}
-              >
-                Kontakt aufnehmen
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-0.5 transition-transform duration-200">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+                className="absolute top-0 right-0 w-32 h-32 rounded-full pointer-events-none"
+                style={{ background: "radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%)" }}
+              />
+
+              {/* Content – rechts */}
+              <div className="relative z-10 flex flex-col justify-between h-full p-6 pl-[48%]">
+                <div>
+                  <p className="text-[10px] font-heading font-semibold uppercase tracking-[0.15em] text-orange-400/80 mb-2">
+                    Kostenlos · Unverbindlich
+                  </p>
+                  <h3 className="font-heading font-extrabold text-[17px] leading-snug text-white mb-2">
+                    Jetzt bewerben –<br />in 30 Sekunden
+                  </h3>
+                  <p className="text-[12px] text-white/50 leading-relaxed">
+                    Kein Lebenslauf nötig. Lara meldet sich innerhalb von 24h.
+                  </p>
+                </div>
+
+                {/* CTA Pill */}
+                <div className="mt-4">
+                  <div
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-heading font-semibold text-[12px] text-white group-hover:gap-3 transition-all duration-300"
+                    style={{ background: "linear-gradient(135deg, hsl(27,96%,55%), hsl(25,95%,48%))", boxShadow: "0 4px 16px rgba(249,115,22,0.35)" }}
+                  >
+                    Jetzt starten
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-0.5 transition-transform duration-200">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
               </div>
-            </a>
+            </button>
 
           </StickyCardStack>
         </div>
