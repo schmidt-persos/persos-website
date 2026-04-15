@@ -154,7 +154,7 @@ function LeadForm({ answers, onSubmit, loading }: {
             <div key={key}>
               <label className="text-xs text-white/50 font-heading font-semibold uppercase tracking-wider mb-1.5 block">{label} *</label>
               <input value={f[key as keyof typeof f]} onChange={e => setF(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
-                className={cn("w-full bg-white/12 border rounded-xl px-3 py-2 text-white placeholder-white/30 font-body text-[12px] outline-none transition-all duration-200 focus:bg-white/18 caret-white",
+                className={cn("w-full border rounded-xl px-3 py-2 placeholder-white/40 font-body text-[12px] outline-none transition-all duration-200",
                   errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} />
               {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
             </div>
@@ -172,7 +172,7 @@ function LeadForm({ answers, onSubmit, loading }: {
               {label}{key !== "position" ? " *" : ""}
             </label>
             <input type={type} value={f[key as keyof typeof f]} onChange={e => setF(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
-              className={cn("w-full bg-white/12 border rounded-xl px-3 py-2 text-white placeholder-white/30 font-body text-[12px] outline-none transition-all duration-200 focus:bg-white/18 caret-white",
+              className={cn("w-full border rounded-xl px-3 py-2 placeholder-white/40 font-body text-[12px] outline-none transition-all duration-200",
                 errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} />
             {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
           </div>

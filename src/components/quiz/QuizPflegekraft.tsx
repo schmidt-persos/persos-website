@@ -399,8 +399,8 @@ function LeadForm({ answers, onSubmit, loading }: {
             <div key={key}>
               <label className="text-xs text-white/50 font-heading font-semibold uppercase tracking-wider mb-1.5 block">{label} *</label>
               <input value={f[key as keyof typeof f]} onChange={e => setF(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
-                className={cn("w-full bg-white/12 border rounded-xl px-3 py-2 text-white placeholder-white/30 font-body text-[12px] outline-none transition-all duration-200 focus:bg-white/18 caret-white",
-                  errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} />
+                className={cn("w-full border rounded-xl px-3 py-2 placeholder-white/40 font-body text-[12px] outline-none transition-all duration-200",
+                  errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} style={{ background: "rgba(255,255,255,0.1)", color: "#ffffff", caretColor: "#ffffff" }} />
               {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
             </div>
           ))}
@@ -409,8 +409,8 @@ function LeadForm({ answers, onSubmit, loading }: {
           <div key={key}>
             <label className="text-xs text-white/50 font-heading font-semibold uppercase tracking-wider mb-1.5 block">{label} *</label>
             <input type={type} value={f[key as keyof typeof f]} onChange={e => setF(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
-              className={cn("w-full bg-white/12 border rounded-xl px-3 py-2 text-white placeholder-white/30 font-body text-[12px] outline-none transition-all duration-200 focus:bg-white/18 caret-white",
-                errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} />
+              className={cn("w-full border rounded-xl px-3 py-2 placeholder-white/40 font-body text-[12px] outline-none transition-all duration-200",
+                errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} style={{ background: "rgba(255,255,255,0.1)", color: "#ffffff", caretColor: "#ffffff" }} />
             {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
           </div>
         ))}
@@ -660,51 +660,49 @@ export default function QuizPflegekraft() {
       {!done ? (
         <>
           <ProgressDots current={stepIdx} total={TOTAL} />
-          <AnimatePresence mode="wait" custom={dir}>
-            <motion.div key={stepIdx} custom={dir} variants={slideVariants} initial="enter" animate="center" exit="exit"
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}>
-              {isLeadStep ? (
-                <LeadForm answers={answers} onSubmit={handleLeadSubmit} loading={loading} />
-              ) : (
-                <>
-                  <div className="mb-3">
-                    <h2 className="font-heading font-bold text-[15px] md:text-[17px] text-white leading-snug mb-0.5">{currentStep.question}</h2>
-                    {currentStep.sub && <p className="text-white/45 text-[12px] font-body">{currentStep.sub}</p>}
-                  </div>
-                  <div className="space-y-1.5 mb-3">
-                    {currentStep.options.map((opt, i) => (
-                      <motion.div key={opt.value} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, duration: 0.25 }}>
-                        <OptionCard
-                          option={opt}
-                          selected={isMulti ? multiSelected.includes(opt.value) : selected === opt.value}
-                          onClick={() => isMulti ? toggleMulti(opt.value) : setSelected(opt.value)}
-                          multi={isMulti}
-                        />
-                      </motion.div>
-                    ))}
-                  </div>
-                  {isMulti && multiSelected.length > 0 && (
-                    <p className="text-white/35 text-[12px] font-body text-center mb-3">
-                      {multiSelected.length} ausgewählt – Weiter wenn du fertig bist
-                    </p>
-                  )}
-                  <div className="flex items-center gap-3">
-                    {stepIdx > 0 && (
-                      <button type="button" onClick={goBack}
-                        className="flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[13px] font-heading transition-colors duration-200">
-                        <ChevronLeft className="w-4 h-4" /> Zurück
-                      </button>
-                    )}
-                    <button type="button" onClick={goNext} disabled={!canNext}
-                      className={cn("flex-1 h-[42px] rounded-xl font-heading font-bold text-[13px] text-white transition-all duration-300 flex items-center justify-center gap-2",
-                        canNext ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 shadow-[0_4px_20px_rgba(37,99,235,0.3)]" : "bg-white/10 cursor-not-allowed text-white/30")}>
-                      Weiter <ArrowRight className="w-4 h-4" />
+          {isLeadStep ? (
+            <LeadForm answers={answers} onSubmit={handleLeadSubmit} loading={loading} />
+          ) : (
+            <AnimatePresence mode="wait" custom={dir}>
+              <motion.div key={stepIdx} custom={dir} variants={slideVariants} initial="enter" animate="center" exit="exit"
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}>
+                <div className="mb-3">
+                  <h2 className="font-heading font-bold text-[15px] md:text-[17px] text-white leading-snug mb-0.5">{currentStep.question}</h2>
+                  {currentStep.sub && <p className="text-white/45 text-[12px] font-body">{currentStep.sub}</p>}
+                </div>
+                <div className="space-y-1.5 mb-3">
+                  {currentStep.options.map((opt, i) => (
+                    <motion.div key={opt.value} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05, duration: 0.25 }}>
+                      <OptionCard
+                        option={opt}
+                        selected={isMulti ? multiSelected.includes(opt.value) : selected === opt.value}
+                        onClick={() => isMulti ? toggleMulti(opt.value) : setSelected(opt.value)}
+                        multi={isMulti}
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+                {isMulti && multiSelected.length > 0 && (
+                  <p className="text-white/35 text-[12px] font-body text-center mb-3">
+                    {multiSelected.length} ausgewählt – Weiter wenn du fertig bist
+                  </p>
+                )}
+                <div className="flex items-center gap-3">
+                  {stepIdx > 0 && (
+                    <button type="button" onClick={goBack}
+                      className="flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[13px] font-heading transition-colors duration-200">
+                      <ChevronLeft className="w-4 h-4" /> Zurück
                     </button>
-                  </div>
-                </>
-              )}
-            </motion.div>
-          </AnimatePresence>
+                  )}
+                  <button type="button" onClick={goNext} disabled={!canNext}
+                    className={cn("flex-1 h-[42px] rounded-xl font-heading font-bold text-[13px] text-white transition-all duration-300 flex items-center justify-center gap-2",
+                      canNext ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 shadow-[0_4px_20px_rgba(37,99,235,0.3)]" : "bg-white/10 cursor-not-allowed text-white/30")}>
+                    Weiter <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          )}
         </>
       ) : (
         <ResultScreen answers={answers} contact={contact!} />
