@@ -19,8 +19,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { trackEvent } from "@/lib/analytics";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
-import {
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
+import {
   Hotline247Icon, FastResponseIcon, AlwaysAvailableIcon,
   QualifiedShieldIcon, RegionalExpertIcon, PartnershipIcon,
 } from "@/components/kliniken/KlinikenTrustIcons";
