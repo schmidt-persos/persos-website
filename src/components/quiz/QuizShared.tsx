@@ -1,4 +1,4 @@
-// ── Shared Quiz Components & Types ─────────────────────────────────────────
+// ── Shared Quiz Components & Types v2 ───────────────────────────────────────
 // Wiederverwendet von QuizPflegekraft.tsx + QuizEinrichtung.tsx
 
 import { useEffect, useState } from "react";

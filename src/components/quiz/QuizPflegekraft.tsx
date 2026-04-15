@@ -309,17 +309,17 @@ function OptionCard({ option, selected, onClick, multi }: {
   return (
     <motion.button type="button" onClick={onClick} whileTap={{ scale: 0.98 }}
       className={cn(
-        "w-full text-left rounded-2xl border-2 transition-all duration-300 p-4 flex items-center gap-4 group",
+        "w-full text-left rounded-xl border transition-all duration-200 p-2.5 flex items-center gap-2.5 group",
         selected
           ? "border-transparent bg-gradient-to-r from-blue-600/30 to-orange-500/20 shadow-[0_0_0_2px_rgba(249,115,22,0.6),0_8px_32px_rgba(249,115,22,0.15)]"
           : "border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/25"
       )}>
-      <span className="text-2xl shrink-0 w-10 text-center">{option.icon}</span>
+      <span className="text-xl shrink-0 w-8 text-center leading-none">{option.icon}</span>
       <div className="flex-1 min-w-0">
-        <p className={cn("font-heading font-semibold text-[15px] leading-snug", selected ? "text-white" : "text-white/90")}>
+        <p className={cn("font-heading font-semibold text-[13px] leading-snug", selected ? "text-white" : "text-white/90")}>
           {option.label}
         </p>
-        {option.sub && <p className="text-[12px] text-white/40 mt-0.5 font-body">{option.sub}</p>}
+        {option.sub && <p className="text-[10px] text-white/35 mt-0.5 font-body">{option.sub}</p>}
       </div>
       <div className={cn(
         "shrink-0 flex items-center justify-center transition-all duration-300",

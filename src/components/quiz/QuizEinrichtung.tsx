@@ -63,7 +63,7 @@ const TOTAL = STEPS.length + 1;
 function MultiSelectCard({ option, selected, onClick }: { option: Option; selected: boolean; onClick: () => void }) {
   return (
     <motion.button type="button" onClick={onClick} whileTap={{ scale: 0.98 }}
-      className={cn("w-full text-left rounded-2xl border-2 transition-all duration-300 p-3.5 flex items-center gap-3 group",
+      className={cn("w-full text-left rounded-xl border transition-all duration-200 p-2.5 flex items-center gap-2.5 group",
         selected
           ? "border-transparent bg-gradient-to-r from-blue-600/30 to-orange-500/20 shadow-[0_0_0_2px_rgba(249,115,22,0.5)]"
           : "border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/25")}>
