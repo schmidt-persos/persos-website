@@ -70,7 +70,7 @@ export function QuizShell({ children, title, subtitle, done }: {
   done?: boolean;
 }) {
   return (
-    <div className="h-[100dvh] flex flex-col items-center justify-center px-3 py-2 relative overflow-hidden" style={{ background: "hsl(217,45%,9%)" }}>
+    <div className="h-[100dvh] flex flex-col items-center justify-center px-4 py-3 relative" style={{ background: "hsl(217,45%,9%)", overflow: "hidden", scrollbarWidth: "none" }}>
       {/* Ambient glows */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-blue-600/10 blur-[120px]" />
@@ -85,7 +85,7 @@ export function QuizShell({ children, title, subtitle, done }: {
           <a href="/" className="inline-block mb-1"><span className="text-white/40 text-[10px] font-heading tracking-widest uppercase">PERSOS PERSONAL</span></a>
           {!done && title && (
             <>
-              <h1 className="font-heading font-extrabold text-[16px] md:text-[18px] text-white leading-tight mb-1">{title}</h1>
+              <h1 className="font-heading font-extrabold text-[15px] md:text-[17px] text-white leading-tight mb-0.5">{title}</h1>
               {subtitle && <p className="text-white/45 text-[11px] font-body">{subtitle}</p>}
             </>
           )}
@@ -93,7 +93,7 @@ export function QuizShell({ children, title, subtitle, done }: {
 
         {/* Card */}
         <div data-quiz-card className="rounded-[16px] border border-white/10 overflow-hidden" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", boxShadow: "0 32px 80px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06)" }}>
-          <div className="p-3 md:p-4 overflow-y-auto overscroll-contain" style={{ maxHeight: "calc(100svh - 160px)" }}>{children}</div>
+          <div className="p-3 md:p-4 overflow-y-auto overscroll-contain" style={{ maxHeight: "calc(100dvh - 130px)", scrollbarWidth: "none" }}>{children}</div>
         </div>
 
         {/* Trust badges */}
