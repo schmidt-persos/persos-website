@@ -589,10 +589,9 @@ export default function QuizPflegekraft() {
 
   // Scroll zur Oberkante der Quiz-Card bei jedem Schrittwechsel
   const scrollToTop = useCallback(() => {
-    const card = document.querySelector("[data-quiz-card]") as HTMLElement | null;
-    if (!card) return;
-    const top = card.getBoundingClientRect().top + window.scrollY - 12;
-    window.scrollTo({ top, behavior: "smooth" });
+    // Scroll den inneren Card-Container zurück nach oben – kein window.scrollTo
+    const inner = document.querySelector("[data-quiz-card] > div") as HTMLElement | null;
+    if (inner) inner.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   const goNext = () => {
