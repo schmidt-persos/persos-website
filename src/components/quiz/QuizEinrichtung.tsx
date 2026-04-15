@@ -155,7 +155,7 @@ function LeadForm({ answers, onSubmit, loading }: {
             <div key={key}>
               <label className="text-xs text-white/50 font-heading font-semibold uppercase tracking-wider mb-1.5 block">{label} *</label>
               <input value={f[key as keyof typeof f]} onChange={e => setF(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
-                className={cn("w-full bg-white/12 border rounded-xl px-3 py-2.5 text-white placeholder-white/30 font-body text-[14px] outline-none transition-all duration-200 focus:bg-white/18 caret-white",
+                className={cn("w-full bg-white/12 border rounded-xl px-3 py-2 text-white placeholder-white/30 font-body text-[12px] outline-none transition-all duration-200 focus:bg-white/18 caret-white",
                   errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} />
               {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
             </div>
@@ -173,14 +173,14 @@ function LeadForm({ answers, onSubmit, loading }: {
               {label}{key !== "position" ? " *" : ""}
             </label>
             <input type={type} value={f[key as keyof typeof f]} onChange={e => setF(p => ({ ...p, [key]: e.target.value }))} placeholder={ph}
-              className={cn("w-full bg-white/12 border rounded-xl px-3 py-2.5 text-white placeholder-white/30 font-body text-[14px] outline-none transition-all duration-200 focus:bg-white/18 caret-white",
+              className={cn("w-full bg-white/12 border rounded-xl px-3 py-2 text-white placeholder-white/30 font-body text-[12px] outline-none transition-all duration-200 focus:bg-white/18 caret-white",
                 errors[key] ? "border-red-400/60" : "border-white/15 focus:border-sky-400/60")} />
             {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
           </div>
         ))}
 
         <button type="submit" disabled={loading}
-          className="w-full h-[46px] rounded-xl font-heading font-bold text-[14px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(37,99,235,0.3)]">
+          className="w-full h-[42px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(37,99,235,0.3)]">
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Wird übermittelt…</> : <>Anfrage absenden <ArrowRight className="w-4 h-4" /></>}
         </button>
         <p className="text-white/30 text-[11px] text-center font-body">Ihre Daten werden vertraulich behandelt · Datenschutzerklärung</p>
@@ -253,7 +253,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       </div>
 
       <a href="/einrichtungen#anfrage"
-        className="block w-full h-[46px] rounded-xl font-heading font-bold text-[14px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(249,115,22,0.3)] mb-3">
+        className="block w-full h-[42px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(249,115,22,0.3)] mb-3">
         Weitere Anfrage stellen <ArrowRight className="w-4 h-4" />
       </a>
       <a href="/einrichtungen"
@@ -379,9 +379,9 @@ export default function QuizEinrichtung() {
                 <LeadForm answers={answers} onSubmit={handleLeadSubmit} loading={loading} />
               ) : (
                 <>
-                  <div className="mb-4">
-                    <h2 className="font-heading font-bold text-[17px] md:text-[20px] text-white leading-snug mb-1">{currentStep.question}</h2>
-                    {currentStep.sub && <p className="text-white/45 text-[13px] font-body">{currentStep.sub}</p>}
+                  <div className="mb-3">
+                    <h2 className="font-heading font-bold text-[15px] md:text-[17px] text-white leading-snug mb-0.5">{currentStep.question}</h2>
+                    {currentStep.sub && <p className="text-white/45 text-[11px] font-body">{currentStep.sub}</p>}
                   </div>
 
                   <div className="space-y-2.5 mb-6">
@@ -409,7 +409,7 @@ export default function QuizEinrichtung() {
                       </button>
                     )}
                     <button type="button" onClick={goNext} disabled={!canNext}
-                      className={cn("flex-1 h-[46px] rounded-xl font-heading font-bold text-[14px] text-white transition-all duration-300 flex items-center justify-center gap-2",
+                      className={cn("flex-1 h-[42px] rounded-xl font-heading font-bold text-[13px] text-white transition-all duration-300 flex items-center justify-center gap-2",
                         canNext ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 shadow-[0_4px_20px_rgba(37,99,235,0.3)]" : "bg-white/10 cursor-not-allowed text-white/30")}>
                       {isLeadStep - 1 === step ? "Anfrage absenden" : "Weiter"} <ArrowRight className="w-4 h-4" />
                     </button>
