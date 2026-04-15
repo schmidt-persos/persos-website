@@ -31,11 +31,10 @@ import laraImg from "@/assets/team/lara.webp";
 import logoImg from "@/assets/persos-logo.webp";
 
 function injectPayAsterisk(text: string): ReactNode {
-  const idx = text.toLowerCase().indexOf("außertariflich");
-  if (idx === -1) return text;
-  const wordEnd = text.indexOf(" ", idx);
-  const splitAt = wordEnd === -1 ? text.length : wordEnd;
-  return <>{text.slice(0, splitAt)}<PayAsterisk />{text.slice(splitAt)}</>;
+  // Suche nach * im String – an dieser Stelle den klickbaren Stern einfügen
+  const idx = text.indexOf("*");
+  if (idx === -1) return <>{text}</>;
+  return <>{text.slice(0, idx)}<PayAsterisk />{text.slice(idx + 1)}</>;
 }
 
 const taskIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -197,6 +196,13 @@ const RecruitingPage = ({ data }: Props) => {
           </StickyCardStack>
         </div>
       </section>
+
+      {/* BENEFITS DISCLAIMER */}
+      <div className="container mx-auto px-4 pb-2">
+        <p className="text-[11px] text-slate-400 leading-relaxed max-w-3xl">
+          * Gehaltsangaben beziehen sich auf Bruttoverdienste bei Vollzeittätigkeit (151,67 Std./Monat) im sozialversicherungspflichtigen Beschäftigungsverhältnis. Die tatsächliche Vergütung richtet sich nach Qualifikation, einschlägiger Berufserfahrung und Einsatzbereich gemäß TV GVP/DGB. Angaben sind unverbindlich und dienen der Orientierung.
+        </p>
+      </div>
 
       {/* REQUIREMENTS */}
       <section className="py-20 md:py-28 bg-white">

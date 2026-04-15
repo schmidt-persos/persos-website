@@ -126,7 +126,7 @@
 @layer components {
   /* ── Persos Premium Card System ─────────────────────────────────────── */
   .benefit-card {
-    @apply relative rounded-[20px] overflow-hidden p-6
+    @apply relative rounded-[20px] p-6
            transition-all duration-200 ease-out cursor-default;
     background: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(16px);
