@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { z } from "zod";
 import { sanitizeField, validateEmail, validateTelefon } from "@/lib/sanitize";
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
@@ -587,12 +587,6 @@ export default function QuizPflegekraft() {
   const canNext = isMulti ? multiSelected.length > 0 : !!selected;
 
   // Scroll zur Oberkante der Quiz-Card bei jedem Schrittwechsel
-  const scrollToTop = useCallback(() => {
-    // Scroll den inneren Card-Container zurück nach oben – kein window.scrollTo
-    const inner = document.querySelector("[data-quiz-card] > div") as HTMLElement | null;
-    if (inner) inner.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
-
   const goNext = () => {
     if (!canNext) return;
     const val = isMulti ? multiSelected.join(",") : selected!;
@@ -603,14 +597,12 @@ export default function QuizPflegekraft() {
     setStepIdx(i => i + 1);
     setSelected(null);
     setMultiSelected([]);
-    setTimeout(scrollToTop, 80); // nach Animation
   };
 
   const goBack = () => {
     if (stepIdx === 0) return;
     setDir(-1);
     setStepIdx(i => i - 1);
-    setTimeout(scrollToTop, 80);
   };
 
   const handleLeadSubmit = async (data: typeof contact & {}) => {

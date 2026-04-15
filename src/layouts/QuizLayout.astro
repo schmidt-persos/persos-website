@@ -1,0 +1,111 @@
+---
+import CookieConsent from '../components/shared/CookieConsent.tsx';
+import PayDisclaimerWrapper from '../components/shared/PayDisclaimerWrapper.tsx';
+import { Toaster } from '../components/ui/toaster.tsx';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  canonical?: string;
+  noIndex?: boolean;
+  structuredData?: object | object[];
+}
+
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  canonical,
+  noIndex = false,
+  structuredData,
+} = Astro.props;
+
+const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.hsforms.com" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noIndex
+      ? <meta name="robots" content="noindex, nofollow" />
+      : <meta name="robots" content="index, follow" />}
+
+    <link rel="canonical" href={resolvedCanonical} />
+    <link rel="icon" type="image/png" href="/logo-persos.png" />
+    <link rel="apple-touch-icon" href="/logo-persos.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={ogTitle ?? title} />
+    <meta property="og:description" content={ogDescription ?? description} />
+    <meta property="og:url" content={resolvedCanonical} />
+
+    {structuredData && (
+      Array.isArray(structuredData)
+        ? structuredData.map((schema) => (
+            <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+          ))
+        : <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
+
+    <script is:inline>
+      (function () {
+        try {
+          var keys = ["gclid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+          var params = new URLSearchParams(window.location.search);
+          keys.forEach(function (k) {
+            var v = params.get(k);
+            if (v && v.length < 200 && !/[<>"'\x00]/.test(v)) {
+              sessionStorage.setItem("persos_" + k, v);
+            }
+          });
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      /* Quiz: kein Scroll auf html/body – nur der Card-Container scrollt intern */
+      html, body {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        background: hsl(217, 45%, 9%);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <PayDisclaimerWrapper client:load />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <CookieConsent client:idle />
+    <Toaster client:idle />
+  </body>
+</html>

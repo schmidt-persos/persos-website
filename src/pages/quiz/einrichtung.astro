@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuizLayout from '../../layouts/QuizLayout.astro';
 import QuizEinrichtung from '../../components/quiz/QuizEinrichtung.tsx';
 
 const schema = {
@@ -13,10 +13,10 @@ const schema = {
   ]
 };
 ---
-<BaseLayout
+<QuizLayout
   title="Personalbedarfs-Analyse für Pflegeeinrichtungen | Persos"
   description="3-Minuten-Bedarfsanalyse für Pflegeeinrichtungen in Berlin. Kostenlos, unverbindlich – Björn meldet sich innerhalb von 24h."
   structuredData={schema}
 >
   <QuizEinrichtung client:load />
-</BaseLayout>
+</QuizLayout>

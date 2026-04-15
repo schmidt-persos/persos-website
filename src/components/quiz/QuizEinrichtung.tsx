@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, Loader2, Check, CheckSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -303,12 +303,6 @@ export default function QuizEinrichtung() {
   };
 
   const canNext = isMulti ? multiSelected.length > 0 : !!selected;
-
-  const scrollToTop = useCallback(() => {
-    // Scroll den inneren Card-Container zurück nach oben – kein window.scrollTo
-    const inner = document.querySelector("[data-quiz-card] > div") as HTMLElement | null;
-    if (inner) inner.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
 
   const goNext = () => {
     if (!canNext) return;

@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import QuizLayout from '../layouts/QuizLayout.astro';
 import QuizPflegekraft from '../components/quiz/QuizPflegekraft.tsx';
 
 const quizSchema = {
@@ -14,11 +14,11 @@ const quizSchema = {
 };
 ---
 
-<BaseLayout
+<QuizLayout
   title="Was steht dir zu? Vorteils-Quiz für Pflegekräfte Berlin | Persos"
   description="Dein Vorteilsprofil als Pflegekraft in Berlin – 2 Minuten. Wunschdienstplan, außertariflich, passender Job. Kostenlos berechnen."
   structuredData={quizSchema}
   noIndex={false}
 >
   <QuizPflegekraft client:load />
-</BaseLayout>
+</QuizLayout>
