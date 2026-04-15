@@ -139,7 +139,7 @@ const Header = () => {
                     onMouseLeave={closeDrop}
                   >
                     <div
-                      className="bg-white rounded-2xl border border-slate-200/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] overflow-hidden w-[580px]"
+                      className="bg-white rounded-2xl border border-slate-200/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] overflow-hidden w-[600px]"
                       style={{ animation: "dropdownIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both" }}
                     >
                       {/* Stufe 1: Qualifikationsgruppen */}
@@ -169,7 +169,7 @@ const Header = () => {
 
                       {/* Stufe 2: Spezifische Jobs */}
                       <div className="p-4">
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 max-h-[280px] overflow-y-auto transition-all duration-150">
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 transition-all duration-150">
                           {activeJobs.map((job) => (
                             <a
                               key={`${job.slug}-${job.shortTitle}`}

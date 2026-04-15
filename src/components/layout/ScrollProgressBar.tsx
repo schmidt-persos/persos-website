@@ -9,7 +9,7 @@ const ScrollProgressBar = () => {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     setPercent(Math.min(100, progress));
-    setVisible(scrollTop > 50);
+    setVisible(scrollTop > 80);
   }, []);
 
   useEffect(() => {
@@ -28,17 +28,39 @@ const ScrollProgressBar = () => {
 
   return (
     <div
-      className="fixed right-0 top-0 h-screen w-[3px] z-50 pointer-events-none transition-opacity duration-300"
-      style={{ opacity: visible ? 1 : 0 }}
+      className="fixed right-0 top-0 h-screen z-50 pointer-events-none"
+      style={{
+        width: "3px",
+        opacity: visible ? 1 : 0,
+        transition: "opacity 400ms ease",
+      }}
     >
-      {/* Use scaleY instead of height - GPU composited, no layout recalc */}
+      {/* Track – subtiler Hintergrund */}
       <div
-        className="w-full h-full origin-top"
+        className="absolute inset-0 w-full h-full"
+        style={{ background: "rgba(0,0,0,0.06)" }}
+      />
+      {/* Fortschrittsbalken – Persos Brand Gradient */}
+      <div
+        className="absolute top-0 left-0 w-full origin-top"
         style={{
-          background: "linear-gradient(to bottom, hsl(199 89% 48%), hsl(24 95% 53%))",
-          transform: `scaleY(${percent / 100})`,
-          transition: "transform 100ms linear",
-          willChange: "transform",
+          height: `${percent}%`,
+          background: "linear-gradient(to bottom, hsl(213,72%,39%), hsl(215,70%,50%), hsl(27,96%,61%))",
+          transition: "height 80ms linear",
+          willChange: "height",
+          borderRadius: "0 0 2px 2px",
+          boxShadow: "0 0 6px rgba(249,115,22,0.4)",
+        }}
+      />
+      {/* Glowing Tip */}
+      <div
+        className="absolute left-1/2 -translate-x-1/2 w-[7px] h-[7px] rounded-full"
+        style={{
+          top: `calc(${percent}% - 3px)`,
+          background: "hsl(27,96%,61%)",
+          boxShadow: "0 0 8px 2px rgba(249,115,22,0.6)",
+          transition: "top 80ms linear",
+          opacity: percent > 1 && percent < 99 ? 1 : 0,
         }}
       />
     </div>
