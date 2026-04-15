@@ -99,8 +99,7 @@ function LeadForm({ answers, onSubmit, loading }: {
     return e;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = () => {
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     onSubmit(f);
@@ -135,7 +134,7 @@ function LeadForm({ answers, onSubmit, loading }: {
         <span className="text-white/35"> 100% diskret. Keine Weitergabe an Dritte.</span>
       </p>
 
-      <form onSubmit={handleSubmit} className="space-y-3">
+      <div className="space-y-3">
         {/* Anrede */}
         <div>
           <label className="text-xs text-white/50 font-heading font-semibold uppercase tracking-wider mb-1.5 block">Anrede</label>
@@ -179,12 +178,12 @@ function LeadForm({ answers, onSubmit, loading }: {
           </div>
         ))}
 
-        <button type="submit" disabled={loading}
+        <button type="button" onClick={handleSubmit} disabled={loading}
           className="w-full h-[42px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(37,99,235,0.3)]">
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Wird übermittelt…</> : <>Anfrage absenden <ArrowRight className="w-4 h-4" /></>}
         </button>
         <p className="text-white/30 text-[11px] text-center font-body">Ihre Daten werden vertraulich behandelt · Datenschutzerklärung</p>
-      </form>
+      </div>
     </div>
   );
 }

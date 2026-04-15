@@ -357,8 +357,7 @@ function LeadForm({ answers, onSubmit, loading }: {
     return e;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = () => {
     if (isBot(honeypot)) return; // Bot erkannt – still ignorieren
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
@@ -394,7 +393,7 @@ function LeadForm({ answers, onSubmit, loading }: {
         <span className="text-white/35">Kostenlos. Kein Spam. Versprochen.</span>
       </p>
 
-      <form onSubmit={handleSubmit} className="space-y-1.5">
+      <div className="space-y-1.5">
         <div className="grid grid-cols-2 gap-3">
           {[{ key: "vorname", label: "Vorname", ph: "Max" }, { key: "nachname", label: "Nachname", ph: "Mustermann" }].map(({ key, label, ph }) => (
             <div key={key}>
@@ -415,13 +414,13 @@ function LeadForm({ answers, onSubmit, loading }: {
             {errors[key] && <p className="text-red-400 text-xs mt-1">{errors[key]}</p>}
           </div>
         ))}
-        <button type="submit" aria-label="Ergebnis anzeigen" disabled={loading}
+        <button type="button" onClick={handleSubmit} aria-label="Ergebnis anzeigen" disabled={loading}
           className="w-full h-[40px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Wird vorbereitet…</> : <>Mein Angebot anzeigen <ArrowRight className="w-4 h-4" /></>}
         </button>
         <p className="text-white/30 text-[11px] text-center font-body">Deine Daten werden vertraulich behandelt · Datenschutzerklärung</p>
         <HoneypotField value={honeypot} onChange={setHoneypot} />
-      </form>
+      </div>
     </div>
   );
 }
