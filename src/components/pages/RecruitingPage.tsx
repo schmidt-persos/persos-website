@@ -199,60 +199,65 @@ const RecruitingPage = ({ data }: Props) => {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="relative rounded-[20px] overflow-hidden h-full text-left group cursor-pointer w-full"
+              className="benefit-card h-full flex items-stretch text-left group cursor-pointer w-full p-0"
               style={{
-                background: "linear-gradient(145deg, hsl(217,45%,7%) 0%, hsl(217,45%,11%) 100%)",
-                border: "1px solid rgba(255,255,255,0.12)",
-                transition: "all 0.3s ease",
-                minHeight: "220px",
+                background: "linear-gradient(145deg, hsl(217,45%,6%) 0%, hsl(217,40%,10%) 100%)",
+                border: "1px solid rgba(255,255,255,0.10)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 48px rgba(0,0,0,0.35)",
+                transition: "all 0.25s ease",
+                overflow: "hidden",
               }}
             >
-              {/* Foto – links, füllt halbe Karte */}
-              <div className="absolute inset-y-0 left-0 w-[45%] overflow-hidden">
+              {/* Lara Foto – links */}
+              <div className="relative w-[42%] shrink-0 overflow-hidden">
                 <img
-                  src={bewerbungImg.src}
-                  alt="Jetzt bei Persos bewerben"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  style={{ filter: "brightness(0.7)" }}
+                  src={laraImg.src}
+                  alt="Lara – Deine Ansprechpartnerin bei Persos"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                  style={{ filter: "brightness(0.85)" }}
                 />
-                {/* Gradient-Fade von links nach rechts */}
+                {/* Gradient-Fade rechts */}
                 <div
-                  className="absolute inset-0"
-                  style={{ background: "linear-gradient(to right, transparent 40%, hsl(217,45%,9%) 100%)" }}
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: "linear-gradient(to right, transparent 55%, hsl(217,42%,8%) 100%)" }}
                 />
+                {/* Online-Dot */}
+                <div className="absolute bottom-3 left-3 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.8)]" />
+                  <span className="text-[10px] font-heading text-white/70">Online</span>
+                </div>
               </div>
 
-              {/* Glow oben rechts */}
-              <div
-                className="absolute top-0 right-0 w-32 h-32 rounded-full pointer-events-none"
-                style={{ background: "radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%)" }}
-              />
-
               {/* Content – rechts */}
-              <div className="relative z-10 flex flex-col justify-between h-full p-6 pl-[48%]">
-                <div>
-                  <p className="text-[10px] font-heading font-semibold uppercase tracking-[0.15em] text-orange-400/80 mb-2">
-                    Kostenlos · Unverbindlich
+              <div className="flex-1 flex flex-col justify-between p-5 relative">
+                {/* Glow */}
+                <div
+                  className="absolute top-0 right-0 w-24 h-24 rounded-full pointer-events-none"
+                  style={{ background: "radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%)" }}
+                />
+                <div className="relative z-10">
+                  <p className="text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-orange-400/80 mb-2">
+                    Kostenlos · Kein Lebenslauf
                   </p>
-                  <h3 className="font-heading font-extrabold text-[17px] leading-snug text-white mb-2">
-                    Jetzt bewerben –<br />in 30 Sekunden
+                  <h3 className="font-heading font-extrabold text-[16px] leading-snug text-white mb-2">
+                    In 30 Sek.<br />bewerben
                   </h3>
-                  <p className="text-[12px] text-white/50 leading-relaxed">
-                    Kein Lebenslauf nötig. Lara meldet sich innerhalb von 24h.
+                  <p className="text-[11px] text-white/45 leading-relaxed">
+                    Lara meldet sich<br />innerhalb von 24h.
                   </p>
                 </div>
-
-                {/* CTA Pill */}
-                <div className="mt-4">
-                  <div
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-heading font-semibold text-[12px] text-white group-hover:gap-3 transition-all duration-300"
-                    style={{ background: "linear-gradient(135deg, hsl(27,96%,55%), hsl(25,95%,48%))", boxShadow: "0 4px 16px rgba(249,115,22,0.35)" }}
-                  >
-                    Jetzt starten
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-0.5 transition-transform duration-200">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </div>
+                {/* CTA */}
+                <div
+                  className="relative z-10 mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-heading font-semibold text-[11px] text-white self-start group-hover:gap-2.5 transition-all duration-200"
+                  style={{
+                    background: "linear-gradient(135deg, hsl(27,96%,58%), hsl(25,94%,50%))",
+                    boxShadow: "0 4px 14px rgba(249,115,22,0.4)",
+                  }}
+                >
+                  Jetzt starten
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-0.5 transition-transform duration-200">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
                 </div>
               </div>
             </button>
