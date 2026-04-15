@@ -303,6 +303,13 @@ export default function QuizEinrichtung() {
 
   const canNext = isMulti ? multiSelected.length > 0 : !!selected;
 
+  const scrollToTop = useCallback(() => {
+    const card = document.querySelector("[data-quiz-card]") as HTMLElement | null;
+    if (!card) return;
+    const top = card.getBoundingClientRect().top + window.scrollY - 12;
+    window.scrollTo({ top, behavior: "smooth" });
+  }, []);
+
   const goNext = () => {
     if (!canNext) return;
     const val = isMulti ? multiSelected.join(",") : selected!;

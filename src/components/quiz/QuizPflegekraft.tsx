@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { z } from "zod";
 import { sanitizeField, validateEmail, validateTelefon } from "@/lib/sanitize";
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
@@ -140,7 +140,7 @@ function getProfil(answers: AnswerMap): Profil {
         vergütung: "Außertariflich · Fachweiterbildung anerkannt*",
         headline: "Anästhesie-Fachkraft.\nAußertariflich bezahlt.*",
         subline: "Berliner OP-Kliniken suchen dich dauerhaft. Dein Profil setzt Bedingungen – nicht umgekehrt.",
-        vorteile: ["Außertarifliche Vergütung über TV GVP", "Alle Berliner OP- & Anästhesie-Kliniken", "Wunschdienstplan ab Tag 1", "Kein Einspringen, kein Druck"],
+        vorteile: ["Außertarifliche Vergütung über TV GVP", "Führende Berliner OP- & Anästhesie-Einrichtungen", "Wunschdienstplan ab Tag 1", "Kein Einspringen, kein Druck"],
         jobHref: "/jobs/gkkp-anaesthesie", jobLabel: "Anästhesie-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-imc": {
@@ -155,16 +155,16 @@ function getProfil(answers: AnswerMap): Profil {
         label: "FGKP OP-Pflege",
         vergütung: "Außertariflich · Fachweiterbildung anerkannt*",
         headline: "OP-Pflege.\nAußertariflich in Bestlage.*",
-        subline: "Alle großen Berliner OP-Kliniken. Dein Wunschdienstplan, deine Einrichtung.",
-        vorteile: ["Außertarifliche Vergütung", "Alle Berliner OP-Kliniken zur Wahl", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
+        subline: "Führende Berliner OP-Einrichtungen. Dein Wunschdienstplan, deine Einrichtung.",
+        vorteile: ["Außertarifliche Vergütung", "Viele Berliner OP-Einrichtungen zur Wahl", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
         jobHref: "/jobs/fgkp-op-pflege", jobLabel: "OP-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-notfall": {
         label: "FGKP Notfallpflege",
         vergütung: "Außertariflich · ZNA-Fachkraft*",
         headline: "ZNA-Fachkraft.\nAußertariflich bezahlt.*",
-        subline: "Notaufnahmen in ganz Berlin. Du entscheidest welche – und wann.",
-        vorteile: ["Außertarifliche Vergütung", "Alle Berliner Notaufnahmen & ZNA", "Wunschdienstplan", "200+ Einrichtungen zur Wahl"],
+        subline: "Berliner Notaufnahmen & ZNA. Du entscheidest welche – und wann.",
+        vorteile: ["Außertarifliche Vergütung", "Berliner Notaufnahmen & ZNA", "Wunschdienstplan", "200+ Einrichtungen zur Wahl"],
         jobHref: "/jobs/fgkp-notfallpflege", jobLabel: "ZNA-Jobs ansehen", isFachkraft: true,
       },
     };
@@ -237,8 +237,8 @@ function getProfil(answers: AnswerMap): Profil {
       label: "OTA",
       vergütung: "Außertariflich · Funktionsdienst*",
       headline: "OTA.\nAußertariflich in Berlin.*",
-      subline: "Alle Berliner OP-Kliniken. Wunschdienstplan. Du wählst die Einrichtung.",
-      vorteile: ["Außertarifliche Vergütung", "Alle Berliner OP-Kliniken", "Wunschdienstplan ab Tag 1", "Kein Einspringen"],
+      subline: "Viele Berliner OP-Einrichtungen. Wunschdienstplan. Du wählst die Einrichtung.",
+      vorteile: ["Außertarifliche Vergütung", "Führende Berliner OP-Einrichtungen", "Wunschdienstplan ab Tag 1", "Kein Einspringen"],
       jobHref: "/jobs/job-als-ota-op-schwester", jobLabel: "OTA-Jobs ansehen", isFachkraft: true,
     },
     rettung: {
@@ -587,6 +587,14 @@ export default function QuizPflegekraft() {
   const toggleMulti = (val: string) => setMultiSelected(p => p.includes(val) ? p.filter(v => v !== val) : [...p, val]);
   const canNext = isMulti ? multiSelected.length > 0 : !!selected;
 
+  // Scroll zur Oberkante der Quiz-Card bei jedem Schrittwechsel
+  const scrollToTop = useCallback(() => {
+    const card = document.querySelector("[data-quiz-card]") as HTMLElement | null;
+    if (!card) return;
+    const top = card.getBoundingClientRect().top + window.scrollY - 12;
+    window.scrollTo({ top, behavior: "smooth" });
+  }, []);
+
   const goNext = () => {
     if (!canNext) return;
     const val = isMulti ? multiSelected.join(",") : selected!;
@@ -597,9 +605,15 @@ export default function QuizPflegekraft() {
     setStepIdx(i => i + 1);
     setSelected(null);
     setMultiSelected([]);
+    setTimeout(scrollToTop, 80); // nach Animation
   };
 
-  const goBack = () => { if (stepIdx === 0) return; setDir(-1); setStepIdx(i => i - 1); };
+  const goBack = () => {
+    if (stepIdx === 0) return;
+    setDir(-1);
+    setStepIdx(i => i - 1);
+    setTimeout(scrollToTop, 80);
+  };
 
   const handleLeadSubmit = async (data: typeof contact & {}) => {
     if (!canSubmit("quiz-pflegekraft")) return; // Throttle
