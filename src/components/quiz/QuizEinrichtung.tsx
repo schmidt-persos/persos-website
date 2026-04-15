@@ -1,8 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, Loader2, Check, CheckSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { z } from "zod";
+import { sanitizeField, validateEmail, validateTelefon } from "@/lib/sanitize";
 import { ProgressDots, OptionCard, QuizShell, type AnswerMap, type Step, type Option } from "./QuizShared";
 
 // ── Steps ───────────────────────────────────────────────────────────────────
