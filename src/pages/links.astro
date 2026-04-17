@@ -1,0 +1,578 @@
+---
+import '../styles/global.css';
+
+const BASE = "https://persos-personal.de";
+
+const jobs = [
+  {
+    emoji: "🩺",
+    title: "GKP / Pflegefachkraft",
+    sub: "bis zu 5.200€ brutto*",
+    href: `${BASE}/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp`,
+    accent: "#38bdf8",
+  },
+  {
+    emoji: "👴",
+    title: "Altenpfleger/in",
+    sub: "bis zu 4.800€ brutto*",
+    href: `${BASE}/jobs/job-als-examinierte-altenpfleger-in-ap`,
+    accent: "#a78bfa",
+  },
+  {
+    emoji: "👶",
+    title: "Kinderkrankenpflege (GKKP)",
+    sub: "Pädiatrie, ITS, Anästhesie",
+    href: `${BASE}/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp`,
+    accent: "#34d399",
+  },
+  {
+    emoji: "🔬",
+    title: "OTA / OP-Pflege",
+    sub: "Spezialisierung OP & Anästhesie",
+    href: `${BASE}/jobs/job-als-ota-op-schwester`,
+    accent: "#f472b6",
+  },
+  {
+    emoji: "🎓",
+    title: "Fachweiterbildung (FGKP)",
+    sub: "ITS, Onkologie, Neurologie & mehr",
+    href: `${BASE}/pflegekraefte`,
+    accent: "#fb923c",
+  },
+  {
+    emoji: "🚑",
+    title: "Rettungsdienst",
+    sub: "bis zu 4.200€ brutto*",
+    href: `${BASE}/jobs/job-als-rettungssanitaeter-in`,
+    accent: "#f87171",
+  },
+  {
+    emoji: "🤝",
+    title: "Pflegehilfskräfte",
+    sub: "Mit & ohne Ausbildung",
+    href: `${BASE}/jobs/job-als-pflegehelfer-in-ph`,
+    accent: "#fbbf24",
+  },
+  {
+    emoji: "🏥",
+    title: "Alle Jobs ansehen",
+    sub: "32+ offene Stellen in Berlin",
+    href: `${BASE}/pflegekraefte`,
+    accent: "#e2e8f0",
+  },
+];
+
+const ctaLinks = [
+  {
+    emoji: "⚡",
+    title: "Gehalt berechnen",
+    sub: "Was steht dir wirklich zu?",
+    href: `${BASE}/quiz`,
+    primary: true,
+  },
+  {
+    emoji: "📞",
+    title: "Jetzt bewerben",
+    sub: "Lara antwortet in 24h",
+    href: `${BASE}/kontakt`,
+    primary: false,
+  },
+  {
+    emoji: "💬",
+    title: "WhatsApp",
+    sub: "Direkt schreiben",
+    href: "https://wa.me/4930208475040",
+    primary: false,
+  },
+];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Persos Personal – Pflegejobs Berlin</title>
+    <meta name="description" content="Pflegejobs Berlin – außertariflich bezahlt. Wähle deinen Job und bewirb dich in 30 Sekunden." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/logo-persos.png" />
+
+    <!-- OG für Instagram Link-in-Bio -->
+    <meta property="og:title" content="Persos Personal – Pflegejobs Berlin" />
+    <meta property="og:description" content="Außertariflich bezahlt. Wunschdienstplan. Kein Einspringen." />
+    <meta property="og:image" content="https://persos-personal.de/logo-persos.png" />
+    <meta property="og:url" content="https://persos-personal.de/links" />
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --navy:   hsl(217, 45%, 9%);
+        --navy2:  hsl(217, 40%, 13%);
+        --navy3:  hsl(217, 35%, 17%);
+        --blue:   hsl(213, 72%, 45%);
+        --orange: hsl(27, 96%, 61%);
+        --white:  #ffffff;
+      }
+
+      html, body {
+        min-height: 100%;
+        background: var(--navy);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--white);
+        -webkit-font-smoothing: antialiased;
+        overscroll-behavior-y: none;
+      }
+
+      body {
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37,99,235,0.18) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 80% 100%, rgba(249,115,22,0.10) 0%, transparent 60%),
+          var(--navy);
+      }
+
+      /* Grid dot pattern */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+      }
+
+      /* ── Header ── */
+      .header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 32px;
+        animation: fadeUp 0.6s ease both;
+      }
+
+      .logo-ring {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--blue), var(--orange));
+        padding: 2px;
+        margin-bottom: 14px;
+        box-shadow: 0 0 32px rgba(249,115,22,0.25);
+      }
+
+      .logo-ring img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--navy2);
+      }
+
+      .handle {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.4);
+        margin-bottom: 6px;
+      }
+
+      .brand-name {
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--white);
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+
+      .tagline {
+        font-size: 14px;
+        color: rgba(255,255,255,0.55);
+        line-height: 1.5;
+        max-width: 280px;
+      }
+
+      .tagline strong {
+        color: var(--orange);
+        font-weight: 700;
+      }
+
+      /* ── Trust badges ── */
+      .badges {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .badge {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 100px;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.1);
+        font-size: 11px;
+        font-weight: 600;
+        color: rgba(255,255,255,0.6);
+        letter-spacing: 0.02em;
+      }
+
+      /* ── CTA Buttons ── */
+      .cta-group {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 28px;
+        animation: fadeUp 0.6s 0.1s ease both;
+      }
+
+      .cta-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 14px 20px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-btn:active { transform: scale(0.97); }
+
+      .cta-btn.primary {
+        background: linear-gradient(135deg, hsl(213,72%,39%), hsl(27,96%,55%));
+        box-shadow: 0 8px 32px rgba(249,115,22,0.3);
+      }
+
+      .cta-btn.primary::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+        pointer-events: none;
+      }
+
+      .cta-btn.secondary {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.15);
+      }
+
+      .cta-btn:hover.secondary { background: rgba(255,255,255,0.12); }
+
+      .cta-btn-icon {
+        font-size: 20px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.15);
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+
+      .cta-btn-text { flex: 1; }
+      .cta-btn-title { display: block; line-height: 1.2; }
+      .cta-btn-sub { display: block; font-size: 12px; font-weight: 500; opacity: 0.65; margin-top: 1px; }
+
+      .cta-btn-arrow {
+        margin-left: auto;
+        opacity: 0.5;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      /* ── Section label ── */
+      .section-label {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        animation: fadeUp 0.6s 0.15s ease both;
+      }
+
+      .section-label::before,
+      .section-label::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255,255,255,0.1);
+      }
+
+      .section-label span {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.35);
+        white-space: nowrap;
+      }
+
+      /* ── Job Grid ── */
+      .jobs-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        animation: fadeUp 0.6s 0.2s ease both;
+      }
+
+      .job-card {
+        display: flex;
+        flex-direction: column;
+        padding: 16px;
+        border-radius: 16px;
+        text-decoration: none;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.09);
+        transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .job-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--accent, rgba(255,255,255,0.2));
+        opacity: 0.8;
+        border-radius: 2px 2px 0 0;
+      }
+
+      .job-card:active {
+        transform: scale(0.96);
+      }
+
+      .job-card:hover {
+        background: rgba(255,255,255,0.08);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      }
+
+      /* Volle Breite für letztes Element wenn ungerade */
+      .job-card.full {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .job-emoji {
+        font-size: 24px;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .job-card.full .job-emoji {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+
+      .job-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.3;
+        margin-bottom: 4px;
+      }
+
+      .job-sub {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255,255,255,0.45);
+        line-height: 1.3;
+      }
+
+      .job-arrow {
+        margin-top: auto;
+        padding-top: 10px;
+        font-size: 16px;
+        color: rgba(255,255,255,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .job-card.full .job-arrow {
+        margin-top: 0;
+        padding-top: 0;
+        margin-left: auto;
+      }
+
+      /* ── Footer ── */
+      .footer {
+        margin-top: 36px;
+        text-align: center;
+        animation: fadeUp 0.6s 0.3s ease both;
+      }
+
+      .footer-logo {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: rgba(255,255,255,0.2);
+        text-transform: uppercase;
+      }
+
+      .footer-disclaimer {
+        margin-top: 8px;
+        font-size: 10px;
+        color: rgba(255,255,255,0.15);
+        line-height: 1.5;
+      }
+
+      /* ── Animations ── */
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ── Pill counter ── */
+      .job-count-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 100px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .pill-green {
+        background: rgba(52, 211, 153, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(52,211,153,0.25);
+      }
+
+      /* ── Pulsing dot ── */
+      .pulse-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #34d399;
+        animation: pulse-anim 2s ease infinite;
+        flex-shrink: 0;
+      }
+
+      @keyframes pulse-anim {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.85); }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="logo-ring">
+          <img src="/persos-logo.webp" alt="Persos Personal" />
+        </div>
+        <p class="handle">@persos.personal</p>
+        <h1 class="brand-name">Persos Personal</h1>
+        <p class="tagline">
+          Pflegejobs Berlin –<br />
+          <strong>außertariflich bezahlt.</strong> Wunschdienstplan. Kein Einspringen.
+        </p>
+        <div class="badges">
+          <span class="badge">
+            <span class="pulse-dot"></span>
+            32+ offene Stellen
+          </span>
+          <span class="badge">🏆 Seit 2017</span>
+          <span class="badge">⚡ 48h Einstieg</span>
+        </div>
+      </header>
+
+      <!-- Primary CTAs -->
+      <div class="cta-group">
+        {ctaLinks.map((link) => (
+          <a
+            href={link.href}
+            class={`cta-btn ${link.primary ? 'primary' : 'secondary'}`}
+            target={link.href.startsWith('http') && !link.href.includes('persos-personal') ? '_blank' : '_self'}
+            rel="noopener"
+          >
+            <span class="cta-btn-icon">{link.emoji}</span>
+            <span class="cta-btn-text">
+              <span class="cta-btn-title">{link.title}</span>
+              <span class="cta-btn-sub">{link.sub}</span>
+            </span>
+            <span class="cta-btn-arrow">›</span>
+          </a>
+        ))}
+      </div>
+
+      <!-- Section divider -->
+      <div class="section-label" style="width:100%">
+        <span>Jobs nach Berufsgruppe</span>
+      </div>
+
+      <!-- Job Grid -->
+      <div class="jobs-grid">
+        {jobs.map((job, i) => {
+          const isLast = i === jobs.length - 1 && jobs.length % 2 !== 0;
+          return (
+            <a
+              href={job.href}
+              class={`job-card ${isLast ? 'full' : ''}`}
+              style={`--accent: ${job.accent}`}
+            >
+              <span class="job-emoji">{job.emoji}</span>
+              <div>
+                <p class="job-title">{job.title}</p>
+                <p class="job-sub">{job.sub}</p>
+              </div>
+              <span class="job-arrow">›</span>
+            </a>
+          );
+        })}
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p class="footer-logo">Persos Personal Services GmbH · Berlin</p>
+        <p class="footer-disclaimer">
+          *Bruttoverdienst bei Vollzeit, je nach Qualifikation und Einsatzbereich.<br />
+          TV GVP/DGB konform · persos-personal.de
+        </p>
+      </footer>
+
+    </div>
+  </body>
+</html>
