@@ -3,6 +3,7 @@ import { Building2, GraduationCap, Stethoscope, Target, TrendingUp, Shield, Buil
 import { imgSrc } from "@/lib/imageHelper";
 
 import heroImg from "@/assets/team/prop-ed-med-team.webp";
+import benjaminImg from "@/assets/team/benjamin-haas-new.webp";
 import logoPersos from "@/assets/persos-logo.webp";
 
 import GradientText from "@/components/ui/GradientText";
@@ -121,9 +122,9 @@ return (
             <AnimatedSection delay={150} className="order-1 md:order-2">
               <div className="rounded-2xl overflow-hidden shadow-sky">
                 <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&auto=format&fit=crop"
-                  alt="Strategische Unternehmensplanung"
-                  className="w-full h-[400px] object-cover"
+                  src={imgSrc(benjaminImg as any)}
+                  alt="Benjamin Haas – Gründer & Geschäftsführer"
+                  className="w-full h-[400px] object-cover object-top"
                   loading="lazy"
                   decoding="async"
                 />

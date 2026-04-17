@@ -7,7 +7,8 @@ import benjaminImg from "@/assets/team/benjamin-haas.webp";
 import bjoernImg from "@/assets/team/bjoern.webp";
 import jacquelineImg from "@/assets/team/jacqueline.webp";
 import marinaImg from "@/assets/team/marina.webp";
-import danielImg from "@/assets/team/daniel.webp";
+import angelinaImg from "@/assets/team/angelina.webp";
+import dariusImg from "@/assets/team/darius.webp";
 import laraImg from "@/assets/team/lara.webp";
 import personaldispositionImg from "@/assets/jobs/personaldisposition-office.webp";
 import personalmanagementImg from "@/assets/jobs/personalmanagement-vertrag.webp";
@@ -106,7 +107,8 @@ const teamMembers: TeamMember[] = [
   { name: "Björn", role: "Niederlassungsleitung", image: bjoernImg, email: "bjoern@persos-personal.de", phone: "+4930208475040" },
   { name: "Jacqueline", role: "Buchhaltung / Lohnbuchhaltung", image: jacquelineImg },
   { name: "Marina", role: "Personaldisposition / Buchhaltung", image: marinaImg, imagePosition: "center 25%" },
-  { name: "Daniel", role: "Personaldisposition", image: danielImg, imagePosition: "center 15%" },
+  { name: "Angelina", role: "Disposition / Personalmanagement", image: angelinaImg, imagePosition: "top" },
+  { name: "Darius", role: "Sachbearbeitung", image: dariusImg, imagePosition: "top" },
   { name: "Lara", role: "Recruiting / Personalbeschaffung", image: laraImg, email: "lara@persos-personal.de", phone: "+4930208475040", imagePosition: "center 20%" },
 ];
 
