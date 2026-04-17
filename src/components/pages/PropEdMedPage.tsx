@@ -1,9 +1,9 @@
 
-import { Building2, GraduationCap, Stethoscope, Target, TrendingUp, Shield, Building, ArrowRight, Check } from "lucide-react";
+import { Building2, GraduationCap, Stethoscope, Target, TrendingUp, Shield, Building, ArrowRight, Check, Mail, Phone, Linkedin } from "lucide-react";
 import { imgSrc } from "@/lib/imageHelper";
 
 import heroImg from "@/assets/team/prop-ed-med-team.webp";
-import benjaminImg from "@/assets/team/benjamin-haas-new.webp";
+import benjaminImg from "@/assets/team/benjamin-haas-16x9.webp";
 import logoPersos from "@/assets/persos-logo.webp";
 
 import GradientText from "@/components/ui/GradientText";
@@ -122,9 +122,9 @@ return (
             <AnimatedSection delay={150} className="order-1 md:order-2">
               <div className="rounded-2xl overflow-hidden shadow-sky">
                 <img
-                  src={imgSrc(benjaminImg as any)}
-                  alt="Benjamin Haas – Gründer & Geschäftsführer"
-                  className="w-full h-[400px] object-cover object-top"
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&auto=format&fit=crop"
+                  alt="Strategische Unternehmensplanung"
+                  className="w-full h-[400px] object-cover"
                   loading="lazy"
                   decoding="async"
                 />
@@ -188,45 +188,140 @@ return (
         </div>
       </section>
 
-      {/* ── PERSOS SPOTLIGHT ─────────────────────────────────── */}
-      <section className="section-navy py-20 md:py-28 relative overflow-hidden">
+      {/* ── BENJAMIN HAAS / OPERATIVE EINHEIT ────────────────── */}
+      <section className="bg-gradient-to-b from-slate-950 to-slate-900 py-20 md:py-32 relative overflow-hidden">
+        {/* Ambient glow */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-white/5 rounded-full blur-[100px]" />
+          <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-sky-500/8 rounded-full blur-[140px]" />
+          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-blue-600/6 rounded-full blur-[100px]" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
+          {/* Section header */}
           <AnimatedSection>
-            <div className="text-center max-w-3xl mx-auto">
+            <div className="text-center mb-14">
               <span className="section-label-on-navy">OPERATIVE EINHEIT</span>
-              <h2 className="font-heading font-extrabold text-3xl md:text-4xl text-white mt-4 mb-1">
-                Persos
+              <h2 className="font-heading font-extrabold text-3xl md:text-5xl text-white mt-4 mb-4">
+                Persos <span className="text-white/40 font-light">Personal Services</span>
               </h2>
-              <p className="font-heading font-medium text-xl text-white/70 mb-4">Personal Services</p>
-              <p className="text-white/60 text-[15px] leading-relaxed max-w-2xl mx-auto mb-10">
-                Persos Personal Services ist die operative Gesellschaft der PROP ED MED Gruppe im Bereich Personalvermittlung, Arbeitnehmerüberlassung und Qualifikation. Als Schnittstelle zwischen Fachkräften, Einrichtungen und Unternehmen sorgt Persos für professionelle Besetzung, strukturierte Prozesse und nachhaltige Zusammenarbeit.
+              <p className="text-white/50 text-[15px] max-w-xl mx-auto leading-relaxed">
+                Die operative Gesellschaft der PROP ED MED Gruppe. Personalvermittlung, Arbeitnehmerüberlassung und Qualifikation aus einer Hand.
               </p>
+            </div>
+          </AnimatedSection>
 
-              <div className="persos-gradient-card rounded-2xl p-8 max-w-xl mx-auto text-left">
-                <div className="flex items-center gap-3 mb-5">
-                  <img src={imgSrc(logoPersos)} alt="Persos Logo" className="w-8 h-8 object-contain" />
-                  <span className="font-heading font-bold text-white text-lg tracking-wide">
-                    PERSOS <span className="font-normal text-white/70 text-sm">PERSONAL SERVICES</span>
-                  </span>
+          {/* THE BANGER CARD */}
+          <AnimatedSection delay={100}>
+            <div className="max-w-5xl mx-auto rounded-[28px] overflow-hidden border border-white/8"
+              style={{ background: "linear-gradient(145deg, rgba(15,23,42,0.95) 0%, rgba(8,47,73,0.6) 100%)", backdropFilter: "blur(24px)" }}>
+
+              {/* Top: Benjamin 16:9 photo full width */}
+              <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
+                <img
+                  src={imgSrc(benjaminImg as any)}
+                  alt="Benjamin Haas – Geschäftsführer & Gründer"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                {/* Gradient overlay bottom */}
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 40%, rgba(8,20,40,0.97) 100%)" }} />
+                {/* Name overlay on photo */}
+                <div className="absolute bottom-0 left-0 right-0 px-8 pb-8">
+                  <p className="font-heading font-extrabold text-white text-[28px] md:text-[36px] leading-none mb-1">
+                    Benjamin Haas
+                  </p>
+                  <p className="text-sky-400 font-heading font-semibold text-[13px] uppercase tracking-[0.2em]">
+                    Geschäftsführer &amp; Gründer · PROP ED MED / Persos
+                  </p>
                 </div>
-                <div className="flex flex-col sm:flex-row gap-3 mb-6">
-                  {["Personalvermittlung", "Arbeitnehmerüberlassung", "Qualifikation"].map((item) => (
-                    <span key={item} className="inline-flex items-center gap-1.5 text-white/90 text-[13px]">
-                      <Check className="w-4 h-4 text-white/70 shrink-0" />
-                      {item}
-                    </span>
-                  ))}
+              </div>
+
+              {/* Bottom: info zone */}
+              <div className="grid md:grid-cols-2 gap-0 divide-y md:divide-y-0 md:divide-x divide-white/8">
+
+                {/* Left: about + Bereiche */}
+                <div className="p-8 md:p-10">
+                  <p className="text-white/70 text-[15px] leading-relaxed mb-8">
+                    Benjamin Haas steht für einen unternehmerischen Ansatz, der Personalwirtschaft, Immobilienstrategie und Versorgungsstrukturen konsequent zusammendenkt. Mit Persos hat er eine Plattform aufgebaut, die Menschen in der Pflege echte Perspektiven gibt.
+                  </p>
+
+                  {/* Bereiche als kompakte Cards */}
+                  <p className="text-white/30 text-[11px] uppercase tracking-[0.18em] font-semibold mb-4">Geschäftsbereiche</p>
+                  <div className="grid grid-cols-3 gap-3">
+                    {[
+                      { Icon: Building2, label: "Property", sub: "Immobilien" },
+                      { Icon: GraduationCap, label: "Education", sub: "Bildung" },
+                      { Icon: Stethoscope, label: "Medicine", sub: "Versorgung" },
+                    ].map(({ Icon, label, sub }) => (
+                      <div key={label}
+                        className="rounded-[14px] border border-white/10 p-3 text-center hover:border-sky-500/40 hover:bg-white/5 transition-all duration-200"
+                        style={{ background: "rgba(255,255,255,0.03)" }}>
+                        <Icon className="w-5 h-5 text-sky-400 mx-auto mb-2" />
+                        <p className="font-heading font-bold text-white text-[13px]">{label}</p>
+                        <p className="text-white/40 text-[11px] mt-0.5">{sub}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <a href="/pflegekraefte">
-                  <GradientButton variant="accent">
-                    Zu Persos Personal <ArrowRight className="w-4 h-4" />
-                  </GradientButton>
-                </a>
+
+                {/* Right: Kontakt */}
+                <div className="p-8 md:p-10 flex flex-col justify-between">
+                  <div>
+                    <p className="text-white/30 text-[11px] uppercase tracking-[0.18em] font-semibold mb-6">Direktkontakt</p>
+
+                    <div className="space-y-5">
+                      <a href="tel:+4930208475040"
+                        className="group flex items-center gap-4 text-white/70 hover:text-white transition-colors duration-200">
+                        <span className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center shrink-0 group-hover:border-sky-500/50 group-hover:bg-sky-500/10 transition-all duration-200"
+                          style={{ background: "rgba(255,255,255,0.04)" }}>
+                          <Phone className="w-4 h-4 text-sky-400" />
+                        </span>
+                        <div>
+                          <p className="text-[11px] text-white/30 uppercase tracking-wider mb-0.5">Telefon</p>
+                          <p className="text-[15px] font-heading font-semibold">+49 30 208 475 040</p>
+                        </div>
+                      </a>
+
+                      <a href="mailto:benjamin.haas@persos-personal.de"
+                        className="group flex items-center gap-4 text-white/70 hover:text-white transition-colors duration-200">
+                        <span className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center shrink-0 group-hover:border-sky-500/50 group-hover:bg-sky-500/10 transition-all duration-200"
+                          style={{ background: "rgba(255,255,255,0.04)" }}>
+                          <Mail className="w-4 h-4 text-sky-400" />
+                        </span>
+                        <div>
+                          <p className="text-[11px] text-white/30 uppercase tracking-wider mb-0.5">E-Mail</p>
+                          <p className="text-[15px] font-heading font-semibold">benjamin.haas@persos-personal.de</p>
+                        </div>
+                      </a>
+
+                      <a href="https://www.linkedin.com/in/benjamin-haas-persos/"
+                        target="_blank" rel="noopener noreferrer"
+                        className="group flex items-center gap-4 text-white/70 hover:text-white transition-colors duration-200">
+                        <span className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center shrink-0 group-hover:border-sky-500/50 group-hover:bg-sky-500/10 transition-all duration-200"
+                          style={{ background: "rgba(255,255,255,0.04)" }}>
+                          <Linkedin className="w-4 h-4 text-sky-400" />
+                        </span>
+                        <div>
+                          <p className="text-[11px] text-white/30 uppercase tracking-wider mb-0.5">LinkedIn</p>
+                          <p className="text-[15px] font-heading font-semibold">Benjamin Haas</p>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* CTA */}
+                  <div className="mt-10 pt-8 border-t border-white/8">
+                    <a href="/pflegekraefte">
+                      <GradientButton variant="accent" className="w-full justify-center">
+                        Zu Persos Personal <ArrowRight className="w-4 h-4" />
+                      </GradientButton>
+                    </a>
+                    <a href="/ueber-uns" className="block text-center text-[13px] text-white/40 hover:text-white/70 transition-colors mt-3">
+                      Team kennenlernen
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </AnimatedSection>
