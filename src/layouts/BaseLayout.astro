@@ -65,6 +65,14 @@ const orgSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light only" />
 
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-M9DJNV4');</script>
+    <!-- End Google Tag Manager -->
+
     <!-- Critical resource preloads -->
     <link rel="preload" as="image" href="/hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/persos-logo.webp" />
@@ -126,8 +134,7 @@ const orgSchema = {
       })();
     </script>
 
-    <!-- Google Analytics 4 – ID eintragen wenn verfügbar -->
-    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=DEIN_GA4_ID"></script> -->
+    <!-- GA4 wird via Google Tag Manager (GTM-M9DJNV4) geladen -->
 
     <!-- HubSpot – Portal ID eintragen wenn verfügbar -->
     <!-- <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/DEIN_HUBSPOT_ID.js"></script> -->
@@ -170,6 +177,11 @@ const orgSchema = {
   </head>
 
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9DJNV4"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
     <!-- Skip Link Accessibility -->
     <a
       href="#main-content"
