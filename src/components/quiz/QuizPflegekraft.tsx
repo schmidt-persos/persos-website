@@ -590,7 +590,14 @@ export default function QuizPflegekraft() {
   const goNext = () => {
     if (!canNext) return;
     const val = isMulti ? multiSelected.join(",") : selected!;
-    const newAnswers = { ...answers, [currentStep.id]: val };
+    let newAnswers = { ...answers, [currentStep.id]: val };
+    // Wenn Beruf geändert wird: abhängige Spezialisierungsfelder löschen
+    // Sonst bleibt z.B. fgkp_typ aus einer alten Auswahl erhalten und
+    // getProfil() liefert das falsche Ergebnis für den neu gewählten Beruf
+    if (currentStep.id === "beruf") {
+      const { fgkp_typ, gkkp_typ, ...rest } = newAnswers;
+      newAnswers = rest;
+    }
     setAnswers(newAnswers);
     trackEvent("quiz_step_complete", { step: currentStep.id, answer: val });
     setDir(1);
