@@ -617,7 +617,7 @@ export default function QuizPflegekraft() {
     setLoading(true);
     trackEvent("quiz_lead_submit", { beruf: answers.beruf, fgkp: answers.fgkp_typ, gkkp: answers.gkkp_typ });
     try {
-      await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/REPLACE_HUBSPOT_PORTAL_ID/REPLACE_HUBSPOT_QUIZ_FORM_ID`, {
+      await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
