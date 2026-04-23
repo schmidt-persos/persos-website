@@ -77,8 +77,25 @@ const KlinikenAnfrageForm = () => {
     }
   };
 
-  const onSubmit = (_data: KlinikenFormData) => {
+  const onSubmit = async (data: KlinikenFormData) => {
     trackEvent("form_submit", { category: "b2b_anfrage", ...tracking });
+    try {
+      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: [
+            { name: "firstname",  value: data.vorname },
+            { name: "lastname",   value: data.nachname },
+            { name: "jobtitle",   value: data.position || "" },
+            { name: "company",    value: data.einrichtung },
+            { name: "email",      value: data.email },
+            { name: "phone",      value: data.telefon },
+            { name: "message",    value: data.bedarf || "" },
+          ],
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kliniken Anfrage" },
+        }),
+      });
+    } catch (_) {}
     toast.success("Ihre Anfrage wurde erfolgreich gesendet! Wir melden uns innerhalb von 2 Stunden bei Ihnen.");
     reset();
     formStarted.current = false;

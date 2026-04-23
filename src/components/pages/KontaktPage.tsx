@@ -146,8 +146,23 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
     resolver: zodResolver(fachkraftSchema),
   });
 
-  const onSubmit = (_data: FachkraftData) => {
+  const onSubmit = async (data: FachkraftData) => {
     trackEvent("form_submit", { source: "kontakt_fachkraft", ...tracking });
+    try {
+      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: [
+            { name: "firstname", value: data.vorname },
+            { name: "lastname",  value: data.nachname },
+            { name: "email",     value: data.email },
+            { name: "phone",     value: data.telefon },
+            { name: "message",   value: data.nachricht || "" },
+          ],
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kontakt Fachkraft" },
+        }),
+      });
+    } catch (_) {}
     setSubmitted(true);
   };
 
@@ -240,8 +255,24 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
     resolver: zodResolver(einrichtungSchema),
   });
 
-  const onSubmit = (_data: EinrichtungData) => {
+  const onSubmit = async (data: EinrichtungData) => {
     trackEvent("form_submit", { source: "kontakt_einrichtung", ...tracking });
+    try {
+      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: [
+            { name: "firstname",  value: data.vorname },
+            { name: "lastname",   value: data.nachname },
+            { name: "company",    value: data.einrichtung },
+            { name: "phone",      value: data.telefon },
+            { name: "email",      value: data.email },
+            { name: "message",    value: data.nachricht || "" },
+          ],
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kontakt Einrichtung" },
+        }),
+      });
+    } catch (_) {}
     setSubmitted(true);
   };
 

@@ -322,7 +322,7 @@ export default function QuizEinrichtung() {
     setLoading(true);
     trackEvent("quiz_einrichtung_lead", { typ: answers.typ, dringlichkeit: answers.dringlichkeit });
     try {
-      await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/REPLACE_HUBSPOT_PORTAL_ID/REPLACE_HUBSPOT_EINRICHTUNG_FORM_ID`, {
+      await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [

@@ -42,8 +42,25 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = (_data: FormData) => {
+  const onSubmit = async (data: FormData) => {
     trackEvent("form_submit", { source: `leistung_anfrage_${service}`, ...tracking });
+    try {
+      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: [
+            { name: "firstname",  value: data.vorname },
+            { name: "lastname",   value: data.nachname },
+            { name: "jobtitle",   value: data.position || "" },
+            { name: "company",    value: data.einrichtung },
+            { name: "phone",      value: data.telefon },
+            { name: "email",      value: data.email },
+            { name: "message",    value: data.bedarf || "" },
+          ],
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: `Leistung: ${service}` },
+        }),
+      });
+    } catch (_) {}
     toast.success("Ihre Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 2 Stunden.");
     reset();
   };
