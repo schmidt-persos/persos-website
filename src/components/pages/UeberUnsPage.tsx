@@ -103,7 +103,7 @@ const values = [
 ];
 
 const teamMembers: TeamMember[] = [
-  { name: "Benjamin Haas", role: "Inhaber / Geschäftsführung", image: benjaminImg, featured: true, email: "benjamin.haas@persos-personal.de", phone: "+4930208475040", linkedin: "https://www.linkedin.com/in/benjamin-haas-persos/" },
+  { name: "Benjamin Haas", role: "Inhaber / Geschäftsführung", image: benjaminImg, featured: true, email: "haas@persos-personal.de", phone: "+4930208475040", linkedin: "https://www.linkedin.com/in/benjamin-haas-persos/" },
   { name: "Björn", role: "Niederlassungsleitung", image: bjoernImg, email: "bjoern@persos-personal.de", phone: "+4930208475040" },
   { name: "Jacqueline", role: "Buchhaltung / Lohnbuchhaltung", image: jacquelineImg },
   { name: "Marina", role: "Personaldisposition / Buchhaltung", image: marinaImg, imagePosition: "center 25%" },
@@ -346,7 +346,7 @@ useEffect(() => {
             <AnimatedSection>
               <SectionLabel>UNSER STANDORT</SectionLabel>
               <h2 className="font-heading font-bold text-3xl md:text-4xl text-slate-900 mt-3 mb-6">
-                Berlin-<GradientText>Charlottenburg</GradientText>
+                Berlin-<GradientText>Wilmersdorf</GradientText>
               </h2>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
@@ -354,7 +354,7 @@ useEffect(() => {
                   <div>
                     <p className="font-heading font-semibold text-slate-900">Joachimsthaler Str. 17</p>
                     <p className="text-[15px] text-slate-500">10719 Berlin</p>
-                    <p className="text-sm text-slate-400 mt-1">Im Herzen von Berlin-Charlottenburg, direkt am Kurfürstendamm.</p>
+                    <p className="text-sm text-slate-400 mt-1">Im Herzen von Berlin-Wilmersdorf, direkt am Kurfürstendamm.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -371,7 +371,7 @@ useEffect(() => {
               <div className="rounded-2xl overflow-hidden shadow-sky">
                 <img
                   src="https://images.unsplash.com/photo-1560969184-10fe8719e047?w=800&q=80&auto=format&fit=crop"
-                  alt="Berlin Charlottenburg"
+                  alt="Berlin Wilmersdorf"
                   className="w-full h-[350px] object-cover"
                   loading="lazy"
                   decoding="async"

@@ -500,7 +500,7 @@ const KontaktPage = () => {
                 {[
                   { Icon: Hotline247Icon, bg: "bg-sky-50", title: "Telefon & Rufbereitschaft", lines: ["+49 30 208 475 040 (Büro)", "+49 176 42038893 (24/7 Notfall)"] },
                   { Icon: MailIcon, bg: "bg-orange-50", title: "E-Mail-Adressen", lines: ["persos@persos-personal.de", "bewerbung@persos-personal.de", "partner@persos-personal.de"] },
-                  { Icon: LocationIcon, bg: "bg-sky-50", title: "Adresse & Bürozeiten", lines: ["Joachimsthaler Str. 17, 10719 Berlin", "Mo – Fr: 09:00 – 17:00 Uhr", "Charlottenburg, direkt am Ku'damm"] },
+                  { Icon: LocationIcon, bg: "bg-sky-50", title: "Adresse & Bürozeiten", lines: ["Joachimsthaler Str. 17, 10719 Berlin", "Mo – Fr: 09:00 – 17:00 Uhr", "Wilmersdorf, direkt am Ku'damm"] },
                 ].map((item, i) => (
                   <AnimatedSection key={item.title} delay={i * 80}>
                     <div className="persos-gradient-border">
