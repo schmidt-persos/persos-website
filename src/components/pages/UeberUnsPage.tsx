@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 
 import { ArrowRight, MapPin, Clock, Mail, Phone, Linkedin } from "lucide-react";
 import benjaminImg from "@/assets/team/benjamin-haas.webp";
+import maikeImg from "@/assets/team/maike.webp";
 import bjoernImg from "@/assets/team/bjoern.webp";
 import jacquelineImg from "@/assets/team/jacqueline.webp";
 import marinaImg from "@/assets/team/marina.webp";
@@ -110,6 +111,7 @@ const teamMembers: TeamMember[] = [
   { name: "Angelina", role: "Disposition / Personalmanagement", image: angelinaImg, imagePosition: "top" },
   { name: "Darius", role: "Sachbearbeitung", image: dariusImg, imagePosition: "top" },
   { name: "Lara", role: "Recruiting / Personalbeschaffung", image: laraImg, email: "lara@persos-personal.de", phone: "+4930208475040", imagePosition: "center 20%" },
+  { name: "Maike Neimann", role: "Junior Personalmanagerin", image: maikeImg, imagePosition: "center 20%" },
 ];
 
 const openPositions = [
