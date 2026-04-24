@@ -42,8 +42,23 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
 
   const datenschutz = watch("datenschutz");
 
-  const onSubmit = (_data: FormData) => {
+  const onSubmit = async (data: FormData) => {
     trackEvent("form_submit", { source: "recruiting_apply_modal", profession, ...tracking });
+    try {
+      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: [
+            { name: "firstname", value: data.vorname },
+            { name: "lastname",  value: data.nachname },
+            { name: "phone",     value: data.telefon },
+            { name: "email",     value: data.email },
+            { name: "message",   value: profession || "" },
+          ],
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: `Recruiting: ${profession}` },
+        }),
+      });
+    } catch (_) {}
     reset();
     onClose();
     setThankYouOpen(true);

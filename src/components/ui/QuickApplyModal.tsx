@@ -85,8 +85,23 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
     }
   };
 
-  const onSubmit = (_data: QuickApplyData) => {
+  const onSubmit = async (data: QuickApplyData) => {
     trackEvent("form_submit", { source: "quick_apply_modal", ...tracking });
+    try {
+      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields: [
+            { name: "firstname", value: data.vorname },
+            { name: "lastname",  value: data.nachname },
+            { name: "phone",     value: data.telefon },
+            { name: "email",     value: data.email },
+            { name: "message",   value: data.berufsgruppe || "" },
+          ],
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Quick Apply" },
+        }),
+      });
+    } catch (_) {}
     setStep(3);
   };
 
