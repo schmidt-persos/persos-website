@@ -98,10 +98,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
             { name: "email",     value: data.email },
             { name: "message",   value: data.berufsgruppe || "" },
           ],
-            ...(tracking.gclid        ? [{ name: "gclid",        value: tracking.gclid }]        : []),
-            ...(tracking.utm_source   ? [{ name: "utm_source",   value: tracking.utm_source }]   : []),
-            ...(tracking.utm_medium   ? [{ name: "utm_medium",   value: tracking.utm_medium }]   : []),
-            ...(tracking.utm_campaign ? [{ name: "utm_campaign", value: tracking.utm_campaign }] : []),
+            ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Quick Apply" },
         }),
       });

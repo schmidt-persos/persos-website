@@ -93,10 +93,7 @@ const KlinikenAnfrageForm = () => {
             { name: "phone",      value: data.telefon },
             { name: "message",    value: data.bedarf || "" },
           ],
-            ...(tracking.gclid        ? [{ name: "gclid",        value: tracking.gclid }]        : []),
-            ...(tracking.utm_source   ? [{ name: "utm_source",   value: tracking.utm_source }]   : []),
-            ...(tracking.utm_medium   ? [{ name: "utm_medium",   value: tracking.utm_medium }]   : []),
-            ...(tracking.utm_campaign ? [{ name: "utm_campaign", value: tracking.utm_campaign }] : []),
+            ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kliniken Anfrage" },
         }),
       });
