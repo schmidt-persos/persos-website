@@ -152,10 +152,11 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
             className="space-y-4"
           >
             <div>
-              <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+              <label htmlFor="qa-vorname" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
                 Dein Vorname *
               </label>
               <Input
+                id="qa-vorname"
                 {...register("vorname")}
                 placeholder="Dein Vorname"
                 className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
@@ -166,10 +167,11 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
             </div>
 
             <div>
-              <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+              <label htmlFor="qa-nachname" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
                 Dein Nachname *
               </label>
               <Input
+                id="qa-nachname"
                 {...register("nachname")}
                 placeholder="Dein Nachname"
                 className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
@@ -180,10 +182,11 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
             </div>
 
             <div>
-              <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+              <label htmlFor="qa-telefon" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
                 Deine Telefonnummer *
               </label>
               <Input
+                id="qa-telefon"
                 type="tel"
                 {...register("telefon")}
                 placeholder="+49 ..."
@@ -218,10 +221,11 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
           >
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div>
-                <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+                <label htmlFor="qa-email" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
                   Deine E-Mail (optional)
                 </label>
                 <Input
+                  id="qa-email"
                   type="email"
                   {...register("email")}
                   placeholder="deine@email.de"

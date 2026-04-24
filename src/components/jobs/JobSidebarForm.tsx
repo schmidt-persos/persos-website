@@ -106,36 +106,39 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
 
           <form onSubmit={handleSubmit(onSubmit, onError)} onChange={handleFormStart} className="space-y-4">
             <div>
-              <label className="persos-form-label">Dein Vorname *</label>
+              <label htmlFor="sb-vorname" className="persos-form-label">Dein Vorname *</label>
               <Input
                 id="sb-vorname"
+                aria-describedby="sb-vorname-err"
                 {...register("vorname")}
                 placeholder="Dein Vorname"
                 className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
               />
-              {errors.vorname && <p className="text-xs text-red-500 mt-1">{errors.vorname.message}</p>}
+              {errors.vorname && <p id="sb-vorname-err" className="text-xs text-red-500 mt-1">{errors.vorname.message}</p>}
             </div>
             <div>
-              <label className="persos-form-label">Deine Telefonnummer *</label>
+              <label htmlFor="sb-telefon" className="persos-form-label">Deine Telefonnummer *</label>
               <Input
                 id="sb-telefon"
                 type="tel"
+                aria-describedby="sb-telefon-err"
                 {...register("telefon")}
                 placeholder="+49 ..."
                 className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
               />
-              {errors.telefon && <p className="text-xs text-red-500 mt-1">{errors.telefon.message}</p>}
+              {errors.telefon && <p id="sb-telefon-err" className="text-xs text-red-500 mt-1">{errors.telefon.message}</p>}
             </div>
             <div>
-              <label className="persos-form-label">Deine E-Mail *</label>
+              <label htmlFor="sb-email" className="persos-form-label">Deine E-Mail *</label>
               <Input
                 id="sb-email"
                 type="email"
+                aria-describedby="sb-email-err"
                 {...register("email")}
                 placeholder="deine@email.de"
                 className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
               />
-              {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
+              {errors.email && <p id="sb-email-err" className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
             </div>
 
             <div className="flex items-start gap-2.5">
