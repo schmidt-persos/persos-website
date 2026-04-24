@@ -167,7 +167,7 @@ const KarriereBewerbung = () => {
           {/* Name */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="persos-form-label">Vorname *</label>
+              <label htmlFor="k-vorname" className="persos-form-label">Vorname *</label>
               <Input
                 id="k-vorname"
                 {...register("vorname")}
@@ -177,7 +177,7 @@ const KarriereBewerbung = () => {
               {errors.vorname && <p className="text-sm text-red-500 mt-1">{errors.vorname.message}</p>}
             </div>
             <div>
-              <label className="persos-form-label">Nachname *</label>
+              <label htmlFor="k-nachname" className="persos-form-label">Nachname *</label>
               <Input
                 id="k-nachname"
                 {...register("nachname")}
@@ -190,7 +190,7 @@ const KarriereBewerbung = () => {
 
           {/* Telefon */}
           <div>
-            <label className="persos-form-label">Telefon *</label>
+            <label htmlFor="k-telefon" className="persos-form-label">Telefon *</label>
             <Input
               id="k-telefon"
               type="tel"
@@ -203,7 +203,7 @@ const KarriereBewerbung = () => {
 
           {/* Email */}
           <div>
-            <label className="persos-form-label">E-Mail *</label>
+            <label htmlFor="k-email" className="persos-form-label">E-Mail *</label>
             <Input
               id="k-email"
               type="email"

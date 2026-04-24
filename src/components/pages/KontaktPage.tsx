@@ -191,25 +191,25 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Vorname *</Label>
-                <Input {...register("vorname")} placeholder="Dein Vorname" />
+                <Label htmlFor="fk-vorname" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Vorname *</Label>
+                <Input id="fk-vorname" {...register("vorname")} placeholder="Dein Vorname" />
                 {errors.vorname && <p className="text-xs text-red-500 mt-1">{errors.vorname.message}</p>}
               </div>
               <div>
-                <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Nachname *</Label>
-                <Input {...register("nachname")} placeholder="Dein Nachname" />
+                <Label htmlFor="fk-nachname" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Nachname *</Label>
+                <Input id="fk-nachname" {...register("nachname")} placeholder="Dein Nachname" />
                 {errors.nachname && <p className="text-xs text-red-500 mt-1">{errors.nachname.message}</p>}
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">E-Mail *</Label>
-                <Input {...register("email")} type="email" placeholder="deine@email.de" />
+                <Label htmlFor="fk-email" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">E-Mail *</Label>
+                <Input id="fk-email" {...register("email")} type="email" placeholder="deine@email.de" />
                 {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
               </div>
               <div>
-                <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Telefon</Label>
-                <Input {...register("telefon")} type="tel" placeholder="+49 ..." />
+                <Label htmlFor="fk-telefon" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Telefon</Label>
+                <Input id="fk-telefon" {...register("telefon")} type="tel" placeholder="+49 ..." />
               </div>
             </div>
             <div>
@@ -225,8 +225,8 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
               {errors.berufsgruppe && <p className="text-xs text-red-500 mt-1">{errors.berufsgruppe.message}</p>}
             </div>
             <div>
-              <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Deine Frage oder Nachricht *</Label>
-              <Textarea {...register("nachricht")} rows={4} placeholder="Was möchtest du wissen? Gehaltsvorstellung, Einstieg, offene Fragen – schreib einfach alles rein." />
+              <Label htmlFor="fk-nachricht" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Deine Frage oder Nachricht *</Label>
+              <Textarea id="fk-nachricht" {...register("nachricht")} rows={4} placeholder="Was möchtest du wissen? Gehaltsvorstellung, Einstieg, offene Fragen – schreib einfach alles rein." />
               {errors.nachricht && <p className="text-xs text-red-500 mt-1">{errors.nachricht.message}</p>}
             </div>
             <div className="flex items-start gap-3">
@@ -302,30 +302,30 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Vorname *</Label>
-                <Input {...register("vorname")} placeholder="Ihr Vorname" />
+                <Label htmlFor="er-vorname" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Vorname *</Label>
+                <Input id="er-vorname" {...register("vorname")} placeholder="Ihr Vorname" />
                 {errors.vorname && <p className="text-xs text-red-500 mt-1">{errors.vorname.message}</p>}
               </div>
               <div>
-                <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Nachname *</Label>
-                <Input {...register("nachname")} placeholder="Ihr Nachname" />
+                <Label htmlFor="er-nachname" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Nachname *</Label>
+                <Input id="er-nachname" {...register("nachname")} placeholder="Ihr Nachname" />
                 {errors.nachname && <p className="text-xs text-red-500 mt-1">{errors.nachname.message}</p>}
               </div>
             </div>
             <div>
-              <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Einrichtung *</Label>
-              <Input {...register("einrichtung")} placeholder="Name Ihrer Einrichtung" />
+              <Label htmlFor="er-einrichtung" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Einrichtung *</Label>
+              <Input id="er-einrichtung" {...register("einrichtung")} placeholder="Name Ihrer Einrichtung" />
               {errors.einrichtung && <p className="text-xs text-red-500 mt-1">{errors.einrichtung.message}</p>}
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Telefon *</Label>
-                <Input {...register("telefon")} type="tel" placeholder="+49 ..." />
+                <Label htmlFor="er-telefon" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Telefon *</Label>
+                <Input id="er-telefon" {...register("telefon")} type="tel" placeholder="+49 ..." />
                 {errors.telefon && <p className="text-xs text-red-500 mt-1">{errors.telefon.message}</p>}
               </div>
               <div>
-                <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">E-Mail *</Label>
-                <Input {...register("email")} type="email" placeholder="ihre@email.de" />
+                <Label htmlFor="er-email" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">E-Mail *</Label>
+                <Input id="er-email" {...register("email")} type="email" placeholder="ihre@email.de" />
                 {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
               </div>
             </div>
@@ -342,8 +342,8 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
               {errors.service && <p className="text-xs text-red-500 mt-1">{errors.service.message}</p>}
             </div>
             <div>
-              <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Ihr Bedarf *</Label>
-              <Textarea {...register("nachricht")} rows={4} placeholder="Welche Qualifikation, wann, wie viele Kräfte? Je mehr Details, desto schneller können wir helfen." />
+              <Label htmlFor="er-nachricht" className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Ihr Bedarf *</Label>
+              <Textarea id="er-nachricht" {...register("nachricht")} rows={4} placeholder="Welche Qualifikation, wann, wie viele Kräfte? Je mehr Details, desto schneller können wir helfen." />
               {errors.nachricht && <p className="text-xs text-red-500 mt-1">{errors.nachricht.message}</p>}
             </div>
             <div className="flex items-start gap-3">

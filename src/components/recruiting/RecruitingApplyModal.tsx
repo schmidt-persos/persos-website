@@ -79,10 +79,11 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
           <input type="hidden" value={profession} name="profession" />
 
           <div>
-            <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+            <label htmlFor="ra-vorname" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
               Dein Vorname *
             </label>
             <Input
+              id="ra-vorname"
               {...register("vorname")}
               placeholder="Dein Vorname"
               className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
@@ -91,10 +92,11 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
           </div>
 
           <div>
-            <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+            <label htmlFor="ra-nachname" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
               Dein Nachname *
             </label>
             <Input
+              id="ra-nachname"
               {...register("nachname")}
               placeholder="Dein Nachname"
               className="mt-1 h-11 rounded-xl border-slate-200 text-[14px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
@@ -103,10 +105,11 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
           </div>
 
           <div>
-            <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+            <label htmlFor="ra-telefon" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
               Deine Telefonnummer *
             </label>
             <Input
+              id="ra-telefon"
               type="tel"
               {...register("telefon")}
               placeholder="+49 ..."
@@ -116,10 +119,11 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
           </div>
 
           <div>
-            <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
+            <label htmlFor="ra-email" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
               Deine E-Mail *
             </label>
             <Input
+              id="ra-email"
               type="email"
               {...register("email")}
               placeholder="deine@email.de"
