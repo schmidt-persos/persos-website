@@ -159,6 +159,10 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
             { name: "phone",     value: data.telefon },
             { name: "message",   value: data.nachricht || "" },
           ],
+            ...(tracking.gclid        ? [{ name: "gclid",        value: tracking.gclid }]        : []),
+            ...(tracking.utm_source   ? [{ name: "utm_source",   value: tracking.utm_source }]   : []),
+            ...(tracking.utm_medium   ? [{ name: "utm_medium",   value: tracking.utm_medium }]   : []),
+            ...(tracking.utm_campaign ? [{ name: "utm_campaign", value: tracking.utm_campaign }] : []),
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kontakt Fachkraft" },
         }),
       });
@@ -269,6 +273,10 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
             { name: "email",      value: data.email },
             { name: "message",    value: data.nachricht || "" },
           ],
+            ...(tracking.gclid        ? [{ name: "gclid",        value: tracking.gclid }]        : []),
+            ...(tracking.utm_source   ? [{ name: "utm_source",   value: tracking.utm_source }]   : []),
+            ...(tracking.utm_medium   ? [{ name: "utm_medium",   value: tracking.utm_medium }]   : []),
+            ...(tracking.utm_campaign ? [{ name: "utm_campaign", value: tracking.utm_campaign }] : []),
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kontakt Einrichtung" },
         }),
       });
