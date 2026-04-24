@@ -111,7 +111,7 @@ const teamMembers: TeamMember[] = [
   { name: "Angelina", role: "Disposition / Personalmanagement", image: angelinaImg, imagePosition: "top" },
   { name: "Darius", role: "Sachbearbeitung", image: dariusImg, imagePosition: "top" },
   { name: "Lara", role: "Recruiting / Personalbeschaffung", image: laraImg, email: "lara@persos-personal.de", phone: "+4930208475040", imagePosition: "center 20%" },
-  { name: "Maike Neimann", role: "Junior Personalmanagerin", image: maikeImg, imagePosition: "center 20%" },
+  { name: "Maike", role: "Junior Personalmanagerin", image: maikeImg, imagePosition: "center 20%" },
 ];
 
 const openPositions = [
