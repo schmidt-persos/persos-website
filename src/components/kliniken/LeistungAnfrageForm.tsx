@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { trackEvent } from "@/lib/analytics";
+import ThankYouModal from "@/components/ui/ThankYouModal";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
@@ -38,6 +39,7 @@ interface LeistungAnfrageFormProps {
 
 const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageFormProps) => {
   const tracking = useTrackingParams();
+  const [thankYouOpen, setThankYouOpen] = useState(false);
   const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
@@ -61,11 +63,12 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
         }),
       });
     } catch (_) {}
-    toast.success("Ihre Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 2 Stunden.");
     reset();
+    setThankYouOpen(true);
   };
 
   return (
+    <>
     <section id="anfrage" className="relative py-20 md:py-28 bg-white">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start max-w-5xl mx-auto">
@@ -166,6 +169,13 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
         </div>
       </div>
     </section>
+      <ThankYouModal
+        isOpen={thankYouOpen}
+        onClose={() => setThankYouOpen(false)}
+        redirectTo="/einrichtungen"
+        redirectLabel="Zurück zu unseren Leistungen"
+      />
+    </>
   );
 };
 

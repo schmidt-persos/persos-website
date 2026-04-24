@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select";
 import { TempWorkIcon, PermanentIcon, CareerIcon } from "@/components/icons/UtilityIcons";
 import { trackEvent } from "@/lib/analytics";
+import ThankYouModal from "@/components/ui/ThankYouModal";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
 
@@ -96,9 +97,9 @@ const KlinikenAnfrageForm = () => {
         }),
       });
     } catch (_) {}
-    toast.success("Ihre Anfrage wurde erfolgreich gesendet! Wir melden uns innerhalb von 2 Stunden bei Ihnen.");
     reset();
     formStarted.current = false;
+    setThankYouOpen(true);
   };
 
   const onError = () => {
@@ -106,6 +107,7 @@ const KlinikenAnfrageForm = () => {
   };
 
   return (
+    <>
     <GlassCard className="p-8" hover={false}>
       <form onSubmit={handleSubmit(onSubmit, onError)} onChange={handleFormStart} className="space-y-5">
         {/* Anrede */}
@@ -251,6 +253,13 @@ const KlinikenAnfrageForm = () => {
         </GradientButton>
       </form>
     </GlassCard>
+    <ThankYouModal
+      isOpen={thankYouOpen}
+      onClose={() => setThankYouOpen(false)}
+      redirectTo="/einrichtungen"
+      redirectLabel="Zurück zu unseren Leistungen"
+    />
+    </>
   );
 };
 
