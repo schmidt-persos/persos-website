@@ -645,7 +645,7 @@ export default function QuizPflegekraft() {
         }),
       });
     } catch (_) {}
-    recordSubmit("quiz-pflegekraft"); setContact(data); setLoading(false); setDone(true); if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success", form_type: "quiz_pflegekraft" }); }
+    recordSubmit("quiz-pflegekraft"); setLoading(false); if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success", form_type: "quiz_pflegekraft" }); window.location.href = "/bewerbung_gesendet"; }
   };
 
   const slideVariants = {
