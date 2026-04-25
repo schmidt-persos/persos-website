@@ -342,7 +342,7 @@ export default function QuizEinrichtung() {
         }),
       });
     } catch (_) {}
-    setContact(data); setLoading(false); setDone(true);
+    setContact(data); setLoading(false); setDone(true); if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success", form_type: "quiz_einrichtung" }); }
   };
 
   const slideVariants = {

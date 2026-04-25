@@ -62,6 +62,7 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
     } catch (_) {}
     reset();
     onClose();
+    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
     window.location.href = "/danke";
   };
 
