@@ -66,7 +66,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
     reset();
     formStarted.current = false;
     if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
-    window.location.href = "/danke";
+    window.location.href = "/bewerbung_gesendet";
   };
 
   const onError = () => {

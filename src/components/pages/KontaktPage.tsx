@@ -165,7 +165,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
       });
     } catch (_) {}
     if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
-    window.location.href = "/danke";
+    window.location.href = "/bewerbung_gesendet";
   };
 
   if (submitted) return <SuccessState name={watch("vorname")} onReset={() => { reset(); setSubmitted(false); onBack(); }} />;
@@ -277,7 +277,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
       });
     } catch (_) {}
     if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
-    window.location.href = "/danke";
+    window.location.href = "/bewerbung_gesendet";
   };
 
   if (submitted) return <SuccessState name={watch("vorname")} onReset={() => { reset(); setSubmitted(false); onBack(); }} />;
