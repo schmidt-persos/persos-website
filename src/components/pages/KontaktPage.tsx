@@ -158,8 +158,9 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
             { name: "email",     value: data.email },
             { name: "phone",     value: data.telefon },
             { name: "message",   value: data.nachricht || "" },
-          ],
             ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
+
+          ],
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kontakt Fachkraft" },
         }),
       });
@@ -270,8 +271,9 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
             { name: "phone",      value: data.telefon },
             { name: "email",      value: data.email },
             { name: "message",    value: data.nachricht || "" },
-          ],
             ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
+
+          ],
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kontakt Einrichtung" },
         }),
       });

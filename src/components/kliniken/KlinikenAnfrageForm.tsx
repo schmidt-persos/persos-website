@@ -92,8 +92,9 @@ const KlinikenAnfrageForm = () => {
             { name: "email",      value: data.email },
             { name: "phone",      value: data.telefon },
             { name: "message",    value: data.bedarf || "" },
-          ],
             ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
+
+          ],
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kliniken Anfrage" },
         }),
       });
