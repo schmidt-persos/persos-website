@@ -427,6 +427,10 @@ function LeadForm({ answers, onSubmit, loading }: {
 
 // ── Result Screen ─────────────────────────────────────────────────────────────
 function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vorname: string } }) {
+  useEffect(() => {
+    const t = setTimeout(() => { window.location.href = "/bewerbung_gesendet"; }, 5000);
+    return () => clearTimeout(t);
+  }, []);
   const profil = getProfil(answers);
   const pains = (answers.pain || "").split(",").filter(Boolean);
 
@@ -548,6 +552,9 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
 
       <p className="text-white/20 text-[11px] text-center font-body mt-4">
         *Außertarifliche Vergütung nach TV GVP + individuelle Vereinbarung. Unverbindlich. Kostenlos.
+      </p>
+      <p className="text-white/30 text-[12px] text-center mt-6 font-body">
+        Du wirst in wenigen Sekunden weitergeleitet...
       </p>
     </motion.div>
   );

@@ -190,6 +190,10 @@ function LeadForm({ answers, onSubmit, loading }: {
 
 // ── Result Screen ────────────────────────────────────────────────────────────
 function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vorname: string; nachname: string } }) {
+  useEffect(() => {
+    const t = setTimeout(() => { window.location.href = "/bewerbung_gesendet"; }, 5000);
+    return () => clearTimeout(t);
+  }, []);
   const dringlichkeit = answers.dringlichkeit;
   const isUrgent = dringlichkeit === "sofort";
   const hasNegativeExp = answers.erfahrung === "negativ";
@@ -259,6 +263,9 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
         className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[14px] text-white/60 border border-white/15 hover:border-white/30 hover:text-white/80 transition-all duration-200 flex items-center justify-center">
         Alle Leistungen ansehen
       </a>
+      <p className="text-white/30 text-[12px] text-center mt-6 font-body">
+        Du wirst in wenigen Sekunden weitergeleitet...
+      </p>
     </motion.div>
   );
 }
