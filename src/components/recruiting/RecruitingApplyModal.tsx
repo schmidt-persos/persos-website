@@ -62,7 +62,7 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
     } catch (_) {}
     reset();
     onClose();
-    setThankYouOpen(true);
+    window.location.href = "/danke";
   };
 
   return (

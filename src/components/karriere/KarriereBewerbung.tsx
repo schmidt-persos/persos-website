@@ -95,7 +95,7 @@ const KarriereBewerbung = () => {
       });
     } catch (_) {}
     reset();
-    setThankYouOpen(true);
+    window.location.href = "/danke";
   };
 
   return (

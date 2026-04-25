@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DankePage from '../components/pages/DankePage.tsx';
+---
+
+<BaseLayout
+  title="Vielen Dank – Wir melden uns bald | PERSOS Personal"
+  description="Deine Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 24 Stunden persönlich bei dir."
+  noIndex={true}
+>
+  <DankePage client:load />
+</BaseLayout>

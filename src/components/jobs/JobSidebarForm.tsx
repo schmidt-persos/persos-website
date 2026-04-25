@@ -65,7 +65,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
     } catch (_) {}
     reset();
     formStarted.current = false;
-    setThankYouOpen(true);
+    window.location.href = "/danke";
   };
 
   const onError = () => {

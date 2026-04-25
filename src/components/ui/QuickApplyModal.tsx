@@ -103,7 +103,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
         }),
       });
     } catch (_) {}
-    setStep(3);
+    window.location.href = "/danke";
   };
 
   const handleClose = () => {

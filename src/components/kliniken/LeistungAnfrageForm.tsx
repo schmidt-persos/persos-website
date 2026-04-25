@@ -64,7 +64,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
       });
     } catch (_) {}
     reset();
-    setThankYouOpen(true);
+    window.location.href = "/danke";
   };
 
   return (

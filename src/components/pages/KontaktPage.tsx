@@ -164,7 +164,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
         }),
       });
     } catch (_) {}
-    setSubmitted(true);
+    window.location.href = "/danke";
   };
 
   if (submitted) return <SuccessState name={watch("vorname")} onReset={() => { reset(); setSubmitted(false); onBack(); }} />;
@@ -275,7 +275,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
         }),
       });
     } catch (_) {}
-    setSubmitted(true);
+    window.location.href = "/danke";
   };
 
   if (submitted) return <SuccessState name={watch("vorname")} onReset={() => { reset(); setSubmitted(false); onBack(); }} />;

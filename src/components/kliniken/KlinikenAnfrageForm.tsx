@@ -100,7 +100,7 @@ const KlinikenAnfrageForm = () => {
     } catch (_) {}
     reset();
     formStarted.current = false;
-    setThankYouOpen(true);
+    window.location.href = "/danke";
   };
 
   const onError = () => {
