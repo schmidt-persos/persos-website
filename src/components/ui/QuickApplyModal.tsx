@@ -26,7 +26,7 @@ const quickApplySchema = z.object({
   nachname: z.string().trim().min(1, "Nachname ist erforderlich").max(50),
   telefon: z.string().trim().min(1, "Telefonnummer ist erforderlich").max(30),
   email: z.string().trim().max(255).optional().or(z.literal("")),
-  berufsgruppe: z.string().optional().or(z.literal("")),
+  berufsgruppe: z.string().min(1, "Bitte Berufsgruppe wählen"),
   datenschutz: z.literal(true, {
     errorMap: () => ({ message: "Bitte akzeptieren" }),
   }),
@@ -255,6 +255,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
                     ))}
                   </SelectContent>
                 </Select>
+                {errors.berufsgruppe && <p className="text-xs text-red-500 mt-1">{errors.berufsgruppe.message}</p>}
               </div>
 
               <div className="flex items-start gap-2.5">
