@@ -25,7 +25,7 @@ const quickApplySchema = z.object({
   vorname: z.string().trim().min(1, "Vorname ist erforderlich").max(50),
   nachname: z.string().trim().min(1, "Nachname ist erforderlich").max(50),
   telefon: z.string().trim().min(1, "Telefonnummer ist erforderlich").max(30),
-  email: z.string().trim().max(255).optional().or(z.literal("")),
+  email: z.string().trim().email("Bitte gültige E-Mail eingeben").max(255),
   berufsgruppe: z.string().min(1, "Bitte Berufsgruppe wählen"),
   datenschutz: z.literal(true, {
     errorMap: () => ({ message: "Bitte akzeptieren" }),
@@ -78,7 +78,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
   const datenschutz = watch("datenschutz");
 
   const handleNext = async () => {
-    const valid = await trigger(["vorname", "nachname", "telefon"]);
+    const valid = await trigger(["vorname", "nachname", "telefon", "email", "berufsgruppe"]);
     if (valid) {
       trackEvent("form_start", { source: "quick_apply_modal", step: 1, ...tracking });
       setStep(2);
@@ -197,6 +197,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
               {errors.telefon && (
                 <p className="text-xs text-destructive mt-1">{errors.telefon.message}</p>
               )}
+              <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">Für eine schnelle Rückmeldung gib bitte deine Telefonnummer an.</p>
             </div>
 
             <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
@@ -224,7 +225,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div>
                 <label htmlFor="qa-email" className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
-                  Deine E-Mail (optional)
+                  Deine E-Mail *
                 </label>
                 <Input
                   id="qa-email"
