@@ -77,7 +77,6 @@
   <url><loc>https://persos-personal.de/berlin/pflege-zeitarbeit</loc><priority>0.95</priority><changefreq>weekly</changefreq><lastmod>2026-04-11</lastmod></url>
 
   <!-- Quiz-Seiten bewusst ausgeschlossen (robots.txt: Disallow) -->
-  <!-- duplicate removed --><priority>0.90</priority><changefreq>monthly</changefreq><lastmod>2026-04-11</lastmod></url>
 
   <!-- ── Legal ── -->
   <url><loc>https://persos-personal.de/impressum</loc><priority>0.30</priority><changefreq>yearly</changefreq><lastmod>2026-04-11</lastmod></url>
