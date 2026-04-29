@@ -78,7 +78,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
   const datenschutz = watch("datenschutz");
 
   const handleNext = async () => {
-    const valid = await trigger(["vorname", "nachname", "telefon", "email", "berufsgruppe"]);
+    const valid = await trigger(["vorname", "nachname", "telefon"]);
     if (valid) {
       trackEvent("form_start", { source: "quick_apply_modal", step: 1, ...tracking });
       setStep(2);
