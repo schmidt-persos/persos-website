@@ -96,7 +96,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
             { name: "lastname",  value: data.nachname },
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
-            { name: "message",   value: data.berufsgruppe || "" },
+            { name: "jobtitle",  value: data.berufsgruppe || "" },
             ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
 
           ],

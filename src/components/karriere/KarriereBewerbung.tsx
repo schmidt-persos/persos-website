@@ -87,6 +87,7 @@ const KarriereBewerbung = () => {
             { name: "lastname",  value: data.nachname },
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
+            { name: "jobtitle",  value: data.berufsgruppe || "" },
             { name: "message",   value: data.arbeitsmodell || "" },
             ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
 
