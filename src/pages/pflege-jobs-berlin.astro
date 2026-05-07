@@ -1,22 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
 ---
 <BaseLayout
-  title="Pflege Jobs Berlin - Aussertatiflich und Wunschdienstplan | Persos Personal"
-  description="Pflege Jobs in Berlin mit aussertatiflicher Bezahlung. GKP, Altenpflege, FGKP - Wunschdienstplan, kein Einspringen, jede Minute bezahlt. Jetzt bewerben."
+  title="Pflege Jobs Berlin - Aussertatiflich | Persos Personal"
+  description="Pflege Jobs Berlin mit aussertatiflicher Bezahlung. GKP, Altenpflege, FGKP - Wunschdienstplan, kein Einspringen. Jetzt bewerben."
   noIndex={true}
 >
   <FuerFachkraeftePage
     client:load
     headline="Pflege Jobs in Berlin"
     subheadline="Fuer Pflegefachkraefte mit aussertatiflicher Bezahlung, Wunschdienstplan und jede Minute wird bezahlt"
+    badge="Pflege Jobs Berlin"
   />
-  <section class="bg-slate-50 py-12 border-t border-slate-200">
-    <div class="container mx-auto px-4 max-w-3xl">
-      <p class="text-slate-600 text-[15px] leading-relaxed font-body">
-        Pflege Jobs in Berlin - fuer examinierte Pflegefachkraefte die mehr verdienen wollen. Als Pflegefachkraft in Berlin stehen dir ueber 200 Einrichtungen offen: Krankenhaeuser, Pflegeheime, ambulante Dienste. Persos Personal zahlt aussertatiflich - bis zu 60 Prozent ueber dem TV GVP. Dazu Wunschdienstplan ab Tag 1, kein ungeplantes Einspringen und steuerfreie Nachtzuschlaege. Pflege Jobs Berlin gibt es viele - aber kaum einer zahlt so fair.
-      </p>
-    </div>
-  </section>
+  <AdsLandingSection
+    client:load
+    keyword="Pflege Jobs Berlin"
+    keywordShort="Pflegefachkraft"
+    text="Pflege Jobs in Berlin gibt es viele - aber kaum einer zahlt so fair. Bei Persos Personal erhaeltst du als Pflegefachkraft aussertatifliche Verguetung, bestimmst deinen Dienstplan selbst und weisst dass jede Minute deiner Arbeit bezahlt wird. Kein Einspringen ohne deine Zustimmung. Keine unbezahlten Ueberstunden."
+    stat="200+"
+    statLabel="Berliner Einrichtungen"
+    subheadlineSpecific="Pflege Jobs in Berlin - bis zu 60% ueber Tariflohn. Wunschdienstplan ab Tag 1."
+    trustCards={[{"icon": "💰", "title": "Bis zu 60% ueber Tarif", "text": "Aussertatifliche Verguetung weit ueber dem TV GVP. Nachtdienste sind nach Paragraph 3 EStG steuerfrei."}, {"icon": "📅", "title": "Dein Wunschdienstplan", "text": "Du entscheidest wann und wo du arbeitest. Kein ungeplantes Einspringen. Kein Anruf an deinen freien Tagen."}, {"icon": "🤝", "title": "Persoenliche Betreuung", "text": "Ein fester Ansprechpartner fuer alles. Erreichbar. Verbindlich. Nicht irgendein Callcenter."}]}
+    faqs={[{"q": "Was verdiene ich als Pflegefachkraft in Berlin?", "a": "Bei Persos Personal verdienst du aussertatiflich - das bedeutet bis zu 60 Prozent ueber dem TV GVP. Der genaue Betrag haengt von deiner Qualifikation und Einsatzort ab. Wir besprechen das transparent im ersten Gespraech."}, {"q": "Kann ich meinen Dienstplan selbst bestimmen?", "a": "Ja. Wunschdienstplan ist bei Persos kein leeres Versprechen. Du gibst an wann du verfuegbar bist - wir planen danach. Kein Einspringen ohne deine ausdrueckliche Zustimmung."}, {"q": "Wie schnell kann ich anfangen?", "a": "Viele unserer Pflegekraefte starten innerhalb von 48 Stunden nach dem ersten Gespraech. Wir haben ueber 200 Einrichtungen in Berlin - es gibt immer passende Einsaetze."}]}
+  />
 </BaseLayout>

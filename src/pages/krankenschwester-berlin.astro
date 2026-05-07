@@ -1,22 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
 ---
 <BaseLayout
   title="Krankenschwester Berlin - Jobs und Zeitarbeit | Persos Personal"
-  description="Jobs fuer Krankenschwestern und Pflegefachkraefte in Berlin. Aussertatifliche Bezahlung, Wunschdienstplan, 200+ Kliniken. Jetzt in 30 Sekunden bewerben."
+  description="Jobs fuer Krankenschwestern in Berlin. Aussertatifliche Bezahlung, Wunschdienstplan, 200+ Kliniken. Jetzt in 30 Sekunden bewerben."
   noIndex={true}
 >
   <FuerFachkraeftePage
     client:load
     headline="Krankenschwester / Pflegefachkraft in Berlin"
-    subheadline="Aussertatifliche Bezahlung, Wunschdienstplan und kein ungeplantes Einspringen - ab Tag 1"
+    subheadline="Aussertatifliche Bezahlung, Wunschdienstplan und kein ungeplantes Einspringen ab Tag 1"
+    badge="Krankenschwester Berlin"
   />
-  <section class="bg-slate-50 py-12 border-t border-slate-200">
-    <div class="container mx-auto px-4 max-w-3xl">
-      <p class="text-slate-600 text-[15px] leading-relaxed font-body">
-        Als Krankenschwester in Berlin hast du die Wahl - und Persos Personal macht das Angebot attraktiver als jede Festanstellung. Ob Allgemeinstation, Intensiv oder ambulante Pflege: als Krankenschwester in Berlin Zeitarbeit bestimmst du selbst wo du arbeitest. Persos zahlt aussertatiflich, garantiert deinen Wunschdienstplan und stellt sicher dass jede Minute deiner Arbeit bezahlt wird. Krankenschwester Jobs Berlin - faire Bedingungen, echter Mehrwert.
-      </p>
-    </div>
-  </section>
+  <AdsLandingSection
+    client:load
+    keyword="Krankenschwester Berlin"
+    keywordShort="Krankenschwester"
+    text="Als Krankenschwester in Berlin hast du die Wahl - und Persos macht das Angebot attraktiver als jede Festanstellung. Ob Allgemeinstation, Intensiv oder ambulant: du bestimmst wo du arbeitest. Aussertatiflich bezahlt, Wunschdienstplan garantiert, kein Einspringen ohne deine Zustimmung."
+    stat="4,9★"
+    statLabel="Google Bewertung"
+    subheadlineSpecific="Als Krankenschwester in Berlin verdienst du bei Persos bis zu 60% mehr als im Tarifvertrag."
+    trustCards={[{"icon": "💰", "title": "Bis 60% ueber Tarif", "text": "Krankenschwester Jobs Berlin bei Persos werden aussertatiflich verguetet. Deine Qualifikation wird fair bezahlt."}, {"icon": "🏥", "title": "Top Berliner Kliniken", "text": "Ueber 200 Einrichtungen in Berlin - von Unizentren bis zu spezialisierten Kliniken. Du waehlt den Einsatzort."}, {"icon": "⏰", "title": "Kein Einspringen", "text": "Deine freien Tage sind frei. Kein Anruf. Kein Druck. Wunschdienstplan heisst bei uns wirklich Wunschdienstplan."}]}
+    faqs={[{"q": "Was verdient eine Krankenschwester in Berlin?", "a": "Im Tarifvertrag TV GVP liegt das Gehalt einer examinierten Krankenschwester in Berlin je nach Erfahrung zwischen 3.200 und 4.200 Euro brutto. Bei Persos verdienst du aussertatiflich - das bedeutet bis zu 60 Prozent mehr als im Tarif."}, {"q": "Krankenschwester Zeitarbeit Berlin - lohnt sich das?", "a": "Ja - wenn der Arbeitgeber fair zahlt und serioes ist. Bei Persos bekommst du aussertatifliche Bezahlung, Wunschdienstplan und volle soziale Absicherung. Zeitarbeit als Krankenschwester in Berlin bedeutet mehr Freiheit bei mehr Gehalt."}, {"q": "Wie schnell bekomme ich als Krankenschwester in Berlin einen Einsatz?", "a": "Viele Krankenschwestern starten bei uns innerhalb von 48 Stunden nach dem ersten Gespraech. Wir haben ueber 200 Berliner Einrichtungen - passende Einsaetze gibt es immer."}]}
+  />
 </BaseLayout>

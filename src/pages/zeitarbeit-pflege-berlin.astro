@@ -1,22 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
 ---
 <BaseLayout
   title="Zeitarbeit Pflege Berlin - Flexibel und Aussertatiflich | Persos Personal"
-  description="Zeitarbeit in der Pflege in Berlin - aussertatiflich bezahlt, Wunschdienstplan, 200+ Einrichtungen. GKP, Altenpflege, FGKP. Jetzt kostenlos bewerben."
+  description="Zeitarbeit in der Pflege Berlin - aussertatiflich bezahlt, Wunschdienstplan, 200+ Einrichtungen. Jetzt bewerben."
   noIndex={true}
 >
   <FuerFachkraeftePage
     client:load
     headline="Zeitarbeit in der Pflege in Berlin"
     subheadline="Fuer Pflegefachkraefte mit aussertatiflicher Bezahlung und maximaler Flexibilitaet im Dienstplan"
+    badge="Zeitarbeit Pflege Berlin"
   />
-  <section class="bg-slate-50 py-12 border-t border-slate-200">
-    <div class="container mx-auto px-4 max-w-3xl">
-      <p class="text-slate-600 text-[15px] leading-relaxed font-body">
-        Zeitarbeit in der Pflege in Berlin bietet dir als Pflegefachkraft maximale Flexibilitaet bei fairer Bezahlung. Anders als in der Festanstellung bestimmst du in der Pflegezeitarbeit selbst wann und wo du arbeitest. Persos Personal vermittelt Pflegefachkraefte aussertatiflich in ueber 200 Berliner Einrichtungen. Zeitarbeit Pflege Berlin bedeutet bei Persos: Wunschdienstplan, kein Einspringen ohne Zustimmung, Zuschlaege nach TV GVP plus individuelle Vereinbarung.
-      </p>
-    </div>
-  </section>
+  <AdsLandingSection
+    client:load
+    keyword="Zeitarbeit Pflege Berlin"
+    keywordShort="Pflegekraft Zeitarbeit"
+    text="Zeitarbeit in der Pflege in Berlin bedeutet bei Persos: du arbeitest wann und wo du willst. Keine Festanstellung die dich einengt. Volle soziale Absicherung. Aussertatifliche Bezahlung. Und ein Team das sich kuemmert - nicht nur beim Einsteigen sondern dauerhaft."
+    stat="48h"
+    statLabel="Bis zum Einsatzstart"
+    subheadlineSpecific="Zeitarbeit Pflege Berlin - mehr Freiheit, mehr Geld, echte Planbarkeit."
+    trustCards={[{"icon": "🔄", "title": "Maximale Flexibilitaet", "text": "Du bestimmst deine Verfuegbarkeit. Wir finden passende Einsaetze in Berliner Kliniken, Pflegeheimen und ambulanten Diensten."}, {"icon": "💶", "title": "Aussertatifliche Bezahlung", "text": "Zeitarbeit Pflege Berlin zahlt bei Persos weit ueber Tarif. Zuschlaege nach TV GVP plus individuelle Vereinbarung."}, {"icon": "🛡️", "title": "Volle Absicherung", "text": "Krankenversicherung, Rentenversicherung, Urlaubsanspruch - alles wie in einer Festanstellung. Zeitarbeit ohne Nachteile."}]}
+    faqs={[{"q": "Was ist der Unterschied zwischen Zeitarbeit und Festanstellung in der Pflege?", "a": "In der Zeitarbeit bist du fest bei Persos angestellt und wirst flexibel in verschiedene Einrichtungen entsendet. Du hast alle sozialen Absicherungen einer Festanstellung - aber mit selbstbestimmten Einsaetzen und deutlich besserer Bezahlung."}, {"q": "Verliere ich als Zeitarbeitskraft in der Pflege Urlaubsansprueche?", "a": "Nein. Als Pflegekraft bei Persos hast du vollen gesetzlichen Urlaubsanspruch und darueberhinaus individuelle Vereinbarungen. Zeitarbeit Pflege Berlin bei Persos bedeutet volle Absicherung."}, {"q": "Kann ich als Zeitarbeitskraft in der Pflege Wunscheinsaetze haben?", "a": "Ja. Wir stimmen Einsaetze mit dir ab. Du kannst bevorzugte Einrichtungstypen, Schichtzeiten und Stadtteile angeben - wir planen entsprechend."}]}
+  />
 </BaseLayout>

@@ -33,14 +33,15 @@ import {
 interface FuerFachkraefteProps {
   headline?: string;
   subheadline?: string;
+  badge?: string;
 }
 
-const FuerFachkraefte = ({ headline, subheadline }: FuerFachkraefteProps = {}) => {
+const FuerFachkraefte = ({ headline, subheadline, badge }: FuerFachkraefteProps = {}) => {
   const [quickApplyOpen, setQuickApplyOpen] = useState(false);
 return (
     <main>
       {/* SEKTION 1: HERO */}
-      <FachkraefteHero onOpenModal={() => setQuickApplyOpen(true)} headline={headline} subheadline={subheadline} />
+      <FachkraefteHero onOpenModal={() => setQuickApplyOpen(true)} headline={headline} subheadline={subheadline} badge={badge} />
 
       {/* SEKTIONEN 2-8: BENEFITS + CTAs (SchnellerPitch → CTA → DetailBenefits → QualKarten → CTA → WeitereVorteile → CTA) */}
       <BenefitsShowcase onOpenModal={() => setQuickApplyOpen(true)} />
