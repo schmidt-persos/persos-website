@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+---
+<BaseLayout
+  title="Krankenpfleger Berlin - Jobs und Zeitarbeit | Persos Personal"
+  description="Jobs fuer Krankenpfleger und Pflegefachkraefte in Berlin. Aussertatifliche Bezahlung, Wunschdienstplan, 200+ Einrichtungen. Jetzt in 30 Sekunden bewerben."
+  noIndex={true}
+>
+  <FuerFachkraeftePage
+    client:load
+    headline="Krankenpfleger / Pflegefachkraft in Berlin"
+    subheadline="Aussertatifliche Bezahlung, Wunschdienstplan und kein ungeplantes Einspringen - ab Tag 1"
+  />
+  <section class="bg-slate-50 py-12 border-t border-slate-200">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <p class="text-slate-600 text-[15px] leading-relaxed font-body">
+        Krankenpfleger in Berlin gesucht - und fair bezahlt. Persos Personal bietet Krankenpflegern in Berlin aussertatifliche Verguetung weit ueber dem TV GVP. Als Krankenpfleger Zeitarbeit Berlin bei Persos profitierst du von Wunschdienstplan, freier Einsatzwahl und persoenlicher Betreuung. Ob Intensivstation, Allgemeinpflege oder Notaufnahme - als Krankenpfleger in Berlin arbeitest du dort wo es zu dir passt. Ueber 200 Einrichtungen, ein Ansprechpartner.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

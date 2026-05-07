@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+---
+<BaseLayout
+  title="Pflege Jobs Berlin - Aussertatiflich und Wunschdienstplan | Persos Personal"
+  description="Pflege Jobs in Berlin mit aussertatiflicher Bezahlung. GKP, Altenpflege, FGKP - Wunschdienstplan, kein Einspringen, jede Minute bezahlt. Jetzt bewerben."
+  noIndex={true}
+>
+  <FuerFachkraeftePage
+    client:load
+    headline="Pflege Jobs in Berlin"
+    subheadline="Fuer Pflegefachkraefte mit aussertatiflicher Bezahlung, Wunschdienstplan und jede Minute wird bezahlt"
+  />
+  <section class="bg-slate-50 py-12 border-t border-slate-200">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <p class="text-slate-600 text-[15px] leading-relaxed font-body">
+        Pflege Jobs in Berlin - fuer examinierte Pflegefachkraefte die mehr verdienen wollen. Als Pflegefachkraft in Berlin stehen dir ueber 200 Einrichtungen offen: Krankenhaeuser, Pflegeheime, ambulante Dienste. Persos Personal zahlt aussertatiflich - bis zu 60 Prozent ueber dem TV GVP. Dazu Wunschdienstplan ab Tag 1, kein ungeplantes Einspringen und steuerfreie Nachtzuschlaege. Pflege Jobs Berlin gibt es viele - aber kaum einer zahlt so fair.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

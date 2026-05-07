@@ -28,9 +28,11 @@ const INTERVAL = 5000;
 
 interface FachkraefteHeroProps {
   onOpenModal?: () => void;
+  headline?: string;
+  subheadline?: string;
 }
 
-const FachkraefteHero = ({ onOpenModal }: FachkraefteHeroProps) => {
+const FachkraefteHero = ({ onOpenModal, headline, subheadline }: FachkraefteHeroProps) => {
   const [current, setCurrent] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval>>();
   const isMobile = useIsMobile();
@@ -78,17 +80,17 @@ const FachkraefteHero = ({ onOpenModal }: FachkraefteHeroProps) => {
             <AnimatedSection className="mb-4 md:mb-6 lg:mb-8">
               <SectionLabel>Für Pflegefachkräfte</SectionLabel>
               <h1 className="font-heading font-extrabold text-[28px] md:text-[48px] lg:text-[56px] leading-[1.1] tracking-[-0.03em] text-white mb-3">
-                Examinierte
-                <br />
-                <span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">
-                  Pflegefachkraft in Berlin.
-                </span>
+                {headline ? (
+                  <span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">{headline}</span>
+                ) : (
+                  <>Examinierte<br /><span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">Pflegefachkraft in Berlin.</span></>
+                )}
               </h1>
             </AnimatedSection>
 
              <AnimatedSection>
                <p className="font-heading font-medium text-[15px] md:text-[18px] text-white/70 mb-3 lg:whitespace-nowrap">
-                Mehr Lohn, Wunschdienstplan und jede Minute wird bezahlt.
+                {subheadline || "Mehr Lohn, Wunschdienstplan und jede Minute wird bezahlt."}
               </p>
 
 

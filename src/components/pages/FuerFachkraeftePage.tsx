@@ -30,12 +30,17 @@ import {
 } from "@/components/ui/accordion";
 
 /* ── SEO ── */
-const FuerFachkraefte = () => {
+interface FuerFachkraefteProps {
+  headline?: string;
+  subheadline?: string;
+}
+
+const FuerFachkraefte = ({ headline, subheadline }: FuerFachkraefteProps = {}) => {
   const [quickApplyOpen, setQuickApplyOpen] = useState(false);
 return (
     <main>
       {/* SEKTION 1: HERO */}
-      <FachkraefteHero onOpenModal={() => setQuickApplyOpen(true)} />
+      <FachkraefteHero onOpenModal={() => setQuickApplyOpen(true)} headline={headline} subheadline={subheadline} />
 
       {/* SEKTIONEN 2-8: BENEFITS + CTAs (SchnellerPitch → CTA → DetailBenefits → QualKarten → CTA → WeitereVorteile → CTA) */}
       <BenefitsShowcase onOpenModal={() => setQuickApplyOpen(true)} />

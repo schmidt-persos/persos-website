@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+---
+<BaseLayout
+  title="Krankenschwester Berlin - Jobs und Zeitarbeit | Persos Personal"
+  description="Jobs fuer Krankenschwestern und Pflegefachkraefte in Berlin. Aussertatifliche Bezahlung, Wunschdienstplan, 200+ Kliniken. Jetzt in 30 Sekunden bewerben."
+  noIndex={true}
+>
+  <FuerFachkraeftePage
+    client:load
+    headline="Krankenschwester / Pflegefachkraft in Berlin"
+    subheadline="Aussertatifliche Bezahlung, Wunschdienstplan und kein ungeplantes Einspringen - ab Tag 1"
+  />
+  <section class="bg-slate-50 py-12 border-t border-slate-200">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <p class="text-slate-600 text-[15px] leading-relaxed font-body">
+        Als Krankenschwester in Berlin hast du die Wahl - und Persos Personal macht das Angebot attraktiver als jede Festanstellung. Ob Allgemeinstation, Intensiv oder ambulante Pflege: als Krankenschwester in Berlin Zeitarbeit bestimmst du selbst wo du arbeitest. Persos zahlt aussertatiflich, garantiert deinen Wunschdienstplan und stellt sicher dass jede Minute deiner Arbeit bezahlt wird. Krankenschwester Jobs Berlin - faire Bedingungen, echter Mehrwert.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
