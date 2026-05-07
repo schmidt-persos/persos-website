@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 
@@ -11,7 +10,6 @@ interface AdsLandingSectionProps {
   statLabel: string;
   trustCards: { icon: string; title: string; text: string }[];
   subheadlineSpecific: string;
-  faqs: { q: string; a: string }[];
   onOpenModal?: () => void;
 }
 
@@ -23,11 +21,8 @@ const AdsLandingSection = ({
   statLabel,
   trustCards,
   subheadlineSpecific,
-  faqs,
   onOpenModal,
 }: AdsLandingSectionProps) => {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
   return (
     <>
       {/* ── KEYWORD HERO SECTION ── */}
@@ -110,87 +105,6 @@ const AdsLandingSection = ({
             .trust-grid { grid-template-columns: 1fr !important; }
           }
         `}</style>
-      </section>
-
-      {/* ── FAQ ── */}
-      <section style={{ background: "#050508", padding: "56px 0 72px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <div style={{ maxWidth: 700, margin: "0 auto", padding: "0 20px" }}>
-          <AnimatedSection>
-            <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 11, fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.2)", textAlign: "center", marginBottom: 12 }}>
-              Häufige Fragen
-            </p>
-            <h2 style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 900, fontSize: "clamp(24px, 4vw, 34px)", color: "#fff", textAlign: "center", letterSpacing: "-0.02em", marginBottom: 40, lineHeight: 1.2 }}>
-              {keywordShort} in Berlin –<br />
-              <span style={{ background: "linear-gradient(135deg,#93c5fd,#f97316)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                was du wissen musst
-              </span>
-            </h2>
-          </AnimatedSection>
-
-          <div style={{ display: "flex", flexDirection: "column" as const, gap: 8 }}>
-            {faqs.map((faq, i) => (
-              <AnimatedSection key={i} delay={i * 0.08}>
-                <div
-                  style={{
-                    borderRadius: 16,
-                    border: `1px solid ${openFaq === i ? "rgba(37,99,235,0.3)" : "rgba(255,255,255,0.07)"}`,
-                    background: openFaq === i ? "rgba(37,99,235,0.08)" : "rgba(255,255,255,0.03)",
-                    overflow: "hidden",
-                    transition: "border-color 0.3s, background 0.3s",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                >
-                  <div style={{ padding: "18px 22px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-                    <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 700, fontSize: 14, color: openFaq === i ? "#93c5fd" : "rgba(255,255,255,0.85)", lineHeight: 1.4 }}>
-                      {faq.q}
-                    </p>
-                    <div style={{ transform: `rotate(${openFaq === i ? 180 : 0}deg)`, transition: "transform 0.3s", flexShrink: 0 }}>
-                      <ChevronDown size={16} color="rgba(255,255,255,0.35)" />
-                    </div>
-                  </div>
-                  {openFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      style={{ padding: "0 22px 18px" }}
-                    >
-                      <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 14, lineHeight: 1.7, color: "rgba(255,255,255,0.55)" }}>
-                        {faq.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <AnimatedSection delay={0.4}>
-            <div style={{ textAlign: "center", marginTop: 48 }}>
-              <button
-                onClick={onOpenModal}
-                style={{
-                  display: "inline-flex", alignItems: "center", gap: 10,
-                  height: 56, padding: "0 36px", borderRadius: 14,
-                  background: "linear-gradient(135deg,#f97316,#ea580c)",
-                  boxShadow: "0 4px 32px rgba(249,115,22,0.35)",
-                  fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)",
-                  fontWeight: 800, fontSize: 16, color: "#fff",
-                  border: "none", cursor: "pointer",
-                  letterSpacing: "-0.01em",
-                }}
-              >
-                In 30 Sekunden bewerben als {keywordShort}
-              </button>
-              <p style={{ marginTop: 12, fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 12, color: "rgba(255,255,255,0.2)" }}>
-                Kostenlos · Unverbindlich · Antwort in 24h
-              </p>
-            </div>
-          </AnimatedSection>
-        </div>
       </section>
     </>
   );
