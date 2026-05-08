@@ -1,29 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
-import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
 ---
 <BaseLayout
   title="Pflege Jobs Berlin – Außertariflich & Wunschdienstplan | Persos Personal"
-  description="Pflege Jobs in Berlin mit außertariflicher Bezahlung. GKP, Altenpflege, FGKP – Wunschdienstplan, kein Einspringen, jede Minute bezahlt. Jetzt bewerben."
+  description="Pflege Jobs in Berlin mit außertariflicher Bezahlung. GKP, Altenpflege, FGKP – Wunschdienstplan, kein Einspringen. Jetzt bewerben."
   noIndex={true}
 >
   <FuerFachkraeftePage
     client:load
     headline="Pflege Jobs in Berlin"
     subheadline="Für Pflegefachkräfte mit außertariflicher Bezahlung, Wunschdienstplan und jede Minute wird bezahlt"
-badge="Pflege Jobs Berlin"
+    badge="Pflege Jobs Berlin"
     hideFaq={true}
-  />
-  <AdsLandingSection
-    client:load
-    keyword="Pflege Jobs Berlin"
-    keywordShort="Pflegefachkraft"
-    text="Pflege Jobs in Berlin gibt es viele – aber kaum einer zahlt so fair. Bei Persos Personal erhältst du als Pflegefachkraft außertarifliche Vergütung, bestimmst deinen Dienstplan selbst und weißt dass jede Minute deiner Arbeit bezahlt wird. Kein Einspringen ohne deine Zustimmung. Keine unbezahlten Überstunden."
-    stat="200+"
-    statLabel="Berliner Einrichtungen"
-    subheadlineSpecific="Pflege Jobs in Berlin – bis zu 60% über Tariflohn. Wunschdienstplan ab Tag 1."
-    trustCards={[{"icon": "💰", "title": "Bis zu 60% über Tarif", "text": "Außertarifliche Vergütung weit über dem TV GVP. Nachtdienste sind nach § 3 EStG steuerfrei."}, {"icon": "📅", "title": "Dein Wunschdienstplan", "text": "Du entscheidest wann und wo du arbeitest. Kein ungeplantes Einspringen. Kein Anruf an deinen freien Tagen."}, {"icon": "🤝", "title": "Persönliche Betreuung", "text": "Ein fester Ansprechpartner für alles. Erreichbar. Verbindlich. Nicht irgendein Callcenter."}]}
-    faqs={[{"q": "Was verdiene ich als Pflegefachkraft in Berlin?", "a": "Bei Persos Personal verdienst du außertariflich – das bedeutet bis zu 60 Prozent über dem TV GVP. Der genaue Betrag hängt von deiner Qualifikation und deinem Einsatzort ab. Wir besprechen das transparent im ersten Gespräch."}, {"q": "Kann ich meinen Dienstplan selbst bestimmen?", "a": "Ja. Wunschdienstplan ist bei Persos kein leeres Versprechen. Du gibst an wann du verfügbar bist – wir planen danach. Kein Einspringen ohne deine ausdrückliche Zustimmung."}, {"q": "Wie schnell kann ich anfangen?", "a": "Viele unserer Pflegekräfte starten innerhalb von 48 Stunden nach dem ersten Gespräch. Wir haben über 200 Einrichtungen in Berlin – es gibt immer passende Einsätze."}]}
+    showAdsSections={true}
+    adsKeywordShort="Pflegefachkraft"
+    adsStat="200+"
+    adsStatLabel="Berliner Einrichtungen"
+    adsSubheadline="Pflege Jobs in Berlin – bis zu 60% über Tariflohn. Wunschdienstplan ab Tag 1."
+    adsTrustCards={[{"icon": "💰", "title": "Bis zu 60% über Tarif", "text": "Außertarifliche Vergütung weit über dem TV GVP. Nachtdienste nach § 3 EStG steuerfrei."}, {"icon": "📅", "title": "Dein Wunschdienstplan", "text": "Du entscheidest wann du arbeitest. Kein ungeplantes Einspringen. Kein Anruf an freien Tagen."}, {"icon": "🤝", "title": "Persönliche Betreuung", "text": "Ein fester Ansprechpartner für alles. Erreichbar. Verbindlich."}]}
+    adsFaqs={[{"q": "Was verdiene ich als Pflegefachkraft in Berlin?", "a": "Bei Persos Personal verdienst du außertariflich – bis zu 60 Prozent über dem TV GVP. Der genaue Betrag hängt von deiner Qualifikation ab. Wir besprechen das transparent im ersten Gespräch."}, {"q": "Kann ich meinen Dienstplan selbst bestimmen?", "a": "Ja. Wunschdienstplan ist bei Persos kein leeres Versprechen. Du gibst an wann du verfügbar bist – wir planen danach. Kein Einspringen ohne deine ausdrückliche Zustimmung."}, {"q": "Wie schnell kann ich anfangen?", "a": "Viele Pflegekräfte starten innerhalb von 48 Stunden nach dem ersten Gespräch. Wir haben über 200 Einrichtungen in Berlin – passende Einsätze gibt es immer."}]}
   />
 </BaseLayout>

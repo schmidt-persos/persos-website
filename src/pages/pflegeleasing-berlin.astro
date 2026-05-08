@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
-import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
 ---
 <BaseLayout
   title="Pflegeleasing Berlin – Außertariflich & Wunschdienstplan | Persos Personal"
@@ -12,18 +11,14 @@ import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
     client:load
     headline="Pflegeleasing in Berlin"
     subheadline="Für Pflegefachkräfte mit außertariflicher Bezahlung, freier Einsatzwahl und Wunschdienstplan ab Tag 1"
-badge="Pflegeleasing Berlin"
+    badge="Pflegeleasing Berlin"
     hideFaq={true}
-  />
-  <AdsLandingSection
-    client:load
-    keyword="Pflegeleasing Berlin"
-    keywordShort="Pflegeleasing"
-    text="Pflegeleasing in Berlin ist Arbeitnehmerüberlassung für Pflegefachkräfte – mit allen Vorteilen. Du arbeitest fest bei Persos Personal und wirst in Berliner Einrichtungen eingesetzt die zu dir passen. Außertarifliche Vergütung, volle soziale Absicherung und du entscheidest wo du arbeitest."
-    stat="60%"
-    statLabel="Über Tariflohn möglich"
-    subheadlineSpecific="Pflegeleasing Berlin – außertarifliche Vergütung, volle Absicherung, freie Einsatzwahl."
-    trustCards={[{"icon": "🏥", "title": "Freie Einsatzwahl", "text": "Über 200 Berliner Einrichtungen stehen dir offen. Kliniken, Pflegeheime, ambulant – du wählst was zu dir passt."}, {"icon": "💰", "title": "Außertarifliche Vergütung", "text": "Pflegeleasing Berlin bei Persos zahlt weit über dem Tarif. Plus steuerfreie Zuschläge für Nacht- und Wochenenddienste."}, {"icon": "📋", "title": "Wunschdienstplan", "text": "Ab Tag 1 bestimmst du deinen Dienstplan. Kein Einspringen ohne Zustimmung. Planbar für dich und deine Familie."}]}
-    faqs={[{"q": "Was ist Pflegeleasing genau?", "a": "Pflegeleasing ist ein anderer Begriff für Arbeitnehmerüberlassung in der Pflege. Du bist fest bei Persos Personal angestellt und wirst an Berliner Einrichtungen überlassen. Volle soziale Absicherung, außertarifliche Bezahlung, flexible Einsätze."}, {"q": "Ist Pflegeleasing seriös?", "a": "Ja – wenn der Arbeitgeber eine gültige AÜG-Lizenz hat. Persos Personal ist lizenziert und tarifgebunden nach TV GVP. Zusätzlich zahlen wir außertariflich. Alles transparent, alles vertraglich geregelt."}, {"q": "Kann ich beim Pflegeleasing Einrichtungen ablehnen?", "a": "Ja. Wir besprechen Einsätze immer mit dir. Du hast das Recht Einsätze abzulehnen. Ziel ist immer ein Einsatz der wirklich zu dir passt."}]}
+    showAdsSections={true}
+    adsKeywordShort="Pflegeleasing"
+    adsStat="60%"
+    adsStatLabel="Über Tariflohn möglich"
+    adsSubheadline="Pflegeleasing Berlin – außertarifliche Vergütung, volle Absicherung, freie Einsatzwahl."
+    adsTrustCards={[{"icon": "🏥", "title": "Freie Einsatzwahl", "text": "Über 200 Berliner Einrichtungen stehen dir offen. Kliniken, Pflegeheime, ambulant – du wählst."}, {"icon": "💰", "title": "Außertarifliche Vergütung", "text": "Pflegeleasing Berlin bei Persos zahlt weit über dem Tarif plus steuerfreie Zuschläge."}, {"icon": "📋", "title": "Wunschdienstplan", "text": "Ab Tag 1 bestimmst du deinen Dienstplan. Kein Einspringen ohne Zustimmung."}]}
+    adsFaqs={[{"q": "Was ist Pflegeleasing genau?", "a": "Pflegeleasing ist ein anderer Begriff für Arbeitnehmerüberlassung in der Pflege. Du bist fest bei Persos Personal angestellt und wirst an Berliner Einrichtungen überlassen. Volle soziale Absicherung, außertarifliche Bezahlung."}, {"q": "Ist Pflegeleasing seriös?", "a": "Ja – Persos Personal ist lizenziert und tarifgebunden nach TV GVP. Zusätzlich zahlen wir außertariflich. Alles transparent und vertraglich geregelt."}, {"q": "Kann ich beim Pflegeleasing Einrichtungen ablehnen?", "a": "Ja. Wir besprechen Einsätze immer mit dir. Du hast das Recht Einsätze abzulehnen. Ziel ist ein Einsatz der wirklich zu dir passt."}]}
   />
 </BaseLayout>

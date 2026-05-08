@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
-import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
 ---
 <BaseLayout
   title="Krankenpfleger Berlin – Jobs & Zeitarbeit | Persos Personal"
@@ -12,18 +11,14 @@ import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
     client:load
     headline="Krankenpfleger / Pflegefachkraft in Berlin"
     subheadline="Außertarifliche Bezahlung, Wunschdienstplan und kein ungeplantes Einspringen – ab Tag 1"
-badge="Krankenpfleger Berlin"
+    badge="Krankenpfleger Berlin"
     hideFaq={true}
-  />
-  <AdsLandingSection
-    client:load
-    keyword="Krankenpfleger Berlin"
-    keywordShort="Krankenpfleger"
-    text="Krankenpfleger in Berlin – fair bezahlt und planbar. Persos Personal bietet Krankenpflegern außertarifliche Vergütung, Wunschdienstplan und freie Einsatzwahl. Ob Intensivstation, Allgemeinpflege oder Notaufnahme – du arbeitest dort wo es zu dir passt. Über 200 Einrichtungen, ein Ansprechpartner."
-    stat="48h"
-    statLabel="Bis zum Einsatzstart"
-    subheadlineSpecific="Als Krankenpfleger in Berlin verdienst du bei Persos bis zu 60% mehr als im Tarifvertrag."
-    trustCards={[{"icon": "💶", "title": "Außertariflich bezahlt", "text": "Krankenpfleger in Berlin verdienen bei Persos weit über dem TV GVP. Zuschläge für Nacht und Wochenende kommen obendrauf."}, {"icon": "🗓️", "title": "Wunschdienstplan", "text": "Du gibst an wann du kannst – wir planen danach. Kein Einspringen, kein Stress an deinen freien Tagen."}, {"icon": "📍", "title": "Berliner Einrichtungen", "text": "Intensivstationen, Notaufnahmen, Allgemeinstationen – über 200 Einrichtungen in ganz Berlin. Du wählst."}]}
-    faqs={[{"q": "Was verdient ein Krankenpfleger in Berlin?", "a": "Im Tarifvertrag TV GVP liegt das Gehalt je nach Erfahrung zwischen 3.200 und 4.200 Euro brutto. Als Krankenpfleger bei Persos Personal verdienst du außertariflich – bis zu 60 Prozent mehr als im Tarifvertrag."}, {"q": "Krankenpfleger Zeitarbeit Berlin – was sind die Vorteile?", "a": "Außertarifliche Bezahlung, Wunschdienstplan, freie Einsatzwahl und volle soziale Absicherung. Als Krankenpfleger in der Zeitarbeit bei Persos hast du mehr Freiheit und mehr Gehalt als in den meisten Festanstellungen."}, {"q": "Kann ich als Krankenpfleger in Berlin Intensiveinsätze beantragen?", "a": "Ja. Wenn du Intensiverfahrung hast, bringen wir dich gezielt in Berliner Intensivstationen. Du gibst deine Präferenzen an – wir setzen sie um."}]}
+    showAdsSections={true}
+    adsKeywordShort="Krankenpfleger"
+    adsStat="48h"
+    adsStatLabel="Bis zum Einsatzstart"
+    adsSubheadline="Als Krankenpfleger in Berlin verdienst du bei Persos bis zu 60% mehr als im Tarifvertrag."
+    adsTrustCards={[{"icon": "💶", "title": "Außertariflich bezahlt", "text": "Krankenpfleger in Berlin verdienen bei Persos weit über dem TV GVP. Zuschläge für Nacht und Wochenende obendrauf."}, {"icon": "🗓️", "title": "Wunschdienstplan", "text": "Du gibst an wann du kannst – wir planen danach. Kein Einspringen, kein Stress an freien Tagen."}, {"icon": "📍", "title": "Berliner Einrichtungen", "text": "Intensivstationen, Notaufnahmen, Allgemeinstationen – über 200 Einrichtungen in ganz Berlin."}]}
+    adsFaqs={[{"q": "Was verdient ein Krankenpfleger in Berlin?", "a": "Im Tarifvertrag TV GVP liegt das Gehalt je nach Erfahrung zwischen 3.200 und 4.200 Euro brutto. Als Krankenpfleger bei Persos verdienst du außertariflich – bis zu 60 Prozent mehr."}, {"q": "Krankenpfleger Zeitarbeit Berlin – was sind die Vorteile?", "a": "Außertarifliche Bezahlung, Wunschdienstplan, freie Einsatzwahl und volle soziale Absicherung. Mehr Freiheit und mehr Gehalt als in den meisten Festanstellungen."}, {"q": "Kann ich als Krankenpfleger Intensiveinsätze beantragen?", "a": "Ja. Wenn du Intensiverfahrung hast, bringen wir dich gezielt in Berliner Intensivstationen. Du gibst deine Präferenzen an – wir setzen sie um."}]}
   />
 </BaseLayout>

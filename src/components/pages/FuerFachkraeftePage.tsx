@@ -22,6 +22,7 @@ import BerufsgruppenTabs from "@/components/fachkraefte/BerufsgruppenTabs";
 import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import LaraSection from "@/components/shared/LaraSection";
+import AdsLandingSection from "@/components/ads/AdsLandingSection";
 import {
   Accordion,
   AccordionContent,
@@ -35,9 +36,16 @@ interface FuerFachkraefteProps {
   subheadline?: string;
   badge?: string;
   hideFaq?: boolean;
+  showAdsSections?: boolean;
+  adsStat?: string;
+  adsStatLabel?: string;
+  adsSubheadline?: string;
+  adsTrustCards?: { icon: string; title: string; text: string }[];
+  adsFaqs?: { q: string; a: string }[];
+  adsKeywordShort?: string;
 }
 
-const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq }: FuerFachkraefteProps = {}) => {
+const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort }: FuerFachkraefteProps = {}) => {
   const [quickApplyOpen, setQuickApplyOpen] = useState(false);
 return (
     <main>
@@ -55,6 +63,21 @@ return (
 
       {/* SEKTION 11: BERUFSGRUPPEN */}
       <BerufsgruppenTabs />
+
+      {/* ADS: Wir suchen dich + FAQ — nur auf Ads-Seiten */}
+      {showAdsSections && adsStat && (
+        <AdsLandingSection
+          keyword=""
+          keywordShort={adsKeywordShort || "Pflegefachkraft"}
+          text=""
+          stat={adsStat}
+          statLabel={adsStatLabel || ""}
+          subheadlineSpecific={adsSubheadline || ""}
+          trustCards={adsTrustCards || []}
+          faqs={adsFaqs || []}
+          onOpenModal={() => setQuickApplyOpen(true)}
+        />
+      )}
 
       {/* SEKTION 12: SO FUNKTIONIERT'S */}
       <ProcessSection onOpenModal={() => setQuickApplyOpen(true)} />

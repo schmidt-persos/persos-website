@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
-import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
 ---
 <BaseLayout
   title="Krankenschwester Berlin – Jobs & Zeitarbeit | Persos Personal"
@@ -12,18 +11,14 @@ import AdsLandingSection from '../components/ads/AdsLandingSection.tsx';
     client:load
     headline="Krankenschwester / Pflegefachkraft in Berlin"
     subheadline="Außertarifliche Bezahlung, Wunschdienstplan und kein ungeplantes Einspringen – ab Tag 1"
-badge="Krankenschwester Berlin"
+    badge="Krankenschwester Berlin"
     hideFaq={true}
-  />
-  <AdsLandingSection
-    client:load
-    keyword="Krankenschwester Berlin"
-    keywordShort="Krankenschwester"
-    text="Als Krankenschwester in Berlin hast du die Wahl – und Persos macht das Angebot attraktiver als jede Festanstellung. Ob Allgemeinstation, Intensiv oder ambulant: du bestimmst wo du arbeitest. Außertariflich bezahlt, Wunschdienstplan garantiert, kein Einspringen ohne deine Zustimmung."
-    stat="4,9★"
-    statLabel="Google Bewertung"
-    subheadlineSpecific="Als Krankenschwester in Berlin verdienst du bei Persos bis zu 60% mehr als im Tarifvertrag."
-    trustCards={[{"icon": "💰", "title": "Bis 60% über Tarif", "text": "Krankenschwester Jobs Berlin bei Persos werden außertariflich vergütet. Deine Qualifikation wird fair bezahlt."}, {"icon": "🏥", "title": "Top Berliner Kliniken", "text": "Über 200 Einrichtungen in Berlin – von Unikliniken bis zu spezialisierten Häusern. Du wählst den Einsatzort."}, {"icon": "⏰", "title": "Kein Einspringen", "text": "Deine freien Tage sind frei. Kein Anruf. Kein Druck. Wunschdienstplan heißt bei uns wirklich Wunschdienstplan."}]}
-    faqs={[{"q": "Was verdient eine Krankenschwester in Berlin?", "a": "Im Tarifvertrag TV GVP liegt das Gehalt einer examinierten Krankenschwester in Berlin je nach Erfahrung zwischen 3.200 und 4.200 Euro brutto. Bei Persos verdienst du außertariflich – das bedeutet bis zu 60 Prozent mehr als im Tarif."}, {"q": "Krankenschwester Zeitarbeit Berlin – lohnt sich das?", "a": "Ja – wenn der Arbeitgeber fair zahlt und seriös ist. Bei Persos bekommst du außertarifliche Bezahlung, Wunschdienstplan und volle soziale Absicherung. Zeitarbeit als Krankenschwester in Berlin bedeutet mehr Freiheit bei mehr Gehalt."}, {"q": "Wie schnell bekomme ich als Krankenschwester in Berlin einen Einsatz?", "a": "Viele Krankenschwestern starten bei uns innerhalb von 48 Stunden nach dem ersten Gespräch. Wir haben über 200 Berliner Einrichtungen – passende Einsätze gibt es immer."}]}
+    showAdsSections={true}
+    adsKeywordShort="Krankenschwester"
+    adsStat="4,9★"
+    adsStatLabel="Google Bewertung"
+    adsSubheadline="Als Krankenschwester in Berlin verdienst du bei Persos bis zu 60% mehr als im Tarifvertrag."
+    adsTrustCards={[{"icon": "💰", "title": "Bis 60% über Tarif", "text": "Krankenschwester Jobs Berlin bei Persos werden außertariflich vergütet. Deine Qualifikation wird fair bezahlt."}, {"icon": "🏥", "title": "Top Berliner Kliniken", "text": "Über 200 Einrichtungen in Berlin – von Unikliniken bis zu spezialisierten Häusern. Du wählst den Einsatzort."}, {"icon": "⏰", "title": "Kein Einspringen", "text": "Deine freien Tage sind frei. Kein Anruf. Kein Druck. Wunschdienstplan heißt bei uns wirklich Wunschdienstplan."}]}
+    adsFaqs={[{"q": "Was verdient eine Krankenschwester in Berlin?", "a": "Im Tarifvertrag TV GVP liegt das Gehalt einer examinierten Krankenschwester je nach Erfahrung zwischen 3.200 und 4.200 Euro brutto. Bei Persos verdienst du außertariflich – bis zu 60 Prozent mehr."}, {"q": "Krankenschwester Zeitarbeit Berlin – lohnt sich das?", "a": "Ja – bei Persos bekommst du außertarifliche Bezahlung, Wunschdienstplan und volle soziale Absicherung. Mehr Freiheit bei mehr Gehalt."}, {"q": "Wie schnell bekomme ich als Krankenschwester in Berlin einen Einsatz?", "a": "Viele Krankenschwestern starten innerhalb von 48 Stunden nach dem ersten Gespräch. Über 200 Berliner Einrichtungen – passende Einsätze gibt es immer."}]}
   />
 </BaseLayout>
