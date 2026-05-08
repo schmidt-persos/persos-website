@@ -61,6 +61,69 @@ const AdsLandingSection = ({
 
   return (
     <>
+      {/* ── 6. PROZESS IN 3 SCHRITTEN ────────────────────────────────────── */}
+      <section style={{ background: "linear-gradient(135deg,hsl(213,70%,97%) 0%,hsl(213,70%,96%) 100%)", padding: "80px 0 88px", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", top: 0, right: 0, width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle,hsl(213,65%,92%) 0%,transparent 70%)", opacity: 0.6, pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: 0, left: 0, width: 350, height: 350, borderRadius: "50%", background: "radial-gradient(circle,hsl(213,65%,93%) 0%,transparent 70%)", opacity: 0.4, pointerEvents: "none" }} />
+
+        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 20px", position: "relative", zIndex: 1 }}>
+          <AnimatedSection>
+            <div style={{ textAlign: "center", marginBottom: 56 }}>
+              <span style={{ display: "inline-block", fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 11, fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase" as const, color: "hsl(213,72%,39%)", background: "hsl(213,70%,94%)", padding: "6px 14px", borderRadius: 999, marginBottom: 16 }}>
+                In 3 Schritten zum Traumjob
+              </span>
+              <h2 style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 800, fontSize: "clamp(26px,4vw,40px)", letterSpacing: "-0.02em", color: "hsl(222,47%,11%)", lineHeight: 1.2 }}>
+                So einfach geht's mit{" "}
+                <span style={{ background: "linear-gradient(135deg,hsl(213,72%,39%),hsl(27,96%,61%))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                  Persos
+                </span>
+              </h2>
+              <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 17, color: "hsl(215,16%,47%)", marginTop: 8, maxWidth: 520, margin: "8px auto 0" }}>
+                Kein Papierkram, kein Warten. Wir machen den Großteil der Arbeit für dich.
+              </p>
+            </div>
+          </AnimatedSection>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }} className="ads-steps-grid">
+            {steps.map((step, i) => (
+              <AnimatedSection key={step.num} delay={i * 0.1}>
+                <div style={{ background: "#fff", borderRadius: 20, overflow: "hidden", boxShadow: "0 4px 24px -4px rgba(15,23,42,0.10)" }}>
+                  <div style={{ position: "relative", height: 220, overflow: "hidden" }}>
+                    <img src={imgSrc(step.image as any)} alt={step.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
+                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top,rgba(15,23,42,0.18) 0%,transparent 50%)" }} />
+                    <div style={{
+                      position: "absolute", top: 16, left: 16,
+                      width: 38, height: 38, borderRadius: "50%",
+                      background: step.isOrange ? "linear-gradient(135deg,hsl(27,96%,61%),hsl(25,95%,53%))" : "linear-gradient(135deg,hsl(213,72%,39%),hsl(215,70%,45%))",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 700, fontSize: 13, color: "#fff",
+                      boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
+                    }}>
+                      {step.num}
+                    </div>
+                  </div>
+                  <div style={{ padding: "24px 24px 28px" }}>
+                    <h3 style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 700, fontSize: 19, color: "hsl(222,47%,11%)", marginBottom: 8 }}>{step.title}</h3>
+                    <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 15, color: "hsl(215,16%,47%)", lineHeight: 1.65, marginBottom: 16 }}>{step.desc}</p>
+                    <span style={{
+                      display: "inline-flex", alignItems: "center", gap: 6,
+                      padding: "6px 12px", borderRadius: 999,
+                      background: step.isOrange ? "hsl(27,96%,95%)" : "hsl(213,70%,94%)",
+                      fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, fontWeight: 700,
+                      color: step.isOrange ? "hsl(25,95%,53%)" : "hsl(213,72%,39%)",
+                    }}>
+                      <span style={{ width: 6, height: 6, borderRadius: "50%", background: "currentColor", flexShrink: 0 }} />
+                      {step.time}
+                    </span>
+                  </div>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+        <style>{`@media(max-width:768px){.ads-steps-grid{grid-template-columns:1fr!important;}}`}</style>
+      </section>
+
       {/* ── 5. STAT + CTA ─────────────────────────────────────────────────── */}
       <section style={{ background: "#050508", position: "relative", overflow: "hidden", padding: "80px 0 88px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
         <Noise />
@@ -127,69 +190,6 @@ const AdsLandingSection = ({
         </div>
 
         <style>{`@media(max-width:640px){.ads-trust-grid{grid-template-columns:1fr!important;}}`}</style>
-      </section>
-
-      {/* ── 6. PROZESS IN 3 SCHRITTEN ────────────────────────────────────── */}
-      <section style={{ background: "linear-gradient(135deg,hsl(213,70%,97%) 0%,hsl(213,70%,96%) 100%)", padding: "80px 0 88px", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", top: 0, right: 0, width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle,hsl(213,65%,92%) 0%,transparent 70%)", opacity: 0.6, pointerEvents: "none" }} />
-        <div style={{ position: "absolute", bottom: 0, left: 0, width: 350, height: 350, borderRadius: "50%", background: "radial-gradient(circle,hsl(213,65%,93%) 0%,transparent 70%)", opacity: 0.4, pointerEvents: "none" }} />
-
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 20px", position: "relative", zIndex: 1 }}>
-          <AnimatedSection>
-            <div style={{ textAlign: "center", marginBottom: 56 }}>
-              <span style={{ display: "inline-block", fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 11, fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase" as const, color: "hsl(213,72%,39%)", background: "hsl(213,70%,94%)", padding: "6px 14px", borderRadius: 999, marginBottom: 16 }}>
-                In 3 Schritten zum Traumjob
-              </span>
-              <h2 style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 800, fontSize: "clamp(26px,4vw,40px)", letterSpacing: "-0.02em", color: "hsl(222,47%,11%)", lineHeight: 1.2 }}>
-                So einfach geht's mit{" "}
-                <span style={{ background: "linear-gradient(135deg,hsl(213,72%,39%),hsl(27,96%,61%))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                  Persos
-                </span>
-              </h2>
-              <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 17, color: "hsl(215,16%,47%)", marginTop: 8, maxWidth: 520, margin: "8px auto 0" }}>
-                Kein Papierkram, kein Warten. Wir machen den Großteil der Arbeit für dich.
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }} className="ads-steps-grid">
-            {steps.map((step, i) => (
-              <AnimatedSection key={step.num} delay={i * 0.1}>
-                <div style={{ background: "#fff", borderRadius: 20, overflow: "hidden", boxShadow: "0 4px 24px -4px rgba(15,23,42,0.10)" }}>
-                  <div style={{ position: "relative", height: 220, overflow: "hidden" }}>
-                    <img src={imgSrc(step.image as any)} alt={step.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
-                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top,rgba(15,23,42,0.18) 0%,transparent 50%)" }} />
-                    <div style={{
-                      position: "absolute", top: 16, left: 16,
-                      width: 38, height: 38, borderRadius: "50%",
-                      background: step.isOrange ? "linear-gradient(135deg,hsl(27,96%,61%),hsl(25,95%,53%))" : "linear-gradient(135deg,hsl(213,72%,39%),hsl(215,70%,45%))",
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 700, fontSize: 13, color: "#fff",
-                      boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
-                    }}>
-                      {step.num}
-                    </div>
-                  </div>
-                  <div style={{ padding: "24px 24px 28px" }}>
-                    <h3 style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 700, fontSize: 19, color: "hsl(222,47%,11%)", marginBottom: 8 }}>{step.title}</h3>
-                    <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 15, color: "hsl(215,16%,47%)", lineHeight: 1.65, marginBottom: 16 }}>{step.desc}</p>
-                    <span style={{
-                      display: "inline-flex", alignItems: "center", gap: 6,
-                      padding: "6px 12px", borderRadius: 999,
-                      background: step.isOrange ? "hsl(27,96%,95%)" : "hsl(213,70%,94%)",
-                      fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, fontWeight: 700,
-                      color: step.isOrange ? "hsl(25,95%,53%)" : "hsl(213,72%,39%)",
-                    }}>
-                      <span style={{ width: 6, height: 6, borderRadius: "50%", background: "currentColor", flexShrink: 0 }} />
-                      {step.time}
-                    </span>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-        <style>{`@media(max-width:768px){.ads-steps-grid{grid-template-columns:1fr!important;}}`}</style>
       </section>
 
       {/* ── 7. FAQ REVOLUTIONIERT ─────────────────────────────────────────── */}

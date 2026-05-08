@@ -34,9 +34,10 @@ interface FuerFachkraefteProps {
   headline?: string;
   subheadline?: string;
   badge?: string;
+  hideFaq?: boolean;
 }
 
-const FuerFachkraefte = ({ headline, subheadline, badge }: FuerFachkraefteProps = {}) => {
+const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq }: FuerFachkraefteProps = {}) => {
   const [quickApplyOpen, setQuickApplyOpen] = useState(false);
 return (
     <main>
@@ -96,7 +97,7 @@ return (
       </section>
 
       {/* SEKTION 15: FAQ */}
-      <FAQSection />
+      {!hideFaq && <FAQSection />}
 
       {/* SEKTION 16: FINAL CTA */}
       <section className="py-16 md:py-20" style={{ background: "linear-gradient(135deg, hsl(222,47%,11%) 0%, hsl(215,28%,17%) 100%)" }}>
