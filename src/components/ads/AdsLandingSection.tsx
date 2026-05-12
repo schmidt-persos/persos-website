@@ -115,7 +115,7 @@ const AdsLandingSection = ({
                         {[...Array(5)].map((_, i) => <span key={i} style={{ color: "#fbbf24", fontSize: 13 }}>★</span>)}
                       </div>
                       <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, color: "rgba(255,255,255,0.7)", lineHeight: 1.55, fontStyle: "italic" }}>
-                        "Innerhalb von 2 Tagen hatte ich meinen ersten Einsatz. Das Team ist super persönlich und man fühlt sich nicht wie eine Nummer."
+                        "Innerhalb von 2 Tagen hatte ich meinen ersten Einsatz. Das Team ist persoenlich und man fuehlt sich nicht wie eine Nummer."
                       </p>
                       <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 11, color: "rgba(255,255,255,0.3)", marginTop: 6 }}>Sandra K. · GKP Berlin · Google Rezension</p>
                     </div>
