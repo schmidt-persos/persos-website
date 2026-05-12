@@ -35,6 +35,7 @@ const steps = [
 
 const AdsLandingSection = ({
   keywordShort,
+  keywordPlural,
   stat,
   statLabel,
   trustCards,
@@ -71,7 +72,7 @@ const AdsLandingSection = ({
           <AnimatedSection>
             <div style={{ textAlign: "center", marginBottom: 48 }}>
               <h2 style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 900, fontSize: "clamp(28px,5vw,44px)", color: "#fff", letterSpacing: "-0.025em", lineHeight: 1.1, marginBottom: 20 }}>
-                Was {keywordPlural || (keywordShort + "e")}<br />
+                Was {keywordPlural ? keywordPlural : keywordShort}<br />
                 <span style={{ background: "linear-gradient(135deg,#93c5fd,#f97316)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                   wirklich wissen wollen
                 </span>
