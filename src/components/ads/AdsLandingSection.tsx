@@ -13,6 +13,7 @@ import stepImg3 from "@/assets/process-step-3-einsatz.webp";
 interface AdsLandingSectionProps {
   keyword: string;
   keywordShort: string;
+  keywordPlural?: string;
   text: string;
   stat: string;
   statLabel: string;
@@ -70,7 +71,7 @@ const AdsLandingSection = ({
           <AnimatedSection>
             <div style={{ textAlign: "center", marginBottom: 48 }}>
               <h2 style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 900, fontSize: "clamp(28px,5vw,44px)", color: "#fff", letterSpacing: "-0.025em", lineHeight: 1.1, marginBottom: 20 }}>
-                Was {keywordShort}e<br />
+                Was {keywordPlural || (keywordShort + "e")}<br />
                 <span style={{ background: "linear-gradient(135deg,#93c5fd,#f97316)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                   wirklich wissen wollen
                 </span>

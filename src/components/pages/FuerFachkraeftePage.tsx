@@ -43,9 +43,10 @@ interface FuerFachkraefteProps {
   adsTrustCards?: { icon: string; title: string; text: string }[];
   adsFaqs?: { q: string; a: string }[];
   adsKeywordShort?: string;
+  adsKeywordPlural?: string;
 }
 
-const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort }: FuerFachkraefteProps = {}) => {
+const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort, adsKeywordPlural }: FuerFachkraefteProps = {}) => {
   const [quickApplyOpen, setQuickApplyOpen] = useState(false);
 return (
     <main>
@@ -69,6 +70,7 @@ return (
         <AdsLandingSection
           keyword=""
           keywordShort={adsKeywordShort || "Pflegefachkraft"}
+          keywordPlural={adsKeywordPlural}
           text=""
           stat={adsStat}
           statLabel={adsStatLabel || ""}
