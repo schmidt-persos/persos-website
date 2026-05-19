@@ -53,7 +53,7 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
             { name: "lastname",  value: data.nachname },
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
-            { name: "message",   value: profession || "" },
+            { name: "jobtitle",  value: profession || "" },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
