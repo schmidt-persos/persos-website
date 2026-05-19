@@ -10,7 +10,7 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 import GradientButton from "@/components/ui/GradientButton";
 import SkillBar from "@/components/jobs/SkillBar";
-import JobSidebarForm from "@/components/jobs/JobSidebarForm";
+import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import JobBenefitsShowcase from "@/components/jobs/JobBenefitsShowcase";
@@ -55,6 +55,44 @@ function getUspItems(job: JobData) {
 }
 
 interface Props { job: JobData; }
+
+
+const SLUG_TO_QUAL: Record<string, string> = {
+  "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp": "GKP",
+  "job-als-examinierte-altenpfleger-in-ap": "AP",
+  "job-als-krankenschwester-und-krankenpfleger": "GKP",
+  "job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp": "GKKP",
+  "job-als-ota-op-schwester": "OTA",
+  "job-als-imc-intensiv-kraft": "FGKP IMC / ITS",
+  "fgkp-geriatrie": "FGKP Geriatrie",
+  "fgkp-gerontopsychiatrie": "FGKP Gerontopsychiatrie",
+  "fgkp-imc": "FGKP IMC",
+  "fgkp-its": "FGKP ITS",
+  "fgkp-neurologie-rehabilitation": "FGKP Neurologie & Reha",
+  "fgkp-notfallpflege": "FGKP Notfallpflege",
+  "fgkp-onkologie": "FGKP Onkologie",
+  "fgkp-op-pflege": "FGKP OP-Pflege",
+  "fgkp-palliativ-hospiz": "FGKP Palliativ & Hospiz",
+  "fgkp-psychiatrie": "FGKP Psychiatrie",
+  "fgkp-rehabilitation-langzeit": "FGKP Reha / Langzeit",
+  "fgkp-stroke-unit": "FGKP Stroke Unit",
+  "gkkp-anaesthesie": "GKKP Anästhesie",
+  "gkkp-imc": "GKKP IMC",
+  "gkkp-its-erwachsene": "GKKP ITS",
+  "job-als-einzelbetreuer-in-sitzwache": "Einzelbetreuer/in",
+  "job-als-stationsassistent-in-stat": "Stationsassistent/in",
+  "job-als-alten-und-krankenpflegehelfer-in-aph-kph": "APH / KPH",
+  "job-als-pflegefachassistent-in": "Pflegefachassistent/in",
+  "job-als-pflegehelfer-in-ph": "Pflegehelfer/in",
+  "job-als-rettungssanitaeter-in": "Rettungssanitäter/in",
+  "job-als-rettungsassistent-in-bzw-notfallsanitaeter-in": "Notfallsanitäter/in",
+  "medizinische-fachangestellte-mfa": "MFA",
+  "job-als-sozialassistent-in": "Sozialassistent/in",
+  "job-in-wachkoma-beatmung": "Wachkoma & Beatmung",
+  "buchhaltung-sachbearbeitung": "Buchhaltung",
+  "intern-bei-persos-personalmanagement": "HR & Officemanagement",
+};
+
 
 const JobDetailPage = ({ job }: Props) => {
   useEffect(() => {
@@ -125,7 +163,7 @@ const JobDetailPage = ({ job }: Props) => {
             </div>
             <div className="md:col-span-2">
               <AnimatedSection delay={200}>
-                <JobSidebarForm jobTitle={job.title} category={job.category} />
+                <KarriereBewerbung defaultBerufsgruppe={SLUG_TO_QUAL[job.slug] || job.category} />
               </AnimatedSection>
             </div>
           </div>
@@ -193,7 +231,7 @@ const JobDetailPage = ({ job }: Props) => {
       <div className="md:hidden">
         <section className="py-12 bg-gradient-to-br from-slate-50 to-sky-50/30">
           <div className="container mx-auto px-4">
-            <JobSidebarForm jobTitle={job.title} category={job.category} />
+            <KarriereBewerbung defaultBerufsgruppe={SLUG_TO_QUAL[job.slug] || job.category} />
           </div>
         </section>
       </div>

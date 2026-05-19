@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -57,7 +57,7 @@ const progressSteps = [
   { label: "Wünsche", active: false, color: "" },
 ];
 
-const KarriereBewerbung = () => {
+const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbungProps = {}) => {
   const [thankYouOpen, setThankYouOpen] = useState(false);
   const tracking = useTrackingParams();
 
@@ -70,10 +70,16 @@ const KarriereBewerbung = () => {
     formState: { errors },
   } = useForm<KarriereBewerbungData>({
     resolver: zodResolver(karriereBewerbungSchema),
-    defaultValues: { arbeitsmodell: "zeitarbeit" },
+    defaultValues: { arbeitsmodell: "zeitarbeit", berufsgruppe: defaultBerufsgruppe || "" },
   });
 
   const arbeitsmodell = watch("arbeitsmodell");
+
+  useEffect(() => {
+    if (defaultBerufsgruppe) {
+      setValue("berufsgruppe", defaultBerufsgruppe);
+    }
+  }, [defaultBerufsgruppe, setValue]);
   const datenschutz = watch("datenschutz");
 
   const onSubmit = async (data: KarriereBewerbungData) => {
