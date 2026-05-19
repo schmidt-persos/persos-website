@@ -162,7 +162,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
-          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kontakt Fachkraft" },
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : ""},
         }),
       });
     } catch (_) {}
@@ -275,7 +275,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
-          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Kontakt Einrichtung" },
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : ""},
         }),
       });
     } catch (_) {}

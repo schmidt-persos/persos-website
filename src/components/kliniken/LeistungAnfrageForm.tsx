@@ -60,7 +60,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
-          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: `Leistung: ${service}` },
+          context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : "" },
         }),
       });
     } catch (_) {}
