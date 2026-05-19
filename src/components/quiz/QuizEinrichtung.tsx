@@ -338,7 +338,7 @@ export default function QuizEinrichtung() {
             { name: "phone",             value: data.telefon },
             { name: "email",             value: data.email },
             { name: "company",           value: data.einrichtung },
-            { name: "jobtitle",          value: data.position },
+            { name: "berufsgruppe",          value: data.position },
             { name: "quiz_typ",          value: answers.typ },
             { name: "quiz_bereiche",     value: answers.bereiche },
             { name: "quiz_dringlichkeit",value: answers.dringlichkeit },

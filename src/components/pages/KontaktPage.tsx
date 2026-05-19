@@ -157,7 +157,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
             { name: "lastname",  value: data.nachname },
             { name: "email",     value: data.email },
             { name: "phone",     value: data.telefon },
-            { name: "jobtitle",  value: data.berufsgruppe || "" },
+            { name: "berufsgruppe",  value: data.berufsgruppe || "" },
             { name: "message",   value: data.nachricht || "" },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 

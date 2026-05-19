@@ -87,7 +87,7 @@ const KlinikenAnfrageForm = () => {
           fields: [
             { name: "firstname",  value: data.vorname },
             { name: "lastname",   value: data.nachname },
-            { name: "jobtitle",   value: data.position || "" },
+            { name: "berufsgruppe",   value: data.position || "" },
             { name: "company",    value: data.einrichtung },
             { name: "email",      value: data.email },
             { name: "phone",      value: data.telefon },

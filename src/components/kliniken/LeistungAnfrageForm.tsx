@@ -52,7 +52,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
           fields: [
             { name: "firstname",  value: data.vorname },
             { name: "lastname",   value: data.nachname },
-            { name: "jobtitle",   value: data.position || "" },
+            { name: "berufsgruppe",   value: data.position || "" },
             { name: "company",    value: data.einrichtung },
             { name: "phone",      value: data.telefon },
             { name: "email",      value: data.email },

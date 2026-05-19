@@ -633,7 +633,7 @@ export default function QuizPflegekraft() {
             { name: "phone",          value: data.telefon },
             { name: "email",          value: data.email },
             { name: "quiz_schmerz",   value: answers.pain },
-            { name: "jobtitle",       value: answers.beruf },
+            { name: "berufsgruppe",       value: answers.beruf },
             { name: "quiz_fgkp",      value: answers.fgkp_typ || "" },
             { name: "quiz_gkkp",      value: answers.gkkp_typ || "" },
             { name: "quiz_erfahrung", value: answers.erfahrung },
