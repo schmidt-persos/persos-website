@@ -45,6 +45,51 @@ const mapJobTitleToQualifikation = (title: string): string => {
   return title.replace(" (m/w/d)", "").trim();
 };
 
+const SLUG_TO_QUAL: Record<string, string> = {
+  "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp": "GKP",
+  "job-als-examinierte-altenpfleger-in-ap": "AP",
+  "job-als-krankenschwester-und-krankenpfleger": "GKP",
+  "job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp": "GKKP",
+  "job-als-ota-op-schwester": "OTA",
+  "job-als-imc-intensiv-kraft": "FGKP IMC / ITS",
+  "fgkp-geriatrie": "FGKP Geriatrie",
+  "fgkp-gerontopsychiatrie": "FGKP Gerontopsychiatrie",
+  "fgkp-imc": "FGKP IMC",
+  "fgkp-its": "FGKP ITS",
+  "fgkp-neurologie-rehabilitation": "FGKP Neurologie & Reha",
+  "fgkp-notfallpflege": "FGKP Notfallpflege",
+  "fgkp-onkologie": "FGKP Onkologie",
+  "fgkp-op-pflege": "FGKP OP-Pflege",
+  "fgkp-palliativ-hospiz": "FGKP Palliativ & Hospiz",
+  "fgkp-psychiatrie": "FGKP Psychiatrie",
+  "fgkp-rehabilitation-langzeit": "FGKP Reha / Langzeit",
+  "fgkp-stroke-unit": "FGKP Stroke Unit",
+  "gkkp-anaesthesie": "GKKP Anästhesie",
+  "gkkp-imc": "GKKP IMC",
+  "gkkp-its-erwachsene": "GKKP ITS",
+  "job-als-einzelbetreuer-in-sitzwache": "Einzelbetreuer/in",
+  "job-als-stationsassistent-in-stat": "Stationsassistent/in",
+  "job-als-alten-und-krankenpflegehelfer-in-aph-kph": "APH / KPH",
+  "job-als-pflegefachassistent-in": "Pflegefachassistent/in",
+  "job-als-pflegehelfer-in-ph": "Pflegehelfer/in",
+  "job-als-rettungssanitaeter-in": "Rettungssanitäter/in",
+  "job-als-rettungsassistent-in-bzw-notfallsanitaeter-in": "Notfallsanitäter/in",
+  "medizinische-fachangestellte-mfa": "MFA",
+  "job-als-sozialassistent-in": "Sozialassistent/in",
+  "job-in-wachkoma-beatmung": "Wachkoma & Beatmung",
+  "buchhaltung-sachbearbeitung": "Buchhaltung",
+  "intern-bei-persos-personalmanagement": "HR & Officemanagement",
+};
+
+const getQualifikation = (title: string): string => {
+  if (typeof window !== "undefined") {
+    const parts = window.location.pathname.split("/jobs/");
+    const slug = parts[1] ? parts[1].replace(/\/$/, "") : "";
+    if (slug && SLUG_TO_QUAL[slug]) return SLUG_TO_QUAL[slug];
+  }
+  return title.replace(" (m/w/d)", "").trim();
+};
+
 const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
   const [thankYouOpen, setThankYouOpen] = useState(false);
   const tracking = useTrackingParams();
