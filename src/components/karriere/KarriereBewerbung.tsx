@@ -89,7 +89,7 @@ const KarriereBewerbung = () => {
             { name: "email",     value: data.email },
             { name: "jobtitle",  value: data.berufsgruppe || "" },
             { name: "message",   value: data.arbeitsmodell || "" },
-            ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
+            ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Karriere Bewerbung" },

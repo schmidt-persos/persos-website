@@ -343,7 +343,7 @@ export default function QuizEinrichtung() {
             { name: "quiz_bereiche",     value: answers.bereiche },
             { name: "quiz_dringlichkeit",value: answers.dringlichkeit },
             { name: "quiz_erfahrung",    value: answers.erfahrung },
-            ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
+            ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: "Quiz Einrichtung" },

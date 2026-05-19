@@ -57,7 +57,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
             { name: "message",   value: jobTitle },
-            ...(tracking.gclid ? [{ name: "gclid", value: tracking.gclid }] : []),
+            ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: `Job: ${jobTitle}` },
