@@ -28,6 +28,23 @@ interface JobSidebarFormProps {
   category: string;
 }
 
+
+const mapJobTitleToQualifikation = (title: string): string => {
+  const t = title.toLowerCase();
+  if (t.includes("its") || t.includes("intensiv")) return "FGKP ITS";
+  if (t.includes("anästhesie") || t.includes("anaesthesie")) return "FGKP Anästhesie";
+  if (t.includes("op-pflege") || t.includes("op pflege") || t.includes("ota")) return "OTA";
+  if (t.includes("imc")) return "IMC";
+  if (t.includes("gkkp") || t.includes("kinderkrank") || t.includes("kinderpflege")) return "GKKP";
+  if (t.includes("fgkp") || t.includes("fachpfleger") || t.includes("fachpflegerin")) return "FGKP";
+  if (t.includes("altenpflege") || t.includes("altenpfleger")) return "AP";
+  if (t.includes("rettung") || t.includes("notfall") || t.includes("rettungssanitäter")) return "Rettungsdienst";
+  if (t.includes("mfa") || t.includes("fachangestellte") || t.includes("medizinische")) return "MFA";
+  if (t.includes("pflegehelfer") || t.includes("hilfskraft")) return "Pflegehelfer/in";
+  if (t.includes("krankenpfleger") || t.includes("krankenschwester") || t.includes("gkp") || t.includes("gesundheits")) return "GKP";
+  return title.replace(" (m/w/d)", "").trim();
+};
+
 const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
   const [thankYouOpen, setThankYouOpen] = useState(false);
   const tracking = useTrackingParams();
@@ -56,7 +73,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
             { name: "firstname", value: data.vorname },
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
-            { name: "berufsgruppe",  value: jobTitle },
+            { name: "berufsgruppe",  value: mapJobTitleToQualifikation(jobTitle) },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
