@@ -75,7 +75,7 @@ const baseSchema = {
   vorname: z.string().trim().min(1, "Vorname erforderlich").max(50),
   nachname: z.string().trim().min(1, "Nachname erforderlich").max(50),
   email: z.string().trim().email("Bitte gültige E-Mail eingeben").max(255),
-  telefon: z.string().trim().max(30).optional(),
+  telefon: z.string().trim().min(1, "Telefonnummer ist erforderlich").max(30),
   nachricht: z.string().trim().min(1, "Bitte beschreibe dein Anliegen").max(2000),
   datenschutz: z.literal(true, { errorMap: () => ({ message: "Bitte Datenschutz akzeptieren" }) }),
 };
