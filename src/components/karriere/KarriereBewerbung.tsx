@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { TempWorkIcon, PermanentIcon } from "@/components/icons/UtilityIcons";
 import { trackEvent } from "@/lib/analytics";
+import { BERUFSGRUPPEN } from "@/lib/berufsgruppen";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
 
@@ -33,17 +34,7 @@ const karriereBewerbungSchema = z.object({
 
 type KarriereBewerbungData = z.infer<typeof karriereBewerbungSchema>;
 
-const berufsgruppen = [
-  "Pflegefachkraft (3-jährig examiniert)",
-  "Spezialfachkraft (OTA, ITS, AI, OP)",
-  "Hilfskraft (1–1,5 Jahre: APH, KPH, PFA)",
-  "Pflegehelfer/in (ohne Ausbildung)",
-  "Sozialassistent/in",
-  "Rettungskräfte",
-  "Medizinische/r Fachangestellte/r (MFA)",
-  "Interne Karriere bei Persos",
-  "Sonstiges",
-];
+
 
 const arbeitsmodelle = [
   { value: "zeitarbeit", label: "Leasing (Zeitarbeit)", icon: TempWorkIcon, isCustom: true },
@@ -234,7 +225,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
                 <SelectValue placeholder="Berufsgruppe wählen" />
               </SelectTrigger>
               <SelectContent>
-                {berufsgruppen.map((bg) => (
+                {BERUFSGRUPPEN.map((bg) => (
                   <SelectItem key={bg} value={bg}>{bg}</SelectItem>
                 ))}
               </SelectContent>

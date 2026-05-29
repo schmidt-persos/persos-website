@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { trackEvent } from "@/lib/analytics";
+import { BERUFSGRUPPEN } from "@/lib/berufsgruppen";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import persosLogo from "@/assets/persos-logo.webp";
 import { imgSrc } from "@/lib/imageHelper";
@@ -34,18 +35,7 @@ const quickApplySchema = z.object({
 
 type QuickApplyData = z.infer<typeof quickApplySchema>;
 
-const BERUFSGRUPPEN = [
-  "Pflegefachkraft (3-jährig examiniert)",
-  "Spezialfachkraft (OTA, ITS, AI, OP)",
-  "Hilfskraft (1–1,5 Jahre: APH, KPH, PFA)",
-  "Pflegehelfer/in (ohne Ausbildung)",
-  "Sozialassistent/in",
-  "Rettungskräfte",
-  "Medizinische/r Fachangestellte/r (MFA)",
-  "Interne Karriere bei Persos",
-  "Sonstiges",
-  "Pflegefachkraft in Ausbildung (Azubi / Umschulung)",
-];
+
 
 interface QuickApplyModalProps {
   isOpen: boolean;
