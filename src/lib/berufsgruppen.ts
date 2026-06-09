@@ -3,12 +3,13 @@
 
 export const BERUFSGRUPPEN = [
   "Pflegefachkraft (3-jährig)",
+  "Altenpflegefachkraft",
   "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
   "Funktionsfachkraft (ATA / OTA)",
-  "Qualifizierte Pflegehilfskraft (1/1,5-jährig: APH / KPH / PFA u.a.)",
-  "Pflegehelfer mit Basiskurs",
-  "Pflegehelfer ohne Erfahrung (Quereinstieg)",
-  "Interne Karriere bei Persos (Disponent / Buchhaltung / Sachbearbeitung)",
+  "Qualifizierte Pflegehilfskraft (APH / KPH / PFA u.a.)",
+  "Pflegehilfskraft mit Basiskurs",
+  "Pflegehilfskraft ohne Erfahrung (Quereinstieg willkommen)",
+  "Interne Karriere bei Persos (Disposition / Buchhaltung / Sachbearbeitung)",
 ] as const;
 
 export type Berufsgruppe = typeof BERUFSGRUPPEN[number];

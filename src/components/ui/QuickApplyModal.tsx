@@ -234,7 +234,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
                 <label className="text-[13px] font-heading font-semibold text-slate-700 mb-1 block">
                   Berufsgruppe auswählen
                 </label>
-                <Select onValueChange={(val) => setValue("berufsgruppe", val)}>
+                <Select value={watch("berufsgruppe") || ""} onValueChange={(val) => setValue("berufsgruppe", val)}>
                   <SelectTrigger className="h-11 rounded-xl border-slate-200 text-[14px]">
                     <SelectValue placeholder="Bitte auswählen" />
                   </SelectTrigger>

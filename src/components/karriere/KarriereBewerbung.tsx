@@ -220,7 +220,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
           {/* Berufsgruppe */}
           <div>
             <label className="persos-form-label">Berufsgruppe *</label>
-            <Select onValueChange={(v) => setValue("berufsgruppe", v)}>
+            <Select value={watch("berufsgruppe") || ""} onValueChange={(v) => setValue("berufsgruppe", v)}>
               <SelectTrigger className="mt-1 h-12 rounded-xl border-slate-200 text-[15px]">
                 <SelectValue placeholder="Berufsgruppe wählen" />
               </SelectTrigger>
