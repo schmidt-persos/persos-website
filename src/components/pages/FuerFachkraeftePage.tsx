@@ -116,7 +116,13 @@ return (
             </p>
           </AnimatedSection>
           <div className="max-w-[560px] mx-auto">
-            <KarriereBewerbung />
+            <KarriereBewerbung defaultBerufsgruppe={
+              adsKeywordShort === "Krankenschwester" || adsKeywordShort === "Krankenpfleger" || adsKeywordShort === "Pflegefachkraft"
+                ? "Pflegefachkraft (3-jährig)"
+                : adsKeywordShort === "Pflegeleasing" || adsKeywordShort === "Pflegekraft Zeitarbeit"
+                ? "Pflegefachkraft (3-jährig)"
+                : undefined
+            } />
           </div>
         </div>
       </section>
