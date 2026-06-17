@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { TempWorkIcon, PermanentIcon } from "@/components/icons/UtilityIcons";
 import { trackEvent } from "@/lib/analytics";
+import { berufsgruppeNote } from "@/lib/hubspot";
 import { BERUFSGRUPPEN } from "@/lib/berufsgruppen";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
@@ -85,7 +86,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
             { name: "berufsgruppe",  value: data.berufsgruppe || "" },
-            { name: "message",   value: data.arbeitsmodell || "" },
+            { name: "message",   value: berufsgruppeNote(data.berufsgruppe, `Arbeitsmodell: ${data.arbeitsmodell || "k.A."}`) },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],

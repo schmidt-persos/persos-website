@@ -5,6 +5,7 @@ import { z } from "zod";
 import { ArrowRight, Phone, Mail, MapPin, Clock, MessageCircle, Send, Check } from "lucide-react";
 import { toast } from "sonner";
 import { imgSrc } from "@/lib/imageHelper";
+import { berufsgruppeNote } from "@/lib/hubspot";
 import bjoernImg from "@/assets/team/bjoern.webp";
 import laraImg from "@/assets/team/lara.webp";
 import GradientText from "@/components/ui/GradientText";
@@ -158,7 +159,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
             { name: "email",     value: data.email },
             { name: "phone",     value: data.telefon },
             { name: "berufsgruppe",  value: data.berufsgruppe || "" },
-            { name: "message",   value: data.nachricht || "" },
+            { name: "message",   value: berufsgruppeNote(data.berufsgruppe, data.nachricht) },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],

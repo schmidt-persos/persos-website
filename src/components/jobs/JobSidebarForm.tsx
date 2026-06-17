@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import ThankYouModal from "@/components/ui/ThankYouModal";
 import { trackEvent } from "@/lib/analytics";
+import { berufsgruppeNote } from "@/lib/hubspot";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
 
@@ -119,6 +120,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
             { name: "berufsgruppe",  value: mapJobTitleToQualifikation(jobTitle) },
+            { name: "message",   value: berufsgruppeNote(mapJobTitleToQualifikation(jobTitle), `Job: ${jobTitle}`) },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],

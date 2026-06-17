@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import ThankYouModal from "@/components/ui/ThankYouModal";
 import { trackEvent } from "@/lib/analytics";
+import { berufsgruppeNote } from "@/lib/hubspot";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import laraImg from "@/assets/team/lara.webp";
 import { imgSrc } from "@/lib/imageHelper";
@@ -54,6 +55,7 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
             { name: "berufsgruppe",  value: profession || "" },
+            { name: "message",   value: berufsgruppeNote(profession) },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],

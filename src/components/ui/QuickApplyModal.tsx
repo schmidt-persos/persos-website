@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { trackEvent } from "@/lib/analytics";
+import { berufsgruppeNote } from "@/lib/hubspot";
 import { BERUFSGRUPPEN } from "@/lib/berufsgruppen";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import persosLogo from "@/assets/persos-logo.webp";
@@ -87,6 +88,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
             { name: "berufsgruppe",  value: data.berufsgruppe || "" },
+            { name: "message",   value: berufsgruppeNote(data.berufsgruppe) },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
