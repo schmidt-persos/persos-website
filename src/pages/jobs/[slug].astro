@@ -14,13 +14,21 @@ export function getStaticPaths() {
 interface Props { job: JobData; }
 const { job } = Astro.props;
 
+// Datum dynamisch: bei jedem Build frisch, damit Stellen in der Google-Jobsuche
+// nicht veraltet wirken. validThrough liegt 90 Tage in der Zukunft.
+const _now = new Date();
+const datePosted = _now.toISOString().slice(0, 10);
+const validThrough = new Date(_now.getTime() + 90 * 24 * 60 * 60 * 1000)
+  .toISOString()
+  .slice(0, 10);
+
 const jobSchema = {
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": job.title,
   "description": job.introText,
-  "datePosted": "2026-01-15",
-  "validThrough": "2026-12-31",
+  "datePosted": datePosted,
+  "validThrough": validThrough,
   "baseSalary": {
     "@type": "MonetaryAmount",
     "currency": "EUR",

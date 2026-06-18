@@ -1,12 +1,34 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
+import sitemap from '@astrojs/sitemap';
+
+// Seiten, die NICHT in die Sitemap gehoeren: Conversion-Funnels, interne Seiten
+// und die auf noindex stehenden Google-Ads-Landingpages.
+const SITEMAP_EXCLUDE = [
+  '/quiz',
+  '/pflegekraefte-v2',
+  '/prop-ed-med',
+  '/links',
+  '/bewerbung_gesendet',
+  '/pflege-jobs-berlin',
+  '/zeitarbeit-pflege-berlin',
+  '/pflegeleasing-berlin',
+  '/krankenschwester-berlin',
+  '/krankenpfleger-berlin',
+];
 
 export default defineConfig({
   site: 'https://persos-personal.de',
   integrations: [
     react(),
     tailwind({ applyBaseStyles: false }),
+    sitemap({
+      filter: (page) => {
+        const path = new URL(page).pathname.replace(/\/$/, '');
+        return !SITEMAP_EXCLUDE.some((ex) => path === ex || path.startsWith(ex + '/'));
+      },
+    }),
   ],
   output: 'static',
   vite: {

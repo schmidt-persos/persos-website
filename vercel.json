@@ -56,6 +56,11 @@
   ],
   "redirects": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
       "source": "/jobs",
       "destination": "/pflegekraefte",
       "permanent": true
