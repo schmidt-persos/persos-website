@@ -12,7 +12,7 @@
    PERSOS — MARKTFÜHRER-DOSSIER
    Theme: Tactical Telemetry auf PERSOS-Gradient (Navy · Royal-Blau → Orange)
    Legende:  Blau = unser/erledigt · Orange = in Arbeit/Chance · Rot = Lücke/Gegner
-   Multi-View: 7 anklickbare Ansichten (Hash-Routing)
+   Multi-View: 8 anklickbare Ansichten (Hash-Routing)
    ============================================================ */
 :root{
   --bg:#080b12;
@@ -190,7 +190,6 @@ ul.tl li small{display:block;color:var(--dim);font-size:.82rem;margin-top:2px;fo
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-strong);background:var(--panel2)}
 table.matrix{border-collapse:collapse;width:100%;min-width:1030px;font-size:12px}
 table.matrix th,table.matrix td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
-table.matrix.comp th:nth-child(4),table.matrix.comp td:nth-child(4){display:none} /* Ziel-Spalte nur in der Wettbewerber-Matrix ausblenden */
 table.matrix thead th{position:sticky;top:0;background:#0d1626;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--dim);white-space:nowrap;z-index:2}
 table.matrix td.name{font-weight:800;white-space:nowrap;color:var(--ink)}
@@ -308,6 +307,74 @@ body.hide-intern .is-intern{display:none!important}
 .tree b{color:var(--blue-ink);font-weight:400}
 .tree .c{color:var(--dimmer)} .tree .o{color:var(--orange-ink)}
 
+/* ===== NEUE KOMPONENTEN (Überarbeitung) ===== */
+/* markt · was das heisst (view 02) */
+.fcard .impact{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:.83rem;color:var(--blue-ink)}
+.fcard .impact b{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dimmer);display:block;margin-bottom:3px}
+.srcline{font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--dimmer);margin-top:9px;display:block}
+
+/* head-to-head steckbriefe (view 03.3) */
+.h2h{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.h2h{grid-template-columns:1fr 1fr}}
+.h2h .card{border:1px solid var(--line-strong);background:var(--panel);position:relative;display:flex;flex-direction:column}
+.h2h .card.nat{border-color:rgba(255,157,46,.42)} .h2h .card.plat{border-color:var(--line-strong)}
+.h2h .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.h2h .card .top .nm{font-family:var(--display);text-transform:uppercase;font-size:1.12rem;letter-spacing:-.01em;color:var(--ink)}
+.h2h .card .top .cls{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dimmer);white-space:nowrap}
+.h2h .card .facts{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;padding:12px 15px;border-bottom:1px solid var(--line);font-size:.82rem}
+.h2h .card .facts dt{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--dimmer);padding-top:2px}
+.h2h .card .facts dd{margin:0;color:var(--dim)}
+.h2h .card .sw-row{padding:12px 15px;display:grid;gap:8px;font-size:.85rem}
+.h2h .card .sw-row div{display:grid;grid-template-columns:auto 1fr;gap:9px}
+.h2h .card .sw-row .pro{color:var(--ink)} .h2h .card .sw-row .con{color:var(--dim)}
+.h2h .card .sw-row b{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.h2h .card .sw-row .pro b{color:var(--blue-ink)} .h2h .card .sw-row .con b{color:var(--orange-ink)}
+.h2h .card .attack{margin-top:auto;padding:12px 15px;border-top:1px solid var(--line);background:rgba(47,123,246,.06);font-size:.85rem;color:var(--ink)}
+.h2h .card .attack b{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-ink);display:block;margin-bottom:4px}
+
+/* fahrplan · phasen-task-board (view 06) */
+.timeline{display:flex;gap:0;margin:0 0 20px;border:1px solid var(--line-strong);background:var(--panel);overflow:hidden}
+.timeline .m{flex:1;text-align:center;padding:9px 4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dimmer);border-right:1px solid var(--line)}
+.timeline .m:last-child{border-right:none}
+.timeline .m b{display:block;color:var(--blue-ink);font-size:11px;margin-bottom:2px}
+.phases{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.phases{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.phases{grid-template-columns:repeat(3,1fr)}}
+.phase{border:1px solid var(--line-strong);background:var(--panel);position:relative;display:flex;flex-direction:column}
+.phase .ph{padding:13px 15px;border-bottom:1px solid var(--line)}
+.phase .ph .pn{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-ink);display:flex;justify-content:space-between;gap:8px}
+.phase .ph .pn .mo{color:var(--orange-ink)}
+.phase .ph h4{margin:6px 0 0;font-family:var(--display);text-transform:uppercase;font-size:1.02rem;letter-spacing:-.01em}
+.phase ul.tasks{list-style:none;margin:0;padding:12px 15px;display:grid;gap:10px;flex:1}
+.phase ul.tasks li{position:relative;padding-left:17px;font-size:.85rem;color:var(--ink)}
+.phase ul.tasks li::before{content:"▪";color:var(--blue);font-size:.7rem;position:absolute;left:0;top:3px}
+.phase ul.tasks li small{display:block;color:var(--dimmer);font-size:.76rem;font-family:var(--mono);margin-top:2px;letter-spacing:.02em}
+.phase .gate{margin-top:auto;padding:11px 15px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--orange-ink);background:rgba(255,157,46,.05)}
+.phase .gate b{color:var(--dim);font-weight:400}
+
+/* seo · berufe-raster + spalten-listen (view 08) */
+.berufe{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.berufe{grid-template-columns:1fr 1fr}}
+.berufe .col{border:1px solid var(--line-strong);background:var(--panel);padding:14px 15px}
+.berufe .col .bh{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:11px;display:flex;justify-content:space-between;gap:8px}
+.berufe .col .bh .sub{color:var(--dimmer)}
+.berufe .col ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.86rem;color:var(--ink)}
+.berufe .col ul li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.berufe .col ul li .nn{font-family:var(--mono);color:var(--dimmer);font-size:.74rem}
+.berufe .col ul li small{color:var(--dim);font-size:.76rem}
+.berufe .col.b .bh,.berufe .col.b ul li .nn{color:var(--orange-ink)}
+.collist{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.collist{grid-template-columns:repeat(3,1fr);align-items:start}}
+.collist .grp{border:1px solid var(--line-strong);background:var(--panel);padding:13px 15px}
+.collist .grp .gh{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:9px}
+.collist .grp.b .gh{color:var(--orange-ink)}
+.collist ol{margin:0;padding-left:17px;display:grid;gap:6px}
+.collist li{font-size:.83rem;color:var(--dim);line-height:1.4}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.checklist li{position:relative;padding-left:20px;font-size:.88rem;color:var(--ink)}
+.checklist li::before{content:"✓";color:var(--blue-ink);font-family:var(--mono);font-size:.82rem;position:absolute;left:0;top:1px}
+.checklist li small{display:block;color:var(--dim);font-size:.8rem;margin-top:1px}
+
 footer{border-top:1px solid var(--line-strong);padding:26px 0 54px;margin-top:16px}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;
   font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dimmer)}
@@ -323,7 +390,7 @@ footer .row b{color:var(--dim);font-weight:400}
 
 <div class="hud"><div class="row">
   <div><span class="dot"></span><b>PERSOS</b>&nbsp;// MARKTFÜHRER-DOSSIER</div>
-  <div class="mid">DOC&nbsp;·&nbsp;<b>DOM–2026</b>&nbsp;//&nbsp;BUNDESWEITE OFFENSIVE&nbsp;//&nbsp;200K → 2 MIO. SCHICHTEN</div>
+  <div class="mid">DOC&nbsp;·&nbsp;<b>DOM–2026</b>&nbsp;//&nbsp;BUNDESWEITE OFFENSIVE&nbsp;//&nbsp;120K → 2 MIO. SCHICHTEN</div>
   <div>STAND&nbsp;<b>04.07.2026</b><button id="internToggle" class="intoggle">INTERN AN</button></div>
 </div></div>
 
@@ -348,7 +415,7 @@ footer .row b{color:var(--dim);font-weight:400}
         <div class="kicker">// Marktführer-Dossier · Ausgangslage</div>
         <div class="title grad-txt">PERSOS</div>
         <div class="sub"><span>Personalvermittlung</span> · <span>Pflege</span> · <span>Berlin → Bundesweit</span></div>
-        <p class="pitch">Die stärkste Pflege-Zeitarbeits-Seite im Feld — als Startpunkt für die bundesweite Marktführerschaft. Von <b>200.000</b> besetzten Schichten zu <b>2 Millionen</b> in drei Jahren.</p>
+        <p class="pitch">Die stärkste Pflege-Zeitarbeits-Seite im Feld, als Startpunkt für die bundesweite Marktführerschaft. Von <b>120.000</b> besetzten Schichten zu <b>2 Millionen</b> in drei Jahren.</p>
         <div class="legend">
           <span class="chip"><i class="sw b"></i>Unser / erledigt</span>
           <span class="chip"><i class="sw o"></i>In Arbeit / Chance</span>
@@ -373,7 +440,7 @@ footer .row b{color:var(--dim);font-weight:400}
     <span class="crosshair"></span>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">01.1</span> · Was ist Persos</div>
       <div class="meta"><h2>Ein Anbieter,<br>zwei Fronten.</h2>
-      <p class="lead">Persos ist <b style="color:var(--ink)">Arbeitgeber</b>, nicht Vermittler von Menschen als Ware. Berliner Pflege-Zeitarbeit, die zwei Zielgruppen gleichzeitig bedient: Pflegekräfte, die einen besseren Job wollen — und Einrichtungen, die dringend Personal brauchen.</p></div>
+      <p class="lead">Persos ist <b style="color:var(--ink)">Arbeitgeber</b>, nicht Vermittler von Menschen als Ware. Berliner Pflege-Zeitarbeit, die zwei Zielgruppen gleichzeitig bedient: Pflegekräfte, die einen besseren Job wollen, und Einrichtungen, die dringend Personal brauchen.</p></div>
     </div>
     <div class="grid2">
       <div class="panel reveal"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -387,7 +454,7 @@ footer .row b{color:var(--dim);font-weight:400}
       <div class="panel reveal"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
         <div class="bar"><span>[ Front B · Einrichtungen ]</span><span class="id">B2B</span></div>
         <div class="body"><ul class="tl">
-          <li><span class="m">01</span><span><b>Arbeitnehmerüberlassung</b><small>Personal auf Abruf — Besetzung binnen 48 Stunden bis Einsatz.</small></span></li>
+          <li><span class="m">01</span><span><b>Arbeitnehmerüberlassung</b><small>Personal auf Abruf, Besetzung binnen 48 Stunden bis Einsatz.</small></span></li>
           <li><span class="m">02</span><span><b>Personalvermittlung</b><small>Feste Kräfte, gezahlt nur bei erfolgreicher Einstellung.</small></span></li>
           <li><span class="m">03</span><span><b>Team-Coaching</b><small>Burnout-Prävention, Stabilisierung bestehender Teams.</small></span></li>
         </ul></div>
@@ -399,7 +466,7 @@ footer .row b{color:var(--dim);font-weight:400}
   <section>
     <span class="crosshair"></span>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">01.2</span> · Ausgebautes Territorium</div>
-      <div class="meta"><h2>Die Seite heute.</h2><p class="lead">Kein Prototyp — eine live geschaltete Plattform mit tief verzweigten Landezonen für jede Berufsgruppe, jede Kampagne und beide Zielgruppen, alles verbunden.</p></div></div>
+      <div class="meta"><h2>Die Seite heute.</h2><p class="lead">Kein Prototyp, sondern eine live geschaltete Plattform mit tief verzweigten Landezonen für jede Berufsgruppe, jede Kampagne und beide Zielgruppen, alles verbunden.</p></div></div>
     <div class="map reveal">
       <div class="mapbar"><span>[ Netzkarte · persos-personal.de ]</span><span>KNOTEN 7 · VERBINDUNGEN AKTIV</span><span class="id" style="color:var(--blue-ink)">● ALLE SYSTEME ONLINE</span></div>
       <svg viewBox="0 0 800 430" role="img" aria-label="Netzkarte der Persos-Website">
@@ -429,15 +496,15 @@ footer .row b{color:var(--dim);font-weight:400}
 
   <section>
     <span class="crosshair"></span>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">01.3</span> · Erfüllte Standards</div>
-      <div class="meta"><h2>Was schon steht.</h2><p class="lead">Sechs Marktführer-Standards laufen bereits live — bestätigt durch die eigene Wettbewerbsanalyse. Das Fundament, auf dem die Offensive aufsetzt.</p></div></div>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">01.3</span> · Was schon steht</div>
+      <div class="meta"><h2>Was schon steht.</h2><p class="lead">Sechs Dinge laufen bereits live. Das ist das Fundament, auf dem die bundesweite Offensive aufsetzt. Nur der Ist-Stand, der Vergleich zum Feld kommt in Ansicht 04.</p></div></div>
     <div class="obj">
-      <div class="o reveal"><div class="chk">✓</div><div><h4>SEO über Marktniveau</h4><p>Strukturierte Daten (JobPosting, FAQ, LocalBusiness, Service) über dem Feld — Stellen sauber in Google &amp; für KI lesbar.</p></div></div>
-      <div class="o reveal"><div class="chk">✓</div><div><h4>Blitzschnelle Technik</h4><p>Astro-static, Lighthouse 100/100 Desktop. Schneller als das gesamte WordPress-Feld der Wettbewerber.</p></div></div>
-      <div class="o reveal"><div class="chk">✓</div><div><h4>Conversion-Maschine</h4><p>Gehaltsrechner, Schnellbewerbung, lückenloses Kampagnen-Tracking + Einwilligung greifen ineinander.</p></div></div>
-      <div class="o reveal"><div class="chk">✓</div><div><h4>Zwei Zielgruppen, sauber getrennt</h4><p>Pflegekräfte &amp; Einrichtungen: eigene Seiten, Sprache, Formulare — ohne sich in die Quere zu kommen.</p></div></div>
-      <div class="o reveal"><div class="chk">✓</div><div><h4>Vertrauen sichtbar</h4><p>4,9★, echte Google-Bewertungen, 120.000+ Schichten — harte Zahlen statt leerer Versprechen.</p></div></div>
-      <div class="o reveal"><div class="chk">✓</div><div><h4>Sauberes Fundament</h4><p>63 Seiten, verlinkt, mobil, abgesichert, rechtlich sauber. Trägt die bundesweite Skalierung.</p></div></div>
+      <div class="o reveal"><div class="chk">✓</div><div><h4>Strukturierte Daten live</h4><p>JobPosting, FAQ, LocalBusiness und Service ausgezeichnet. Stellen sind sauber in Google und für KI-Antworten lesbar.</p></div></div>
+      <div class="o reveal"><div class="chk">✓</div><div><h4>Astro-static, Lighthouse 100</h4><p>100/100 Desktop. Die Seite lädt schneller als die WordPress-, Wix- und Joomla-Seiten der Wettbewerber.</p></div></div>
+      <div class="o reveal"><div class="chk">✓</div><div><h4>Bewerbung und Tracking greifen ineinander</h4><p>Gehaltsrechner, Schnellbewerbung und lückenloses Kampagnen-Tracking mit Einwilligung sind verbunden.</p></div></div>
+      <div class="o reveal"><div class="chk">✓</div><div><h4>Zwei Zielgruppen, sauber getrennt</h4><p>Pflegekräfte und Einrichtungen bekommen eigene Seiten, eigene Sprache, eigene Formulare, ohne sich in die Quere zu kommen.</p></div></div>
+      <div class="o reveal"><div class="chk">✓</div><div><h4>4,9★ und echte Zahlen</h4><p>Echte Google-Bewertungen und 120.000 besetzte Schichten. Harte Zahlen statt leerer Versprechen.</p></div></div>
+      <div class="o reveal"><div class="chk">✓</div><div><h4>63 Seiten, verlinkt und abgesichert</h4><p>Alles verlinkt, mobil, rechtlich sauber. Ein Stand, der die bundesweite Skalierung trägt.</p></div></div>
     </div>
   </section>
 </div>
@@ -447,16 +514,45 @@ footer .row b{color:var(--dim);font-weight:400}
   <section>
     <span class="crosshair"></span>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">02 / DER MARKT</span> · Warum jetzt</div>
-      <div class="meta"><h2>Der Markt<br>arbeitet für uns.</h2><p class="lead">Sechs strukturelle Kräfte schieben in dieselbe Richtung: die Nachfrage nach flexiblem Pflegepersonal wächst schneller als das Angebot — und die Spielregeln der Sichtbarkeit verschieben sich gerade grundlegend.</p></div></div>
-    <div class="grid3">
-      <div class="fcard blue reveal"><div class="cap"><i class="sw b"></i>Rückenwind 01</div><div class="in"><h4>Fachkräftemangel</h4><p>Struktureller, wachsender Bedarf in Kliniken &amp; Heimen. Zeitarbeit/Leasing ist keine Notlösung mehr, sondern feste Kapazitätsplanung.</p></div></div>
-      <div class="fcard blue reveal"><div class="cap"><i class="sw b"></i>Rückenwind 02</div><div class="in"><div class="big">+2,99%</div><h4>Tarif steigt 2026</h4><p>Höhere Zeitarbeits-Tarifentgelte ab 01.01.2026 — die Basis, auf der Persos „übertariflich" glaubwürdig aufbaut.</p></div></div>
-      <div class="fcard orange reveal"><div class="cap"><i class="sw o"></i>Rückenwind 03</div><div class="in"><div class="big">&lt;1K→12K</div><h4>Auslandsanwerbung</h4><p>Pflegekräfte aus dem Ausland (z.&nbsp;B. Philippinen) im Steilflug innerhalb eines Jahrzehnts — der größte Angebots-Hebel.</p></div></div>
-      <div class="fcard blue reveal"><div class="cap"><i class="sw b"></i>Rückenwind 04</div><div class="in"><h4>SGB-XI-Kostenumlage</h4><p>Einrichtungen dürfen Anwerbe-/Vermittlungskosten in Vergütungsvereinbarungen einpreisen → strukturelle Zahlungsbereitschaft steigt.</p></div></div>
-      <div class="fcard orange reveal"><div class="cap"><i class="sw o"></i>Umbruch 05</div><div class="in"><h4>Suche → KI-Antworten</h4><p>Bewerber &amp; Einkäufer fragen zunehmend ChatGPT/Perplexity statt Google. Wer jetzt zitierfähig wird, gewinnt den nächsten Kanal (GEO).</p></div></div>
-      <div class="fcard red reveal"><div class="cap"><i class="sw r"></i>Verdichtung 06</div><div class="in"><h4>Konsolidierung</h4><p>Wenige nationale Player (Promedis24, Pacura, medwing) skalieren programmatisch — hunderte regionale Anbieter bleiben zersplittert &amp; dünn.</p></div></div>
+      <div class="meta"><h2>Der Markt<br>arbeitet für uns.</h2><p class="lead">Drei Dinge ziehen gleichzeitig in dieselbe Richtung: die Nachfrage nach flexiblem Pflegepersonal wächst schneller als das Angebot, das Geld dafür ist da, und die Art, wie Menschen suchen, verschiebt sich gerade grundlegend. Wer jetzt richtig steht, gewinnt das Jahrzehnt.</p></div></div>
+
+    <div class="tag reveal" style="margin:4px 0 12px;color:var(--blue-ink)">[ 1 · Nachfrage steigt ]</div>
+    <div class="grid2">
+      <div class="fcard blue reveal"><div class="cap"><i class="sw b"></i>Fachkräftemangel</div><div class="in"><h4>Struktureller Dauerbedarf</h4><p>Kliniken und Heime bekommen ihre Schichten dauerhaft nicht mehr allein besetzt. Zeitarbeit und Leasing sind keine Notlösung mehr, sondern feste Kapazitätsplanung.</p><div class="impact"><b>Was das für Persos heißt</b>Der Leasing-Markt wächst von selbst. Wir müssen ihn nur professionell bedienen.</div></div></div>
+      <div class="fcard blue reveal"><div class="cap"><i class="sw b"></i>SGB XI</div><div class="in"><h4>Recruiting wird bezahlt</h4><p>Einrichtungen dürfen Anwerbe- und Vermittlungskosten in ihre Vergütungsvereinbarungen einpreisen. Das Geld für Personalbeschaffung ist damit strukturell vorhanden.</p><div class="impact"><b>Was das für Persos heißt</b>Höhere Zahlungsbereitschaft auf der B2B-Seite, besonders bei Auslandsanwerbung.</div><span class="srcline">Quelle: Paritätischer, SGB-XI-Anwerbekosten</span></div></div>
     </div>
-    <div class="signal reveal" style="margin-top:20px"><div class="q"><span class="grad-txt">Wachsende Nachfrage × zersplittertes Angebot × neuer KI-Kanal.</span></div><div class="s">// Das Zeitfenster für einen konsolidierenden Marktführer ist jetzt offen.</div></div>
+
+    <div class="tag reveal" style="margin:20px 0 12px;color:var(--blue-ink)">[ 2 · Angebot verschiebt sich ]</div>
+    <div class="grid2">
+      <div class="fcard orange reveal"><div class="cap"><i class="sw o"></i>Auslandsanwerbung</div><div class="in"><div class="big">&lt;1K → 12K</div><h4>Der größte Angebots-Hebel</h4><p>Die Zahl angeworbener Pflegekräfte aus dem Ausland (etwa von den Philippinen) ist in rund einem Jahrzehnt von unter 1.000 auf etwa 12.000 pro Jahr gestiegen. Der Trend hält an.</p><div class="impact"><b>Was das für Persos heißt</b>Eigene Erlöslinie „Internationales Recruiting", abgesichert über das GAPA/RAL-Gütezeichen.</div></div></div>
+      <div class="fcard blue reveal"><div class="cap"><i class="sw b"></i>Tarif 2026</div><div class="in"><div class="big">+2,99%</div><h4>Der Preisanker steigt</h4><p>Die Zeitarbeits-Tarifentgelte steigen zum 01.01.2026. Das ist die Basis, auf der „übertariflich" für Persos glaubwürdig aufsetzt.</p><div class="impact"><b>Was das für Persos heißt</b>Höhere Sätze lassen sich sauber begründen, ohne leere Versprechen.</div></div></div>
+    </div>
+
+    <div class="tag reveal" style="margin:20px 0 12px;color:var(--blue-ink)">[ 3 · Der Suchkanal kippt ]</div>
+    <div class="grid2">
+      <div class="fcard orange reveal"><div class="cap"><i class="sw o"></i>Von Google zu KI</div><div class="in"><h4>Suche wird Antwort</h4><p>Bewerber und Einkäufer fragen zunehmend ChatGPT oder Perplexity, statt eine Liste blauer Links zu durchsuchen. Wer jetzt zitierfähig wird, gewinnt den nächsten Kanal (GEO).</p><div class="impact"><b>Was das für Persos heißt</b>Eigene Datenreports werden zur Quelle, die KI-Antworten zitieren, bevor die anderen es merken.</div></div></div>
+      <div class="fcard blue reveal"><div class="cap"><i class="sw b"></i>Zeitfenster</div><div class="in"><h4>Rund sechs Monate Vorsprung</h4><p>Solange kein direkter Gegner programmatische Stadt-Seiten auf echtem Verleih-Modell baut, bleibt die Ecke frei. Dieses Fenster ist begrenzt.</p><div class="impact"><b>Was das für Persos heißt</b>Jetzt Berlin-Tiefe bauen und Metropolen besetzen, bevor jemand nachzieht.</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">02.2</span> · Struktur des Feldes</div><div class="meta"><h3>Wenige Große, hunderte Zersplitterte.</h3><p class="lead">Der Markt teilt sich klar. Auf der einen Seite wenige nationale Player, die programmatisch skalieren. Auf der anderen hunderte regionale Anbieter, die digital dünn und lokal begrenzt bleiben. Genau dazwischen liegt die Lücke.</p></div></div>
+    <div class="grid3 reveal">
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Nationale Skalierer</div><div class="in"><h4>Wenige, groß</h4><p>Promedis24, Pacura med und medwing wachsen mit Standort-Netzen und Content-Masse. Aber breit statt lokal tief, teils ganz ohne eigenen Verleih.</p></div></div>
+      <div class="fcard red"><div class="cap"><i class="sw r"></i>Regionale Masse</div><div class="in"><h4>Hunderte, dünn</h4><p>Die typischen Berliner Anbieter: ein Standort, WordPress, Wix oder Joomla, keine Stadt-Seiten, kaum Daten. Leicht zu überholen.</p></div></div>
+      <div class="fcard orange"><div class="cap"><i class="sw o"></i>Die Lücke</div><div class="in"><h4>Dazwischen frei</h4><p>Echtes Verleih-Modell plus programmatische lokale SEO plus eigene Daten. Diese Kombination baut heute niemand. Das ist der Platz für einen konsolidierenden Marktführer.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">02.3</span> · Regeln als Rückenwind</div><div class="meta"><h3>Recht ist Rückenwind, nicht Bremse.</h3><p class="lead">Die Rechtslage sortiert unseriöse Anbieter aus und belohnt disziplinierte. Wer sie von Anfang an einhält, hat einen Vorsprung, den man nicht kaufen kann.</p></div></div>
+    <div class="guard reveal"><h4>[ Vier Regeln, vier Vorteile ]</h4><ul>
+      <li><span><b>§7 UWG</b> · Kaltes Massen-Mailing an Firmen ist unzulässig (Bußgeld bis 300.000 €). Wer telefon-first und über Empfehlungen arbeitet, gewinnt dort, wo andere abgemahnt werden.</span></li>
+      <li><span><b>AÜG-Erlaubnispflicht</b> · Wer verleihen will, braucht die Erlaubnis. Das ist eine Hürde für Neueinsteiger und ein Trust-Signal für uns.</span></li>
+      <li><span><b>EU AI Act</b> · Recruiting-KI wird ab 08/2026 als Hochrisiko eingestuft. Wer den Bewerber-Bot von Anfang an prüffähig baut, muss später nicht nachrüsten.</span></li>
+      <li><span><b>GAPA / RAL-Gütezeichen</b> · „Faire Anwerbung Pflege" trennt seriöse Auslandsanwerbung vom Rest. Ein sichtbares Premium-Signal auf der B2B-Seite.</span></li>
+    </ul></div>
+    <div class="signal reveal" style="margin-top:20px"><div class="q"><span class="grad-txt">Wachsende Nachfrage, zersplittertes Angebot, neuer KI-Kanal.</span></div><div class="s">// Das Zeitfenster für einen konsolidierenden Marktführer ist jetzt offen.</div></div>
   </section>
 </div>
 
@@ -464,74 +560,76 @@ footer .row b{color:var(--dim);font-weight:400}
 <div class="view" id="v-wettbewerber">
   <section>
     <span class="crosshair"></span>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">03 / WETTBEWERBER</span> · Forensische Übersicht</div>
-      <div class="meta"><h2>Das Feld —<br>seziert.</h2><p class="lead">13 Anbieter, live analysiert (Positionierung, Modell, Keywords, Web/SEO, Tech-Stack, Moat). Das Muster ist eindeutig: die direkten Gegner sind regional &amp; digital dünn — der bundesweite Verleih-Quadrant ist unbesetzt.</p></div></div>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">03 / WETTBEWERBER</span> · Anbieter für Anbieter</div>
+      <div class="meta"><h2>Das Feld,<br>im Klartext.</h2><p class="lead">14 Anbieter, alle am 04.07.2026 live angesehen: Modell, Reichweite, Keywords, Web/SEO, Tech-Stack. Das Muster ist klar. Die direkten Berliner Gegner sind regional und digital dünn. Die großen SEO-Player betreiben gar keinen eigenen Verleih. Die eine Ecke, die beides verbindet, ist frei.</p></div></div>
 
     <div class="posmap reveal">
-      <div class="head">[ Positionierungs-Karte ] &nbsp; x: Reichweite &nbsp;·&nbsp; y: SEO-/Content-Stärke</div>
-      <svg viewBox="0 0 800 440" role="img" aria-label="Positionierungskarte der Wettbewerber">
+      <div class="head">[ Positionierungs-Karte ] &nbsp; x: Modell (Plattform → echtes Verleih) &nbsp;·&nbsp; y: digitale / SEO-Reichweite &nbsp;·&nbsp; Punktgröße ~ Reichweite</div>
+      <svg viewBox="0 0 800 440" role="img" aria-label="Positionierungskarte der Wettbewerber nach Modell und SEO-Reichweite">
         <defs><pattern id="dots2" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(90,130,190,.12)"/></pattern></defs>
         <rect width="800" height="440" fill="url(#dots2)"/>
-        <!-- open quadrant highlight (bundesweit x stark, mit echtem Verleihmodell) -->
-        <rect x="400" y="30" width="370" height="185" fill="rgba(47,123,246,.08)" stroke="var(--blue)" stroke-dasharray="4 4"/>
-        <text x="585" y="60" text-anchor="middle" class="node-label" style="fill:var(--blue-ink);font-size:12px">// OFFENER QUADRANT</text>
-        <text x="585" y="80" text-anchor="middle" class="node-label" style="fill:var(--dim);font-size:10px">bundesweit × stark × echtes Verleihmodell</text>
-        <!-- axes -->
-        <line x1="400" y1="30" x2="400" y2="410" stroke="var(--line-strong)"/><line x1="30" y1="220" x2="770" y2="220" stroke="var(--line-strong)"/>
-        <text x="40" y="45" class="node-label" style="font-size:10px">SEO/CONTENT STARK ▲</text>
-        <text x="40" y="405" class="node-label" style="font-size:10px">DÜNN ▼</text>
-        <text x="60" y="235" class="node-label" style="font-size:10px">◀ REGIONAL</text>
-        <text x="690" y="235" class="node-label" style="font-size:10px">BUNDESWEIT ▶</text>
-        <!-- competitor dots (regional-thin cluster bottom-left) -->
+        <!-- freie Ecke: echtes Verleih-Modell × starke programmatische lokale SEO -->
+        <rect x="538" y="30" width="232" height="150" fill="rgba(47,123,246,.09)" stroke="var(--blue)" stroke-dasharray="4 4"/>
+        <text x="654" y="52" text-anchor="middle" class="node-label" style="fill:var(--blue-ink);font-size:11px">// FREIE ECKE</text>
+        <text x="654" y="68" text-anchor="middle" class="node-label" style="fill:var(--dim);font-size:9px">echtes Verleih × programmatische lokale SEO</text>
+        <!-- Achsen -->
+        <line x1="400" y1="26" x2="400" y2="414" stroke="var(--line-strong)"/><line x1="26" y1="220" x2="774" y2="220" stroke="var(--line-strong)"/>
+        <text x="44" y="22" class="node-label" style="font-size:10px">▲ SEO / DIGITAL STARK</text>
+        <text x="44" y="434" class="node-label" style="font-size:10px">▼ DIGITAL DÜNN / LOKAL</text>
+        <text x="44" y="240" class="node-label" style="font-size:10px">◀ PLATTFORM / VERMITTLUNG</text>
+        <text x="770" y="240" text-anchor="end" class="node-label" style="font-size:10px">ECHTES VERLEIH-MODELL ▶</text>
+        <!-- Plattform / Media (links, kein eigener Verleih) -->
         <g font-family="var(--mono)" font-size="10.5" fill="var(--dim)">
-          <circle cx="150" cy="330" r="4" fill="var(--red)"/><text x="160" y="333">vitago</text>
-          <circle cx="185" cy="360" r="4" fill="var(--red)"/><text x="195" y="363">BruDi</text>
-          <circle cx="130" cy="300" r="4" fill="var(--red)"/><text x="140" y="303">biac</text>
-          <circle cx="220" cy="322" r="4" fill="var(--red)"/><text x="230" y="325">pflegeagenten</text>
-          <circle cx="255" cy="350" r="4" fill="var(--red)"/><text x="265" y="353">flexxicare</text>
-          <circle cx="300" cy="300" r="4" fill="var(--red)"/><text x="310" y="303">aretia</text>
-          <circle cx="240" cy="270" r="4.5" fill="var(--orange)"/><text x="250" y="273">anbosa</text>
-          <circle cx="330" cy="250" r="4.5" fill="var(--orange)"/><text x="340" y="253">medstar</text>
-          <!-- national + platforms -->
-          <circle cx="560" cy="150" r="5" fill="var(--orange)"/><text x="570" y="153">promedis24</text>
-          <circle cx="600" cy="240" r="4.5" fill="var(--orange)"/><text x="610" y="243">pacura med</text>
-          <circle cx="640" cy="110" r="5.5" fill="var(--dim)"/><text x="650" y="113">pflegia</text>
-          <circle cx="690" cy="90" r="5.5" fill="var(--dim)"/><text x="700" y="93">medi-karriere</text>
-          <circle cx="700" cy="150" r="5.5" fill="var(--dim)"/><text x="620" y="185">medwing</text>
+          <circle cx="290" cy="88" r="6" fill="var(--dim)"/><text x="303" y="91">medwing</text>
+          <circle cx="150" cy="112" r="5.5" fill="var(--dim)"/><text x="163" y="115">pflegia</text>
+          <circle cx="112" cy="165" r="5.5" fill="var(--dim)"/><text x="125" y="168">medi-karriere</text>
+          <circle cx="205" cy="210" r="4.5" fill="var(--dim)"/><text x="218" y="207">pflegehelden</text><text x="218" y="220" style="font-size:8.5px;fill:var(--dimmer)">anderes Segment</text>
+          <!-- echtes Verleih national (orange) -->
+          <circle cx="560" cy="196" r="5.5" fill="var(--orange)"/><text x="573" y="193">promedis24</text><text x="573" y="206" style="font-size:8.5px;fill:var(--dimmer)">Generalist · B2C-lastig</text>
+          <circle cx="528" cy="252" r="5" fill="var(--orange)"/><text x="540" y="255">anbosa</text>
+          <circle cx="632" cy="286" r="5" fill="var(--orange)"/><text x="645" y="289">pacura med</text>
+          <!-- echtes Verleih regional & dünn (rot) -->
+          <circle cx="512" cy="318" r="4.5" fill="var(--red)"/><text x="500" y="321" text-anchor="end">medstar</text>
+          <circle cx="596" cy="322" r="4" fill="var(--red)"/><text x="608" y="325">aretia</text>
+          <circle cx="686" cy="315" r="4" fill="var(--red)"/><text x="674" y="311" text-anchor="end">flexxicare</text>
+          <circle cx="542" cy="360" r="4" fill="var(--red)"/><text x="554" y="363">biac</text>
+          <circle cx="650" cy="358" r="4" fill="var(--red)"/><text x="662" y="361">pflegeagenten</text>
+          <circle cx="735" cy="336" r="4" fill="var(--red)"/><text x="723" y="339" text-anchor="end">BruDi</text>
+          <circle cx="614" cy="395" r="4" fill="var(--red)"/><text x="626" y="398">vitago</text>
         </g>
-        <!-- Persos target in the open quadrant -->
-        <g><circle cx="520" cy="120" r="8" fill="rgba(47,123,246,.25)" stroke="var(--blue)"/><circle cx="520" cy="120" r="3" fill="var(--blue)"/>
-        <text x="520" y="106" text-anchor="middle" class="node-count" style="font-size:13px;fill:var(--blue-ink)">PERSOS</text>
-        <text x="520" y="140" text-anchor="middle" class="node-label" style="font-size:9px;fill:var(--blue-ink)">Ziel-Position</text></g>
+        <!-- Persos, allein in der freien Ecke -->
+        <g><circle cx="655" cy="102" r="9" fill="rgba(47,123,246,.25)" stroke="var(--blue)"/><circle cx="655" cy="102" r="3.5" fill="var(--blue)"/>
+        <text x="655" y="88" text-anchor="middle" class="node-count" style="font-size:13px;fill:var(--blue-ink)">PERSOS</text>
+        <text x="655" y="122" text-anchor="middle" class="node-label" style="font-size:9px;fill:var(--blue-ink)">Ziel-Position</text></g>
       </svg>
     </div>
-    <p class="tag reveal" style="margin-top:12px">● rot = direkter Gegner, regional &amp; dünn &nbsp;·&nbsp; ● orange = national/Leasing-stark &nbsp;·&nbsp; ● grau = SEO-Plattform (anderes Modell) &nbsp;·&nbsp; ◎ blau = Persos-Zielposition</p>
+    <p class="tag reveal" style="margin-top:12px">● grau = Plattform / Vermittlung / Jobbörse (kein eigener Verleih) &nbsp;·&nbsp; ● orange = echtes Verleih-Modell, national &nbsp;·&nbsp; ● rot = echtes Verleih, regional &amp; digital dünn &nbsp;·&nbsp; ◎ blau = Persos &nbsp;·&nbsp; Punktgröße ~ Reichweite</p>
   </section>
 
   <section>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">03.2</span> · Vergleichsmatrix</div>
-      <div class="meta"><h3>Alle Anbieter, alle Achsen — auf einen Blick.</h3></div></div>
+      <div class="meta"><h3>Alle Anbieter, alle Achsen auf einen Blick.</h3></div></div>
     <div class="tablewrap reveal">
       <table class="matrix comp">
         <thead><tr>
-          <th>Anbieter</th><th>Modell</th><th>Reichweite</th><th>Ziel</th><th>Positionierung</th><th>Stadt-Seiten</th><th>Quiz/Rechner</th><th>Schema</th><th>Testimonials</th><th>Tech-Stack</th><th>Moat</th><th>Einholbar</th>
+          <th>Anbieter</th><th>Modell</th><th>Reichweite</th><th>Positionierung</th><th>Stadt-Seiten</th><th>Quiz/Rechner</th><th>Schema</th><th>Testimonials</th><th>Tech-Stack</th><th>Stärke</th><th>Einholbar</th>
         </tr></thead>
         <tbody>
-          <tr class="persos"><td class="name">PERSOS<small>ANÜ+Verm+Coaching</small></td><td>Zeitarbeit + Vermittlung</td><td class="cell-m">Berlin → BW</td><td>B2C+B2B</td><td>Übertariflich · Wunschdienstplan</td><td class="dotcol cell-x">✗ geplant</td><td class="dotcol cell-s">●●●</td><td class="dotcol cell-s">●●●</td><td class="dotcol cell-s">4,9★</td><td class="cell-s">Astro static · 100/100</td><td>First-Party-Daten · Schema · Speed</td><td>—</td></tr>
-          <tr><td class="name">anbosa<small>seit 2016</small></td><td>ANÜ + Verm + Freelance</td><td class="cell-w">Berlin</td><td>B2C+B2B</td><td>„Pflege-Jobs alle Fachbereiche"</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-s">●●● reich</td><td class="dotcol cell-w">kununu</td><td class="cell-w">WordPress</td><td>kununu-Trust · saubere Titles</td><td class="cell-m">mittel</td></tr>
-          <tr><td class="name">medstar<small>-leasing.de</small></td><td>ANÜ-Leasing + Verm</td><td class="cell-m">BW-Claim · Berlin</td><td>B2C+B2B</td><td>„Weil du für andere da bist…"</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-w">○ Article</td><td class="dotcol cell-x">✗</td><td class="cell-w">WordPress+Divi</td><td>Leasing-Fokus + Magazin</td><td class="cell-m">mittel</td></tr>
-          <tr><td class="name">biac<small>medizin</small></td><td>ANÜ</td><td class="cell-w">Berlin</td><td>B2C+B2B</td><td>„Job so individuell wie dein Leben"</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-w">○</td><td class="dotcol cell-x">Team</td><td class="cell-w">Joomla</td><td>Team-/Kultur-Branding</td><td class="cell-s">leicht</td></tr>
-          <tr><td class="name">BruDi<small>Personal</small></td><td>ANÜ + Verm</td><td class="cell-w">Berlin</td><td>B2C+B2B</td><td>„fairer Arbeitsplatz"</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-w">○</td><td class="dotcol cell-x">✗</td><td class="cell-w">WP+Elementor+Divi</td><td>—</td><td class="cell-s">sehr leicht</td></tr>
-          <tr><td class="name">vitago<small>personal</small></td><td>reine ANÜ</td><td class="cell-w">Berlin</td><td>B2C+B2B</td><td>„von Mitarbeitern für Mitarbeiter"</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="cell-x">Wix</td><td>ehrlich regional</td><td class="cell-s">leicht</td></tr>
-          <tr><td class="name">pflegeagenten<small></small></td><td>ANÜ + Verm</td><td class="cell-w">Berlin (Claim BW)</td><td>B2C</td><td>„Job der zu deinem Leben passt"</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="cell-w">WP+Elementor</td><td>Google-Ads aktiv</td><td class="cell-s">leicht</td></tr>
-          <tr><td class="name">flexxicare<small>+ Akademie</small></td><td>ANÜ + Verm + Academy</td><td class="cell-w">Berlin</td><td>B2C+B2B</td><td>„in 2 Min zum Traumjob"</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-w">○</td><td class="dotcol cell-m">namentl. ✓</td><td class="cell-w">WP+Elementor</td><td>Academy-Standbein</td><td class="cell-m">mittel</td></tr>
-          <tr><td class="name">aretia<small>personalservice</small></td><td>ANÜ + Verm + Portal</td><td class="cell-w">Berlin-BB (Claim BW)</td><td>B2C+B2B</td><td>„Ihr Bedarf. Unsere Lösung."</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-m">1 namentl.</td><td class="cell-w">Webflow</td><td>konkrete Sätze (35€)</td><td class="cell-m">mittel</td></tr>
-          <tr><td class="name">promedis24<small>national</small></td><td>ANÜ + Verm + Festan.</td><td class="cell-s">Bundesweit · ~18 Standorte</td><td>B2C+B2B</td><td>„Hallo Lieblingsjob! Perfect Match"</td><td class="dotcol cell-s">●● progr.</td><td class="dotcol cell-s">● Quiz</td><td class="dotcol cell-m">○</td><td class="dotcol cell-x">✗</td><td class="cell-s">Next.js</td><td>Standort-Netz + Quiz</td><td class="cell-w">schwer</td></tr>
-          <tr><td class="name">pacura med<small>national</small></td><td>ANÜ + Direktverm</td><td class="cell-s">Bundesweit</td><td>B2C+B2B</td><td>nationaler Klinik-Verleih · Pool &gt;5.000</td><td class="dotcol cell-m">teilw.</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-s">●●</td><td class="dotcol cell-w">kununu</td><td class="cell-w">WP+Divi</td><td>nationale Reichweite</td><td class="cell-w">schwer</td></tr>
-          <tr><td class="name">pflegia<small>Plattform</small></td><td>Recruiting-Plattform</td><td class="cell-s">Bundesweit DE+AT</td><td>B2C+B2B</td><td>„beste Stellen · 100% kostenlos"</td><td class="dotcol cell-s">●● Stadt×Beruf</td><td class="dotcol cell-s">● Rechner</td><td class="dotcol cell-w">○</td><td class="dotcol cell-s">●● Video</td><td class="cell-s">Next.js</td><td>Plattform + Daten + Brand</td><td class="cell-x">sehr schwer</td></tr>
-          <tr><td class="name">medi-karriere<small>Jobbörse</small></td><td>Jobbörse (Media)</td><td class="cell-s">DACH bundesweit</td><td>B2C+B2B</td><td>„Die Jobbörse im Gesundheitswesen"</td><td class="dotcol cell-s">●●● Masse</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-m">○</td><td class="dotcol cell-w">n/a</td><td class="cell-w">WordPress</td><td>Domain-Autorität · Masse</td><td class="cell-x">nicht frontal</td></tr>
-          <tr><td class="name">pflegehelden<small>Franchise</small></td><td>24h-Betreuung (Franchise)</td><td class="cell-s">Bundesweit · 100+ Std.</td><td>B2C-Endkunden</td><td>„polnische Pflegekräfte 24h"</td><td class="dotcol cell-s">●●● Franchise</td><td class="dotcol cell-m">Rechner</td><td class="dotcol cell-s">●● FAQ/Video</td><td class="dotcol cell-m">ProvenExpert</td><td class="cell-w">WP (Calendly+HubSpot)</td><td>Franchise-Netz</td><td class="cell-x">anderes Segment</td></tr>
-          <tr><td class="name">medwing<small>Autorität</small></td><td>Zeitarbeit + Plattform</td><td class="cell-s">Bundesweit</td><td>B2C+B2B</td><td>„Perfect Match" · duale Strecke</td><td class="dotcol cell-s">●● </td><td class="dotcol cell-s">● </td><td class="dotcol cell-m">○</td><td class="dotcol cell-s">●● +Logos</td><td class="cell-s">Next.js</td><td>Autorität + Kapital + Daten</td><td class="cell-x">strukturell</td></tr>
+          <tr class="persos"><td class="name">PERSOS<small>ANÜ+Verm+Coaching</small></td><td>Zeitarbeit + Vermittlung</td><td class="cell-m">Berlin → BW</td><td>Übertariflich · Wunschdienstplan</td><td class="dotcol cell-x">✗ geplant</td><td class="dotcol cell-s">●●●</td><td class="dotcol cell-s">●●●</td><td class="dotcol cell-s">4,9★</td><td class="cell-s">Astro static · 100/100</td><td>120k Schichten-Daten · Schema · Speed</td><td>—</td></tr>
+          <tr><td class="name">anbosa<small>seit 2016</small></td><td>ANÜ + Verm + Freelance</td><td class="cell-w">Berlin</td><td>Alle Fachbereiche, sauberes Schema</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-s">●●● reich</td><td class="dotcol cell-w">kununu</td><td class="cell-w">WordPress</td><td>kununu-Trust · saubere Titles</td><td class="cell-m">mittel</td></tr>
+          <tr><td class="name">medstar<small>-leasing.de</small></td><td>ANÜ-Leasing + Verm</td><td class="cell-m">BW-Claim · Berlin</td><td>Reiner Leasing-Fokus, Ratgeber</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-w">○ Article</td><td class="dotcol cell-x">✗</td><td class="cell-w">WordPress+Divi</td><td>Leasing-Fokus + Magazin</td><td class="cell-m">mittel</td></tr>
+          <tr><td class="name">biac<small>medizin</small></td><td>ANÜ</td><td class="cell-w">Berlin</td><td>Team- und Kultur-Branding</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-w">○</td><td class="dotcol cell-x">Team</td><td class="cell-w">Joomla</td><td>Team-/Kultur-Branding</td><td class="cell-s">leicht</td></tr>
+          <tr><td class="name">BruDi<small>Personal</small></td><td>ANÜ + Verm</td><td class="cell-w">Berlin</td><td>Kaum Profil, SEO-Basisfehler</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-w">○</td><td class="dotcol cell-x">✗</td><td class="cell-w">WP+Elementor+Divi</td><td>—</td><td class="cell-s">sehr leicht</td></tr>
+          <tr><td class="name">vitago<small>personal</small></td><td>reine ANÜ</td><td class="cell-w">Berlin</td><td>Ehrlich nur Berlin, 1 Standort</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="cell-x">Wix</td><td>ehrlich regional</td><td class="cell-s">leicht</td></tr>
+          <tr><td class="name">pflegeagenten<small></small></td><td>ANÜ + Verm</td><td class="cell-w">Berlin (Claim BW)</td><td>Schaltet Google Ads</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="cell-w">WP+Elementor</td><td>Google-Ads aktiv</td><td class="cell-s">leicht</td></tr>
+          <tr><td class="name">flexxicare<small>+ Akademie</small></td><td>ANÜ + Verm + Academy</td><td class="cell-w">Berlin</td><td>Eigene Akademie, Testimonials</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-w">○</td><td class="dotcol cell-m">namentl. ✓</td><td class="cell-w">WP+Elementor</td><td>Academy-Standbein</td><td class="cell-m">mittel</td></tr>
+          <tr><td class="name">aretia<small>personalservice</small></td><td>ANÜ + Verm + Portal</td><td class="cell-w">Berlin-BB (Claim BW)</td><td>Konkrete Sätze (bis 35€)</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-m">1 namentl.</td><td class="cell-w">Webflow</td><td>konkrete Sätze (35€)</td><td class="cell-m">mittel</td></tr>
+          <tr><td class="name">promedis24<small>national</small></td><td>ANÜ + Verm + Festan.</td><td class="cell-s">Bundesweit · ~18 Standorte</td><td>Generalist, B2C-lastig, Quiz</td><td class="dotcol cell-s">●● progr.</td><td class="dotcol cell-s">● Quiz</td><td class="dotcol cell-m">○</td><td class="dotcol cell-x">✗</td><td class="cell-s">Next.js</td><td>Standort-Netz + Quiz</td><td class="cell-w">schwer</td></tr>
+          <tr><td class="name">pacura med<small>national</small></td><td>ANÜ + Direktverm</td><td class="cell-s">Bundesweit</td><td>Nationaler Klinik-Verleih · Pool &gt;5.000</td><td class="dotcol cell-m">teilw.</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-s">●●</td><td class="dotcol cell-w">kununu</td><td class="cell-w">WP+Divi</td><td>nationale Reichweite</td><td class="cell-w">schwer</td></tr>
+          <tr><td class="name">pflegia<small>Plattform</small></td><td>Recruiting-Plattform</td><td class="cell-s">Bundesweit DE+AT</td><td>Plattform, Stadt×Beruf, Rechner</td><td class="dotcol cell-s">●● Stadt×Beruf</td><td class="dotcol cell-s">● Rechner</td><td class="dotcol cell-w">○</td><td class="dotcol cell-s">●● Video</td><td class="cell-s">Next.js</td><td>Plattform + Daten + Brand</td><td class="cell-x">sehr schwer</td></tr>
+          <tr><td class="name">medi-karriere<small>Jobbörse</small></td><td>Jobbörse (Media)</td><td class="cell-s">DACH bundesweit</td><td>Jobbörse, kein eigener Verleih</td><td class="dotcol cell-s">●●● Masse</td><td class="dotcol cell-x">✗</td><td class="dotcol cell-m">○</td><td class="dotcol cell-w">n/a</td><td class="cell-w">WordPress</td><td>Domain-Autorität · Masse</td><td class="cell-x">nicht frontal</td></tr>
+          <tr><td class="name">pflegehelden<small>Franchise</small></td><td>24h-Betreuung (Franchise)</td><td class="cell-s">Bundesweit · 100+ Std.</td><td>24h-Privatpflege, anderes Segment</td><td class="dotcol cell-s">●●● Franchise</td><td class="dotcol cell-m">Rechner</td><td class="dotcol cell-s">●● FAQ/Video</td><td class="dotcol cell-m">ProvenExpert</td><td class="cell-w">WP (Calendly+HubSpot)</td><td>Franchise-Netz</td><td class="cell-x">anderes Segment</td></tr>
+          <tr><td class="name">medwing<small>Autorität</small></td><td>Zeitarbeit + Plattform</td><td class="cell-s">Bundesweit</td><td>Autorität, Kapital, Datenasset</td><td class="dotcol cell-s">●● </td><td class="dotcol cell-s">● </td><td class="dotcol cell-m">○</td><td class="dotcol cell-s">●● +Logos</td><td class="cell-s">Next.js</td><td>Autorität + Kapital + Daten</td><td class="cell-x">strukturell</td></tr>
         </tbody>
       </table>
     </div>
@@ -539,25 +637,90 @@ footer .row b{color:var(--dim);font-weight:400}
   </section>
 
   <section>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">03.3</span> · Drei Klassen</div><div class="meta"><h3>Wer ist wer.</h3></div></div>
-    <div class="tiers">
-      <div class="tier t1 reveal"><div class="h"><span>Direkte Gegner</span><span class="lvl">Berlin · dünn</span></div><ul>
-        <li><b>anbosa</b><small>reifster direkter Benchmark — sauberes SEO, aber lokal &amp; ohne Stadt-Seiten</small></li>
-        <li><b>biac · BruDi · vitago</b><small>lokal, thin sites (Joomla/WP/Wix), leicht zu überholen</small></li>
-        <li><b>pflegeagenten · flexxicare · aretia</b><small>„bundesweit" nur als Claim; 1 Standort, kaum programmatisches SEO</small></li>
-        <li><b>medstar</b><small>Leasing-fokussiert + Magazin, aber keine Stadt-Seiten</small></li>
-      </ul></div>
-      <div class="tier t2 reveal"><div class="h"><span>Nationale Benchmarks</span><span class="lvl">bundesweit</span></div><ul>
-        <li><b>promedis24</b><small>~18 Standorte, programmatische Stadt-Seiten, „Perfect Match"-Quiz, Next.js — die Skalierungs-Blaupause</small></li>
-        <li><b>pacura med</b><small>der eigentliche nationale Klinik-Verleiher (Pool &gt;5.000). B2B-stark, aber SEO-dünn (WordPress)</small></li>
-      </ul></div>
-      <div class="tier t3 reveal"><div class="h"><span>SEO-Plattformen</span><span class="lvl">anderes Modell</span></div><ul>
-        <li><b>pflegia</b><small>Recruiting-Plattform, Stadt×Beruf-Seiten, Gehaltsrechner, Video-Testimonials</small></li>
-        <li><b>medi-karriere</b><small>Jobbörse, Beruf×Stadt in Masse — nicht frontal schlagbar</small></li>
-        <li><b>pflegehelden</b><small>24h-Franchise, 100+ Standort-Seiten — Blaupause für Local-SEO-Skalierung</small></li>
-        <li><b>medwing</b><small>die Autorität: Kapital + Datenasset + duale Architektur</small></li>
-      </ul></div>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">03.3</span> · Wer ist wer</div>
+      <div class="meta"><h3>Sechs Gegner, direkt neben Persos gelegt.</h3><p class="lead">Nicht jeder Anbieter ist gleich wichtig. Das sind die sechs, an denen sich die Position entscheidet. Für jeden: was er kann, wo er schwach ist, und wie Persos ihn angeht.</p></div></div>
+    <div class="h2h reveal">
+
+      <div class="card"><div class="top"><span class="nm">anbosa</span><span class="cls">direkter Gegner · Berlin</span></div>
+        <dl class="facts">
+          <dt>Modell</dt><dd>ANÜ + Vermittlung + Freelance, seit 2016</dd>
+          <dt>Reichweite</dt><dd>Berlin. Deutschlandweiter Anspruch, aber keine Stadt-Seiten</dd>
+          <dt>Tech / SEO</dt><dd>WordPress. Das reichste Schema unter den direkten Gegnern, kununu Top Company</dd>
+        </dl>
+        <div class="sw-row">
+          <div class="pro"><b>Stärke</b><span>Sauberstes On-Page und der beste sichtbare Trust im direkten Feld.</span></div>
+          <div class="con"><b>Schwäche</b><span>Keine Stadt-Seiten, kein Rechner, keine namentlichen Testimonials, nur lokal.</span></div>
+        </div>
+        <div class="attack"><b>Persos-Angriff</b>Berlin-Bezirks-Seiten mit echten Gehalts- und Schichtdaten schlagen sein gutes Schema mit lokaler Substanz, die er nicht hat.</div>
+      </div>
+
+      <div class="card"><div class="top"><span class="nm">medstar</span><span class="cls">direkter Gegner · Berlin</span></div>
+        <dl class="facts">
+          <dt>Modell</dt><dd>ANÜ / Leasing als Kern (steht im Domainnamen) + Vermittlung</dd>
+          <dt>Reichweite</dt><dd>Sitz Berlin, wirbt bundesweit, aber ohne Standort-Netz</dd>
+          <dt>Tech / SEO</dt><dd>WordPress + Divi. Solides Schema, Ratgeber-Magazin, keine Stadt-Seiten</dd>
+        </dl>
+        <div class="sw-row">
+          <div class="pro"><b>Stärke</b><span>Der schärfste reine Leasing- und B2B-Fokus im Berliner Feld, eigene B2B-Strecke.</span></div>
+          <div class="con"><b>Schwäche</b><span>Langsam (Divi), keine Stadt-Seiten, kein Quiz, keine Testimonials.</span></div>
+        </div>
+        <div class="attack"><b>Persos-Angriff</b>Der beste 1:1-Vergleich für unsere indexierbare Leasing-Seite pro Stadt, genau das baut medstar nicht.</div>
+      </div>
+
+      <div class="card nat"><div class="top"><span class="nm">promedis24</span><span class="cls">national · Blaupause</span></div>
+        <dl class="facts">
+          <dt>Modell</dt><dd>ANÜ + Vermittlung + Festanstellung. Gesundheit, Sozial und Pädagogik</dd>
+          <dt>Reichweite</dt><dd>Bundesweit, ~18 Standorte + Schweiz, echte programmatische Stadt-Seiten</dd>
+          <dt>Tech / SEO</dt><dd>Next.js. Reifste Struktur im Feld, „Perfect Match"-Quiz, TikTok-Recruiting</dd>
+        </dl>
+        <div class="sw-row">
+          <div class="pro"><b>Stärke</b><span>Echtes Standort-Netz plus Quiz. Die kopierbare Blaupause fürs Skalieren.</span></div>
+          <div class="con"><b>Schwäche</b><span>Generische, B2C-lastige Employer-Marke („Lieblingsjob"), Pflege nicht spitz.</span></div>
+        </div>
+        <div class="attack"><b>Persos-Angriff</b>Wir sind der Pflege-Spezialist mit echten Berliner Schichtdaten statt Generalist-Floskel. Quiz-Muster übernehmen, Positionierung schärfen.</div>
+      </div>
+
+      <div class="card nat"><div class="top"><span class="nm">pacura med</span><span class="cls">national · B2B</span></div>
+        <dl class="facts">
+          <dt>Modell</dt><dd>ANÜ + Direktvermittlung, reine Pflege, seit 2018, klar B2B</dd>
+          <dt>Reichweite</dt><dd>Bundesweit, Kräfte-Pool nach Eigenangabe über 5.000</dd>
+          <dt>Tech / SEO</dt><dd>WordPress + Divi. Solides Schema, aber SEO-dünn, dünne Stadt-Seiten</dd>
+        </dl>
+        <div class="sw-row">
+          <div class="pro"><b>Stärke</b><span>Echte bundesweite Reichweite, großer Pool, klarer B2B-Fokus.</span></div>
+          <div class="con"><b>Schwäche</b><span>Langsam, kein Rechner, keine Testimonials, SEO liegt brach.</span></div>
+        </div>
+        <div class="attack"><b>Persos-Angriff</b>Bundesweite B2B-Leasing-Seiten pro Stadt mit echten Kosten- und Besetzungszahlen. Wir sind schneller und lokal belegt.</div>
+      </div>
+
+      <div class="card plat"><div class="top"><span class="nm">pflegia</span><span class="cls">Plattform · Vorbild-Struktur</span></div>
+        <dl class="facts">
+          <dt>Modell</dt><dd>Recruiting-Plattform, kein eigener Verleih, kostenlos für Kräfte</dd>
+          <dt>Reichweite</dt><dd>Bundesweit DE + AT, über 10.000 Arbeitgeber, Stadt- und Beruf×Stadt-Seiten</dd>
+          <dt>Tech / SEO</dt><dd>Next.js. Wichtigster Digital-Benchmark, Gehaltsrechner, Video-Testimonials</dd>
+        </dl>
+        <div class="sw-row">
+          <div class="pro"><b>Stärke</b><span>Programmatische Seiten-Masse plus Conversion-Tools.</span></div>
+          <div class="con"><b>Schwäche</b><span>Kein eigenes Verleih- oder Arbeitgeber-Angebot. Verdient nur an Provision.</span></div>
+        </div>
+        <div class="attack"><b>Persos-Angriff</b>Wir übertragen ihre Seitenstruktur aufs echte Verleih-Modell, mit eigenen First-Party-Daten statt fremder Anzeigen.</div>
+      </div>
+
+      <div class="card plat"><div class="top"><span class="nm">medwing</span><span class="cls">Plattform · Autorität</span></div>
+        <dl class="facts">
+          <dt>Modell</dt><dd>Pflege-HR-Plattform + Zeitarbeit (MEDWING NOW), kapitalgestützt</dd>
+          <dt>Reichweite</dt><dd>Bundesweit, großer Content- und Job-Bestand, eigener Gehaltsatlas</dd>
+          <dt>Tech / SEO</dt><dd>Next.js. Höchste Domain-Autorität, Kundenlogos (Charité, Sana …)</dd>
+        </dl>
+        <div class="sw-row">
+          <div class="pro"><b>Stärke</b><span>Autorität, Kapital und Datenasset. Frontal kaum zu schlagen.</span></div>
+          <div class="con"><b>Schwäche</b><span>Breit statt tief. Schwach bei Bezirks-Tiefe. Gehaltszahlen aus Umfragen.</span></div>
+        </div>
+        <div class="attack"><b>Persos-Angriff</b>Nicht frontal, sondern über lokale Such-Intents (Bezirk × Beruf) und echte 120.000-Schicht-Daten statt Umfrage-Atlas.</div>
+      </div>
+
     </div>
+    <p class="tag reveal" style="margin-top:14px">Der Rest, kurz: <b style="color:var(--ink)">biac · BruDi · vitago · pflegeagenten · flexxicare · aretia</b> = lokal, dünne Seiten (Joomla/Wix/WP), leicht zu überholen. &nbsp;·&nbsp; <b style="color:var(--ink)">medi-karriere</b> = reine Jobbörse (kein Verleih). &nbsp;·&nbsp; <b style="color:var(--ink)">pflegehelden</b> = 24h-Privatpflege, anderes Segment, aber Blaupause fürs Local-SEO im Franchise-Netz.</p>
   </section>
 </div>
 
@@ -566,17 +729,17 @@ footer .row b{color:var(--dim);font-weight:400}
   <section>
     <span class="crosshair"></span>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">04 / DER KEIL</span> · Differenzierung</div>
-      <div class="meta"><h2>Wo wir<br>gewinnen.</h2><p class="lead">Ein einziger strategischer Kern-Insight bündelt alles: den Vorsprung, den heute niemand besetzt.</p></div></div>
-    <div class="signal reveal"><div class="q">Die direkten Gegner sind <span style="color:var(--red)">regional &amp; digital dünn</span>. Die SEO-Reichweite liegt bei Plattformen — die aber das <span class="grad-txt">echte Verleih-Modell nicht mit lokaler Substanz verbinden</span>.</div><div class="s">// Persos' Keil = programmatische Stadt×Beruf-Seiten auf dem echten Zeitarbeits-Modell + First-Party-Daten (200k Schichten) als uneinholbarer Moat.</div></div>
+      <div class="meta"><h2>Wo wir<br>gewinnen.</h2><p class="lead">Ein Punkt entscheidet alles, und er steht direkt in der Karte aus Ansicht 03: die eine Ecke, in der Persos allein steht.</p></div></div>
+    <div class="signal reveal"><div class="q">Die direkten Gegner sind <span style="color:var(--red)">regional und digital dünn</span>. Die großen SEO-Player sind bundesweit sichtbar, betreiben aber <span class="grad-txt">keinen eigenen Verleih</span>.</div><div class="s">// Persos verbindet beides: programmatische Stadt×Beruf-Seiten auf dem echten Zeitarbeits-Modell, belegt mit Daten aus 120.000 besetzten Schichten. Diese Ecke besetzt heute kein anderer.</div></div>
   </section>
   <section>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">04.2</span> · Fünf Achsen</div><div class="meta"><h3>Andere vs. Persos.</h3></div></div>
     <div class="cmp reveal">
-      <div class="row"><div class="axis">SEO</div><div class="them"><span class="lbl">Andere</span>Entweder dünne Regionale ohne Stadt-Seiten — oder Plattformen mit Masse, aber ohne echtes Verleihangebot.</div><div class="us"><span class="lbl">Persos</span>Programmatische Stadt×Beruf-Seiten auf dem echten Zeitarbeits-/Leasing-Modell + JobPosting/Google-for-Jobs im Maßstab. <b>Diesen Quadranten besetzt keiner.</b></div></div>
-      <div class="row"><div class="axis">Website-Struktur</div><div class="them"><span class="lbl">Andere</span>Meist eine Strecke für alle; Bewerber &amp; Einrichtungen suchen aber völlig verschieden.</div><div class="us"><span class="lbl">Persos</span>Saubere <b>duale Architektur</b> (Pflegekräfte / Einrichtungen) — wie MEDWING, nur schlanker und schneller.</div></div>
-      <div class="row"><div class="axis">Content</div><div class="them"><span class="lbl">Andere</span>3–5 generische Blogposts oder gar keiner; keine eigenen Daten.</div><div class="us"><span class="lbl">Persos</span>Öffentliche <b>Schicht-/Gehalts-Datenreports aus 200k Schichten</b> = Citation-Magnet für Google &amp; KI-Antworten. Niemand hat diese Daten.</div></div>
-      <div class="row"><div class="axis">Ansatz</div><div class="them"><span class="lbl">Andere</span>Riskantes Massen-Cold-Mailing (in DE nach §7 UWG unzulässig) oder gar kein System.</div><div class="us"><span class="lbl">Persos</span>DE-rechtssicheres, <b>referenz-getriebenes Outreach</b> (telefon-first + Empfehlungs-Dreieck) = Legal-Moat statt Abmahn-Risiko.</div></div>
-      <div class="row"><div class="axis">Umsetzung</div><div class="them"><span class="lbl">Andere</span>WordPress / Wix / Joomla — langsam, Template-Optik, dünnes Schema.</div><div class="us"><span class="lbl">Persos</span><b>Astro-static, Lighthouse 100/100</b> — schneller als das gesamte Feld; quantifizierter Trust, 60-Sek-/WhatsApp-Bewerbung, PostHog-gemessener Funnel.</div></div>
+      <div class="row"><div class="axis">SEO</div><div class="them"><span class="lbl">Andere</span>Entweder dünne Regionale ohne Stadt-Seiten, oder Plattformen mit Masse, die aber kein eigenes Verleihangebot haben.</div><div class="us"><span class="lbl">Persos</span>Programmatische Stadt×Beruf-Seiten auf dem echten Zeitarbeits- und Leasing-Modell, mit JobPosting und Google for Jobs im Maßstab. <b>Diese Ecke besetzt heute kein anderer.</b></div></div>
+      <div class="row"><div class="axis">Seiten-Aufbau</div><div class="them"><span class="lbl">Andere</span>Meist eine Strecke für alle. Pflegekräfte und Einrichtungen suchen aber mit ganz anderen Wörtern.</div><div class="us"><span class="lbl">Persos</span>Zwei sauber getrennte Strecken (Pflegekräfte / Einrichtungen), wie bei medwing, nur schlanker und schneller.</div></div>
+      <div class="row"><div class="axis">Inhalte / Daten</div><div class="them"><span class="lbl">Andere</span>Drei bis fünf generische Blogposts oder gar keine. Gehaltszahlen, wenn überhaupt, aus Umfragen.</div><div class="us"><span class="lbl">Persos</span>Öffentliche Gehalts- und Schichtreports aus <b>120.000 echten besetzten Schichten</b>. Zitat-Futter für Google und KI-Antworten, und diese Daten hat sonst niemand.</div></div>
+      <div class="row"><div class="axis">B2B-Akquise</div><div class="them"><span class="lbl">Andere</span>Riskantes Massen-Cold-Mailing, das in Deutschland nach §7 UWG unzulässig ist, oder gar kein System.</div><div class="us"><span class="lbl">Persos</span>Rechtssicheres, empfehlungsgetriebenes Vorgehen (telefon-first plus Empfehlungs-Dreieck). Vorsprung durch Disziplin statt Abmahn-Risiko.</div></div>
+      <div class="row"><div class="axis">Technik</div><div class="them"><span class="lbl">Andere</span>WordPress, Wix oder Joomla. Langsam, Template-Optik, dünnes Schema.</div><div class="us"><span class="lbl">Persos</span><b>Astro-static, Lighthouse 100/100.</b> Schneller als das ganze Feld, mit sichtbarem Trust, 60-Sekunden- und WhatsApp-Bewerbung und gemessenem Funnel.</div></div>
     </div>
   </section>
 </div>
@@ -586,7 +749,7 @@ footer .row b{color:var(--dim);font-weight:400}
   <section>
     <span class="crosshair"></span>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">05 / NORTHSTAR</span> · Bundesweite Marktführerschaft</div>
-      <div class="meta"><h2>200K → 2 Mio.<br>Schichten.</h2><p class="lead">Das Ziel ist keine bessere Website — es ist ein <b style="color:var(--ink)">selbstverstärkendes, maximal automatisiertes Wachstums-System</b>, das Berlin als Blaupause bundesweit ausrollt. Minimaler interner Aufwand, maximale Skalierung.</p></div></div>
+      <div class="meta"><h2>120K → 2 Mio.<br>Schichten.</h2><p class="lead">Das Ziel ist keine bessere Website. Es ist ein System, das sich selbst verstärkt und weitgehend automatisch läuft: Berlin als Blaupause, dann bundesweit ausgerollt. Wenig interner Aufwand, große Reichweite.</p></div></div>
 
     <div class="flow reveal">
       <div class="tag" style="margin-bottom:14px;color:var(--blue-ink)">[ Wachstums-Flywheel ]</div>
@@ -599,13 +762,13 @@ footer .row b{color:var(--dim);font-weight:400}
   </section>
 
   <section>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">05.2</span> · Blueprint (noch nicht gebaut)</div><div class="meta"><h3>Das automatisierte Outreach-System.</h3><p class="lead">DE-rechtssicher (§7 UWG): Tools recherchieren &amp; priorisieren — Menschen führen nur die Gespräche. Sourcing, Enrichment, Scoring &amp; Terminierung laufen automatisch.</p></div></div>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">05.2</span> · Blueprint (noch nicht gebaut)</div><div class="meta"><h3>Das automatisierte Outreach-System.</h3><p class="lead">Rechtssicher nach §7 UWG: Werkzeuge recherchieren und priorisieren, Menschen führen nur die Gespräche. Sourcing, Anreicherung, Scoring und Terminierung laufen automatisch.</p></div></div>
     <div class="pipe reveal">
       <div class="pstage"><div class="sn">01 · Quelle</div><h4>Sourcing</h4><p>destatis-Krankenhausverzeichnis, krankenhausstandorte.de, pflegemarkt.com, Pflegelotse.<span class="arrow">▸</span></p></div>
       <div class="pstage"><div class="sn">02 · Anreichern</div><h4>Enrichment</h4><p>Clay + Dropcontact (EU) Waterfall → echte Ansprechpartner (PDL/HR) + Bedarfssignale.<span class="arrow">▸</span></p></div>
       <div class="pstage"><div class="sn">03 · Kontakt</div><h4>Telefon-first</h4><p>Anruf + personalisierte LinkedIn-Ansprache. Kein Massen-Cold-Mail (UWG).<span class="arrow">▸</span></p></div>
       <div class="pstage"><div class="sn">04 · Beweis</div><h4>Referenz-Dreieck</h4><p>Bestehende zufriedene PDL öffnet die Tür zum nächsten Haus. Social Proof als Opener.<span class="arrow">▸</span></p></div>
-      <div class="pstage"><div class="sn">05 · System</div><h4>CRM/ATS</h4><p>zvoove Cockpit (DE-Marktführer) — Vertrieb + Recruiting in einem.<span class="arrow">▸</span></p></div>
+      <div class="pstage"><div class="sn">05 · System</div><h4>CRM/ATS</h4><p>zvoove Cockpit (DE-Marktführer), Vertrieb und Recruiting in einem.<span class="arrow">▸</span></p></div>
       <div class="pstage"><div class="sn">06 · Kleber</div><h4>n8n-Orchestrierung</h4><p>Verkettet alles, KI-Scoring, EU-self-host. Der eigene Moat.</p></div>
     </div>
     <div class="grid2 reveal" style="margin-top:18px">
@@ -615,23 +778,52 @@ footer .row b{color:var(--dim);font-weight:400}
   </section>
 
   <section>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">05.3</span> · Neue Erlösquellen</div><div class="meta"><h3>Mehr verdienen — über die reine Schicht hinaus.</h3></div></div>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">05.3</span> · Neue Erlösquellen</div><div class="meta"><h3>Mehr verdienen, über die reine Schicht hinaus.</h3></div></div>
     <div class="grid2 reveal">
       <div class="fcard blue"><div class="cap"><i class="sw b"></i>Erlös 01</div><div class="in"><h4>Direktvermittlung</h4><p>Erfolgsprovision <b>15–35 %</b> des Bruttojahresgehalts + Temp-to-Perm-Übernahmegebühren. Hohe Marge auf bestehender Pipeline.</p></div></div>
       <div class="fcard orange"><div class="cap"><i class="sw o"></i>Erlös 02 · größter Hebel</div><div class="in"><h4>Internationales Recruiting</h4><p>Anwerbung aus Ausland (Full-Service: Visa, Anerkennung, Sprache, Integration). <b>GAPA/RAL-Gütezeichen</b> als Vertrauens-Premium; SGB-XI-Umlage macht Häuser zahlungsbereit.</p></div></div>
-      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Erlös 03</div><div class="in"><h4>Academy / Weiterbildung</h4><p>Fachsprache B2, Anerkennungslehrgänge, PDL-Schulungen — eigene Erlöslinie &amp; Bindungsinstrument für internationale Kräfte.</p></div></div>
-      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Erlös 04</div><div class="in"><h4>Managed Services</h4><p>Ganze Stationen/Bereiche als Paket statt Einzelschichten — höhere Ticketgröße, planbarere Marge, tiefere Kundenbindung.</p></div></div>
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Erlös 03</div><div class="in"><h4>Academy / Weiterbildung</h4><p>Fachsprache B2, Anerkennungslehrgänge, PDL-Schulungen, eigene Erlöslinie und Bindungsinstrument für internationale Kräfte.</p></div></div>
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Erlös 04</div><div class="in"><h4>Managed Services</h4><p>Ganze Stationen oder Bereiche als Paket statt Einzelschichten. Höhere Ticketgröße, planbarere Marge, tiefere Kundenbindung.</p></div></div>
     </div>
-    <div class="fcard blue reveal" style="margin-top:16px"><div class="cap"><i class="sw b"></i>Standing als Hebel</div><div class="in"><p style="color:var(--ink)">Die <b>200.000 Schichten</b> sind das Kapital: → <b>Case Studies</b> je Einrichtungstyp (Vertrieb) · <b>Kundenlogos</b> (Trust/GEO) · <b>beidseitige Referral-Programme</b> (Haus-Empfehlung + Mitarbeiter-werben-Mitarbeiter) · <b>öffentliche Datenreports</b> (KI-Zitat + PR).</p></div></div>
+    <div class="fcard blue reveal" style="margin-top:16px"><div class="cap"><i class="sw b"></i>Standing als Hebel</div><div class="in"><p style="color:var(--ink)">Die <b>120.000 Schichten</b> sind das Kapital: <b>Case Studies</b> je Einrichtungstyp (Vertrieb) · <b>Kundenlogos</b> (Trust/GEO) · <b>beidseitige Referral-Programme</b> (Haus-Empfehlung plus Mitarbeiter-werben-Mitarbeiter) · <b>öffentliche Datenreports</b> (KI-Zitat + PR).</p></div></div>
   </section>
 
   <section>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">05.4</span> · Guardrails</div><div class="meta"><h3>Warum das bulletproof ist.</h3></div></div>
-    <div class="guard reveal"><h4>[ Compliance = Moat, nicht Bremse ]</h4><ul>
-      <li><span><b>§7 UWG</b> — B2B-Cold-Mail/DM ohne Einwilligung ist in DE unzulässig (Bußgeld bis 300k €). → telefon-first + Referral. Wer es ignoriert, riskiert Abmahnungen; wir nicht.</span></li>
-      <li><span><b>EU AI Act</b> — Recruiting-KI ist ab 08/2026 Hochrisiko. → Bewerber-Bot von Anfang an audit-ready aufsetzen.</span></li>
-      <li><span><b>Doorway-Qualitäts-Gate</b> — Stadt-Seiten nur mit ≥60 % Unique-Content (live Schichten, regionale Sätze, lokale Kliniken/FAQ). Kein Stadtnamen-Austauschen = keine Google-Abstrafung.</span></li>
-      <li><span><b>GAPA / RAL-Gütezeichen</b> — „Faire Anwerbung Pflege" differenziert vom unseriösen Wettbewerb bei internationaler Anwerbung.</span></li>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">05.4</span> · Werkzeuge, die kein anderer bauen kann</div>
+      <div class="meta"><h3>Aus 120.000 Schichten werden Werkzeuge.</h3><p class="lead">Der eigentliche Vorsprung sind nicht die Seiten, sondern die Daten darunter. Aus 120.000 echten besetzten Schichten lassen sich Werkzeuge bauen, die niemand sonst mit echten Zahlen füllen kann. Jedes zieht Bewerber oder Kliniken an und ist gleichzeitig SEO-, PR- und Trust-Material.</p></div></div>
+
+    <div class="tag reveal" style="margin:4px 0 12px;color:var(--blue-ink)">[ A · Öffentliche Daten-Tools · ziehen Pflegekräfte an, werden von KI zitiert ]</div>
+    <div class="grid3 reveal">
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Tool 01</div><div class="in"><h4>Gehalts-Radar Pflege</h4><p>Echter Gehaltsvergleich nach Beruf, Stadt und Schichttyp, gespeist aus 120.000 Ist-Schichten. medwings Gehaltsatlas kommt aus Umfragen, unserer aus echten Sätzen.</p></div></div>
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Tool 02</div><div class="in"><h4>Schichtzulagen-Rechner</h4><p>Rechnet live, was von Nacht-, Sonn- und Feiertagszuschlägen steuerfrei netto übrig bleibt. Einfacher Hook mit hohem Suchwert.</p></div></div>
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Tool 03</div><div class="in"><h4>„Was verdient meine Schicht?"</h4><p>Mini-Rechner auf jeder Beruf-Stadt-Seite. Pflegekraft gibt Beruf, Stadt und Schicht ein und sieht sofort die echte Spanne.</p></div></div>
+    </div>
+
+    <div class="tag reveal" style="margin:20px 0 12px;color:var(--orange-ink)">[ B · B2B-Lead-Tools · ziehen Kliniken an, liefern Termine ]</div>
+    <div class="grid3 reveal">
+      <div class="fcard orange"><div class="cap"><i class="sw o"></i>Tool 04</div><div class="in"><h4>Ausfallschicht-Kostenrechner</h4><p>Klinik gibt unbesetzte Schichten pro Monat ein und sieht die echten Kosten: Überstunden, Notfall-Leiharbeit, Qualitätsrisiko. Lead-Magnet und PR-Zahl zugleich.</p></div></div>
+      <div class="fcard orange"><div class="cap"><i class="sw o"></i>Tool 05</div><div class="in"><h4>Besetzungszeit-Benchmark</h4><p>Zeigt aus echten Daten, in welcher Zeit eine Schicht je Region und Fachbereich besetzt wird. Beweist Leistung, statt sie zu behaupten.</p></div></div>
+      <div class="fcard orange"><div class="cap"><i class="sw o"></i>Tool 06</div><div class="in"><h4>Personalengpass-Heatmap</h4><p>Welche Berufe in welcher Region wie knapp sind, aus der eigenen Nachfrage. Ein PR- und GEO-Asset, das Presse und KI gern zitieren.</p></div></div>
+    </div>
+
+    <div class="tag reveal" style="margin:20px 0 12px;color:var(--blue-ink)">[ C · Interne Werkzeuge · der Moat, den man nicht sieht ]</div>
+    <div class="grid2 reveal">
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Tool 07</div><div class="in"><h4>Seiten-Generator mit Qualitäts-Gate</h4><p>Die programmatische SEO-Pipeline baut nur Seiten, die mindestens fünf von acht Substanz-Kriterien erfüllen. So skaliert es, ohne in die Doorway-Falle zu laufen.</p></div></div>
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Tool 08</div><div class="in"><h4>Live-Schicht-Feed → JobPosting</h4><p>Echte offene Schichten fließen automatisch in strukturierte Daten für Google for Jobs. Immer frisch, ohne Handarbeit.</p></div></div>
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Tool 09</div><div class="in"><h4>Report-Engine</h4><p>Erzeugt quartalsweise „Pflege-Gehaltsreport [Stadt] [Jahr]" aus dem Schicht-Datensatz. Jeder Report bringt Backlinks und KI-Zitate.</p></div></div>
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Tool 10</div><div class="in"><h4>Referral-Engine + GEO-Tracker</h4><p>Empfehlungen in beide Richtungen (Kraft wirbt Kraft, Haus empfiehlt Haus) plus ein Tracker, der misst, ob ChatGPT und Perplexity Persos nennen.</p></div></div>
+    </div>
+
+    <div class="signal reveal" style="margin-top:20px"><div class="q">Die anderen wissen <span class="grad-txt">nichts davon</span>, weil ihnen die Daten fehlen.</div><div class="s">// Jedes Werkzeug speist das Flywheel und ist zugleich SEO-, PR- und Trust-Material. Der Datensatz ist der Grund, warum nur Persos sie mit echten Zahlen bauen kann.</div></div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">05.5</span> · Guardrails</div><div class="meta"><h3>Warum das sicher steht.</h3></div></div>
+    <div class="guard reveal"><h4>[ Regeln einhalten heißt Vorsprung, nicht Bremse ]</h4><ul>
+      <li><span><b>§7 UWG</b> · Kaltes B2B-Mailing oder DM ohne Einwilligung ist unzulässig (Bußgeld bis 300.000 €). Wir arbeiten telefon-first und über Empfehlungen. Wer es ignoriert, riskiert Abmahnungen, wir nicht.</span></li>
+      <li><span><b>EU AI Act</b> · Recruiting-KI ist ab 08/2026 Hochrisiko. Der Bewerber-Bot wird von Anfang an prüffähig aufgesetzt.</span></li>
+      <li><span><b>Doorway-Qualitäts-Gate</b> · Stadt-Seiten nur mit mindestens 60 % einzigartigem Inhalt (live Schichten, regionale Sätze, lokale Kliniken, FAQ). Kein Stadtnamen-Austauschen, also keine Google-Abstrafung.</span></li>
+      <li><span><b>GAPA / RAL-Gütezeichen</b> · „Faire Anwerbung Pflege" trennt uns bei internationaler Anwerbung vom unseriösen Wettbewerb.</span></li>
     </ul></div>
   </section>
 </div>
@@ -640,47 +832,78 @@ footer .row b{color:var(--dim);font-weight:400}
 <div class="view" id="v-fahrplan">
   <section>
     <span class="crosshair"></span>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">06 / FAHRPLAN</span> · 6 Monate → 3 Jahre</div>
-      <div class="meta"><h2>Der Prozess.</h2><p class="lead">Marktführerschaft als Phasenprozess — B2B-Leasing und B2C-Recruiting greifen als Wellen ineinander. Jede Zelle: Maßnahme + zu erfüllender Parameter (Gate). Nicht zu spezifisch, aber Route-sparend.</p></div></div>
-    <div class="swimwrap reveal">
-      <table class="swim">
-        <thead><tr>
-          <th>Workstream</th><th class="p">P0 · Fundament (M1)</th><th class="p">P1 · Outreach-Pilot (M2–3)</th><th class="p">P2 · SEO bundesweit (M3–4)</th><th class="p">P3 · Skalierung (M5–6)</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="lane">Web / SEO</td>
-            <td><b>Berlin-Blaupause fertig</b> · Persos-Gradient, duale Strecke, JobPosting sauber<span class="kpi">Gate: Rich-Results grün</span></td>
-            <td><b>Template Stadt×Beruf</b> spezifizieren + Qualitäts-Gate definieren<span class="kpi">Gate: ≥60% Unique/Seite</span></td>
-            <td><b>Top-Metropolen live</b> (Hamburg, München, Köln…) mit First-Party-Daten<span class="kpi">Gate: Impressionen ↑ nach 6 Wo</span></td>
-            <td><b>Fläche ausrollen</b> nach Messung, Hub-and-Spoke<span class="kpi">Gate: nur bei positivem Pilot</span></td></tr>
-          <tr><td class="lane">B2B-Outreach</td>
-            <td><b>CRM-Entscheid (zvoove)</b> + Datenquellen laden (destatis/pflegemarkt)<span class="kpi">Gate: Zielliste steht</span></td>
-            <td><b>Referenz-Dreieck pilotieren</b> · telefon-first, erste neue Häuser<span class="kpi">Gate: X neue Verträge</span></td>
-            <td><b>Playbook standardisieren</b> + n8n-Sourcing/Scoring<span class="kpi">Gate: Aufwand/Lead ↓</span></td>
-            <td><b>Regional skalieren</b> je neuer Metropole<span class="kpi">Gate: Häuser/Region-Ziel</span></td></tr>
-          <tr><td class="lane">B2C-Recruiting</td>
-            <td><b>60-Sek-/WhatsApp-Bewerbung</b> + PostHog-Funnel<span class="kpi">Gate: Funnel gemessen</span></td>
-            <td><b>Mitarbeiter-werben-Mitarbeiter</b> aktivieren<span class="kpi">Gate: Referral-Rate</span></td>
-            <td><b>Pool je Stadt aufbauen</b> vor B2B-Zusage<span class="kpi">Gate: Kräfte/Stadt</span></td>
-            <td><b>Chatbot-Vorqualifizierung</b> (EU-AI-Act-konform)<span class="kpi">Gate: Cost-per-Hire ↓</span></td></tr>
-          <tr><td class="lane">Erlösquellen</td>
-            <td><b>Direktvermittlung</b> als Fee aktivieren<span class="kpi">Gate: Fee-Prozess live</span></td>
-            <td><b>Case Studies</b> aus Bestand bauen<span class="kpi">Gate: 3 Referenzen</span></td>
-            <td><b>Internationales Recruiting</b> aufsetzen (GAPA/RAL)<span class="kpi">Gate: Gütezeichen beantragt</span></td>
-            <td><b>Academy + Managed Services</b> Pilot<span class="kpi">Gate: 1 Pilotkunde</span></td></tr>
-          <tr><td class="lane">Tech / Automation</td>
-            <td><b>Blueprint fixieren</b> (kaufen vs. bauen)<span class="kpi">Gate: Architektur steht</span></td>
-            <td><b>n8n + Clay</b> Sourcing-Kette bauen<span class="kpi">Gate: 1 Kette live</span></td>
-            <td><b>Enrichment + Scoring</b> automatisieren<span class="kpi">Gate: manuelle Schritte ↓</span></td>
-            <td><b>Ende-zu-Ende-Fluss</b> Lead→CRM→Termin<span class="kpi">Gate: interner Aufwand min.</span></td></tr>
-          <tr><td class="lane">GEO / KI-Suche</td>
-            <td><b>llms.txt + Crawler frei</b> + FAQ/Org-Schema<span class="kpi">Gate: llms.txt live</span></td>
-            <td><b>1. Datenreport</b> aus Schichtvolumen<span class="kpi">Gate: Report veröffentlicht</span></td>
-            <td><b>Verzeichnis-/Listicle-Präsenz</b><span class="kpi">Gate: in „beste…"-Listen</span></td>
-            <td><b>KI-Sichtbarkeit tracken</b> (LLMrefs/Peec)<span class="kpi">Gate: Zitate messbar</span></td></tr>
-        </tbody>
-      </table>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">06 / FAHRPLAN</span> · Erste 6 Monate, dann 3 Jahre</div>
+      <div class="meta"><h2>Der Fahrplan.</h2><p class="lead">Kein grober Wisch, sondern kleine Phasen mit einzelnen Aufgaben. Jede Phase hat ein hartes Gate: erst wenn es erfüllt ist, geht es weiter. So bleiben B2B-Leasing und B2C-Recruiting im Takt.</p></div></div>
+    <div class="timeline reveal">
+      <div class="m"><b>M1</b>P0 Fundament</div>
+      <div class="m"><b>M2</b>P1 Berlin-Tiefe</div>
+      <div class="m"><b>M3</b>P2 Outreach-Pilot</div>
+      <div class="m"><b>M4</b>P3 Metropolen</div>
+      <div class="m"><b>M5</b>P4 Messen</div>
+      <div class="m"><b>M6</b>P5 Erlösquellen</div>
     </div>
+    <div class="phases reveal">
+
+      <div class="phase"><div class="ph"><div class="pn"><span>P0 · Fundament</span><span class="mo">M1</span></div><h4>Basis wasserdicht.</h4></div>
+        <ul class="tasks">
+          <li>AÜG-Erlaubnisnummer ins Impressum<small>Voraussetzung fürs bundesweite Leasing</small></li>
+          <li>Review- und AggregateRating-Schema live<small>echte Bewertungen auszeichnen</small></li>
+          <li>Datenmodell Beruf × Stadt in der Codebasis<small>Fundament für alle Programmseiten</small></li>
+          <li>2 fehlende Berufsbilder ergänzen<small>Außerklinische Beatmung, Radiologie</small></li>
+          <li>llms.txt und KI-Crawler freigeben<small>Grundlage für GEO</small></li>
+        </ul>
+        <div class="gate"><b>Gate:</b> Rich-Results grün, Datenmodell steht</div>
+      </div>
+
+      <div class="phase"><div class="ph"><div class="pn"><span>P1 · Berlin-Tiefe</span><span class="mo">M2</span></div><h4>Leuchtturm zuerst.</h4></div>
+        <ul class="tasks">
+          <li>3 Bezirks-Pilotseiten mit vollem Qualitäts-Gate<small>Neukölln, Pankow, Spandau</small></li>
+          <li>1 First-Party-Gehaltsreport Berlin<small>der GEO- und Backlink-Magnet</small></li>
+          <li>Ratgeber Pillar 1 und 2 starten<small>8 bis 10 Artikel, namentlicher Autor + Person-Schema</small></li>
+        </ul>
+        <div class="gate"><b>Gate:</b> mind. 60 % Unique je Seite, Report veröffentlicht</div>
+      </div>
+
+      <div class="phase"><div class="ph"><div class="pn"><span>P2 · Outreach-Pilot</span><span class="mo">M3</span></div><h4>Erste neue Häuser.</h4></div>
+        <ul class="tasks">
+          <li>CRM entscheiden (zvoove)<small>Vertrieb und Recruiting in einem</small></li>
+          <li>Zielliste laden<small>destatis, pflegemarkt.com</small></li>
+          <li>Sourcing-Kette Clay + Dropcontact<small>echte Ansprechpartner, EU-konform</small></li>
+          <li>Referenz-Dreieck telefon-first pilotieren<small>zufriedene PDL öffnet die nächste Tür</small></li>
+          <li>1 Lead-Magnet-PDF + Landingpage + Cal.com + Retargeting<small>DSGVO-konformer Inbound</small></li>
+        </ul>
+        <div class="gate"><b>Gate:</b> erste neue Verträge, 1 Kette live</div>
+      </div>
+
+      <div class="phase"><div class="ph"><div class="pn"><span>P3 · Metropolen</span><span class="mo">M4</span></div><h4>SEO-Welle 2.</h4></div>
+        <ul class="tasks">
+          <li>Top-Metropolen live<small>Hamburg, München, Köln, Frankfurt …</small></li>
+          <li>Je Seite echte First-Party-Daten<small>Gehaltsbänder, offene Schichten, lokale Kliniken</small></li>
+          <li>Pool je Stadt aufbauen, bevor B2B zusagt<small>erst Kräfte, dann Häuser</small></li>
+        </ul>
+        <div class="gate"><b>Gate:</b> Impressionen steigen nach 6 Wochen (GSC)</div>
+      </div>
+
+      <div class="phase"><div class="ph"><div class="pn"><span>P4 · Messen</span><span class="mo">M5</span></div><h4>Nur Gewinner skalieren.</h4></div>
+        <ul class="tasks">
+          <li>GSC auswerten, Gewinner-Muster erkennen<small>nach 6 Wochen je Welle</small></li>
+          <li>Nur bewährte Muster in die Fläche<small>kein Blind-Ausrollen</small></li>
+          <li>Enrichment und Scoring automatisieren (n8n)<small>manuelle Schritte runter</small></li>
+        </ul>
+        <div class="gate"><b>Gate:</b> Kosten je Lead runter, Aufwand je Seite runter</div>
+      </div>
+
+      <div class="phase"><div class="ph"><div class="pn"><span>P5 · Erlösquellen</span><span class="mo">M6</span></div><h4>Über die Schicht hinaus.</h4></div>
+        <ul class="tasks">
+          <li>Direktvermittlung als Fee live<small>Provision auf bestehender Pipeline</small></li>
+          <li>Internationales Recruiting aufsetzen<small>GAPA/RAL-Gütezeichen beantragen</small></li>
+          <li>Academy und Managed Services als Pilot<small>Bindung und höhere Ticketgröße</small></li>
+        </ul>
+        <div class="gate"><b>Gate:</b> 1 Pilotkunde, Gütezeichen beantragt</div>
+      </div>
+
+    </div>
+    <div class="tag reveal" style="margin:24px 0 12px;color:var(--blue-ink)">[ Horizont · nach den ersten 6 Monaten ]</div>
     <div class="band reveal">
       <div class="yr"><div class="y">Jahr 1</div><div class="goal">Blaupause + Top-Metropolen</div><ul><li>Berlin dominiert, 3–5 Metropolen live</li><li>Outreach-Engine läuft rechtssicher</li><li>Erste neue Erlösquelle (Direktvermittlung)</li><li>~400–600K Schichten</li></ul></div>
       <div class="yr"><div class="y">Jahr 2</div><div class="goal">Fläche + Auslandsrecruiting</div><ul><li>Bundesweite Stadt×Beruf-Abdeckung</li><li>Internationales Recruiting skaliert</li><li>Academy &amp; Managed Services live</li><li>~1 Mio. Schichten</li></ul></div>
@@ -693,33 +916,77 @@ footer .row b{color:var(--dim);font-weight:400}
 <div class="view" id="v-anhang">
   <section>
     <span class="crosshair"></span>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">07 / ANHANG</span> · Quick Wins &amp; Kleinkram</div>
-      <div class="meta"><h2>Der Rest.</h2><p class="lead">Kleine, konkrete Punkte, die nebenher laufen — und die Methodik hinter dem Dossier. Nichts geht verloren.</p></div></div>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">07 / ANHANG</span> · Belege &amp; Methode</div>
+      <div class="meta"><h2>Belege<br>&amp; Methode.</h2><p class="lead">Woher die Aussagen kommen, wie sauber sie sind, und was noch geprüft werden muss. Damit das Dossier nachvollziehbar bleibt und nicht nur behauptet.</p></div></div>
+    <div class="tag reveal" style="margin:4px 0 12px;color:var(--blue-ink)">[ Beweis · Tech-Stack-Fingerprint der Wettbewerber ]</div>
+    <div class="tablewrap reveal"><table class="matrix" style="min-width:720px">
+      <thead><tr><th>Anbieter</th><th>CMS / Framework</th><th>Tracking / Tools</th><th>Reichweite</th></tr></thead>
+      <tbody>
+        <tr><td class="name">anbosa</td><td class="cell-w">WordPress · Apache</td><td>GTM + GA4 + Meta Pixel · kununu</td><td class="cell-w">Berlin</td></tr>
+        <tr><td class="name">medstar</td><td class="cell-w">WordPress + Divi</td><td>GTM + GA4</td><td class="cell-m">Berlin (Claim BW)</td></tr>
+        <tr><td class="name">biac</td><td class="cell-w">Joomla (PHP 8.4)</td><td>GTM + GA4 + Meta + TikTok · WhatsApp</td><td class="cell-w">Berlin</td></tr>
+        <tr><td class="name">BruDi</td><td class="cell-w">WP + Elementor + Divi</td><td>GTM + GA4 + Matomo + TikTok</td><td class="cell-w">Berlin</td></tr>
+        <tr><td class="name">vitago</td><td class="cell-x">Wix</td><td>GA4</td><td class="cell-w">Berlin</td></tr>
+        <tr><td class="name">aretia</td><td class="cell-w">Webflow</td><td>GA4</td><td class="cell-w">Berlin-BB</td></tr>
+        <tr><td class="name">flexxicare</td><td class="cell-w">WP + Elementor</td><td>GTM + GA4</td><td class="cell-w">Berlin</td></tr>
+        <tr><td class="name">pflegeagenten</td><td class="cell-w">WP + Elementor</td><td>GTM + GA4 + Google Ads · WhatsApp</td><td class="cell-w">Berlin</td></tr>
+        <tr><td class="name">promedis24</td><td class="cell-s">Next.js</td><td>GTM + GA4 + TikTok Pixel</td><td class="cell-s">Bundesweit ~18 Std.</td></tr>
+        <tr><td class="name">pacura med</td><td class="cell-w">WordPress + Divi</td><td>GTM + GA4 + TikTok · kununu</td><td class="cell-s">Bundesweit</td></tr>
+        <tr><td class="name">pflegia</td><td class="cell-s">Next.js (CloudFront)</td><td>GTM + GA4 · kununu</td><td class="cell-s">Bundesweit DE+AT</td></tr>
+        <tr><td class="name">medi-karriere</td><td class="cell-w">WordPress (nginx)</td><td>GTM + GA4</td><td class="cell-s">DACH</td></tr>
+        <tr><td class="name">pflegehelden</td><td class="cell-w">WP + Elementor + Divi</td><td>Calendly + HubSpot + WhatsApp + ProvenExpert</td><td class="cell-s">Bundesweit 100+ Std.</td></tr>
+        <tr><td class="name">medwing</td><td class="cell-s">Next.js (CloudFront)</td><td>GTM + GA4 · kununu</td><td class="cell-s">Bundesweit</td></tr>
+        <tr class="persos"><td class="name">PERSOS</td><td class="cell-s">Astro static · 100/100</td><td>GTM + Consent · PostHog</td><td class="cell-m">Berlin → BW</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tag reveal" style="margin-top:10px">Nur pflegia, promedis24 und medwing fahren Next.js. Der Rest ist WordPress, Wix, Joomla oder Webflow. Persos ist der einzige Astro-static-Auftritt mit 100/100.</p>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">07.2</span> · Ehrlichkeit</div><div class="meta"><h3>Was noch geprüft werden muss.</h3></div></div>
     <div class="grid2">
-      <div class="reveal">
-        <div class="tag" style="margin-bottom:12px;color:var(--blue-ink)">[ Offene To-dos / Quick Wins ]</div>
-        <div class="applist">
-          <div class="it"><span class="k">INFRA</span><span><b>Eigene Lead-Pipeline statt HubSpot</b><small>Interne Infrastruktur (Forms → eigene DB → Auswertung) — kein Produkt, kein „SaaS". Vorbereitung für Automation.</small></span></div>
-          <div class="it"><span class="k">LEGAL</span><span><b>AÜG-Erlaubnisnummer im Impressum</b><small>Voraussetzung fürs bundesweite Leasing.</small></span></div>
-          <div class="it"><span class="k">SEO</span><span><b>Review-Schema + 2 fehlende Berufsbilder</b><small>FGKP Außerklinische Beatmung, Radiologie; Bewertungen auszeichnen.</small></span></div>
-          <div class="it"><span class="k">SEO</span><span><b>Alte 30-60-90-Quick-Wins</b><small>Google-for-Jobs scharfstellen, Host-Hygiene verifizieren (Search Console), Verzeichnis-Einträge.</small></span></div>
-        </div>
-      </div>
       <div class="reveal">
         <div class="tag" style="margin-bottom:12px;color:var(--orange-ink)">[ Zu verifizierende Hypothesen ]</div>
         <div class="applist">
-          <div class="it"><span class="k">PRÜF</span><span><b>HeyReach-LinkedIn-Sperre 03/2026</b><small>Blog-Claim, nicht primärquellen-bestätigt — vor Tool-Invest gegenprüfen.</small></span></div>
-          <div class="it"><span class="k">PRÜF</span><span><b>„May-2026-Core-Update" deindexiert progr. Seiten</b><small>Als Signal ernst nehmen, aber Blog-Behauptung.</small></span></div>
-          <div class="it"><span class="k">PRÜF</span><span><b>Exakte Provisionssätze Pflege</b><small>Quellen nennen nur allgemeine 15–35 %-Spannen.</small></span></div>
-          <div class="it"><span class="k">PRÜF</span><span><b>„Procura" = Pacura med?</b><small>Kein prominenter Klinik-Verleiher heißt „Procura"; Pacura med als nationaler B2B-Gegner angenommen.</small></span></div>
+          <div class="it"><span class="k">PRÜF</span><span><b>HeyReach-LinkedIn-Sperre 03/2026</b><small>Blog-Behauptung, nicht primärquellen-bestätigt. Vor Tool-Invest gegenprüfen.</small></span></div>
+          <div class="it"><span class="k">PRÜF</span><span><b>„Core-Update deindexiert Programmseiten"</b><small>Als Signal ernst nehmen, aber Blog-Behauptung.</small></span></div>
+          <div class="it"><span class="k">PRÜF</span><span><b>Exakte Provisionssätze Pflege</b><small>Quellen nennen nur allgemeine 15 bis 35 %-Spannen.</small></span></div>
+          <div class="it"><span class="k">PRÜF</span><span><b>„Procura" = Pacura med?</b><small>Kein prominenter Klinik-Verleiher heißt „Procura". Pacura med als nationaler B2B-Gegner angenommen.</small></span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="tag" style="margin-bottom:12px;color:var(--blue-ink)">[ Datenehrlichkeit ]</div>
+        <div class="applist">
+          <div class="it"><span class="k">DATEN</span><span><b>Keine Ahrefs / Sistrix / GSC-Exporte</b><small>Traffic, Backlinks, Suchvolumina und Rankings sind begründete Schätzungen aus Live-Recherche, keine Tool-Exporte.</small></span></div>
+          <div class="it"><span class="k">METHODE</span><span><b>Tech-Stack live gefingerprintet</b><small>HTML-Quelltext und HTTP-Header je Domain (04.07.2026), nicht aus Datenbanken.</small></span></div>
+          <div class="it"><span class="k">HÄRTUNG</span><span><b>Nachlieferbar über freie Tools</b><small>Search Console, Keyword Planner, Sistrix-Sichtbarkeit, Ahrefs Free.</small></span></div>
         </div>
       </div>
     </div>
-    <div class="reveal" style="margin-top:20px">
-      <div class="tag" style="margin-bottom:12px">[ Methodik &amp; Datenbasis ]</div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">07.3</span> · Glossar</div><div class="meta"><h3>Die Begriffe, kurz erklärt.</h3></div></div>
+    <div class="applist reveal">
+      <div class="it"><span class="k">ANÜ</span><span><b>Arbeitnehmerüberlassung</b><small>Persos stellt Pflegekräfte an und überlässt sie zeitweise an Kliniken und Heime. Klassische Zeitarbeit.</small></span></div>
+      <div class="it"><span class="k">AÜG</span><span><b>Arbeitnehmerüberlassungsgesetz</b><small>Regelt die Zeitarbeit. Wer verleiht, braucht eine behördliche Erlaubnis.</small></span></div>
+      <div class="it"><span class="k">TV GVP</span><span><b>Tarifvertrag der Zeitarbeit</b><small>Der Branchentarif, auf dem „übertariflich" aufsetzt.</small></span></div>
+      <div class="it"><span class="k">§7 UWG</span><span><b>Wettbewerbsrecht</b><small>Verbietet unerwünschte Werbung, etwa kaltes Massen-Mailing an Firmen.</small></span></div>
+      <div class="it"><span class="k">SGB XI</span><span><b>Pflegeversicherungsrecht</b><small>Erlaubt Einrichtungen, Anwerbe- und Vermittlungskosten in die Vergütung einzupreisen.</small></span></div>
+      <div class="it"><span class="k">GAPA / RAL</span><span><b>Gütezeichen faire Anwerbung</b><small>Standard für seriöse Anwerbung von Pflegekräften aus dem Ausland.</small></span></div>
+      <div class="it"><span class="k">GEO / AEO</span><span><b>Sichtbarkeit in KI-Antworten</b><small>Wie SEO für Google, aber für ChatGPT, Perplexity und Co.</small></span></div>
+      <div class="it"><span class="k">Doorway</span><span><b>Brückenseiten-Falle</b><small>Massenhaft fast gleiche Seiten. Google straft das ab. Deshalb das Qualitäts-Gate.</small></span></div>
+      <div class="it"><span class="k">JobPosting</span><span><b>Struktur-Daten für Stellen</b><small>Auszeichnung, mit der Stellen in Google for Jobs erscheinen.</small></span></div>
+      <div class="it"><span class="k">E-E-A-T</span><span><b>Google-Qualitätsmaßstab</b><small>Erfahrung, Fachwissen, Autorität, Vertrauen. Entscheidet mit über Rankings.</small></span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="reveal">
+      <div class="tag" style="margin-bottom:12px">[ Methodik &amp; Quellen ]</div>
       <div class="src">
-        Wettbewerber-Analyse: Live-WebFetch der Startseiten + Unterseiten (04.07.2026), Tech-Stack aus HTML-Quelltext &amp; HTTP-Headern gefingerprintet. Best-Practice-Recherche: WebSearch/WebFetch. Harte Kennzahlen (Traffic, Backlinks, Suchvolumina) sind begründete Schätzungen — keine Ahrefs/Sistrix/Search-Console-Exporte. Optionale Härtung über freie Tools (GSC, Keyword Planner, Sistrix-Sichtbarkeit, Ahrefs Free) nachlieferbar.<br><br>
-        Kern-Quellen (Auswahl): destatis Krankenhausverzeichnis · pflegemarkt.com · Clay/Dropcontact · zvoove Cockpit · §7 UWG (phocus-direct, Overloop) · Google JobPosting-Doku · LLMrefs/Jasper (GEO) · MEDWING-NOW · instaffo (Provision) · Paritätischer (SGB-XI-Anwerbekosten) · bpa (GAPA/RAL-Gütezeichen).
+        Wettbewerber-Analyse: Live-WebFetch der Startseiten und Unterseiten (04.07.2026), Tech-Stack aus HTML-Quelltext und HTTP-Headern gefingerprintet. Best-Practice-Recherche über WebSearch und WebFetch. Harte Kennzahlen (Traffic, Backlinks, Suchvolumina) sind begründete Schätzungen, keine Ahrefs/Sistrix/Search-Console-Exporte. Optionale Härtung über freie Tools (GSC, Keyword Planner, Sistrix-Sichtbarkeit, Ahrefs Free) nachlieferbar.<br><br>
+        Kern-Quellen (Auswahl): destatis Krankenhausverzeichnis · pflegemarkt.com · Clay/Dropcontact · zvoove Cockpit · §7 UWG (phocus-direct, Overloop) · Google JobPosting-Doku · LLMrefs/Jasper (GEO) · MEDWING NOW · instaffo (Provision) · Paritätischer (SGB-XI-Anwerbekosten) · bpa (GAPA/RAL-Gütezeichen).
       </div>
     </div>
   </section>
@@ -730,7 +997,7 @@ footer .row b{color:var(--dim);font-weight:400}
   <section>
     <span class="crosshair"></span>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">08 / SEO-ENGINE</span> · Semantik-Architektur <span class="badge-intern">Intern</span></div>
-      <div class="meta"><h2>Die Ranking-<br>Maschine.</h2><p class="lead">Die semantische Architektur, mit der bundesweit <b style="color:var(--ink)">alles rankt</b> — ohne Google-Abstrafung. Angebots-gedeckelt, wellenweise, messgesteuert. <span style="color:var(--orange-ink)">Intern — oben mit einem Klick ausblendbar für externe Präsentationen.</span></p></div></div>
+      <div class="meta"><h2>Die Ranking-<br>Maschine.</h2><p class="lead">Die semantische Architektur, mit der bundesweit möglichst viel rankt, ohne Google-Abstrafung. Angebots-gedeckelt, wellenweise, messgesteuert. <span style="color:var(--orange-ink)">Intern. Oben mit einem Klick ausblendbar für externe Präsentationen.</span></p></div></div>
     <div class="formula reveal">
       <div class="fx"><div class="l">WAS</div><div class="v">Beruf</div></div>
       <div class="op">×</div>
@@ -760,21 +1027,64 @@ footer .row b{color:var(--dim);font-weight:400}
   </section>
 
   <section>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">08.2</span> · Skalierung</div><div class="meta"><h3>Wie viele Seiten? Angebots-gedeckelt.</h3></div></div>
-    <div class="stats reveal">
-      <div class="stat"><div class="n g">16</div><div class="l">Berufe (8 Kern + 8 Spezial)</div></div>
-      <div class="stat"><div class="n g">~420</div><div class="l">Seiten Welle 2 (10 Metropolen)</div></div>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">08.2</span> · Berufe &amp; Skalierung</div><div class="meta"><h3>16 Berufe, wellenweise ausgerollt.</h3><p class="lead">Jeder Beruf bekommt einen eigenen Hub. Tier A rollt in alle Städte aus, Tier B ist der Longtail mit wenig Wettbewerb. So viele Seiten, wie wir mit echter lokaler Substanz belegen können, nicht mehr.</p></div></div>
+    <div class="berufe reveal">
+      <div class="col"><div class="bh"><span>Tier A · voller Ausbau</span><span class="sub">8 · hohes Volumen</span></div>
+        <ul>
+          <li><span class="nn">01</span><span>Gesundheits- &amp; Krankenpfleger (GKP)</span></li>
+          <li><span class="nn">02</span><span>Altenpfleger</span></li>
+          <li><span class="nn">03</span><span>Intensivpflege / ITS</span></li>
+          <li><span class="nn">04</span><span>OP-Pflege / OTA</span></li>
+          <li><span class="nn">05</span><span>Anästhesie / ATA</span></li>
+          <li><span class="nn">06</span><span>Rettungs- / Notfallsanitäter</span></li>
+          <li><span class="nn">07</span><span>Pflegehelfer / Pflegehilfskraft</span></li>
+          <li><span class="nn">08</span><span>Kinderkrankenpfleger (GKKP)</span></li>
+        </ul>
+      </div>
+      <div class="col b"><div class="bh"><span>Tier B · Spezialisierungen</span><span class="sub">8 · Longtail, wenig Wettbewerb</span></div>
+        <ul>
+          <li><span class="nn">09</span><span>Onkologie</span></li>
+          <li><span class="nn">10</span><span>Stroke Unit</span></li>
+          <li><span class="nn">11</span><span>Notfallpflege</span></li>
+          <li><span class="nn">12</span><span>Psychiatrie / Gerontopsychiatrie</span></li>
+          <li><span class="nn">13</span><span>Palliativ / Hospiz</span></li>
+          <li><span class="nn">14</span><span>IMC (Intermediate Care)</span></li>
+          <li><span class="nn">15</span><span>Dialyse / Nephrologie</span></li>
+          <li><span class="nn">16</span><span>Außerklinische Beatmung</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="tag reveal" style="margin-top:10px">Tier B bespielt kein direkter Gegner (anbosa, vitago, biac haben nichts davon), und medwing ist es zu kleinteilig. Hier ist die #1 am leichtesten zu holen.</p>
+
+    <div class="stats reveal" style="margin-top:18px">
+      <div class="stat"><div class="n g">3</div><div class="l">Wellen: Berlin → 10 Metropolen → ~40 Städte</div></div>
+      <div class="stat"><div class="n g">~420</div><div class="l">Seiten Welle 2</div></div>
       <div class="stat"><div class="n">~1.100</div><div class="l">Ceiling (~40 Städte)</div></div>
       <div class="stat"><div class="n">12</div><div class="l">Berlin-Bezirke (Tiefe)</div></div>
     </div>
-    <div class="signal reveal" style="margin-top:16px"><div class="q" style="font-size:clamp(1rem,2.4vw,1.6rem)">So viele Seiten, wie wir mit <span class="grad-txt">echter lokaler Substanz</span> belegen können.</div><div class="s">// Kein „5.000 Klone" — das ist der Doorway-Trigger. Wellenweise, nach 6 Wochen messen, nur Gewinner skalieren.</div></div>
+
+    <div class="tablewrap reveal" style="margin-top:16px"><table class="matrix" style="min-width:520px">
+      <thead><tr><th>Seitentyp</th><th>Welle 2</th><th>Ceiling (~40 Städte)</th></tr></thead>
+      <tbody>
+        <tr><td class="name">Beruf-Hubs</td><td>16</td><td>16</td></tr>
+        <tr><td class="name">Stadt-Hubs</td><td>10</td><td>~40</td></tr>
+        <tr><td class="name">Beruf × Stadt (Spokes)</td><td>160</td><td>bis 640</td></tr>
+        <tr><td class="name">Berlin Bezirk × Beruf</td><td>96</td><td>96</td></tr>
+        <tr><td class="name">Gehalts- / Datenseiten</td><td>~80</td><td>~200</td></tr>
+        <tr><td class="name">B2B Leistung × Stadt</td><td>30</td><td>120</td></tr>
+        <tr><td class="name">Ratgeber-Artikel</td><td>~30</td><td>~80</td></tr>
+        <tr class="persos"><td class="name">Summe (Richtwert)</td><td class="cell-s">~420</td><td class="cell-s">~1.100</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="signal reveal" style="margin-top:16px"><div class="q" style="font-size:clamp(1rem,2.4vw,1.6rem)">So viele Seiten, wie wir mit <span class="grad-txt">echter lokaler Substanz</span> belegen können.</div><div class="s">// Kein „5.000 Klone", das wäre der Doorway-Trigger. Wellenweise bauen, nach 6 Wochen messen, nur Gewinner skalieren.</div></div>
   </section>
 
   <section>
     <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">08.3</span> · Qualitäts-Gate</div><div class="meta"><h3>So werden wir NICHT bestraft.</h3></div></div>
     <div class="guard reveal"><h4>[ Jede Beruf×Stadt-Seite braucht ≥5 von 8 · ≥60 % Unique-Content ]</h4><ul>
       <li><span><b>Live offene Schichten</b> für diesen Beruf in dieser Stadt (Persos-Daten)</span></li>
-      <li><span><b>Regionales Gehaltsband</b> + lokale Schichtzulagen (aus 200k Schichten)</span></li>
+      <li><span><b>Regionales Gehaltsband</b> + lokale Schichtzulagen (aus 120.000 Schichten)</span></li>
       <li><span><b>Namentliche lokale Kliniken</b> / Einrichtungen vor Ort</span></li>
       <li><span><b>Lokale FAQ</b> (3–5 stadtspezifische Q&amp;A)</span></li>
       <li><span><b>Lokales Testimonial / Case</b> (wo vorhanden)</span></li>
@@ -806,14 +1116,43 @@ footer .row b{color:var(--dim);font-weight:400}
       <div class="fcard blue"><div class="cap"><i class="sw b"></i>Pillar 01</div><div class="in"><h4>Gehalt &amp; Verdienst</h4><p>Gehalt je Beruf/Stadt 2026 · steuerfreie Zulagen · Zeitarbeit vs. Festanstellung · Städtevergleich.</p></div></div>
       <div class="fcard blue"><div class="cap"><i class="sw b"></i>Pillar 02</div><div class="in"><h4>Zeitarbeit verstehen</h4><p>Wie es funktioniert · Wunschdienstplan · seriöse Firma erkennen · deine Rechte (TV GVP).</p></div></div>
       <div class="fcard orange"><div class="cap"><i class="sw o"></i>Pillar 03 · B2B</div><div class="in"><h4>Für Einrichtungen</h4><p>Pflegeleasing Kosten/Ablauf · Ausfallschichten reduzieren · Auslandsanwerbung (GAPA/RAL).</p></div></div>
-      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Pillar 04</div><div class="in"><h4>Berufsbilder</h4><p>Je Beruf: Aufgaben, Voraussetzungen, Gehalt, Weiterbildung — die Beruf-Hubs als Content.</p></div></div>
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Pillar 04</div><div class="in"><h4>Berufsbilder</h4><p>Je Beruf: Aufgaben, Voraussetzungen, Gehalt, Weiterbildung. Die Beruf-Hubs als Content.</p></div></div>
       <div class="fcard blue"><div class="cap"><i class="sw b"></i>Pillar 05 · Local</div><div class="in"><h4>Pflege in Berlin</h4><p>Kliniken-Überblick · Bezirks-Guides · Arbeitsmarkt · später je Metropole.</p></div></div>
-      <div class="fcard"><div class="cap"><i class="sw b"></i>Beispiel-Titel</div><div class="in"><p style="color:var(--ink)"><b>„Gehalt GKP Berlin 2026: echte Zahlen aus 200.000 Schichten"</b> · „Seriöse Zeitarbeit erkennen: 9 Kriterien" · „Was kostet eine unbesetzte Schicht?" (B2B)</p></div></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:8px"><div class="kicker"><span class="sec-idx">08.5b</span> · 20 Titel, sofort startklar</div></div>
+    <div class="collist reveal">
+      <div class="grp"><div class="gh">B2C · Gehalt &amp; Verstehen</div><ol>
+        <li>Gehalt GKP Berlin 2026: echte Zahlen aus 120.000 Schichten</li>
+        <li>Steuerfreie Schichtzulagen: was 2026 wirklich netto bleibt</li>
+        <li>Seriöse Zeitarbeitsfirma erkennen: 9 Prüfkriterien</li>
+        <li>Wunschdienstplan: wie er in der Zeitarbeit wirklich funktioniert</li>
+        <li>Zeitarbeit vs. Festanstellung: das Rechenbeispiel 2026</li>
+        <li>Intensivpflege-Gehalt Berlin: Zuschläge und Realität</li>
+        <li>In Berlin am meisten verdienen: der Standort-Vergleich</li>
+        <li>OP-Pflege und OTA: Aufgaben, Gehalt, Einstieg 2026</li>
+        <li>Deine Rechte in der Zeitarbeit: TV GVP einfach erklärt</li>
+        <li>Quereinstieg Pflege: als Pflegehelfer starten (Berlin)</li>
+      </ol></div>
+      <div class="grp b"><div class="gh">B2B · Für Einrichtungen</div><ol start="11">
+        <li>Pflegekräfte-Leasing für Kliniken: Kosten, Ablauf, Besetzungszeit</li>
+        <li>Ausfallschichten reduzieren: was Zeitarbeit wirklich leistet</li>
+        <li>Arbeitnehmerüberlassung rechtssicher und schnell besetzen</li>
+        <li>Pflegekräfte aus dem Ausland anwerben: der faire Weg (GAPA/RAL)</li>
+        <li>Personalvermittlung oder Leasing? Der Entscheidungs-Leitfaden</li>
+      </ol></div>
+      <div class="grp"><div class="gh">Daten / GEO · Zitat-Magnete</div><ol start="16">
+        <li>Pflege-Zeitarbeit Gehaltsreport Berlin 2026</li>
+        <li>Report: Personalengpässe in Berliner Kliniken 2026</li>
+        <li>Schichtzulagen-Rechner: brutto vs. netto in der Pflege</li>
+        <li>Was kostet eine unbesetzte Schicht? Der Klinik-Benchmark 2026</li>
+        <li>Beste Zeitarbeitsfirmen für Pflege in Berlin: worauf es ankommt</li>
+      </ol></div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">08.6</span> · B2B PDF-Lead-Engine</div><div class="meta"><h3>Kliniken über Werbeanzeigen gewinnen.</h3><p class="lead">Gated Lead-Magnet-Funnel — der DSGVO-/UWG-konforme Inbound-Gegenpart zum telefon-first-Outbound. Der Download ist aktives Opt-in = Rechtsbasis fürs Nachfassen.</p></div></div>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">08.6</span> · B2B PDF-Lead-Engine</div><div class="meta"><h3>Kliniken über Werbeanzeigen gewinnen.</h3><p class="lead">Gated Lead-Magnet-Funnel, der DSGVO- und UWG-konforme Inbound-Gegenpart zum telefon-first-Outbound. Der Download ist aktives Opt-in, also die Rechtsbasis fürs Nachfassen.</p></div></div>
     <div class="pipe reveal">
       <div class="pstage"><div class="sn">01 · Ad</div><h4>Werbeanzeige</h4><p>LinkedIn: PDL/HR/GF an Kliniken · Google: „pflegeleasing [stadt]".<span class="arrow">▸</span></p></div>
       <div class="pstage"><div class="sn">02 · Seite</div><h4>Landingpage</h4><p>PDF-Report mit echtem Mehrwert (Persos-Daten).<span class="arrow">▸</span></p></div>
@@ -826,6 +1165,35 @@ footer .row b{color:var(--dim);font-weight:400}
       <div class="fcard blue"><div class="cap"><i class="sw b"></i>Zwei CTAs je Anzeige</div><div class="in"><p style="color:var(--ink)"><b>„Report gratis herunterladen"</b> (kalt · Lead-Capture) &nbsp;·&nbsp; <b>„15-Min-Erstgespräch buchen"</b> (heiß · Self-Booking).</p></div></div>
       <div class="fcard orange"><div class="cap"><i class="sw o"></i>Lead-Magnete = auch GEO/PR-Asset</div><div class="in"><div class="chips"><span class="c">Ausfallschicht-Kosten-Report</span><span class="c">48h-Besetzungs-Checkliste</span><span class="c">Personalengpass-Benchmark</span><span class="c">Auslandsanwerbung-Fahrplan</span></div></div></div>
     </div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><div class="kicker"><span class="sec-idx">08.7</span> · Marktführer nach Google-Standard</div><div class="meta"><h3>Was ein Marktführer sonst noch tut.</h3><p class="lead">Programmseiten allein reichen nicht. Google und die KI-Antworten belohnen Vertrauen und Klarheit. Diese Bausteine schließen die letzten Lücken.</p></div></div>
+    <div class="grid2">
+      <div class="reveal">
+        <div class="tag" style="margin-bottom:12px;color:var(--blue-ink)">[ E-E-A-T schließen ]</div>
+        <ul class="checklist">
+          <li>Namentliche Autoren mit Bio und Person-Schema<small>heute noch eine Lücke</small></li>
+          <li>Echte Bewertungen mit Review- und AggregateRating-Schema</li>
+          <li>„Über uns" und Impressum mit AÜG-Nummer und Expertise</li>
+          <li>Entität konsistent halten<small>NAP, LinkedIn-Company, einheitliche Marke PERSOS</small></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="tag" style="margin-bottom:12px;color:var(--orange-ink)">[ GEO / AEO · in KI-Antworten landen ]</div>
+        <ul class="checklist">
+          <li>llms.txt anlegen, KI-Crawler in robots.txt erlauben</li>
+          <li>FAQ-Schema und prägnante Antwort im ersten Absatz</li>
+          <li>Präsenz in Verzeichnissen und „beste …"-Listen</li>
+          <li>KI-Sichtbarkeit tracken<small>LLMrefs / Peec</small></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid2 reveal" style="margin-top:18px">
+      <div class="fcard blue"><div class="cap"><i class="sw b"></i>Startpunkt · schon da</div><div class="in"><p>Drei SEO-Blogartikel mit AEO (GKP-Gehalt Berlin, Long-tail-Gehalt, Wunschdienstplan) · Berlin-Landingpage mit 12-Bezirk-Grid · Schema JobPosting, FAQ, LocalBusiness, Service live · Gehaltsrechner und Quiz.</p></div></div>
+      <div class="fcard orange"><div class="cap"><i class="sw o"></i>Nächste Schritte · Reihenfolge</div><div class="in"><p>1 Datenmodell Beruf × Stadt · 2 Berlin-Tiefe (Tier A × 3 Bezirke, volles Gate) · 3 Gehaltsreport als Leuchtturm · 4 Ratgeber Pillar 1 und 2 mit Autor · 5 B2B-Lead-Engine live · 6 nach 6 Wochen messen, dann Welle 2.</p></div></div>
+    </div>
+    <p class="tag reveal" style="margin-top:12px">Ehrlich: Konkrete Suchvolumina liegen noch nicht vor. Sie werden über Search Console und Keyword Planner nachgezogen, bevor breit skaliert wird.</p>
   </section>
 </div>
 
