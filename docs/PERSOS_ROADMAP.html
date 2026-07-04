@@ -187,7 +187,14 @@ ul.tl li small{display:block;color:var(--dim);font-size:.82rem;margin-top:2px;fo
 .signal .s{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:10px}
 
 /* competitor matrix */
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-strong);background:var(--panel2)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-strong);
+  background:
+    linear-gradient(to right,var(--panel2),rgba(12,17,27,0)) 0 0,
+    linear-gradient(to left,var(--panel2),rgba(12,17,27,0)) 100% 0,
+    radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.5),rgba(0,0,0,0)) 0 0,
+    radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.55),rgba(0,0,0,0)) 100% 0;
+  background-repeat:no-repeat;background-size:44px 100%,44px 100%,16px 100%,16px 100%;
+  background-attachment:local,local,scroll,scroll}
 table.matrix{border-collapse:collapse;width:100%;min-width:1030px;font-size:12px}
 table.matrix th,table.matrix td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
 table.matrix thead th{position:sticky;top:0;background:#0d1626;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
@@ -374,6 +381,22 @@ body.hide-intern .is-intern{display:none!important}
 .checklist li{position:relative;padding-left:20px;font-size:.88rem;color:var(--ink)}
 .checklist li::before{content:"✓";color:var(--blue-ink);font-family:var(--mono);font-size:.82rem;position:absolute;left:0;top:1px}
 .checklist li small{display:block;color:var(--dim);font-size:.8rem;margin-top:1px}
+
+/* ===== MOBILE-OPTIMIERUNG (Handy) ===== */
+@media(max-width:640px){
+  /* Tabellen dichter, damit mehr auf einen Blick passt (Rest scrollt mit Schatten-Hinweis) */
+  table.matrix{font-size:11px;min-width:660px}
+  table.matrix th,table.matrix td{padding:6px 7px}
+  table.swim{font-size:11.5px}
+  /* Fahrplan-Timeline: scrollbar statt gequetscht */
+  .timeline{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .timeline .m{min-width:96px;flex:0 0 auto}
+  /* SEO-Formel untereinander */
+  .formula{flex-direction:column}
+  .formula .op{padding:3px 0;font-size:1.2rem}
+  /* Vergleich (Keil): Achsen-Label nicht abschneiden */
+  .cmp .axis{padding:12px 14px}
+}
 
 footer{border-top:1px solid var(--line-strong);padding:26px 0 54px;margin-top:16px}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;
@@ -1201,7 +1224,7 @@ footer .row b{color:var(--dim);font-weight:400}
 
 <footer><div class="wrap"><div class="row">
   <span><b>PERSOS</b> Personal Services GmbH · Berlin</span>
-  <span class="stamp">Intern + Investor · Strategie-Dossier</span>
+  <span class="stamp">Intern · Strategie-Dossier</span>
   <span><b>Doc</b> DOM–2026 · <b>Stand</b> 04.07.2026 · <b>Rev</b> 1.0</span>
 </div></div></footer>
 
