@@ -26,7 +26,34 @@
   </div>
 </section>
 
-<script src="https://featurable.com/assets/v2/carousel_default.min.js" defer charset="UTF-8"></script>
+<!-- Featurable-Carousel erst laden, wenn die Sektion in Sichtweite kommt (spart ~182 KiB im First Load) -->
+<script is:inline>
+  (function () {
+    var wrap = document.querySelector('.feat-widget-wrap');
+    if (!wrap) return;
+    var loaded = false;
+    function load() {
+      if (loaded || window.__featurableLoaded) return;
+      loaded = true;
+      window.__featurableLoaded = true;
+      var s = document.createElement('script');
+      s.src = 'https://featurable.com/assets/v2/carousel_default.min.js';
+      s.defer = true;
+      s.setAttribute('charset', 'UTF-8');
+      document.body.appendChild(s);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { load(); io.disconnect(); }
+        });
+      }, { rootMargin: '400px' });
+      io.observe(wrap);
+    } else {
+      load();
+    }
+  })();
+</script>
 
 <style>
   .feat-section {
