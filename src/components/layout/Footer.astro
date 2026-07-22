@@ -11,7 +11,7 @@ import logoPersos from "@/assets/persos-logo.webp";
           <img src={logoPersos.src} alt="Persos Personal Logo" class="w-10 h-10 object-contain" />
           <div class="text-slate-900 font-heading font-bold text-xl">
             PERSOS
-            <span class="block text-[10px] font-medium tracking-[0.15em] opacity-50 -mt-1">PERSONAL SERVICES</span>
+            <span class="block text-[10px] font-medium tracking-[0.15em] text-slate-500 -mt-1">PERSONAL SERVICES</span>
           </div>
         </div>
         <div class="w-10 h-[2px] rounded-full bg-gradient-to-r from-sky-400 to-blue-500 mb-4"></div>
@@ -22,7 +22,7 @@ import logoPersos from "@/assets/persos-logo.webp";
 
       <!-- Für Fachkräfte -->
       <div>
-        <h4 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-600 mb-5">Für Fachkräfte</h4>
+        <h2 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-700 mb-5">Für Fachkräfte</h2>
         <ul class="space-y-3 text-[15px]">
           <li><a href="/pflegekraefte#bewerbung" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">Zeitarbeit</a></li>
           <li><a href="/pflegekraefte#bewerbung" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">Festanstellung</a></li>
@@ -35,7 +35,7 @@ import logoPersos from "@/assets/persos-logo.webp";
 
       <!-- Für Einrichtungen -->
       <div>
-        <h4 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-600 mb-5">Für Einrichtungen</h4>
+        <h2 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-700 mb-5">Für Einrichtungen</h2>
         <ul class="space-y-3 text-[15px]">
           {[
             { label: "Arbeitnehmerüberlassung", href: "/einrichtungen/arbeitnehmerueberlassung" },
@@ -51,7 +51,7 @@ import logoPersos from "@/assets/persos-logo.webp";
 
       <!-- Kontakt -->
       <div>
-        <h4 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-600 mb-5">Kontakt</h4>
+        <h2 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-700 mb-5">Kontakt</h2>
         <ul class="space-y-3 text-[15px]">
           <li>
             <a href="tel:+4930208475040" aria-label="Anrufen: +49 30 208 475 040" class="flex items-center gap-2.5 text-slate-500 hover:text-slate-900 transition-colors">
@@ -60,7 +60,7 @@ import logoPersos from "@/assets/persos-logo.webp";
             </a>
           </li>
           <li>
-            <a href="mailto:persos@persos-personal.de" aria-label="E-Mail senden" class="flex items-center gap-2.5 text-slate-500 hover:text-slate-900 transition-colors">
+            <a href="mailto:persos@persos-personal.de" aria-label="E-Mail senden: persos@persos-personal.de" class="flex items-center gap-2.5 text-slate-500 hover:text-slate-900 transition-colors">
               <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               persos@persos-personal.de
             </a>
@@ -78,7 +78,7 @@ import logoPersos from "@/assets/persos-logo.webp";
 
   <!-- Bottom Bar -->
   <div class="border-t border-slate-100">
-    <div class="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+    <div class="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-600">
       <span>© 2026 Persos Personal Services. Alle Rechte vorbehalten.</span>
       <div class="flex gap-4">
         <a href="/impressum" class="hover:text-slate-900 transition-colors">Impressum</a>
@@ -86,7 +86,7 @@ import logoPersos from "@/assets/persos-logo.webp";
         <button
           onclick="localStorage.removeItem('persos_cookie_consent'); window.location.reload();"
           class="hover:text-slate-900 transition-colors cursor-pointer"
-          aria-label="Cookie-Einstellungen zurücksetzen"
+          aria-label="Cookies widerrufen – Cookie-Einstellungen zurücksetzen"
         >
           Cookies widerrufen
         </button>

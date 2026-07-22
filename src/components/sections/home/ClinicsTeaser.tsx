@@ -12,12 +12,12 @@ const ClinicsTeaser = () => (
   <section className="py-20 md:py-28 bg-white overflow-x-clip">
     <div className="container mx-auto px-4">
       <AnimatedSection className="flex justify-center gap-3 mb-6">
-        <span className="px-4 py-2 rounded-full border border-sky-200 bg-sky-50 text-sky-600 text-[13px] font-heading font-semibold">Für Pflege-Fachkräfte</span>
-        <span className="px-4 py-2 rounded-full border border-orange-200 bg-orange-50 text-orange-500 text-[13px] font-heading font-semibold">Für Einrichtungen</span>
+        <span className="px-4 py-2 rounded-full border border-sky-200 bg-sky-50 text-sky-700 text-[13px] font-heading font-semibold">Für Pflege-Fachkräfte</span>
+        <span className="px-4 py-2 rounded-full border border-orange-200 bg-orange-50 text-orange-700 text-[13px] font-heading font-semibold">Für Einrichtungen</span>
       </AnimatedSection>
 
       <AnimatedSection className="text-center mb-12">
-        <img src={(logoPersos as any).src ?? logoPersos} alt="Persos" className="w-10 h-10 mx-auto mb-4" loading="lazy" />
+        <img src={(logoPersos as any).src ?? logoPersos} alt="Persos" className="w-10 h-10 object-contain mx-auto mb-4" loading="lazy" />
         <h2 className="font-heading font-extrabold text-[28px] md:text-[42px] tracking-[-0.02em] text-slate-900 mb-3">
           Personalengpässe lösen – <GradientText>mit System.</GradientText>
         </h2>

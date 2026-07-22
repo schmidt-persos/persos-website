@@ -107,7 +107,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <a href="/" className="flex items-center shrink-0">
-            <img src={imgSrc(logoImg)} alt="Persos Personal" className="h-8 w-auto" />
+            <img src={imgSrc(logoImg)} alt="Persos Personal" width={logoImg.width} height={logoImg.height} className="h-8 w-auto" />
           </a>
 
           {/* Desktop Nav */}
@@ -256,8 +256,9 @@ const Header = () => {
               Jetzt bewerben <ArrowRight className="w-4 h-4" />
             </a>
             <a href="https://wa.me/4930208475040" target="_blank" rel="noopener noreferrer"
+              aria-label="WhatsApp Chat starten"
               className="flex items-center gap-1.5 px-3 py-2.5 text-[14px] font-heading font-semibold text-white rounded-xl transition-all hover:opacity-90 bg-green-500">
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
 
