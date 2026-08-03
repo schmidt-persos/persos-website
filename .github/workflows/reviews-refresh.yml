@@ -1,0 +1,68 @@
+name: Google-Bewertungen aktualisieren
+
+on:
+  schedule:
+    # Täglich 03:17 UTC (~04:17/05:17 Berlin). Krumme Minute = weniger Runner-Stau.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Nur abrufen und ausgeben, nichts committen'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reviews-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          # Fine-grained PAT bevorzugt: ein Push mit dem Standard-GITHUB_TOKEN zählt
+          # nicht zuverlässig als "Repository-Aktivität". GitHub deaktiviert Cron-
+          # Workflows nach 60 Tagen ohne Aktivität. Siehe docs/REVIEWS.md.
+          token: ${{ secrets.REVIEWS_PUSH_TOKEN || github.token }}
+          persist-credentials: true
+
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Bewertungen von SerpApi holen
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          PERSOS_DATA_ID: ${{ secrets.PERSOS_DATA_ID }}
+          PERSOS_PLACE_ID: ${{ vars.PERSOS_PLACE_ID }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/fetch-reviews.cjs --dry-run
+          else
+            node scripts/fetch-reviews.cjs
+          fi
+
+      - name: Änderungen committen und pushen
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          # git status --porcelain statt "git diff --quiet": Letzteres meldet bei einer
+          # ungetrackten Datei "keine Änderung" und würde sie stillschweigend übergehen.
+          if [ -z "$(git status --porcelain -- src/data/reviews.json)" ]; then
+            echo "Keine Änderungen — nichts zu committen."
+            exit 0
+          fi
+          git config user.name  "persos-reviews-bot"
+          git config user.email "persos-reviews-bot@users.noreply.github.com"
+          git add src/data/reviews.json
+          # WICHTIG: kein "[skip ci]" in der Message — Vercel würde das Deploy
+          # überspringen und die aktualisierten Bewertungen gingen nie live.
+          git commit -m "chore(reviews): Google-Bewertungen aktualisiert"
+          git push
