@@ -1,5 +1,6 @@
 import { ArrowRight, Star } from "lucide-react";
 import { imgSrc } from "@/lib/imageHelper";
+import { reviewStats } from "@/data/reviewStats";
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
@@ -80,7 +81,7 @@ const FachkraefteHeroV2 = ({ onOpenModal }: FachkraefteHeroV2Props) => {
                 <div className="flex items-center gap-2 bg-secondary rounded-xl px-4 py-2">
                   <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
                   <div className="text-[13px] leading-tight">
-                    <span className="font-heading font-bold text-foreground">4,9</span>
+                    <span className="font-heading font-bold text-foreground">{reviewStats.ratingLabel}</span>
                     <span className="text-muted-foreground ml-1">Google-Bewertung</span>
                   </div>
                 </div>

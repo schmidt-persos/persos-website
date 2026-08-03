@@ -6,6 +6,8 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import GradientText from "@/components/ui/GradientText";
 import { imgSrc } from "@/lib/imageHelper";
+import { featuredReviews } from "@/data/reviewStats";
+import { initials } from "@/lib/reviews";
 import stepImg1 from "@/assets/process-step-1-bewerbung.webp";
 import stepImg2 from "@/assets/process-step-2-gespraech.webp";
 import stepImg3 from "@/assets/process-step-3-einsatz.webp";
@@ -50,6 +52,10 @@ const AdsLandingSection = ({
   const handleOpen = () => { if (onOpenModal) { onOpenModal(); } else { setModalOpen(true); } };
 
   const categories = ["Alle", "Gehalt", "Dienstplan", "Einstieg"];
+
+  // Kürzeste echte Bewertung — passt am besten in die schmale FAQ-Spalte.
+  // undefined, solange keine echten Google-Daten vorliegen.
+  const featuredReview = [...featuredReviews].sort((a, b) => a.text.length - b.text.length)[0];
 
   const filteredFaqs = faqs.map((f, i) => ({ ...f, i, cat: faqCategoryMap[i] || "Einstieg" }))
     .filter(f => activeCategory === "Alle" || f.cat === activeCategory);
@@ -104,22 +110,27 @@ const AdsLandingSection = ({
           <div style={{ display: "flex", flexDirection: "column" as const, gap: 6 }}>
             {filteredFaqs.map((faq, idx) => (
               <AnimatedSection key={faq.i} delay={idx * 0.06}>
-                {/* Google Review nach dem 3. FAQ-Item */}
-                {idx === 3 && activeCategory === "Alle" && (
+                {/*
+                  Echte Google-Bewertung nach dem 3. FAQ-Item.
+                  Quelle: src/data/reviews.json. Liegen keine echten Daten vor, wird
+                  nichts gerendert — hier stand zuvor eine erfundene Rezension, die als
+                  "Google Rezension" ausgezeichnet war (Anhang Nr. 23b UWG).
+                */}
+                {idx === 3 && activeCategory === "Alle" && featuredReview && (
                   <div style={{
                     padding: "16px 20px", borderRadius: 14, marginBottom: 6,
                     background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.2)",
                     display: "flex", alignItems: "flex-start", gap: 14,
                   }}>
-                    <div style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(135deg,#2563eb,#38bdf8)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 900, fontSize: 15, color: "#fff" }}>S</div>
+                    <div aria-hidden="true" style={{ width: 38, height: 38, borderRadius: "50%", background: "linear-gradient(135deg,#2563eb,#38bdf8)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 900, fontSize: 15, color: "#fff" }}>{initials(featuredReview.author)}</div>
                     <div>
-                      <div style={{ display: "flex", gap: 2, marginBottom: 5 }}>
-                        {[...Array(5)].map((_, i) => <span key={i} style={{ color: "#fbbf24", fontSize: 13 }}>★</span>)}
+                      <div role="img" aria-label={`${featuredReview.rating} von 5 Sternen`} style={{ display: "flex", gap: 2, marginBottom: 5 }}>
+                        {[...Array(5)].map((_, i) => <span key={i} aria-hidden="true" style={{ color: i < featuredReview.rating ? "#fbbf24" : "rgba(255,255,255,0.25)", fontSize: 13 }}>★</span>)}
                       </div>
                       <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, color: "rgba(255,255,255,0.7)", lineHeight: 1.55, fontStyle: "italic" }}>
-                        "Innerhalb von 2 Tagen hatte ich meinen ersten Einsatz. Das Team ist persoenlich und man fuehlt sich nicht wie eine Nummer."
+                        „{featuredReview.text}"
                       </p>
-                      <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 11, color: "rgba(255,255,255,0.3)", marginTop: 6 }}>Sandra K. · GKP Berlin · Google Rezension</p>
+                      <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 11, color: "rgba(255,255,255,0.55)", marginTop: 6 }}>{featuredReview.author} · Google Rezension</p>
                     </div>
                   </div>
                 )}

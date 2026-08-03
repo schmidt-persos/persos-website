@@ -1,3 +1,10 @@
+import {
+  googleRatingClaim,
+  googleRatingClaimShort,
+  googleRatingClaimTeam,
+  googleRatingClaimYou,
+} from './reviewStats';
+
 // Type definitions and categories (lines 1-105)
 
 export type JobSkill = {
@@ -123,7 +130,7 @@ export const jobsData: JobData[] = [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -163,7 +170,7 @@ export const jobsData: JobData[] = [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -202,7 +209,7 @@ export const jobsData: JobData[] = [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -242,7 +249,7 @@ export const jobsData: JobData[] = [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -282,7 +289,7 @@ export const jobsData: JobData[] = [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -321,7 +328,7 @@ export const jobsData: JobData[] = [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -360,7 +367,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -400,7 +407,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -440,7 +447,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -481,7 +488,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -522,7 +529,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -563,7 +570,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -604,7 +611,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -645,7 +652,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – auch Nacht- und Wochenenddienste nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen",
+      googleRatingClaimShort,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -685,7 +692,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -726,7 +733,7 @@ export const jobsData: JobData[] = [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
       "🤝 Persönliche Betreuung – dein fester Ansprechpartner",
-      "⭐ 4,9 bei Google – basierend auf 37 Bewertungen",
+      googleRatingClaim,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -848,7 +855,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Früh, Spät, Nacht – du bestimmst deinen Rhythmus",
       "🤝 Fester Ansprechpartner – kennt den Geriatrie-Bereich, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -890,7 +897,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – deine Spezialisierung Gerontopsychiatrie wird bei uns überdurchschnittlich vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – gerontopsychiatrische Einrichtungen in ganz Berlin nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – versteht deinen Fachbereich, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -932,7 +939,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – IMC-Weiterbildung wird mit deutlich über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – IMC-Dienste in Top-Berliner Kliniken nach deinen Präferenzen",
       "🤝 Fester Ansprechpartner – kennt den IMC-Bereich, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -974,7 +981,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Intensivdienste in Berlins Top-Kliniken nach deinen Präferenzen",
       "🤝 Fester Ansprechpartner – versteht ITS-Alltag, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1016,7 +1023,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Neurologische Stationen und Reha-Einrichtungen in ganz Berlin",
       "🤝 Fester Ansprechpartner – kennt dein Fachgebiet, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1058,7 +1065,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – ZNA-Dienste in Berlins Top-Notaufnahmen nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – kennt den ZNA-Alltag, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1100,7 +1107,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – onkologische Stationen und Tageskliniken in Berlin nach deinen Präferenzen",
       "🤝 Fester Ansprechpartner – versteht die Besonderheiten onkologischer Pflege, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1142,7 +1149,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – OP-Dienste in Berlins besten Kliniken nach deinen Präferenzen",
       "🤝 Fester Ansprechpartner – kennt den OP-Bereich, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1184,7 +1191,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Palliativstationen, Hospize und SAPV-Teams in Berlin nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – versteht die Besonderheiten der Palliativpflege, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden",
+      googleRatingClaimTeam,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1226,7 +1233,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – psychiatrische Stationen und Tageskliniken in ganz Berlin",
       "🤝 Fester Ansprechpartner – versteht psychiatrische Besonderheiten, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1268,7 +1275,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Reha-Einrichtungen und Langzeitpflegezentren in Berlin nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – kennt dein Fachgebiet, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1310,7 +1317,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Stroke Units in Berlins Top-Neurologiezentren",
       "🤝 Fester Ansprechpartner – versteht neurologische Akutpflege, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1353,7 +1360,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Pädiatrische Anästhesie in Berlins Kinderkliniken nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – kennt den pädiatrischen Anästhesiebereich, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1395,7 +1402,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – GKKP mit IMC-Erfahrung überdurchschnittlich vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – pädiatrische IMC in Berlins Kinderkliniken nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – kennt pädiatrische IMC, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
@@ -1437,7 +1444,7 @@ export const jobsData: JobData[] = [
       "💰 Außertarifliche Bezahlung – doppelte Expertise (GKKP + ITS Erwachsene) wird überdurchschnittlich vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – sowohl pädiatrische als auch Erwachsenen-ITS in Berlin möglich",
       "🤝 Fester Ansprechpartner – versteht dein besonderes Profil, 24/7 erreichbar",
-      "⭐ 4,9 bei Google – 37 echte Bewertungen von Mitarbeitenden wie dir",
+      googleRatingClaimYou,
     ],
     expandableBenefits: [
       "Urlaubs- & Weihnachtsgeld",
