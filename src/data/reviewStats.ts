@@ -39,8 +39,13 @@ const rating = isPlaceholder ? FALLBACK.rating : file.place.rating;
 /** Googles Gesamtzahl inkl. Bewertungen ohne Text — nicht die Zahl der geholten Karten. */
 const count = isPlaceholder ? FALLBACK.count : (file.place.total ?? file.reviews.length);
 
-/** Bewertungen, die tatsächlich gerendert werden. Kein Sterne-Filter: § 5b Abs. 3 UWG. */
-const MAX_CARDS = 9;
+/**
+ * Bewertungen, die tatsächlich gerendert werden. Kein Sterne-Filter: § 5b Abs. 3 UWG.
+ * Die Obergrenze ist bewusst hoch genug, dass alle abgerufenen Bewertungen mit Text
+ * erscheinen — ein knapper Schnitt wäre eine Auswahl und widerspräche der
+ * Transparenzangabe im Fuß der Sektion.
+ */
+const MAX_CARDS = 16;
 export const featuredReviews: GoogleReview[] =
   isPlaceholder || !REVIEWS_ENABLED ? [] : file.reviews.slice(0, MAX_CARDS);
 

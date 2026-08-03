@@ -20,6 +20,8 @@ import {
 
 const MIN_VISIBLE = 3;
 const CLAMP_AT = 220;
+/** Ab dieser Länge wird eine Antwort von Persos aufklappbar statt vollständig gezeigt. */
+const RESPONSE_CLAMP_AT = 180;
 
 const reviews = featuredReviews;
 const visible = !isPlaceholder && reviews.length >= MIN_VISIBLE && reviewStats.rating > 0;
@@ -69,7 +71,13 @@ const updatedLabel = formatDeDate(reviewStats.updated);
           </div>
         </div>
 
-        <ul class="rv-dist">
+        {/*
+          Die Balken beziehen sich auf die hier gezeigten Bewertungen mit Text, nicht
+          auf alle {reviewStats.count} bei Google. Ohne diese Beschriftung läse man
+          z. B. "11 % 1 Stern" als Aussage über den Gesamtbestand — das wäre falsch.
+        */}
+        <ul class="rv-dist" aria-label={`Verteilung der ${reviews.length} Bewertungen mit Text`}>
+          <li class="rv-dist-caption">Verteilung der {reviews.length} Bewertungen mit Text</li>
           {dist.map((row) => (
             <li class="rv-dist-row">
               <span class="rv-dist-label">{row.stars}<span aria-hidden="true">★</span><span class="sr-only">Sterne</span></span>
@@ -128,7 +136,19 @@ const updatedLabel = formatDeDate(reviewStats.updated);
             {r.response && (
               <div class="rv-response">
                 <p class="rv-response-label">Antwort von Persos</p>
-                <p class="rv-response-text">{r.response}</p>
+                {r.response.length > RESPONSE_CLAMP_AT ? (
+                  /*
+                    Lange Antworten aufklappbar: eine ausführliche Stellungnahme darf die
+                    Sektion nicht optisch dominieren. Der Text ist vollständig im HTML —
+                    also für Suchmaschinen und Screenreader jederzeit da, nur visuell gekürzt.
+                  */
+                  <details class="rv-response-more">
+                    <summary><span class="rv-response-teaser">{r.response.slice(0, RESPONSE_CLAMP_AT).trimEnd()}…</span></summary>
+                    <p class="rv-response-text">{r.response}</p>
+                  </details>
+                ) : (
+                  <p class="rv-response-text">{r.response}</p>
+                )}
               </div>
             )}
           </article>
@@ -139,8 +159,10 @@ const updatedLabel = formatDeDate(reviewStats.updated);
       <div class="rv-foot">
         <p class="rv-foot-text">
           Alle Bewertungen stammen unverändert aus dem öffentlichen Google-Unternehmensprofil der
-          Persos Personal Services GmbH. Wir können sie weder auswählen noch verändern oder löschen.
-          Nachnamen kürzen wir aus Datenschutzgründen ab.
+          Persos Personal Services GmbH. Wir zeigen jede Bewertung, die einen Text enthält —
+          positive wie negative. Wir können sie weder auswählen noch verändern oder löschen.
+          Die übrigen der insgesamt {reviewStats.count} Bewertungen sind Sternebewertungen ohne
+          Kommentar. Nachnamen kürzen wir aus Datenschutzgründen ab.
           {updatedLabel && <> Zuletzt aktualisiert am {updatedLabel}.</>}
         </p>
         <a class="rv-foot-link" href={reviewStats.profileUrl} target="_blank" rel="noopener">
@@ -256,6 +278,11 @@ const updatedLabel = formatDeDate(reviewStats.updated);
   .rv-score-google svg { display: block; }
 
   .rv-dist { display: grid; gap: 8px; width: 100%; list-style: none; margin: 0; padding: 0; }
+  .rv-dist-caption {
+    font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+    font-family: var(--font-heading, sans-serif); font-weight: 700;
+    color: rgba(255, 255, 255, 0.75); margin-bottom: 2px;
+  }
   .rv-dist-row {
     display: grid; grid-template-columns: 42px 1fr 42px;
     align-items: center; gap: 10px;
@@ -392,6 +419,23 @@ const updatedLabel = formatDeDate(reviewStats.updated);
     font-size: 11px; font-weight: 700; color: hsl(213, 72%, 32%); margin-bottom: 2px;
   }
   .rv-response-text { font-size: 12.5px; line-height: 1.6; color: hsl(215, 25%, 30%); margin: 0; }
+
+  /* Aufklappbare lange Antwort — natives <details>, kein JavaScript. */
+  .rv-response-more > summary {
+    list-style: none; cursor: pointer;
+    font-size: 12.5px; line-height: 1.6; color: hsl(215, 25%, 30%);
+  }
+  .rv-response-more > summary::-webkit-details-marker { display: none; }
+  .rv-response-more > summary::after {
+    content: "mehr"; display: block; margin-top: 4px;
+    font-family: var(--font-heading, sans-serif);
+    font-size: 12px; font-weight: 700; color: hsl(213, 72%, 36%);
+  }
+  .rv-response-more[open] > summary::after { content: "weniger"; }
+  .rv-response-more[open] > summary .rv-response-teaser { display: none; }
+  .rv-response-more > summary:focus-visible { outline: 2px solid hsl(213, 72%, 39%); outline-offset: 2px; border-radius: 3px; }
+  /* Im zugeklappten Zustand blendet der Browser den Volltext ohnehin aus. */
+  .rv-response-more > .rv-response-text { margin-top: 2px; }
 
   /* ── Sterne ──────────────────────────────────────────────────────────── */
   .rv-stars { display: inline-flex; gap: 2px; }
