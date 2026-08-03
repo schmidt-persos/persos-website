@@ -3,6 +3,7 @@ import { ArrowRight, Star } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import GradientButton from "@/components/ui/GradientButton";
 import { imgSrc } from "@/lib/imageHelper";
+import { reviewStats } from "@/data/reviewStats";
 import berlinSkylineImg from "@/assets/berlin-skyline.webp";
 import { trackEvent } from "@/lib/analytics";
 
@@ -27,7 +28,7 @@ const STATS = [
   { label: "Berliner Einrichtungen", value: 200, suffix: "+" },
   { label: "besetzte Schichten", value: 120000, suffix: "+" },
   { label: "Jahre in Berlin", value: 8, suffix: "" },
-  { label: "Google-Bewertung", value: 4.9, suffix: "★" },
+  { label: "Google-Bewertung", value: reviewStats.rating, suffix: "★" },
 ];
 
 const BerlinHero = () => (

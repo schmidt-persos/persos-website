@@ -2,3 +2,15 @@ node_modules/
 dist/
 .DS_Store
 .astro/
+
+# Secrets: der SERPAPI_KEY lebt nur in der Umgebung bzw. als GitHub-Secret.
+# Nie in einer Datei im Repo — auch nicht "kurz zum Testen".
+.env
+.env.local
+.env.*.local
+
+# Zwischendatei von scripts/fetch-reviews.cjs (atomarer Write)
+src/data/reviews.json.tmp
+
+# Lighthouse-Reports aus lokalen Audits
+lh-*.json

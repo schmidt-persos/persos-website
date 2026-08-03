@@ -72,6 +72,34 @@ const sections = [
     ),
   },
   {
+    id: "google-bewertungen",
+    title: "Google-Bewertungen",
+    content: (
+      <div className="space-y-4">
+        <div>
+          <p className="font-semibold text-slate-700 mb-1">Was wir anzeigen</p>
+          <p>Auf unserer Startseite zeigen wir öffentlich zugängliche Bewertungen aus unserem Google-Unternehmensprofil: den abgekürzten Namen (Vorname und Anfangsbuchstabe des Nachnamens), die Sternebewertung, den Monat der Bewertung, den Bewertungstext sowie – sofern vorhanden – unsere eigene öffentliche Antwort.</p>
+        </div>
+        <div>
+          <p className="font-semibold text-slate-700 mb-1">Keine Datenübermittlung aus Ihrem Browser</p>
+          <p>Die Bewertungen werden serverseitig abgerufen und bereits beim Erstellen der Website als statischer Text eingebaut. Beim Aufruf dieser Seite werden <strong>keine</strong> Verbindungen zu Google oder anderen Dritten hergestellt, keine Cookies gesetzt und keine Profilbilder von Google geladen – statt Profilbildern zeigen wir Initialen. Ihre IP-Adresse wird zu diesem Zweck nicht übertragen.</p>
+        </div>
+        <div>
+          <p className="font-semibold text-slate-700 mb-1">Auftragsverarbeiter</p>
+          <p>Für den Abruf setzen wir SerpApi, LLC, 8 The Green #17538, Dover, DE 19901, USA ein. Die Verarbeitung erfolgt auf Grundlage eines Auftragsverarbeitungsvertrags nach Art. 28 DSGVO; die Übermittlung in die USA ist durch EU-Standardvertragsklauseln bzw. das EU-US Data Privacy Framework abgesichert. Übermittelt wird ausschließlich die Kennung unseres eigenen Google-Eintrags – <strong>keine Daten unserer Website-Besucher</strong>.</p>
+        </div>
+        <div>
+          <p className="font-semibold text-slate-700 mb-1">Rechtsgrundlage</p>
+          <p>Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse an der transparenten Darstellung öffentlich zugänglicher Kundenmeinungen.</p>
+        </div>
+        <div>
+          <p className="font-semibold text-slate-700 mb-1">Speicherdauer und Widerspruch</p>
+          <p>Die Bewertungen werden täglich neu abgerufen. Löschen Sie Ihre Bewertung bei Google, verschwindet sie innerhalb von 24 Stunden automatisch auch von unserer Website. Unabhängig davon genügt eine formlose Nachricht an persos@persos-personal.de, damit wir Ihre Bewertung sofort entfernen.</p>
+        </div>
+      </div>
+    ),
+  },
+  {
     id: "rechte",
     title: "Ihre Rechte als betroffene Person",
     content: (

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { imgSrc } from "@/lib/imageHelper";
+import { reviewStats } from "@/data/reviewStats";
 import { ArrowRight, Star } from "lucide-react";
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
@@ -114,7 +115,7 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge }: Fachkrae
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/60">
                 <div className="flex items-center gap-1.5">
                   <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  <span className="font-medium text-white/80">4,9 Google Bewertung</span>
+                  <span className="font-medium text-white/80">{reviewStats.ratingLabel} Google Bewertung</span>
                 </div>
                 <div className="w-px h-4 bg-white/20 hidden sm:block" />
                 <span>👩‍⚕️ <strong className="text-white/80">120.000+</strong> besetzte Schichten</span>

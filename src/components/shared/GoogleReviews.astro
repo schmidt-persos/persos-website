@@ -1,0 +1,464 @@
+---
+/**
+ * Google-Bewertungen — zur Build-Zeit aus src/data/reviews.json gerendert.
+ *
+ * Kein Client-JS, kein Fremd-Request im Besucher-Browser: die Karten stehen als
+ * echtes HTML in der Seite. Ersetzt das Featurable-Widget, dessen Datenquelle
+ * gelöscht wurde (api.featurable.com -> widget_not_found).
+ *
+ * Rendert bewusst NICHTS, solange nur Platzhalterdaten vorliegen, der Not-Aus
+ * gezogen ist oder zu wenige Bewertungen da sind — statt eines leeren Lochs.
+ */
+import { featuredReviews, reviewStats, isPlaceholder } from '@/data/reviewStats';
+import {
+  initials,
+  distribution,
+  formatDeMonth,
+  formatDeDate,
+  AVATAR_TINTS,
+} from '@/lib/reviews';
+
+const MIN_VISIBLE = 3;
+const CLAMP_AT = 220;
+/** Ab dieser Länge wird eine Antwort von Persos aufklappbar statt vollständig gezeigt. */
+const RESPONSE_CLAMP_AT = 180;
+
+const reviews = featuredReviews;
+const visible = !isPlaceholder && reviews.length >= MIN_VISIBLE && reviewStats.rating > 0;
+const dist = distribution(reviews);
+const updatedLabel = formatDeDate(reviewStats.updated);
+---
+
+{visible && (
+  <section class="rv-section" aria-labelledby="rv-heading">
+    <div class="rv-scrim" aria-hidden="true"></div>
+    <div class="rv-glow-1" aria-hidden="true"></div>
+    <div class="rv-glow-2" aria-hidden="true"></div>
+
+    <div class="container mx-auto px-4 rv-inner">
+      <div class="rv-head">
+        <div class="rv-label-row">
+          <div class="rv-bar" aria-hidden="true"></div>
+          <span class="rv-label-text">Google Bewertungen</span>
+          <div class="rv-bar" aria-hidden="true"></div>
+        </div>
+        <h2 id="rv-heading" class="rv-heading">
+          Echte Bewertungen. <span class="rv-heading-accent">Echte Menschen.</span>
+        </h2>
+        <p class="rv-subtext">Alle Bewertungen stammen direkt aus unserem Google-Unternehmensprofil.</p>
+      </div>
+
+      {/* Score + Verteilung */}
+      <div class="rv-summary">
+        <div class="rv-score">
+          <div class="rv-score-num">{reviewStats.ratingLabel}</div>
+          <span class="rv-stars rv-stars-lg" role="img" aria-label={`${reviewStats.ratingLabel} von 5 Sternen`}>
+            {[1, 2, 3, 4, 5].map((i) => (
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" class={i <= Math.round(reviewStats.rating) ? 'is-on' : ''}>
+                <path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L10 14.77 4.8 17.5l.99-5.79-4.21-4.1 5.82-.85z" />
+              </svg>
+            ))}
+          </span>
+          <div class="rv-score-count">{reviewStats.count} Bewertungen</div>
+          <div class="rv-score-google">
+            <svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/>
+              <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/>
+              <path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/>
+              <path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/>
+            </svg>
+            <span>Google</span>
+          </div>
+        </div>
+
+        {/*
+          Die Balken beziehen sich auf die hier gezeigten Bewertungen mit Text, nicht
+          auf alle {reviewStats.count} bei Google. Ohne diese Beschriftung läse man
+          z. B. "11 % 1 Stern" als Aussage über den Gesamtbestand — das wäre falsch.
+        */}
+        <ul class="rv-dist" aria-label={`Verteilung der ${reviews.length} Bewertungen mit Text`}>
+          <li class="rv-dist-caption">Verteilung der {reviews.length} Bewertungen mit Text</li>
+          {dist.map((row) => (
+            <li class="rv-dist-row">
+              <span class="rv-dist-label">{row.stars}<span aria-hidden="true">★</span><span class="sr-only">Sterne</span></span>
+              <span class="rv-dist-track">
+                <span class="rv-dist-fill" style={`width:${row.pct}%`}></span>
+              </span>
+              <span class="rv-dist-pct">{row.pct}%</span>
+            </li>
+          ))}
+        </ul>
+
+        <a class="rv-btn" href={reviewStats.writeUrl} target="_blank" rel="noopener">
+          Bewertung schreiben
+        </a>
+      </div>
+
+      {/* Karten: mobil Scroll-Snap, ab 768px Masonry-Spalten */}
+      <div class="rv-track" role="region" aria-label="Bewertungen von Google" tabindex="0">
+        {reviews.map((r, i) => (
+          <article class="rv-card" id={`bewertung-${r.id}`}>
+            <div class="rv-card-top">
+              <span class="rv-avatar" aria-hidden="true" style={`background:${AVATAR_TINTS[i % AVATAR_TINTS.length]}`}>
+                {initials(r.author)}
+              </span>
+              <div class="rv-meta">
+                <p class="rv-name">{r.author}</p>
+                <time class="rv-date" datetime={r.iso_date}>{formatDeMonth(r.iso_date)}</time>
+              </div>
+              <span class="rv-google-pill">
+                <svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/>
+                  <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/>
+                  <path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/>
+                  <path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/>
+                </svg>
+                Google
+              </span>
+            </div>
+
+            <span class="rv-stars" role="img" aria-label={`${r.rating} von 5 Sternen`}>
+              {[1, 2, 3, 4, 5].map((i2) => (
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" class={i2 <= r.rating ? 'is-on' : ''}>
+                  <path d="M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L10 14.77 4.8 17.5l.99-5.79-4.21-4.1 5.82-.85z" />
+                </svg>
+              ))}
+            </span>
+
+            <p class="rv-text" id={`rv-t-${r.id}`}>„{r.text}"</p>
+
+            {r.text.length > CLAMP_AT && (
+              <details class="rv-more">
+                <summary aria-controls={`rv-t-${r.id}`}>mehr anzeigen</summary>
+              </details>
+            )}
+
+            {r.response && (
+              <div class="rv-response">
+                <p class="rv-response-label">Antwort von Persos</p>
+                {r.response.length > RESPONSE_CLAMP_AT ? (
+                  /*
+                    Lange Antworten aufklappbar: eine ausführliche Stellungnahme darf die
+                    Sektion nicht optisch dominieren. Der Text ist vollständig im HTML —
+                    also für Suchmaschinen und Screenreader jederzeit da, nur visuell gekürzt.
+                  */
+                  <details class="rv-response-more">
+                    <summary><span class="rv-response-teaser">{r.response.slice(0, RESPONSE_CLAMP_AT).trimEnd()}…</span></summary>
+                    <p class="rv-response-text">{r.response}</p>
+                  </details>
+                ) : (
+                  <p class="rv-response-text">{r.response}</p>
+                )}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+
+      {/* Transparenzangabe nach § 5b Abs. 3 UWG — Pflicht, nicht Deko. */}
+      <div class="rv-foot">
+        <p class="rv-foot-text">
+          Alle Bewertungen stammen unverändert aus dem öffentlichen Google-Unternehmensprofil der
+          Persos Personal Services GmbH. Wir zeigen jede Bewertung, die einen Text enthält —
+          positive wie negative. Wir können sie weder auswählen noch verändern oder löschen.
+          Die übrigen der insgesamt {reviewStats.count} Bewertungen sind Sternebewertungen ohne
+          Kommentar. Nachnamen kürzen wir aus Datenschutzgründen ab.
+          {updatedLabel && <> Zuletzt aktualisiert am {updatedLabel}.</>}
+        </p>
+        <a class="rv-foot-link" href={reviewStats.profileUrl} target="_blank" rel="noopener">
+          Alle Bewertungen bei Google ansehen <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .rv-section {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
+    background: var(--gradient-brand);
+  }
+  @media (min-width: 768px) {
+    .rv-section { padding: 112px 0; }
+  }
+
+  /*
+   * Pflicht-Scrim: --gradient-brand endet auf hsl(27,96%,61%) = #FB923C.
+   * Weiß darauf ergibt 2,27:1 und reißt Accessibility unter AA. Mit diesem
+   * Overlay liegt weißer Text bei ~8,6:1.
+   */
+  .rv-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgba(9, 20, 40, 0.35) 0%,
+      rgba(9, 20, 40, 0.15) 45%,
+      rgba(9, 20, 40, 0.62) 100%
+    );
+  }
+  .rv-glow-1,
+  .rv-glow-2 { position: absolute; border-radius: 50%; pointer-events: none; }
+  .rv-glow-1 {
+    top: -80px; left: -80px; width: 380px; height: 380px;
+    background: radial-gradient(circle, hsla(198, 93%, 60%, 0.12) 0%, transparent 70%);
+  }
+  .rv-glow-2 {
+    bottom: -60px; right: -60px; width: 320px; height: 320px;
+    background: radial-gradient(circle, hsla(27, 96%, 61%, 0.10) 0%, transparent 70%);
+  }
+  .rv-inner { position: relative; z-index: 1; }
+
+  /* ── Kopfbereich ─────────────────────────────────────────────────────── */
+  .rv-head { text-align: center; margin-bottom: 40px; }
+  .rv-label-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin-bottom: 16px;
+  }
+  .rv-bar { width: 3px; height: 20px; border-radius: 99px; background: rgba(255, 255, 255, 0.7); }
+  .rv-label-text {
+    font-family: var(--font-heading, sans-serif);
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.92);
+  }
+  .rv-heading {
+    font-family: var(--font-heading, sans-serif);
+    font-weight: 800; font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: -0.03em; color: #fff; margin-bottom: 12px;
+  }
+  .rv-heading-accent {
+    background: linear-gradient(90deg, hsl(27, 96%, 97%), hsl(27, 96%, 82%));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .rv-subtext { font-size: 15px; color: rgba(255, 255, 255, 0.88); }
+
+  /* ── Score + Verteilung ──────────────────────────────────────────────── */
+  .rv-summary {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 24px;
+    max-width: 760px;
+    margin: 0 auto 40px;
+    padding: 24px clamp(18px, 4vw, 32px);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  @media (min-width: 640px) {
+    .rv-summary {
+      grid-template-columns: auto 1fr;
+      justify-items: stretch;
+      align-items: center;
+      gap: 20px 36px;
+    }
+  }
+  .rv-score { text-align: center; min-width: 132px; }
+  .rv-score-num {
+    font-family: var(--font-heading, sans-serif);
+    font-weight: 800; font-size: 56px; line-height: 0.95;
+    letter-spacing: -0.03em; color: #fff;
+  }
+  .rv-score-count {
+    margin-top: 8px; font-size: 13px; color: rgba(255, 255, 255, 0.88);
+    font-family: var(--font-heading, sans-serif);
+  }
+  .rv-score-google {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .rv-score-google svg { display: block; }
+
+  .rv-dist { display: grid; gap: 8px; width: 100%; list-style: none; margin: 0; padding: 0; }
+  .rv-dist-caption {
+    font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+    font-family: var(--font-heading, sans-serif); font-weight: 700;
+    color: rgba(255, 255, 255, 0.75); margin-bottom: 2px;
+  }
+  .rv-dist-row {
+    display: grid; grid-template-columns: 42px 1fr 42px;
+    align-items: center; gap: 10px;
+    font-size: 12px; color: rgba(255, 255, 255, 0.9);
+    font-variant-numeric: tabular-nums;
+  }
+  .rv-dist-label { display: inline-flex; align-items: center; gap: 3px; }
+  .rv-dist-track {
+    height: 8px; border-radius: 99px; overflow: hidden;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .rv-dist-fill { display: block; height: 100%; border-radius: 99px; background: hsl(27, 96%, 61%); }
+  .rv-dist-pct { text-align: right; }
+
+  .rv-btn {
+    grid-column: 1 / -1; justify-self: center;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 99px;
+    background: #fff; color: hsl(213, 72%, 32%);
+    font-family: var(--font-heading, sans-serif);
+    font-size: 14px; font-weight: 700; text-decoration: none;
+  }
+  .rv-btn:hover { background: hsl(27, 96%, 95%); }
+  .rv-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* ── Karten ──────────────────────────────────────────────────────────── */
+  .rv-track {
+    display: flex; gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    padding: 4px 4px 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rv-track:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 12px; }
+  .rv-track > .rv-card { flex: 0 0 86%; scroll-snap-align: center; }
+
+  @media (min-width: 768px) {
+    /* Masonry-Spalten statt festem Raster: verkraftet 3–9 Karten und beliebige Textlängen. */
+    .rv-track {
+      display: block; columns: 2; column-gap: 16px;
+      overflow: visible; padding: 0;
+    }
+    .rv-track > .rv-card { break-inside: avoid; width: 100%; margin-bottom: 16px; }
+  }
+  @media (min-width: 1024px) {
+    .rv-track { columns: 3; }
+  }
+
+  .rv-card {
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffffff 0%, hsl(213, 60%, 98%) 100%);
+    border: 1.5px solid rgba(110, 155, 210, 0.25);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rv-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .rv-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.14);
+      border-color: rgba(110, 155, 210, 0.5);
+    }
+  }
+
+  .rv-card-top { display: flex; align-items: center; gap: 10px; }
+  .rv-avatar {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center;
+    font-family: var(--font-heading, sans-serif);
+    font-weight: 700; font-size: 13px; color: #fff;
+  }
+  .rv-meta { min-width: 0; flex: 1; }
+  .rv-name {
+    font-family: var(--font-heading, sans-serif);
+    font-weight: 700; font-size: 14px; color: hsl(215, 25%, 22%);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* hsl(215,25%,38%) = 6,6:1 auf Weiß. Die 55 % aus der Altkomponente waren 3,66:1. */
+  .rv-date { display: block; font-size: 11px; color: hsl(215, 25%, 38%); margin-top: 1px; }
+  .rv-google-pill {
+    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    padding: 3px 9px; border-radius: 99px;
+    background: hsl(213, 40%, 96%); border: 1px solid hsl(213, 30%, 88%);
+    font-family: var(--font-heading, sans-serif);
+    font-size: 10.5px; font-weight: 700; color: hsl(215, 25%, 38%);
+  }
+  .rv-google-pill svg { display: block; }
+
+  .rv-text {
+    font-size: 13.5px; line-height: 1.7; font-style: italic;
+    color: hsl(215, 25%, 26%); margin: 0;
+  }
+
+  /*
+   * Gekürzt wird NUR im mobilen Karussell, wo alle Karten gleich hoch sein müssen.
+   * Ab 768px trägt das Masonry-Layout beliebige Höhen — dort steht der volle Text
+   * und der Toggle entfällt. Sonst erschiene ein "mehr anzeigen", das nichts
+   * aufklappt, weil der Text in der Spalte ohnehin vollständig passt.
+   */
+  @media (max-width: 767px) {
+    .rv-text {
+      display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .rv-card:has(.rv-more[open]) .rv-text {
+      -webkit-line-clamp: unset; overflow: visible; display: block;
+    }
+    /* Ohne :has() lieber den vollen Text zeigen als abgeschnittenen ohne Ausweg. */
+    @supports not selector(:has(*)) {
+      .rv-text { -webkit-line-clamp: unset; overflow: visible; display: block; }
+      .rv-more { display: none; }
+    }
+  }
+  @media (min-width: 768px) {
+    .rv-more { display: none; }
+  }
+  .rv-more > summary {
+    list-style: none; cursor: pointer; display: inline-block;
+    font-family: var(--font-heading, sans-serif);
+    font-size: 12.5px; font-weight: 700; color: hsl(213, 72%, 36%);
+  }
+  .rv-more > summary::-webkit-details-marker { display: none; }
+  .rv-more > summary:focus-visible { outline: 2px solid hsl(213, 72%, 39%); outline-offset: 2px; border-radius: 3px; }
+  .rv-more[open] > summary { font-size: 0; }
+  .rv-more[open] > summary::after { content: "weniger anzeigen"; font-size: 12.5px; }
+
+  .rv-response {
+    padding: 10px 12px; border-radius: 0 10px 10px 0;
+    background: hsl(213, 45%, 96%); border-left: 3px solid hsl(213, 72%, 39%);
+  }
+  .rv-response-label {
+    font-family: var(--font-heading, sans-serif);
+    font-size: 11px; font-weight: 700; color: hsl(213, 72%, 32%); margin-bottom: 2px;
+  }
+  .rv-response-text { font-size: 12.5px; line-height: 1.6; color: hsl(215, 25%, 30%); margin: 0; }
+
+  /* Aufklappbare lange Antwort — natives <details>, kein JavaScript. */
+  .rv-response-more > summary {
+    list-style: none; cursor: pointer;
+    font-size: 12.5px; line-height: 1.6; color: hsl(215, 25%, 30%);
+  }
+  .rv-response-more > summary::-webkit-details-marker { display: none; }
+  .rv-response-more > summary::after {
+    content: "mehr"; display: block; margin-top: 4px;
+    font-family: var(--font-heading, sans-serif);
+    font-size: 12px; font-weight: 700; color: hsl(213, 72%, 36%);
+  }
+  .rv-response-more[open] > summary::after { content: "weniger"; }
+  .rv-response-more[open] > summary .rv-response-teaser { display: none; }
+  .rv-response-more > summary:focus-visible { outline: 2px solid hsl(213, 72%, 39%); outline-offset: 2px; border-radius: 3px; }
+  /* Im zugeklappten Zustand blendet der Browser den Volltext ohnehin aus. */
+  .rv-response-more > .rv-response-text { margin-top: 2px; }
+
+  /* ── Sterne ──────────────────────────────────────────────────────────── */
+  .rv-stars { display: inline-flex; gap: 2px; }
+  .rv-stars svg { width: 15px; height: 15px; display: block; fill: hsl(215, 20%, 82%); }
+  .rv-stars svg.is-on { fill: #e0a12e; }
+  .rv-stars-lg svg { width: 18px; height: 18px; fill: rgba(255, 255, 255, 0.35); }
+  .rv-stars-lg svg.is-on { fill: #fbbf24; }
+  /* Windows High Contrast würde gefüllte und leere Sterne sonst gleich einfärben. */
+  @media (forced-colors: active) {
+    .rv-stars svg { forced-color-adjust: none; }
+  }
+
+  /* ── Fuß ─────────────────────────────────────────────────────────────── */
+  .rv-foot {
+    margin-top: 28px; max-width: 780px; margin-inline: auto;
+    text-align: center;
+  }
+  .rv-foot-text { font-size: 12.5px; line-height: 1.7; color: rgba(255, 255, 255, 0.88); margin: 0; }
+  .rv-foot-link {
+    display: inline-block; margin-top: 10px;
+    font-family: var(--font-heading, sans-serif);
+    font-size: 13px; font-weight: 700; color: #fff; text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .rv-foot-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 3px; }
+</style>

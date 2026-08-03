@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import { reviewStats } from '@/data/reviewStats';
 ---
 <BaseLayout
   title="Krankenschwester Berlin – Jobs & Zeitarbeit | Persos Personal"
@@ -16,7 +17,7 @@ import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
     showAdsSections={true}
     adsKeywordPlural="Krankenschwestern"
     adsKeywordShort="Krankenschwester"
-    adsStat="4,9"
+    adsStat={reviewStats.ratingLabel}
     adsStatLabel="Google Bewertung"
     adsSubheadline="Als Krankenschwester in Berlin. Außertarifliche Vergütung. Wunschdienstplan. Deine Bedingungen."
     adsTrustCards={[{"icon": "💰", "title": "Außertarifliche Vergütung", "text": "Krankenschwester Jobs Berlin bei Persos werden außertariflich vergütet. Grundlohn nach TV GVP plus individuelle Bestandteile."}, {"icon": "🏥", "title": "Top Berliner Kliniken", "text": "Über 200 Einrichtungen in Berlin. Von Unikliniken bis zu spezialisierten Häusern. Du wählst den Einsatzort."}, {"icon": "⏰", "title": "Kein Einspringen", "text": "Deine freien Tage sind frei. Kein Anruf, kein Druck. Wunschdienstplan heißt bei uns wirklich Wunschdienstplan."}]}
