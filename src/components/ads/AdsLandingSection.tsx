@@ -53,12 +53,18 @@ const AdsLandingSection = ({
 
   const categories = ["Alle", "Gehalt", "Dienstplan", "Einstieg"];
 
-  // Kürzeste echte Bewertung — passt am besten in die schmale FAQ-Spalte.
+  // Kürzeste echte 5-Sterne-Bewertung — passt am besten in die schmale FAQ-Spalte.
   // undefined, solange keine echten Google-Daten vorliegen.
-  const featuredReview = [...featuredReviews].sort((a, b) => a.text.length - b.text.length)[0];
+  const featuredReview = featuredReviews
+    .filter((r) => r.rating === 5)
+    .sort((a, b) => a.text.length - b.text.length)[0];
 
   const filteredFaqs = faqs.map((f, i) => ({ ...f, i, cat: faqCategoryMap[i] || "Einstieg" }))
     .filter(f => activeCategory === "Alle" || f.cat === activeCategory);
+
+  // Nach dem 3. FAQ-Item, bei kürzeren Listen nach dem letzten. Die feste 3 traf
+  // bei allen Ads-Seiten (je 3 FAQs, Index 0-2) nie zu — die Karte erschien nie.
+  const reviewAfterIdx = Math.min(3, filteredFaqs.length - 1);
 
   const Noise = () => (
     <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.04, pointerEvents: "none", zIndex: 0 }}>
@@ -116,7 +122,7 @@ const AdsLandingSection = ({
                   nichts gerendert — hier stand zuvor eine erfundene Rezension, die als
                   "Google Rezension" ausgezeichnet war (Anhang Nr. 23b UWG).
                 */}
-                {idx === 3 && activeCategory === "Alle" && featuredReview && (
+                {idx === reviewAfterIdx && featuredReview && (
                   <div style={{
                     padding: "16px 20px", borderRadius: 14, marginBottom: 6,
                     background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.2)",
