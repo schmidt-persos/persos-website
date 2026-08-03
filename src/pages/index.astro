@@ -5,8 +5,13 @@ import TrustBadges from '../components/sections/home/TrustBadges.tsx';
 import ClinicsTeaser from '../components/sections/home/ClinicsTeaser.tsx';
 import StatsSection from '../components/sections/home/StatsSection.tsx';
 import FinalCTA from '../components/sections/home/FinalCTA.tsx';
-import FeaturableWidget from '../components/shared/FeaturableWidget.astro';
-const localBusinessSchema = {
+import GoogleReviews from '../components/shared/GoogleReviews.astro';
+import { buildReviewSchema } from '@/data/reviewStats';
+
+// AggregateRating + Review[] werden aus src/data/reviews.json generiert und stehen
+// nur hier — auf der einzigen Seite, die die Bewertungen auch sichtbar zeigt.
+// Ohne echte Daten liefert buildReviewSchema das Objekt unverändert zurück.
+const localBusinessSchema = buildReviewSchema({
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "PERSOS Personal Services GmbH",
@@ -22,13 +27,8 @@ const localBusinessSchema = {
     "addressCountry": "DE"
   },
   "openingHours": "Mo-Su 00:00-24:00",
-  "priceRange": "€€€",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "37"
-  }
-};
+  "priceRange": "€€€"
+});
 ---
 
 <BaseLayout
@@ -60,7 +60,7 @@ const localBusinessSchema = {
   </div>
   <TrustBadges client:visible />
   <ClinicsTeaser client:visible />
-  <FeaturableWidget />
+  <GoogleReviews />
   <StatsSection client:visible />
   <FinalCTA client:visible />
 </BaseLayout>
