@@ -1,0 +1,78 @@
+{
+  "_hinweis": "PLATZHALTER aus dem Lieferpaket. Solange placeholder=true ist, rendert die Sektion NICHTS und das Schema fuehrt kein Rating. Der erste echte Abruf (scripts/fetch-reviews.cjs) ueberschreibt diese Datei komplett und entfernt beide Felder.",
+  "placeholder": true,
+  "place": {
+    "name": "Persos Personal Services GmbH",
+    "rating": 4.8,
+    "total": 63,
+    "profile_url": "https://search.google.com/local/reviews?placeid=ChIJ3cuIpzRaqEcRKp6LG4ItJjE",
+    "write_url": "https://search.google.com/local/writereview?placeid=ChIJ3cuIpzRaqEcRKp6LG4ItJjE"
+  },
+  "updated": "2026-07-26T08:00:00Z",
+  "reviews": [
+    {
+      "id": "6c979b14fbda",
+      "author": "Melanie K.",
+      "rating": 5,
+      "iso_date": "2026-07-18",
+      "text": "Nach Jahren im Schichtdienst wollte ich einen Wechsel und war ehrlich gesagt skeptisch gegenüber Vermittlungen. Persos hat sich richtig Zeit genommen, zugehört und mir am Ende eine Stelle in Wohnortnähe vorgeschlagen, die perfekt passt. Sehr menschlicher Umgang.",
+      "response": "Vielen Dank, liebe Melanie! Es freut uns riesig, dass die neue Stelle so gut passt."
+    },
+    {
+      "id": "c78fe71b48c7",
+      "author": "Andreas P.",
+      "rating": 5,
+      "iso_date": "2026-07-09",
+      "text": "Schnelle Rückmeldung, ehrliche Beratung und keine leeren Versprechen. Innerhalb von zwei Wochen hatte ich zwei passende Angebote als Pflegefachkraft.",
+      "response": ""
+    },
+    {
+      "id": "6038b4a580d7",
+      "author": "Sabrina T.",
+      "rating": 5,
+      "iso_date": "2026-06-28",
+      "text": "Das Team ist super erreichbar und kümmert sich auch nach der Vermittlung noch. Genau so stelle ich mir Unterstützung vor.",
+      "response": "Danke, Sabrina – melde dich jederzeit, wir sind da!"
+    },
+    {
+      "id": "6a6eb836271d",
+      "author": "Dr. Jürgen H.",
+      "rating": 4,
+      "iso_date": "2026-06-15",
+      "text": "Kompetente Begleitung durch den gesamten Bewerbungsprozess. Ein Termin musste kurzfristig verschoben werden, sonst rundum professionell.",
+      "response": ""
+    },
+    {
+      "id": "a2a5ad448d9b",
+      "author": "Nadine R.",
+      "rating": 5,
+      "iso_date": "2026-06-03",
+      "text": "Ich habe mich von Anfang an ernst genommen gefühlt. Die Vorbereitung aufs Vorstellungsgespräch war Gold wert.",
+      "response": ""
+    },
+    {
+      "id": "78fc972f4b79",
+      "author": "Thomas B.",
+      "rating": 5,
+      "iso_date": "2026-05-22",
+      "text": "Verlässlich und transparent. Man merkt, dass hier Leute arbeiten, die die Branche kennen.",
+      "response": ""
+    },
+    {
+      "id": "26d7f045318f",
+      "author": "Elif Y.",
+      "rating": 4,
+      "iso_date": "2026-05-10",
+      "text": "Gute Betreuung und faire Konditionen. Kommunikation lief fast durchgehend reibungslos.",
+      "response": ""
+    },
+    {
+      "id": "768b10fb605f",
+      "author": "Markus W.",
+      "rating": 5,
+      "iso_date": "2026-04-27",
+      "text": "Kann Persos uneingeschränkt empfehlen. Ehrlich, schnell und immer auf Augenhöhe.",
+      "response": ""
+    }
+  ]
+}
