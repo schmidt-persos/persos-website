@@ -60,6 +60,10 @@ Repository → Settings → Secrets and variables → Actions:
 | Secret | `REVIEWS_PUSH_TOKEN` | Fine-grained PAT, `Contents: Read and write`, nur dieses Repo |
 | Variable | `PERSOS_PLACE_ID` | `ChIJ3cuIpzRaqEcRKp6LG4ItJjE` (nicht geheim) |
 
+> **Stand 3. August 2026: alle vier sind gesetzt** — bis auf `REVIEWS_PUSH_TOKEN`,
+> das noch fehlt (siehe Hinweis zum 60-Tage-Cron unten). Die aufgelöste `data_id`
+> lautet `0x47a85a34a788cbdd:0x31262d821b8b9e2a`.
+
 Per CLI:
 
 ```bash
@@ -120,7 +124,8 @@ jeden Tag einen Commit plus ein volles Vercel-Deploy.
 ### Kosten
 
 1 Lauf/Tag × 2 Ergebnisseiten ≈ **60 SerpApi-Abfragen/Monat**, unabhängig von der Besucherzahl.
-Der Free-Tier hat 100/Monat — `--place-id`-Läufe und manuelle Dispatches gehen vom selben Budget ab.
+Das Konto liegt auf dem Free Plan mit **250 Abfragen/Monat** — reichlich Luft; `--place-id`-Läufe
+und manuelle Dispatches gehen vom selben Budget ab.
 
 ---
 
