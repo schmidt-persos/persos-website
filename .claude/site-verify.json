@@ -1,0 +1,56 @@
+{
+  "_": "Konfiguration fuer den Skill live-site-verify. Siehe ~/.claude/skills/live-site-verify/SKILL.md",
+
+  "baseUrl": "https://www.persos-personal.de",
+
+  "gtmId": "GTM-M9DJNV4",
+  "ga4Id": "G-6MFS8PWBLZ",
+  "adsId": "AW-10840367167",
+  "conversionLabel": "8_3MCKbPjJEDEL_Ai7Eo",
+  "thankYouPath": "/bewerbung_gesendet",
+
+  "landingPages": [
+    "/pflege-jobs-berlin",
+    "/zeitarbeit-pflege-berlin",
+    "/pflegeleasing-berlin",
+    "/krankenschwester-berlin",
+    "/krankenpfleger-berlin"
+  ],
+
+  "consentAcceptText": "Alle akzeptieren",
+  "consentNecessaryText": "Nur notwendige",
+  "consentStorageKey": "persos_cookie_consent",
+  "trackingStoragePrefix": "persos_",
+
+  "conversionContextKey": "persos_conversion_context",
+  "conversionContextSample": {
+    "form_id": "karriere_bewerbung",
+    "lp_path": "/pflege-jobs-berlin",
+    "berufsgruppe": "Pflegefachkraft (3-jährig)",
+    "form_type": "karriere_bewerbung"
+  },
+  "submitEventName": "form_submit_success",
+
+  "crmHost": "hsforms.com",
+  "form": {
+    "page": "/pflege-jobs-berlin",
+    "fields": {
+      "vorname": "Pruef",
+      "nachname": "Lauf",
+      "telefon": "+4915100000000",
+      "email": "pruefung@example.invalid"
+    },
+    "selectAriaLabel": "Berufsgruppe",
+    "hasConsentCheckbox": true,
+    "submitSelector": "form button[type=submit]",
+    "crmClickIdField": "hs_google_click_id"
+  },
+
+  "pageTypes": {
+    "Startseite": "/",
+    "Ads-LP": "/pflege-jobs-berlin",
+    "Job-Seite": "/jobs/fgkp-geriatrie",
+    "Quiz": "/quiz",
+    "Danke-Seite": "/bewerbung_gesendet"
+  }
+}
