@@ -203,9 +203,24 @@ const gtmLoaded = await ev(`!!(window.google_tag_manager && window.google_tag_ma
 t('GTM-Container GTM-M9DJNV4 aktiv', gtmLoaded);
 
 // Unsere Events (Welle 3) — feuern sie ueberhaupt?
+//
+// WICHTIG: erst scrollen, dann klicken. Der Floating-CTA steht bis 500 px
+// Scroll auf pointer-events-none, und die React-Insel haengt ihren onClick erst
+// nach der Hydration an. Ein sofortiger .click() trifft zwar den Button im DOM,
+// laeuft aber ins Leere — gegen localhost war die Hydration schnell genug, ueber
+// echtes Netz nicht. Das hat einmal einen Fehlalarm erzeugt.
+await ev(`window.scrollTo(0, 1200); true`);
+await sleep(2500);
+const ctaReady = await ev(`(function(){
+  var b=[...document.querySelectorAll('button')].find(x=>(x.getAttribute('aria-label')||'')==='Jetzt bewerben');
+  if(!b) return 'kein Button';
+  var c=b.closest('div');
+  return c ? getComputedStyle(c).pointerEvents+' / opacity '+getComputedStyle(c).opacity : '?';
+})()`);
+t('Floating-CTA sichtbar und klickbar', /auto/.test(ctaReady || ''), ctaReady);
 const nBefore = (await dataLayer()).length;
-await ev(`[...document.querySelectorAll('button,a')].find(b=>/jetzt bewerben/i.test((b.getAttribute('aria-label')||'')+' '+(b.textContent||'')))?.click(); true`);
-await sleep(1500);
+await ev(`[...document.querySelectorAll('button')].find(x=>(x.getAttribute('aria-label')||'')==='Jetzt bewerben')?.click(); true`);
+await sleep(2500);
 const dlA = await dataLayer();
 const ctaEvents = dlA.slice(nBefore).filter((e) => Array.isArray(e) && e[1] === 'cta_click');
 t('cta_click landet im dataLayer', ctaEvents.length > 0, JSON.stringify(ctaEvents[0] || null));
