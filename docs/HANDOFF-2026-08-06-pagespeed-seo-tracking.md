@@ -28,6 +28,7 @@ Fünf Commits, jeder einzeln zurückrollbar:
 | `12b951c` | **Welle 2** — www kanonisch, Titel/Descriptions, JobPosting repariert |
 | `7591096` | **Welle 3** — Tracking aktiviert, ohne GTM-/Ads-Eingriff |
 | `4747370` | **Welle 4** — Kontrast, Überschriften-Reihenfolge, Radien-Skala |
+| `9415cc8` | **Welle 5** — Consent-Klick erreichte Google nie (siehe Abschnitt 2.1) |
 
 **Gemessene Ergebnisse** (Lighthouse 13.4.1, lokal gegen den echten Build):
 
@@ -43,6 +44,24 @@ Fünf Commits, jeder einzeln zurückrollbar:
 | Accessibility Ads-LP | 90 | **100** |
 
 Sichtprüfung: [_screens/welle-1/](_screens/welle-1/), [_screens/welle-1b/](_screens/welle-1b/), [_screens/welle-4/](_screens/welle-4/) — 18 Screenshots über 6 Seitentypen.
+
+### 2.1 Der schwerwiegendste Fund: die Zustimmung erreichte Google nie
+
+Aufgefallen beim Verifizieren gegen die **Live-Seite**, nicht beim Bauen. `CookieConsent.tsx` fragte `if (window.gtag)` ab, bevor es das Consent-Update schickte — und `window.gtag` existiert auf der Seite nicht (derselbe Grund wie bei Befund 3 unten). Die Bedingung war still falsch.
+
+Gemessen am `gcs`-Parameter, Googles eigener Rückmeldung zum Consent-Status (`G100` = abgelehnt, `G111` = erteilt):
+
+| Situation | Consent-Kommandos | `gcs` |
+|---|---|---|
+| Wiederkehrer, Zustimmung liegt in `localStorage` | `default → update` | **G111** |
+| **Erstbesucher klickt „Alle akzeptieren"** | **nur `default`** | **kein Signal** |
+| nächster Seitenaufruf danach | `default → update` | **G111** |
+
+Der Seitenaufruf, in dem zugestimmt wird, lief also komplett im abgelehnten Modus weiter. Bei einem Anzeigenklick ist das genau die Landingpage mit `?gclid=` — dort wurde deshalb kein `_gcl_aw`-Cookie gesetzt, das die GCLID an die spätere Conversion bindet. Auf der Danke-Seite steht keine GCLID mehr in der URL, die Zuordnung zum bezahlten Klick lief über Modellierung statt über die echte Klick-ID.
+
+**Nicht betroffen:** der Offline-Pfad. Die GCLID liegt unabhängig davon als `hs_google_click_id` in HubSpot — der Conversion-Import aus [ADS_HANDOFF.md](ADS_HANDOFF.md) Abschnitt 2.2 hätte auch vorher funktioniert.
+
+Behoben über denselben dataLayer-Shim, mit dem Welle 3 die Events verschickt. Lokal gegen den echten Build verifiziert: `gcs` springt im **selben** Seitenaufruf auf G111.
 
 ### Drei Befunde, die erst beim Bauen auftauchten
 
@@ -98,7 +117,13 @@ Preview wäre doppelt schlechter: die Conversion ließe sich dort **prinzipiell 
 
 ### Schritte
 
-**1 — Baseline messen, bevor irgendetwas passiert.** Fünf PSI-Läufe auf `https://www.persos-personal.de/` (Mobile), jeweils als **neuen** Test. Score und die fünf Metriken notieren, **Median** bilden. Gleiches für Desktop und `/pflege-jobs-berlin`.
+**1 — Baseline messen, bevor irgendetwas passiert.** *(am 06.08. erledigt)* Fünf Lighthouse-Läufe gegen die Live-Seite, Mobile:
+
+| Perf | A11y | Best Practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|
+| **95** (Median, Spanne 94–95) | 100 | 100 | 100 | **2,7 s** | **70 ms** | **0** |
+
+Rückfallebene: `main` stand vor dem Merge auf `6b64e846af18c496b9d9bce9415a0385e3f31f12`.
 
 **2 — PR statt Direkt-Push.** Branch pushen, PR gegen `main`. Vorher die aktuelle Produktions-Deployment-ID in Vercel notieren — das ist die Rückfallebene.
 
@@ -143,7 +168,7 @@ Feingranular: `git revert <commit>`. Die Wellen sind bewusst getrennt — Welle 
 
 | # | Punkt | Status |
 |---|---|---|
-| B2 | **Zugang zu Tag Assistant und HubSpot** für die Verifikation nach dem Deploy. Ohne diese Prüfung nicht messen, sondern zurückrollen. | blockiert Schritt 4 |
+| B2 | **Zugang zu Tag Assistant und HubSpot.** Weitgehend entschärft: `scripts/verify-production.mjs` prüft den kompletten Client-seitigen Conversion-Pfad gegen die Live-Umgebung, indem es die ausgehenden Google-/HubSpot-Requests abfängt und abbricht. Übrig bleibt nur der Blick in den HubSpot-Posteingang. | weitgehend erledigt |
 | B3 | **apex-Redirect 307 → 308.** Sitzt in der Vercel-Domain-Konfiguration, nicht in `vercel.json`. Für eine Domain-Kanonisierung gehört dort ein permanenter Redirect. | unabhängig |
 | B4 | **Google-Search-Console-Export** (Queries + Pages + Länder, 12 Monate). Ohne diese Daten ist „welche Keywords greifen" nicht seriös beantwortbar — und wird auch nicht geraten. | blockiert SEO-Analyse |
 | B5 | **Final URLs der Ads-Kampagnen** — zeigen sie auf apex statt www? Dann frisst jeder bezahlte Klick 135 ms Redirect (gemessen: apex TTFB 211 ms mit 307 vs. www 76 ms). Reiner Lesevorgang in der Ads-UI. | offen |
@@ -166,7 +191,8 @@ Feingranular: `git revert <commit>`. Die Wellen sind bewusst getrennt — Welle 
 
 | Datei | Zweck |
 |---|---|
-| [scripts/verify-tracking.mjs](../scripts/verify-tracking.mjs) | Regressionstest des Conversion-Pfads über das Chrome-DevTools-Protokoll, ohne Zusatz-Dependency. Nach **jeder** Änderung an `analytics.ts`, `conversion.ts`, `BaseLayout` oder `bewerbung_gesendet.astro` laufen lassen. |
+| [scripts/verify-tracking.mjs](../scripts/verify-tracking.mjs) | Regressionstest des Conversion-Pfads über das Chrome-DevTools-Protokoll, ohne Zusatz-Dependency. Läuft gegen `astro preview`. Nach **jeder** Änderung an `analytics.ts`, `conversion.ts`, `BaseLayout` oder `bewerbung_gesendet.astro` laufen lassen. |
+| [scripts/verify-production.mjs](../scripts/verify-production.mjs) | Derselbe Pfad, aber gegen eine **Live**-Umgebung — ohne Tag Assistant und ohne HubSpot-Zugang. Die ausgehenden Requests an Google und HubSpot werden per CDP abgefangen und abgebrochen: sichtbar wird, dass das Ads-Tag feuert, mit welchem Label und wie oft, aber nach draußen geht nichts. Kein Testlead, keine Testconversion. Prüft zusätzlich `gcs` (Consent-Status). **Grenze:** geprüft wird die Client-Seite, nicht ob Google und HubSpot die Anfrage anschließend annehmen. |
 | [src/lib/imageVariants.ts](../src/lib/imageVariants.ts) + [ImageVariants.tsx](../src/components/shared/ImageVariants.tsx) | Bildvarianten für React-Islands. `getImage()` in der `.astro`-Seite, Map als ein Prop in den Island-Baum, `ResponsiveImg` hängt `srcset`/`sizes` an. Ohne Provider verhält es sich wie ein normales `<img>` — kein Aufrufer bricht. |
 | [src/lib/seo.ts](../src/lib/seo.ts) | `jobSeoTitle()` verdichtet Berufsbezeichnungen auf die Suchform, garantiert ≤ 60 Zeichen. `clamp()` schneidet an der Wortgrenze. |
 | [src/lib/conversion.ts](../src/lib/conversion.ts) | `pushFormSubmitSuccess()` — genau ein dataLayer-Push pro Absenden, `form_type` wird zuletzt gespreadet und kann von nichts überschrieben werden. |
