@@ -3,6 +3,7 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import bjoernImg from "@/assets/team/bjoern.webp";
 import logoImg from "@/assets/persos-logo.webp";
 import { imgSrc } from "@/lib/imageHelper";
+import { ResponsiveImg } from "@/components/shared/ImageVariants";
 
 interface BjoernSectionProps {
   variant: "primary" | "secondary";
@@ -41,7 +42,7 @@ const BjoernSection = ({ variant }: BjoernSectionProps) => {
           </h2>
 
           <div className="persos-card-glass !rounded-2xl flex items-center gap-4 mb-6 p-4">
-            <img src={imgSrc(bjoernImg)} alt="Björn" className="w-[72px] h-[72px] rounded-2xl object-cover border-2 border-white/30 shadow-lg shrink-0" loading="lazy" decoding="async" />
+            <ResponsiveImg sizes="72px" src={imgSrc(bjoernImg)} alt="Björn" className="w-[72px] h-[72px] rounded-2xl object-cover border-2 border-white/30 shadow-lg shrink-0" loading="lazy" decoding="async" />
             <div>
               <p className="font-heading font-bold text-[18px] text-white">Björn</p>
               <p className="text-[14px] text-white/70">Niederlassungsleitung</p>
@@ -87,7 +88,7 @@ const BjoernSection = ({ variant }: BjoernSectionProps) => {
             >
               <div className="grid grid-cols-5 gap-0">
                 <div className="col-span-2 relative min-h-[400px]">
-                  <img src={imgSrc(bjoernImg)} alt="Björn – Ihr Ansprechpartner bei Persos" className="w-full h-full object-cover" loading="lazy" decoding="async" />
+                  <ResponsiveImg sizes="384px" src={imgSrc(bjoernImg)} alt="Björn – Ihr Ansprechpartner bei Persos" className="w-full h-full object-cover" loading="lazy" decoding="async" />
                   <div className="absolute inset-0" style={{ background: "linear-gradient(to top, hsla(222,47%,11%,0.8) 0%, transparent 50%)" }} />
                   <div className="absolute bottom-6 left-6">
                     <p className="font-heading font-bold text-[22px] text-white">Björn</p>

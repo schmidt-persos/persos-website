@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import { getImageVariants } from '@/lib/imageVariants';
 import { reviewStats } from '@/data/reviewStats';
+
+const imageVariants = await getImageVariants();
 ---
 <BaseLayout
   title="Krankenschwester Berlin – Jobs & Zeitarbeit | Persos Personal"
@@ -10,6 +13,7 @@ import { reviewStats } from '@/data/reviewStats';
 >
   <FuerFachkraeftePage
     client:load
+    imageVariants={imageVariants}
     headline="Krankenschwester / Pflegefachkraft in Berlin"
     subheadline="Außertarifliche Bezahlung, Wunschdienstplan und kein ungeplantes Einspringen ab Tag 1"
     badge="Krankenschwester Berlin"

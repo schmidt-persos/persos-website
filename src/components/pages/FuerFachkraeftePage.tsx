@@ -23,6 +23,7 @@ import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import LaraSection from "@/components/shared/LaraSection";
 import AdsLandingSection from "@/components/ads/AdsLandingSection";
+import { ImageVariantsProvider, ResponsiveImg, type ImageVariantMap } from "@/components/shared/ImageVariants";
 import {
   Accordion,
   AccordionContent,
@@ -44,11 +45,14 @@ interface FuerFachkraefteProps {
   adsFaqs?: { q: string; a: string }[];
   adsKeywordShort?: string;
   adsKeywordPlural?: string;
+  /** Beim Build in der .astro-Seite erzeugt (src/lib/imageVariants.ts). */
+  imageVariants?: ImageVariantMap;
 }
 
-const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort, adsKeywordPlural }: FuerFachkraefteProps = {}) => {
+const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort, adsKeywordPlural, imageVariants }: FuerFachkraefteProps = {}) => {
   const [quickApplyOpen, setQuickApplyOpen] = useState(false);
 return (
+  <ImageVariantsProvider value={imageVariants}>
     <main>
       {/* SEKTION 1: HERO */}
       <FachkraefteHero onOpenModal={() => setQuickApplyOpen(true)} headline={headline} subheadline={subheadline} badge={badge} />
@@ -158,6 +162,7 @@ return (
 
       <QuickApplyModal isOpen={quickApplyOpen} onClose={() => setQuickApplyOpen(false)} />
     </main>
+  </ImageVariantsProvider>
   );
 };
 
@@ -227,8 +232,9 @@ const ProcessSection = ({ onOpenModal }: { onOpenModal: () => void }) => (
               }}
             >
               <div className="relative overflow-hidden" style={{ height: 220 }}>
-                <img
+                <ResponsiveImg
                   src={imgSrc(step.image as any)}
+                  sizes="(min-width: 1024px) 33vw, 100vw"
                   alt={step.title}
                   className="w-full h-full object-cover"
                   style={{ transition: "transform 0.5s ease" }}

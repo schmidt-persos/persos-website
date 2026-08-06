@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { imgSrc } from "@/lib/imageHelper";
+import { ResponsiveImg } from "@/components/shared/ImageVariants";
 import { ArrowRight, ChevronRight } from "lucide-react";
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
@@ -166,8 +167,9 @@ const BerufsgruppenTabs = () => {
               >
                 {/* Background image */}
                 <div className="absolute inset-0">
-                  <img
+                  <ResponsiveImg
                     src={imgSrc(kat.image as any)}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     alt={kat.label}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
@@ -229,8 +231,11 @@ const BerufsgruppenTabs = () => {
               >
                 {/* Job thumbnail */}
                 <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-slate-100">
-                  <img
+                  {/* Thumbnail ist w-14 h-14 = 56px. Vorher lud hier das volle
+                      Job-Foto mit bis zu 1536px Breite. */}
+                  <ResponsiveImg
                     src={imgSrc(job.image)}
+                    sizes="56px"
                     alt={job.title}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                     loading="lazy"

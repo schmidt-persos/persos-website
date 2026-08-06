@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import { getImageVariants } from '@/lib/imageVariants';
+
+const imageVariants = await getImageVariants();
 ---
 <BaseLayout
   title="Krankenpfleger Berlin – Jobs & Zeitarbeit | Persos Personal"
@@ -9,6 +12,7 @@ import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 >
   <FuerFachkraeftePage
     client:load
+    imageVariants={imageVariants}
     headline="Krankenpfleger / Pflegefachkraft in Berlin"
     subheadline="Außertarifliche Bezahlung, Wunschdienstplan und kein ungeplantes Einspringen ab Tag 1"
     badge="Krankenpfleger Berlin"

@@ -7,8 +7,10 @@ import StickyCardStack from "@/components/ui/StickyCardStack";
 import logoPersos from "@/assets/persos-logo.webp";
 import pflegekraefteOutdoorImg from "@/assets/jobs/pflegekraefte-outdoor.webp";
 import fachkraefteStationImg from "@/assets/jobs/fachkraefte-station.webp";
+import { ImageVariantsProvider, ResponsiveImg, type ImageVariantMap } from "@/components/shared/ImageVariants";
 
-const ClinicsTeaser = () => (
+const ClinicsTeaser = ({ imageVariants }: { imageVariants?: ImageVariantMap } = {}) => (
+  <ImageVariantsProvider value={imageVariants}>
   <section className="py-20 md:py-28 bg-white overflow-x-clip">
     <div className="container mx-auto px-4">
       <AnimatedSection className="flex justify-center gap-3 mb-6">
@@ -31,7 +33,7 @@ const ClinicsTeaser = () => (
           <div className="persos-gradient-border h-full">
             <div className="persos-gradient-border-overlay" />
             <div className="persos-gradient-border-inner p-0 overflow-hidden">
-              <img src={(pflegekraefteOutdoorImg as any).src ?? pflegekraefteOutdoorImg} alt="Pflegekräfte im Team" className="w-full h-[220px] object-cover object-[center_20%]" loading="lazy" />
+              <ResponsiveImg sizes="(min-width: 768px) 50vw, 100vw" src={(pflegekraefteOutdoorImg as any).src ?? pflegekraefteOutdoorImg} alt="Pflegekräfte im Team" className="w-full h-[220px] object-cover object-[center_20%]" loading="lazy" />
               <div className="p-6 pt-5">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center"><UserCheck className="w-5 h-5 text-sky-600" /></div>
@@ -59,7 +61,7 @@ const ClinicsTeaser = () => (
           <div className="persos-gradient-border h-full">
             <div className="persos-gradient-border-overlay" />
             <div className="persos-gradient-border-inner p-0 overflow-hidden">
-              <img src={(fachkraefteStationImg as any).src ?? fachkraefteStationImg} alt="Krankenhaus-Station" className="w-full h-[220px] object-cover object-[center_20%]" loading="lazy" />
+              <ResponsiveImg sizes="(min-width: 768px) 50vw, 100vw" src={(fachkraefteStationImg as any).src ?? fachkraefteStationImg} alt="Krankenhaus-Station" className="w-full h-[220px] object-cover object-[center_20%]" loading="lazy" />
               <div className="p-6 pt-5">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center"><Building2 className="w-5 h-5 text-orange-500" /></div>
@@ -85,6 +87,7 @@ const ClinicsTeaser = () => (
       </StickyCardStack>
     </div>
   </section>
+  </ImageVariantsProvider>
 );
 
 export default ClinicsTeaser;

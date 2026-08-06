@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { imgSrc } from "@/lib/imageHelper";
+import { ResponsiveImg } from "@/components/shared/ImageVariants";
 import { reviewStats } from "@/data/reviewStats";
 import { ArrowRight, Star } from "lucide-react";
 
@@ -36,14 +37,31 @@ interface FachkraefteHeroProps {
 
 const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge }: FachkraefteHeroProps) => {
   const [current, setCurrent] = useState(0);
+  // Alle Slides liegen inset-0 übereinander, sind also im Viewport — loading="lazy"
+  // verschiebt hier nichts. Vorher luden deshalb alle 5 Fotos (~340 KB) sofort,
+  // obwohl 5 Sekunden lang nur eines sichtbar ist. Wir mounten sie schrittweise.
+  const [maxLoaded, setMaxLoaded] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval>>();
   const isMobile = useIsMobile();
 
   useEffect(() => {
+    // Slide 2 erst nach dem LCP nachziehen, damit sie zum ersten Wechsel bei 5s
+    // dekodiert bereitsteht und nicht aufpoppt.
+    const warm = setTimeout(() => setMaxLoaded((m) => Math.max(m, 1)), 2000);
+
     timerRef.current = setInterval(() => {
-      setCurrent((p) => (p + 1) % SLIDES.length);
+      setCurrent((p) => {
+        const next = (p + 1) % SLIDES.length;
+        // Immer eine Slide Vorlauf halten.
+        setMaxLoaded((m) => Math.max(m, next + 1));
+        return next;
+      });
     }, INTERVAL);
-    return () => clearInterval(timerRef.current);
+
+    return () => {
+      clearTimeout(warm);
+      clearInterval(timerRef.current);
+    };
   }, []);
 
   return (
@@ -56,19 +74,22 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge }: Fachkrae
             className="absolute inset-0 transition-opacity duration-[1800ms] ease-in-out"
             style={{ opacity: i === current ? 1 : 0 }}
           >
-            <img
-              src={imgSrc(slide.src as any)}
-              alt={slide.alt}
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{
-                objectPosition: isMobile ? slide.mobile : slide.desktop,
-                transform: `scale(${i === current ? 1.05 : 1})`,
-                transition: "transform 6s ease-out",
-                willChange: "transform",
-              }}
-              loading={i === 0 ? "eager" : "lazy"}
-              {...(i === 0 ? { fetchPriority: "high" as const } : {})}
-            />
+            {i <= maxLoaded && (
+              <ResponsiveImg
+                src={imgSrc(slide.src as any)}
+                sizes="100vw"
+                alt={slide.alt}
+                className="absolute inset-0 w-full h-full object-cover"
+                style={{
+                  objectPosition: isMobile ? slide.mobile : slide.desktop,
+                  transform: `scale(${i === current ? 1.05 : 1})`,
+                  transition: "transform 6s ease-out",
+                  willChange: "transform",
+                }}
+                loading={i === 0 ? "eager" : "lazy"}
+                {...(i === 0 ? { fetchPriority: "high" as const } : {})}
+              />
+            )}
           </div>
         ))}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/65 to-slate-900/50" />

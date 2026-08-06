@@ -140,11 +140,6 @@
     transform: translateY(-2px);
   }
 
-  .benefit-section-bg {
-    @apply relative py-20 md:py-28;
-    background: var(--gradient-brand);
-  }
-
   .benefit-icon-pill {
     @apply w-12 h-12 rounded-full flex items-center justify-center
            transition-transform duration-200;
@@ -155,52 +150,13 @@
     transform: scale(1.08);
   }
 
-  .benefit-stat-badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-[12px]
-           font-heading font-semibold mb-3;
-    background: rgba(255, 255, 255, 0.15);
-    color: rgba(255, 255, 255, 0.90);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-  }
-
-  .benefit-display-number {
-    @apply font-heading font-extrabold leading-none text-white;
-    font-size: clamp(48px, 6vw, 68px);
-  }
-
-  .benefit-card-illustration {
-    @apply absolute bottom-0 right-0 pointer-events-none select-none;
-    transition: transform 0.3s ease-out;
-  }
-
   .benefit-card:hover .benefit-card-illustration {
     transform: scale(1.05);
-  }
-
-  .benefit-tag {
-    @apply text-[11px] font-heading font-semibold px-2.5 py-1 rounded-full;
-    background: rgba(255, 255, 255, 0.15);
-    color: rgba(255, 255, 255, 0.80);
-  }
-
-  /* ── PERSOS Section System ────────────────────────────────────────────── */
-  .section-light {
-    @apply relative py-16 md:py-28 bg-white;
   }
 
   .section-surface {
     @apply relative py-16 md:py-28;
     background: linear-gradient(160deg, hsl(210,40%,99%) 0%, hsl(213,70%,97%) 50%, hsl(210,40%,99%) 100%);
-  }
-
-  .section-navy {
-    @apply relative py-20 md:py-28;
-    background: hsl(215, 40%, 13%);
-  }
-
-  .section-deep {
-    @apply relative py-16 md:py-28;
-    background: hsl(217, 45%, 9%);
   }
 
   /* ── PERSOS Card System ────────────────────────────────────────────────── */
@@ -239,32 +195,14 @@
     border-color: rgba(255,255,255,0.15);
   }
 
-  /* ── PERSOS Icon Container System ──────────────────────────────────────── */
-  .icon-pill-sm {
-    @apply w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center
-           transition-transform duration-200 shrink-0;
-  }
-
   .icon-pill-md {
     @apply w-14 h-14 rounded-2xl flex items-center justify-center shrink-0;
     background: linear-gradient(135deg, hsl(213,65%,92%) 0%, hsl(213,60%,85%) 100%);
     box-shadow: 0 2px 12px rgba(27,95,173,0.2);
   }
 
-  .icon-pill-lg {
-    @apply w-[72px] h-[72px] rounded-3xl flex items-center justify-center shrink-0;
-    background: linear-gradient(135deg, hsl(27,96%,97%) 0%, hsl(27,96%,91%) 100%);
-    box-shadow: 0 4px 16px rgba(249,115,22,0.18);
-  }
-
   .icon-pill-sm:hover, .icon-pill-md:hover, .icon-pill-lg:hover {
     transform: scale(1.08);
-  }
-
-  .icon-pill-md-orange {
-    @apply w-14 h-14 rounded-2xl flex items-center justify-center shrink-0;
-    background: linear-gradient(135deg, hsl(27,96%,97%) 0%, hsl(27,96%,91%) 100%);
-    box-shadow: 0 2px 12px rgba(249,115,22,0.2);
   }
 
   /* ── PERSOS Badge System ─────────────────────────────────────────────────── */
@@ -276,11 +214,6 @@
   .badge-sky {
     @apply inline-flex items-center px-3 py-1 rounded-full text-[12px]
            font-heading font-semibold bg-sky-50 text-sky-700 border border-sky-200;
-  }
-
-  .badge-emerald {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-[12px]
-           font-heading font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200;
   }
 
   .badge-on-navy {
@@ -314,20 +247,6 @@
     opacity: 0.5;
   }
 
-  /* ── PERSOS Form Input Enhanced ─────────────────────────────────────────── */
-  .persos-input-enhanced {
-    @apply rounded-xl border border-slate-200 bg-white px-4 py-3 text-[15px]
-           font-body text-slate-800 placeholder:text-slate-400
-           transition-all duration-200 w-full;
-    outline: none;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-  }
-
-  .persos-input-enhanced:focus {
-    border-color: hsl(213,72%,50%);
-    box-shadow: 0 0 0 3px rgba(27,95,173,0.12), 0 1px 3px rgba(0,0,0,0.06);
-  }
-
   /* ── PERSOS Modal System ──────────────────────────────────────────────────── */
   .persos-modal-overlay {
     @apply fixed inset-0 z-50 flex items-center justify-center p-4;
@@ -344,34 +263,6 @@
 
   .persos-modal-panel-lg {
     max-width: 740px;
-  }
-
-  /* ── PERSOS Gehaltsrechner ─────────────────────────────────────────────── */
-
-  /* ── PERSOS Process Connector ─────────────────────────────────────────── */
-  .process-connector-h {
-    @apply absolute h-[2px] top-7;
-    left: calc(50% + 28px);
-    right: calc(-50% + 28px);
-    background: linear-gradient(90deg, hsl(213,65%,65%) 0%, hsl(215,70%,45%) 100%);
-    opacity: 0.3;
-  }
-
-  .process-connector-v {
-    @apply w-[2px] mt-3;
-    height: 64px;
-    background: linear-gradient(180deg, hsl(213,65%,65%) 0%, hsl(215,70%,45%) 100%);
-    opacity: 0.3;
-  }
-
-  /* ── PERSOS Trust Check Items ────────────────────────────────────────── */
-  .trust-check-item {
-    @apply flex items-start gap-3;
-  }
-
-  .trust-check-icon {
-    @apply flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center mt-0.5;
-    background: linear-gradient(135deg, hsl(27,96%,61%) 0%, hsl(25,95%,53%) 100%);
   }
 
   /* ── PERSOS FAQ on Navy ──────────────────────────────────────────────── */
@@ -507,20 +398,9 @@
 }
 
 @layer utilities {
-  .text-gradient-sky {
-    @apply bg-gradient-to-r from-sky-400 to-blue-600 bg-clip-text text-transparent;
-  }
-
-  .text-gradient-accent {
-    @apply bg-gradient-to-r from-orange-400 to-orange-500 bg-clip-text text-transparent;
-  }
 
   .glass {
     @apply bg-white/70 backdrop-blur-xl border border-slate-200/30;
-  }
-
-  .glass-dark {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
   }
 
   .shadow-sky {
@@ -529,10 +409,6 @@
 
   .shadow-sky-hover {
     box-shadow: 0 8px 40px -8px rgba(27, 95, 173, 0.15);
-  }
-
-  .shadow-accent {
-    box-shadow: 0 4px 20px -4px rgba(249, 115, 22, 0.25);
   }
 
   .hover-lift {
@@ -545,12 +421,6 @@
 
   .bg-gradient-brand {
     background: var(--gradient-brand);
-  }
-  .bg-gradient-brand-sky {
-    background: var(--gradient-brand-sky);
-  }
-  .bg-gradient-brand-orange {
-    background: var(--gradient-brand-orange);
   }
 
   /* Scroll offset for anchor targets (fixed header clearance) */
@@ -607,10 +477,6 @@
 
 /* Scroll-triggered stagger (CSS only, no JS) */
 @supports (animation-timeline: scroll()) {
-  .stagger-in-1 { animation-delay: 0ms; }
-  .stagger-in-2 { animation-delay: 80ms; }
-  .stagger-in-3 { animation-delay: 160ms; }
-  .stagger-in-4 { animation-delay: 240ms; }
 }
 
 /* ── SCROLL PROGRESS INDICATOR ──────────────────────────────────────── */
@@ -625,7 +491,6 @@
   transform: translateY(-4px);
   box-shadow: 0 20px 60px rgba(0,0,0,0.12);
 }
-
 
 /* ── BUTTON MICRO-INTERACTIONS ──────────────────────────────────────── */
 .btn-press {
@@ -657,6 +522,5 @@
 @media (prefers-reduced-motion: reduce) {
   .persos-gradient-border:hover { transform: none !important; }
   .card-lift:hover { transform: none !important; box-shadow: none !important; }
-  .float-subtle { animation: none !important; }
   .persos-reveal-line::after { transition: none !important; }
 }

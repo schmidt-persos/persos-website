@@ -8,6 +8,7 @@ import FinalCTA from '../components/sections/home/FinalCTA.tsx';
 import GoogleReviews from '../components/shared/GoogleReviews.astro';
 import { buildReviewSchema } from '@/data/reviewStats';
 import { getImage } from 'astro:assets';
+import { getImageVariants } from '@/lib/imageVariants';
 import krankenschwester from '@/assets/krankenschwester.webp';
 import krankenschwesterOp from '@/assets/krankenschwester-1.webp';
 
@@ -25,6 +26,8 @@ async function responsiveHero(src: ImageMetadata, alt: string) {
     srcSet: variants.map((v, i) => `${v.src} ${HERO_WIDTHS[i]}w`).join(', '),
   };
 }
+
+const imageVariants = await getImageVariants();
 
 const heroSlides = [
   await responsiveHero(krankenschwester, 'Pflegefachkraft mit Stethoskop'),
@@ -89,7 +92,7 @@ const localBusinessSchema = buildReviewSchema({
     <HeroSection heroSlides={heroSlides} client:load />
   </div>
   <TrustBadges client:visible />
-  <ClinicsTeaser client:visible />
+  <ClinicsTeaser imageVariants={imageVariants} client:visible />
   <GoogleReviews />
   <StatsSection client:visible />
   <FinalCTA client:visible />

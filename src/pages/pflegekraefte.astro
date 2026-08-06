@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import { getImageVariants } from '@/lib/imageVariants';
+
+const imageVariants = await getImageVariants();
 ---
 <BaseLayout
   title="Pflege Jobs Berlin – Zeitarbeit & Festanstellung | Persos Personal"
