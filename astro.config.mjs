@@ -37,5 +37,8 @@ export default defineConfig({
         '@': '/src',
       },
     },
+    build: {
+      assetsInlineLimit: 8192,
+    },
   },
 });
