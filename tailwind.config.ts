@@ -60,6 +60,7 @@ export default {
           300: "hsl(var(--sky-300))",
           400: "hsl(var(--sky-400))",
           500: "hsl(var(--sky-500))",
+          700: "hsl(var(--sky-700))",
           900: "hsl(var(--sky-900))",
         },
         blue: {
@@ -70,6 +71,7 @@ export default {
           50: "hsl(var(--slate-50))",
           200: "hsl(var(--slate-200))",
           400: "hsl(var(--slate-400))",
+          500: "hsl(var(--slate-500))",
           700: "hsl(var(--slate-700))",
           800: "hsl(var(--slate-800))",
           900: "hsl(var(--slate-900))",
@@ -78,6 +80,7 @@ export default {
           50: "hsl(var(--orange-50))",
           400: "hsl(var(--orange-400))",
           500: "hsl(var(--orange-500))",
+          700: "hsl(var(--orange-700))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

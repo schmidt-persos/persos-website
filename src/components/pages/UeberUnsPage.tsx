@@ -35,7 +35,7 @@ interface TeamMember {
 
 const TeamCard = ({ member, delay }: { member: TeamMember; delay: number }) => (
   <AnimatedSection delay={delay}>
-    <div className="group bg-slate-900/90 border border-white/10 rounded-[20px] overflow-hidden hover:-translate-y-1 hover:border-sky-400/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300">
+    <div className="group bg-slate-900/90 border border-white/10 rounded-2xl overflow-hidden hover:-translate-y-1 hover:border-sky-400/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300">
       <div className="relative h-[220px] md:h-[280px] overflow-hidden">
         <img
           src={imgSrc(member.image as any)}
@@ -122,7 +122,7 @@ const openPositions = [
 const OpenPositionCard = ({ position, delay }: { position: typeof openPositions[number]; delay: number }) => (
   <AnimatedSection delay={delay}>
     <a href="/kontakt" className="block h-full">
-      <div className="group bg-slate-900/90 border border-white/10 rounded-[20px] overflow-hidden hover:-translate-y-1 hover:border-sky-400/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300 h-full flex flex-col">
+      <div className="group bg-slate-900/90 border border-white/10 rounded-2xl overflow-hidden hover:-translate-y-1 hover:border-sky-400/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300 h-full flex flex-col">
         <div className="relative h-[220px] md:h-[280px] overflow-hidden">
           <img
             src={imgSrc(position.image as any)}

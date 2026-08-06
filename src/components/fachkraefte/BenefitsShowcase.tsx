@@ -18,7 +18,7 @@ const InlineCTA = ({ onOpenModal }: {onOpenModal: () => void;}) =>
       
         Jetzt in 30 Sekunden bewerben <ArrowRight className="w-4 h-4" />
       </GradientButton>
-      <p className="text-[13px] text-slate-400 italic mt-2">
+      <p className="text-[13px] text-slate-500 italic mt-2">
         Unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.
       </p>
     </div>
@@ -67,9 +67,9 @@ const DetailBenefits = ({ onOpenModal }: {onOpenModal: () => void;}) =>
             <div className="flex items-start gap-3">
               <span className="text-2xl shrink-0 mt-0.5">{b.emoji}</span>
               <div>
-                <h4 className="font-heading font-bold text-[15px] md:text-[17px] text-slate-900 leading-tight">
+                <h3 className="font-heading font-bold text-[15px] md:text-[17px] text-slate-900 leading-tight">
                   {b.title}
-                </h4>
+                </h3>
                 <p className="text-[13px] md:text-[14px] text-slate-500 leading-relaxed mt-0.5">
                   {b.desc}
                 </p>
@@ -93,7 +93,7 @@ const DetailBenefits = ({ onOpenModal }: {onOpenModal: () => void;}) =>
         
           Jetzt in 30 Sekunden bewerben <ArrowRight className="w-4 h-4" />
         </GradientButton>
-        <p className="text-[13px] text-slate-400 italic mt-2">
+        <p className="text-[13px] text-slate-500 italic mt-2">
           Unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.
         </p>
       </div>
@@ -232,7 +232,7 @@ const QualifikationsKarten = () => {
                       </span>
                       <div className="flex-1 min-w-0">
                         <p className="font-heading font-bold text-[15px] text-slate-900 leading-tight">{g.label}</p>
-                        <p className="text-[12px] text-slate-400 mt-0.5">{g.sublabel}</p>
+                        <p className="text-[12px] text-slate-500 mt-0.5">{g.sublabel}</p>
                       </div>
                       <span className={`shrink-0 text-[11px] font-heading font-semibold ${accentText(g.accent)} opacity-0 group-hover:opacity-100 transition-opacity duration-150`}>
                         {g.jobs.length}×
@@ -246,7 +246,7 @@ const QualifikationsKarten = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.25, duration: 0.3 }}
-                className="text-slate-400 text-[11px] text-center pt-1 font-body"
+                className="text-slate-500 text-[11px] text-center pt-1 font-body"
               >
                 Wähle deine Qualifikation für alle passenden Stellen
               </motion.p>
@@ -371,15 +371,15 @@ const WeitereVorteileSection = ({ onOpenModal }: {onOpenModal: () => void;}) =>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {weitereVorteile.map((v, i) =>
-          <div key={i} className="h-full bg-white rounded-[20px] flex flex-col overflow-hidden"
+          <div key={i} className="h-full bg-white rounded-2xl flex flex-col overflow-hidden"
             style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04)" }}>
             {/* Gradient top bar – clearly visible on mobile */}
             <div style={{ height: 4, background: "linear-gradient(90deg, hsl(213,72%,39%), hsl(27,96%,61%))", flexShrink: 0 }} />
             <div className="p-4 md:p-5 flex flex-col flex-1">
               <span className="text-2xl mb-3">{v.emoji}</span>
-              <h4 className="font-heading font-bold text-[13px] md:text-[15px] text-slate-900 mb-2 leading-tight">
+              <h3 className="font-heading font-bold text-[13px] md:text-[15px] text-slate-900 mb-2 leading-tight">
                 {v.title}
-              </h4>
+              </h3>
               <p className="text-[11px] md:text-[13px] text-slate-500 leading-relaxed">
                 {v.desc}
               </p>
@@ -396,7 +396,7 @@ const WeitereVorteileSection = ({ onOpenModal }: {onOpenModal: () => void;}) =>
         
           Jetzt in 30 Sekunden bewerben <ArrowRight className="w-4 h-4" />
         </GradientButton>
-        <p className="text-[13px] text-slate-400 italic mt-2">
+        <p className="text-[13px] text-slate-500 italic mt-2">
           Unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.
         </p>
       </div>
@@ -418,7 +418,7 @@ const QuizTeaserSection = () => (
   <section className="py-14 md:py-20 bg-white">
     <div className="container mx-auto px-4">
       <div className="max-w-2xl mx-auto">
-        <div className="relative rounded-[24px] overflow-hidden p-8 md:p-10 text-center"
+        <div className="relative rounded-3xl overflow-hidden p-8 md:p-10 text-center"
           style={{ background: "hsl(217,45%,9%)", boxShadow: "0 24px 60px rgba(0,0,0,0.15)" }}>
           {/* Ambient glow */}
           <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-orange-500/10 blur-[80px] pointer-events-none" />
@@ -443,7 +443,7 @@ const QuizTeaserSection = () => (
             </a>
             <div className="flex items-center justify-center gap-5 mt-5">
               {["🔒 Vertraulich", "⚡ Kostenlos", "📊 Individuell"].map(t => (
-                <span key={t} className="text-white/30 text-[11px] font-heading">{t}</span>
+                <span key={t} className="text-white/55 text-[11px] font-heading">{t}</span>
               ))}
             </div>
           </div>

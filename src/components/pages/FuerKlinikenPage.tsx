@@ -113,7 +113,7 @@ const BerlinIntroSection = () => (
                     decoding="async"
                   />
                   <div>
-                    <p className="text-[13px] italic text-sky-600 mb-1">„Lassen Sie uns sprechen."</p>
+                    <p className="text-[13px] italic text-sky-700 mb-1">„Lassen Sie uns sprechen."</p>
                     <p className="font-heading font-bold text-[17px] text-slate-900">Björn</p>
                     <p className="text-[13px] text-slate-500">Niederlassungsleitung</p>
                     <div className="flex items-center gap-3 mt-2">
@@ -297,7 +297,7 @@ const ProcessSection = () => (
               <div className="persos-gradient-border h-full">
                 <div className="persos-gradient-border-overlay" />
                 <div className="persos-gradient-border-inner text-left">
-                  <span className="inline-block bg-sky-100 text-sky-600 font-mono font-bold text-xs px-3 py-1 rounded-full mb-4">
+                  <span className="inline-block bg-sky-100 text-sky-700 font-mono font-bold text-xs px-3 py-1 rounded-full mb-4">
                     {step.num}
                   </span>
                   <div className="w-12 h-12 rounded-2xl bg-sky-50 flex items-center justify-center mb-4">
@@ -321,7 +321,7 @@ const ProcessSection = () => (
             <AnimatedSection key={step.num} delay={i * 80}>
               <div className="p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="inline-block bg-sky-100 text-sky-600 font-mono font-bold text-xs px-3 py-1 rounded-full">
+                  <span className="inline-block bg-sky-100 text-sky-700 font-mono font-bold text-xs px-3 py-1 rounded-full">
                     {step.num}
                   </span>
                   <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center">
@@ -550,7 +550,7 @@ const FacilityTypesSection = () => {
             return (
               <AnimatedSection key={f.title} delay={i * 80}>
                 <div
-                  className="group relative rounded-[20px] overflow-hidden cursor-pointer"
+                  className="group relative rounded-2xl overflow-hidden cursor-pointer"
                   style={{ aspectRatio: "4/3" }}
                   onMouseEnter={() => setHoveredIdx(i)}
                   onMouseLeave={() => setHoveredIdx(null)}
@@ -678,7 +678,7 @@ const QuizTeaserEinrichtung = () => (
         </div>
         {/* Right: Visual card */}
         <div className="relative">
-          <div className="rounded-[20px] border border-white/10 overflow-hidden p-6" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(20px)" }}>
+          <div className="rounded-2xl border border-white/10 overflow-hidden p-6" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(20px)" }}>
             <p className="text-white/40 text-xs font-heading uppercase tracking-widest mb-4">Beispiel-Ergebnis</p>
             <div className="space-y-3">
               {[

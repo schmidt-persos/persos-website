@@ -139,7 +139,7 @@ const PersonalvermittlungPage = () => {
                 <div className="grid grid-cols-3 bg-slate-50 border-b border-slate-100">
                   <div className="p-4 text-[12px] font-heading font-bold uppercase tracking-wider text-slate-400" />
                   <div className="p-4 text-center">
-                    <span className="text-[13px] font-heading font-bold text-sky-600 uppercase tracking-wider">Direktvermittlung</span>
+                    <span className="text-[13px] font-heading font-bold text-sky-700 uppercase tracking-wider">Direktvermittlung</span>
                   </div>
                   <div className="p-4 text-center">
                     <span className="text-[13px] font-heading font-bold text-slate-400 uppercase tracking-wider">Zeitarbeit</span>

@@ -66,7 +66,7 @@ const services = [
     accentColor: "orange" as const,
     title: "Weiterbildung & Coaching",
     motto: "Ihr Team stärken",
-    mottoColor: "text-orange-500",
+    mottoColor: "text-orange-700",
     checkColor: "text-orange-500",
     gradientFrom: "from-orange-50",
     gradientTo: "to-orange-100/80",

@@ -72,9 +72,9 @@ const SkillBar = ({ icon, name, hint, priority }: JobSkill) => {
 
         {/* Content */}
         <div className="flex flex-col flex-1 min-w-0 pr-16">
-          <h4 className="font-heading font-bold text-[15px] text-slate-900 mb-1 leading-tight">
+          <h3 className="font-heading font-bold text-[15px] text-slate-900 mb-1 leading-tight">
             {name}
-          </h4>
+          </h3>
           <p className="text-[13px] text-slate-500 leading-relaxed">
             {hint}
           </p>

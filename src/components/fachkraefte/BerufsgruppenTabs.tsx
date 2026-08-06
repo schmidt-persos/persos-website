@@ -245,10 +245,10 @@ const BerufsgruppenTabs = () => {
 
                 {/* Job info */}
                 <div className="flex-1 min-w-0">
-                  <p className="font-heading font-semibold text-[13px] md:text-[14px] text-slate-800 leading-snug group-hover:text-sky-700 transition-colors truncate">
+                  <p className="font-heading font-semibold text-[13px] md:text-[14px] text-slate-800 leading-snug group-hover:text-sky-600 transition-colors truncate">
                     {job.title}
                   </p>
-                  <p className="text-slate-400 text-[11px] font-body mt-0.5">Berlin · Zeitarbeit</p>
+                  <p className="text-slate-500 text-[11px] font-body mt-0.5">Berlin · Zeitarbeit</p>
                 </div>
 
                 <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-sky-400 shrink-0 transition-colors" />
@@ -264,8 +264,8 @@ const BerufsgruppenTabs = () => {
                 <ArrowRight className="w-5 h-5 text-white" />
               </div>
               <div className="text-left">
-                <p className="font-heading font-bold text-[14px] text-slate-700 group-hover:text-sky-700 transition-colors">Jetzt bewerben</p>
-                <p className="text-slate-400 text-[11px] font-body">30 Sekunden · Ohne Lebenslauf</p>
+                <p className="font-heading font-bold text-[14px] text-slate-700 group-hover:text-sky-600 transition-colors">Jetzt bewerben</p>
+                <p className="text-slate-500 text-[11px] font-body">30 Sekunden · Ohne Lebenslauf</p>
               </div>
             </button>
           </div>

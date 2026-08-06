@@ -183,7 +183,7 @@ function LeadForm({ answers, onSubmit, loading }: {
           className="w-full h-[42px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(37,99,235,0.3)]">
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Wird übermittelt…</> : <>Anfrage absenden <ArrowRight className="w-4 h-4" /></>}
         </button>
-        <p className="text-white/30 text-[11px] text-center font-body">Ihre Daten werden vertraulich behandelt · Datenschutzerklärung</p>
+        <p className="text-white/55 text-[11px] text-center font-body">Ihre Daten werden vertraulich behandelt · Datenschutzerklärung</p>
       </div>
     </div>
   );
@@ -264,7 +264,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
         className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[14px] text-white/60 border border-white/15 hover:border-white/30 hover:text-white/80 transition-all duration-200 flex items-center justify-center">
         Alle Leistungen ansehen
       </a>
-      <p className="text-white/30 text-[12px] text-center mt-6 font-body">
+      <p className="text-white/55 text-[12px] text-center mt-6 font-body">
         Du wirst in wenigen Sekunden weitergeleitet...
       </p>
     </motion.div>
@@ -412,7 +412,7 @@ export default function QuizEinrichtung() {
                     )}
                     <button type="button" onClick={goNext} disabled={!canNext}
                       className={cn("flex-1 h-[42px] rounded-xl font-heading font-bold text-[13px] text-white transition-all duration-300 flex items-center justify-center gap-2",
-                        canNext ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 shadow-[0_4px_20px_rgba(37,99,235,0.3)]" : "bg-white/10 cursor-not-allowed text-white/30")}>
+                        canNext ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 shadow-[0_4px_20px_rgba(37,99,235,0.3)]" : "bg-white/10 cursor-not-allowed text-white/55")}>
                       {isLeadStep - 1 === step ? "Anfrage absenden" : "Weiter"} <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>

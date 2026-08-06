@@ -167,7 +167,7 @@ const KlinikenAnfrageForm = () => {
         <div>
           <Label className="text-sm font-heading font-semibold text-slate-700 mb-1 block">Einrichtungstyp *</Label>
           <Select onValueChange={(v) => setValue("einrichtungstyp", v)}>
-            <SelectTrigger className="mt-1">
+            <SelectTrigger aria-label="Anliegen" className="mt-1">
               <SelectValue placeholder="Einrichtungstyp wählen" />
             </SelectTrigger>
             <SelectContent>

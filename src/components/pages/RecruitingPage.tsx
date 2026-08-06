@@ -290,7 +290,7 @@ const RecruitingPage = ({ data }: Props) => {
                   <div className="persos-gradient-border">
                     <div className="persos-gradient-border-overlay" />
                     <div className="persos-gradient-border-inner flex items-center gap-4">
-                      <div className="icon-pill-md shrink-0"><Icon className="w-5 h-5 text-sky-600" /></div>
+                      <div className="icon-pill-md shrink-0"><Icon className="w-5 h-5 text-sky-700" /></div>
                       <p className="text-[15px] text-slate-700 leading-relaxed">{req}</p>
                     </div>
                   </div>

@@ -214,7 +214,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
               className="mt-1 h-12 rounded-xl border-slate-200 text-[15px] focus:border-sky-400 focus:ring-[3px] focus:ring-sky-400/10 transition-all"
             />
             {errors.email && <p className="text-sm text-red-500 mt-1">{errors.email.message}</p>}
-            <p className="text-xs text-slate-400 mt-1.5 italic">
+            <p className="text-xs text-slate-500 mt-1.5 italic">
               Deutschkenntnisse erforderlich / German language required
             </p>
           </div>
@@ -223,7 +223,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
           <div>
             <label className="persos-form-label">Berufsgruppe *</label>
             <Select value={watch("berufsgruppe") || ""} onValueChange={(v) => setValue("berufsgruppe", v)}>
-              <SelectTrigger className="mt-1 h-12 rounded-xl border-slate-200 text-[15px]">
+              <SelectTrigger aria-label="Berufsgruppe" className="mt-1 h-12 rounded-xl border-slate-200 text-[15px]">
                 <SelectValue placeholder="Berufsgruppe wählen" />
               </SelectTrigger>
               <SelectContent>

@@ -115,7 +115,7 @@ return (
             <p className="text-slate-500 text-[17px] max-w-[520px] mx-auto mb-2">
               Ohne Lebenslauf. Ohne Anschreiben. 100% unverbindlich.
             </p>
-            <p className="text-slate-400 text-[14px] max-w-[520px] mx-auto">
+            <p className="text-slate-500 text-[14px] max-w-[520px] mx-auto">
               Wir melden uns persönlich innerhalb von 24 Stunden. Kurzes Telefonat, ca. 5 Minuten.
             </p>
           </AnimatedSection>
@@ -277,7 +277,7 @@ const ProcessSection = ({ onOpenModal }: { onOpenModal: () => void }) => (
                     className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-heading font-semibold text-[13px]"
                     style={
                       step.isOrange
-                        ? { background: "hsl(27,96%,95%)", color: "hsl(25,95%,45%)" }
+                        ? { background: "hsl(27,96%,95%)", color: "hsl(25,95%,36%)" }
                         : { background: "hsl(213,65%,92%)", color: "hsl(213,72%,30%)" }
                     }
                   >

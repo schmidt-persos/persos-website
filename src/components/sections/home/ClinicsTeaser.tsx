@@ -36,7 +36,7 @@ const ClinicsTeaser = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
               <ResponsiveImg sizes="(min-width: 768px) 50vw, 100vw" src={(pflegekraefteOutdoorImg as any).src ?? pflegekraefteOutdoorImg} alt="Pflegekräfte im Team" className="w-full h-[220px] object-cover object-[center_20%]" loading="lazy" />
               <div className="p-6 pt-5">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center"><UserCheck className="w-5 h-5 text-sky-600" /></div>
+                  <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center"><UserCheck className="w-5 h-5 text-sky-700" /></div>
                   <h3 className="font-heading font-bold text-[20px] text-slate-900">Wir bieten unseren Mitarbeitenden</h3>
                 </div>
                 <div className="w-full h-px bg-slate-100 mb-4" />
@@ -64,14 +64,14 @@ const ClinicsTeaser = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
               <ResponsiveImg sizes="(min-width: 768px) 50vw, 100vw" src={(fachkraefteStationImg as any).src ?? fachkraefteStationImg} alt="Krankenhaus-Station" className="w-full h-[220px] object-cover object-[center_20%]" loading="lazy" />
               <div className="p-6 pt-5">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center"><Building2 className="w-5 h-5 text-orange-500" /></div>
+                  <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center"><Building2 className="w-5 h-5 text-orange-700" /></div>
                   <h3 className="font-heading font-bold text-[20px] text-slate-900">Wir bieten unseren Kunden</h3>
                 </div>
                 <div className="w-full h-px bg-slate-100 mb-4" />
                 <ul className="space-y-3 mb-6">
                   {["Zuverlässigkeit bei jeder Besetzung","Hervorragendes Preis-Leistungs-Verhältnis","Kompetentes und empathisches Personal","24/7 Erreichbarkeit & schnelle Nachbesetzung"].map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-[15px] text-slate-700">
-                      <CheckCircle2 className="w-[18px] h-[18px] text-orange-500 shrink-0 mt-0.5" />{item}
+                      <CheckCircle2 className="w-[18px] h-[18px] text-orange-700 shrink-0 mt-0.5" />{item}
                     </li>
                   ))}
                 </ul>

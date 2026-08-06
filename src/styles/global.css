@@ -74,6 +74,13 @@
     --slate-50: 210 40% 98%;
     --slate-200: 214 32% 91%;
     --slate-400: 215 20% 65%;
+    /* 4.76:1 auf Weiss — slate-400 schafft nur 2.56:1 und faellt durch WCAG AA. */
+    --slate-500: 215 19% 45%;
+    /* Textvarianten der Markenfarben: sky-600 (#0284c7) schafft auf Weiss nur
+       4.09:1, orange-500 nur 2.78:1. Fuer Flaechen bleiben die Marken-Tokens
+       unveraendert — nur Text auf hellem Grund nutzt diese hier. */
+    --sky-700: 199 89% 32%;
+    --orange-700: 25 95% 34%;
     --slate-700: 215 25% 27%;
     --slate-800: 217 33% 17%;
     --slate-900: 222 47% 11%;

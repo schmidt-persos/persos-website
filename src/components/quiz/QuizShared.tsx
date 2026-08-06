@@ -92,7 +92,7 @@ export function QuizShell({ children, title, subtitle, done }: {
         </div>
 
         {/* Card */}
-        <div data-quiz-card className="rounded-[16px] border border-white/10 overflow-hidden" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", boxShadow: "0 32px 80px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06)" }}>
+        <div data-quiz-card className="rounded-xl border border-white/10 overflow-hidden" style={{ background: "rgba(255,255,255,0.04)", backdropFilter: "blur(24px)", boxShadow: "0 32px 80px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06)" }}>
           <div className="p-3 md:p-4" style={{ maxHeight: "calc(100dvh - 32px)", overflowY: "auto", scrollbarWidth: "none" } as React.CSSProperties}>{children}</div>
         </div>
 

@@ -72,7 +72,7 @@ export const PayAsterisk = () => {
   return (
     <button
       onClick={handleClick}
-      className="inline text-[11px] font-medium text-slate-400 hover:text-slate-500 cursor-pointer align-super leading-none"
+      className="inline text-[11px] font-medium text-slate-500 hover:text-slate-700 cursor-pointer align-super leading-none"
       aria-label="Hinweis zur Vergütung"
       type="button"
       style={{ background: "none", border: "none", padding: 0, margin: 0, position: "relative", zIndex: 10 }}

@@ -185,7 +185,7 @@ const Header = () => {
                           <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
                             Alle Jobs ansehen <ArrowRight className="w-3 h-3" />
                           </a>
-                          <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-orange-500 hover:text-orange-600 transition-colors">
+                          <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-orange-700 hover:text-orange-600 transition-colors">
                             Jetzt bewerben <ArrowRight className="w-3 h-3" />
                           </a>
                         </div>
@@ -365,7 +365,7 @@ const Header = () => {
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-sky-50 group transition-colors"
                   >
-                    <span className="text-[14px] font-heading font-medium text-slate-700 group-hover:text-sky-700">
+                    <span className="text-[14px] font-heading font-medium text-slate-700 group-hover:text-sky-600">
                       {job.shortTitle}
                     </span>
                     <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-sky-400 shrink-0" />
@@ -392,7 +392,7 @@ const Header = () => {
                     className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 group transition-colors">
                     <span className="text-lg w-8 text-center shrink-0">{item.icon}</span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[14px] font-heading font-semibold text-slate-800 group-hover:text-sky-700 leading-none">{item.label}</p>
+                      <p className="text-[14px] font-heading font-semibold text-slate-800 group-hover:text-sky-600 leading-none">{item.label}</p>
                       <p className="text-[11px] font-body text-slate-400 mt-0.5">{item.sub}</p>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-200 group-hover:text-sky-400 shrink-0" />

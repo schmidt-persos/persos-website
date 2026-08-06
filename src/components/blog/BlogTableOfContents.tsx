@@ -34,7 +34,7 @@ const BlogTableOfContents = () => {
     <div className="persos-gradient-border">
       <div className="persos-gradient-border-overlay" />
       <div className="persos-gradient-border-inner !p-5">
-        <p className="text-[11px] font-heading font-bold uppercase tracking-[0.12em] text-slate-400 mb-4">
+        <p className="text-[11px] font-heading font-bold uppercase tracking-[0.12em] text-slate-500 mb-4">
           Inhalt
         </p>
         <nav className="space-y-1">

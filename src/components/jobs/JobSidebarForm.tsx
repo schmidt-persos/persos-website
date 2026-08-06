@@ -231,7 +231,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
           </form>
 
           <div className="mt-5 pt-4 border-t border-slate-100 text-center">
-            <span className="text-xs text-slate-400">Oder direkt anrufen:</span>
+            <span className="text-xs text-slate-500">Oder direkt anrufen:</span>
             <a href="tel:+4930208475040" className="flex items-center justify-center gap-1.5 mt-1 text-sky-500 font-heading font-semibold text-sm hover:text-sky-600 transition-colors">
               <Phone className="w-3.5 h-3.5" /> +49 30 208 475 040
             </a>

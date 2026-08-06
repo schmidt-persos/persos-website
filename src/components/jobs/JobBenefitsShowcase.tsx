@@ -119,7 +119,7 @@ const JobBenefitsShowcase = ({ job }: JobBenefitsShowcaseProps) => {
                     <item.Icon />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-heading font-bold text-white text-[15px] md:text-base leading-tight break-words">{item.title}</h4>
+                    <h2 className="font-heading font-bold text-white text-[15px] md:text-base leading-tight break-words">{item.title}</h2>
                     {item.desc && <p className="text-sm text-white/70 mt-0.5 break-words">{item.desc}</p>}
                   </div>
                 </motion.div>
