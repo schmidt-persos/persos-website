@@ -124,6 +124,11 @@ const orgSchema = {
     </script>
     <!-- End Google Consent Mode -->
 
+    <!-- Platz fuer seitenspezifische dataLayer-Werte, die VOR gtm.js stehen
+         muessen — sonst sind sie nicht da, wenn ein Tag beim Page View feuert.
+         Bewusst nach dem Consent-Default: an dessen Reihenfolge wird nicht gerueht. -->
+    <slot name="head-datalayer" />
+
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

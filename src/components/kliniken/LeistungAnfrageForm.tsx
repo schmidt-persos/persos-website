@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -65,7 +66,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
       });
     } catch (_) {}
     reset();
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "leistung_anfrage" });
     window.location.href = "/bewerbung_gesendet";
   };
 

@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import React, { useState, useEffect, useRef } from "react";
 import { z } from "zod";
 import { sanitizeField, validateEmail, validateTelefon } from "@/lib/sanitize";
@@ -645,7 +646,7 @@ export default function QuizPflegekraft() {
         }),
       });
     } catch (_) {}
-    recordSubmit("quiz-pflegekraft"); setLoading(false); if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success", form_type: "quiz_pflegekraft" }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "pflegekraft", answers, vorname: data.vorname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
+    recordSubmit("quiz-pflegekraft"); setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_pflegekraft", extra: { form_type: "quiz_pflegekraft" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "pflegekraft", answers, vorname: data.vorname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
   };
 
   const slideVariants = {

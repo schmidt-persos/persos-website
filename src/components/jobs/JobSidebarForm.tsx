@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -130,7 +131,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
     } catch (_) {}
     reset();
     formStarted.current = false;
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "job_sidebar_form", berufsgruppe: mapJobTitleToQualifikation(jobTitle), job_slug: typeof window !== "undefined" ? window.location.pathname.split("/jobs/")[1]?.replace(/\/$/, "") : undefined });
     window.location.href = "/bewerbung_gesendet";
   };
 

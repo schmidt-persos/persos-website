@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, Loader2, Check, CheckSquare } from "lucide-react";
@@ -350,7 +351,7 @@ export default function QuizEinrichtung() {
         }),
       });
     } catch (_) {}
-    setLoading(false); if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success", form_type: "quiz_einrichtung" }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "einrichtung", answers, vorname: data.vorname, nachname: data.nachname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
+    setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_einrichtung", extra: { form_type: "quiz_einrichtung" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "einrichtung", answers, vorname: data.vorname, nachname: data.nachname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
   };
 
   const slideVariants = {

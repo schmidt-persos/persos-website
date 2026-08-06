@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -95,7 +96,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
       });
     } catch (_) {}
     reset();
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "karriere_bewerbung", berufsgruppe: data.berufsgruppe });
     window.location.href = "/bewerbung_gesendet";
   };
 
