@@ -45,6 +45,37 @@ Deployed als `cff1092`. Rückfallebene davor: `562b8e6`.
 2. **Logo als Palette-WebP:** 8.062 → **2.274 B** (−72 %). Kein `srcset` — siehe Anti-Carryover.
 3. **Startseiten-CSS inline:** −111 B komprimiert **und** ein Render-blockierender Request weniger.
 
+### Wo der Score wirklich hängt — PSI-Bericht `m5ttjcw8sx`, 06.08. 16:19 UTC
+
+Mobil **92**, Desktop **97**. Vollständig ausgelesen, beide Formfaktoren.
+
+| Metrik | Gewicht | Mobile | Desktop |
+|---|---|---|---|
+| First Contentful Paint | 10 % | 1,1 s — 0,99 | 0,3 s — 1,00 |
+| Speed Index | 10 % | 1,7 s — **1,00** | 0,6 s — **1,00** |
+| Largest Contentful Paint | 25 % | 1,2 s — **1,00** | 0,4 s — **1,00** |
+| **Total Blocking Time** | **30 %** | **330 ms — 0,75** | **150 ms — 0,90** |
+| Cumulative Layout Shift | 25 % | 0 — **1,00** | 0,001 — **1,00** |
+
+**Vier von fünf Metriken stehen auf 1,00.** Verlorene Punkte: mobil 7,6 (davon 7,5 aus TBT), Desktop 3,0 (vollständig aus TBT). Barrierefreiheit, Best Practices und SEO jeweils 100.
+
+Langlaufende Aufgaben, mobil, mit dem blockierenden Anteil über der 50-ms-Schwelle:
+
+| Aufgabe | Dauer | blockierend |
+|---|---|---|
+| `gtag/js?id=G-6MFS8PWBLZ` | 191 ms | 141 ms |
+| `gtm.js?id=GTM-M9DJNV4` | 156 ms | 106 ms |
+| `gtag/js?id=AW-10840367167` | 131 ms | 81 ms |
+| `gtm.js` (zweiter Block) | 98 ms | 48 ms |
+| `www.persos-personal.de` | 70 ms | 20 ms |
+| `www.persos-personal.de` | 66 ms | 16 ms |
+| `gtm.js` (dritter Block) | 55 ms | 5 ms |
+| | **Google 381 ms** | **eigen 36 ms** |
+
+Seitenbilanz mobil: 822 KiB in 50 Requests. Eigen 42 Requests / 327 KiB, fremd **8 Requests / 495 KiB** — die drei Google-Loader allein 469 KiB (180 + 148 + 141).
+
+**Gegenprobe, die das endgültig festnagelt:** fünf Lighthouse-Läufe gegen den echten Build mit blockierten Google-Domains ergaben **TBT = 0 ms in 5 von 5 Läufen**. Ohne Google erzeugt der eigene Code keine messbare Blockierzeit. Der einzige verbleibende Hebel steht in [ADS_HANDOFF.md](ADS_HANDOFF.md) Abschnitt 2.5 und ist eine Container-Entscheidung, keine Code-Änderung: fällt der AW-Loader weg, verschwinden 141 KiB und eine 131-ms-Aufgabe, also rund 81 ms TBT. Desktop käme damit auf 100.
+
 **Was gemessen und verworfen wurde**
 
 `experimentalMinChunkSize` (Rollup) sollte die Anfrageketten kürzen. Ergebnis: −5 bis −16 Requests je Seite, aber die Bytes lagen im Rauschen (±2–5 KiB) und die Danke-Seite wurde 12 KiB schwerer. Das Audit `network-dependency-tree` blieb in **beiden** Builds auf 0, die Kettentiefe bei 2 (nur 36 → 31 Knoten). Für rund ein Prozent Seitengewicht ein experimentelles Flag einzubauen, das ein Rollup-Update über 63 Seiten still umbauen kann, ist der falsche Handel. **Nicht erneut versuchen, ohne vorher zu messen.**
@@ -209,6 +240,9 @@ Feingranular: `git revert <commit>`. Die Wellen sind bewusst getrennt — Welle 
 - **Keine breiten Such-und-Ersetzen-Läufe über Farbklassen.** Ein solcher Sweep hat 27 `hover:`-Zustände miterwischt und musste zurückgenommen werden. Immer nur die von Lighthouse konkret benannten Stellen.
 - **Kein `experimentalMinChunkSize`.** Gemessen und verworfen, Begründung in Abschnitt „Welle 6".
 - **Das Logo nicht für „schlecht kodiert" halten.** Ein Neukodieren mit q80 ergibt exakt dieselbe Größe. Der Gewinn kam allein über den Formatwechsel auf eine Farbpalette.
+- **Das inline gelegte CSS nicht als TBT-Ursache verdächtigen.** Vermutet, geprüft, widerlegt: A/B über je fünf Lighthouse-Läufe mit blockierten Google-Domains ergab **TBT 0 ms in beiden Varianten**. Style & Layout 186 gegen 175 ms, Dokument-Bootup 348 gegen 343 ms — innerhalb des Rauschens. Das Inlining bleibt.
+- **Lokale TBT-Messungen nur auf ruhiger Maschine.** Zwei *identische* Builds lieferten unter Last (load average 22) TBT-Werte zwischen 66 und 1237 ms. Vor einer A/B-Messung `uptime` prüfen und warten, bis der 1-Minuten-Wert unter etwa 6 liegt, sonst misst man die eigene Systemlast. Ebenso: verwaiste Headless-Chrome-Prozesse aus früheren Läufen einsammeln — aber **nicht** den Browser des Nutzers abschießen, der läuft mit Profil unter `~/Library`.
+- **`git stash push <datei>` legt nichts an, wenn die Datei unverändert ist** — der spätere `pop` schlägt fehl und die vermeintliche Variante B ist in Wahrheit Variante A. Eine A/B-Messung ist erst gültig, wenn der Unterschied im Build nachgewiesen ist (hier: Anzahl der `<style>`-Blöcke und der CSS-Links im ausgelieferten HTML).
 - **Nicht im Sekundentakt gegen die Live-Domain messen.** Ein Polling-Loop mit 15-Sekunden-Takt plus parallele Lighthouse-Läufe haben Vercels Bot-Schutz ausgelöst: die Domain lieferte für den messenden Client rund zehn Minuten lang HTTP 403 mit „Vercel Security Checkpoint". Echte Besucher waren nicht betroffen, es löste sich von selbst. Für Live-Messungen mindestens 45 Sekunden Abstand zwischen den Läufen.
 - **Lokale Lighthouse-Zahlen sind keine PSI-Werte.** `astro preview` hat kein HTTP/2, keine Kompression und ist Single-Thread — Perf-Scores schwankten dort je nach Systemlast zwischen 63 und 98 auf derselben Seite. Übertragbar sind nur Byte-Zahlen und Audit-Listen.
 
@@ -247,6 +281,27 @@ Feingranular: `git revert <commit>`. Die Wellen sind bewusst getrennt — Welle 
 | [src/lib/seo.ts](../src/lib/seo.ts) | `jobSeoTitle()` verdichtet Berufsbezeichnungen auf die Suchform, garantiert ≤ 60 Zeichen. `clamp()` schneidet an der Wortgrenze. |
 | [src/lib/conversion.ts](../src/lib/conversion.ts) | `pushFormSubmitSuccess()` — genau ein dataLayer-Push pro Absenden, `form_type` wird zuletzt gespreadet und kann von nichts überschrieben werden. |
 
+**PSI-Berichte ohne API-Key vollständig auslesen.** Die PSI-Weboberfläche liefert den kompletten Lighthouse-Bericht als eingebetteten JSON-String mit aus — kein Rendern, kein Schlüssel nötig. Die API ist dafür unbrauchbar (`429`, Tageskontingent des öffentlichen Projekts erschöpft).
+
+```js
+// 1. HTML des Berichts holen (~1,5 MB)
+//    curl -s "https://pagespeed.web.dev/analysis/<slug>/<id>?form_factor=mobile" -o psi.html
+const html = fs.readFileSync('psi.html', 'utf8');
+// 2. Der einzige AF_initDataCallback-Block (key: 'ds:0') enthaelt alles.
+//    Google nutzt JS-Literale, kein striktes JSON — deshalb eval statt JSON.parse.
+const data = eval('(' + html.match(/AF_initDataCallback\((\{.*?\})\);<\/script>/s)[1] + ')').data;
+// 3. Rekursiv den String suchen, der den Bericht traegt. Es sind ZWEI Treffer:
+//    Mobile und Desktop, unterscheidbar an configSettings.formFactor.
+const found = [];
+(function walk(n) {
+  if (typeof n === 'string') { if (n.includes('"total-blocking-time"') && n.includes('categories')) found.push(n); return; }
+  if (n && typeof n === 'object') for (const k in n) walk(n[k]);
+})(data);
+const reports = found.map((s) => JSON.parse(s));   // vollstaendige lighthouseResult-Objekte
+```
+
+Danach steht alles zur Verfügung: `categories`, jedes `audits[...]` mit `score` und `details`, `bootup-time` (CPU je Skript), `long-tasks`, `mainthread-work-breakdown`, `network-requests`, `resource-summary`.
+
 **Verifikations-Kommandos:**
 
 ```bash
@@ -269,7 +324,7 @@ npx lighthouse "https://www.persos-personal.de/" \
 | Node-Tooling | Lighthouse 13.4.1 (via `npx`), sharp 0.33.5, Vercel CLI 52.0.0 |
 | Chrome | headless + CDP funktionieren, kein Puppeteer nötig |
 | PSI-API | **unbrauchbar ohne API-Key** — antwortet `429 / quota_limit_value: 0`. Für echte PSI-Zahlen die Weboberfläche nutzen. |
-| `pagespeed.web.dev`-Links | clientseitig gerendert, per Fetch **nicht** auslesbar |
+| `pagespeed.web.dev`-Links | **vollständig auslesbar** — siehe Rezept unten. Eine frühere Fassung dieses Dokuments behauptete das Gegenteil; das war falsch. |
 
 ---
 
