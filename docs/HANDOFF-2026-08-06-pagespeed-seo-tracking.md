@@ -1,6 +1,24 @@
 # Handoff — PageSpeed, SEO, Tracking, Barrierefreiheit
 
-**Stand:** 2026-08-06 · **Branch:** `perf/welle-1-pagespeed` (5 Commits) · **Deploy-Status:** siehe Abschnitt 4
+**Stand:** 2026-08-06 · **Deployed und verifiziert** — `main` auf `7a56e98`, alle Checks von `verify-production.mjs` gegen Produktion grün.
+
+## Ergebnis nach dem Deploy
+
+Je 5 Lighthouse-Läufe gegen die Live-Seite, Mobile, Median:
+
+| | vorher | nachher | |
+|---|---|---|---|
+| Performance | 95 | **98** | +3 |
+| LCP | 2,7 s | **2,0 s** | −0,7 s |
+| TBT | 70 ms | **90 ms** | +20 ms |
+| CLS | 0 | **0** | — |
+| A11y / Best Practices / SEO | 100 / 100 / 100 | 100 / 100 / 100 | — |
+
+Die 20 ms mehr Blocking Time sind plausibel die Folge des Consent-Fix (Abschnitt 2.1): die Google-Tags laufen jetzt mit erteilter Zustimmung und arbeiten tatsächlich, statt im abgelehnten Modus abzukürzen. Der Preis für korrekte Messung, mit 90 ms weit unter der 200-ms-Schwelle.
+
+Der erste Nachher-Lauf zeigte 92 / LCP 3,2 s — kalter CDN-Cache direkt nach dem Deploy. Die vier folgenden lagen konstant bei 98.
+
+**Rückfallebene:** `main` stand vor dem Merge auf `6b64e846af18c496b9d9bce9415a0385e3f31f12`.
 
 Vier Wellen Optimierung, gebaut und gemessen gegen den echten Build. Am **GTM-Container und am Google-Ads-Konto wurde nichts geändert** — das war die harte Vorgabe. Der komplette Konto-Teil liegt als Einladung in [ADS_HANDOFF.md](ADS_HANDOFF.md).
 
