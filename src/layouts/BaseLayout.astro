@@ -42,7 +42,7 @@ const {
   description,
   ogTitle,
   ogDescription,
-  ogImage = '/logo-persos.png',
+  ogImage = '/og-persos.png',
   canonical,
   noIndex = false,
   structuredData,
@@ -51,12 +51,18 @@ const {
 
 const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
 
+// Social-Plattformen folgen relativen Pfaden nicht — og:image/twitter:image
+// muessen absolut sein. Vorher stand hier "/logo-persos.png" (relativ, 972 KB,
+// 1500x1500); jetzt ein 1200x630-Card mit 70 KB.
+const resolvedOgImage = new URL(ogImage, Astro.site).href;
+
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "PERSOS Personal Services GmbH",
-  "url": "https://persos-personal.de",
-  "logo": "https://persos-personal.de/logo-persos.png",
+  "url": "https://www.persos-personal.de",
+  // Gehashtes WebP-Asset (8 KB) statt der 972-KB-PNG-Datei.
+  "logo": new URL(persosLogo.src, Astro.site).href,
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Joachimsthaler Str. 17",
@@ -163,14 +169,16 @@ const orgSchema = {
     <meta property="og:site_name" content="PERSOS Personal Services" />
     <meta property="og:title" content={ogTitle ?? title} />
     <meta property="og:description" content={ogDescription ?? description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url" content={resolvedCanonical} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle ?? title} />
     <meta name="twitter:description" content={ogDescription ?? description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={resolvedOgImage} />
 
     <!-- Organization Schema (global auf jeder Seite) -->
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />

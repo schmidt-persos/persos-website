@@ -544,7 +544,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
 
       {/* WhatsApp Share – ohne € */}
       <a
-        href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – ${profil.isFachkraft ? "außertariflich, " : ""}Wunschdienstplan, kein Einspringen. Mach den Check: https://persos-personal.de/quiz`)}`}
+        href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – ${profil.isFachkraft ? "außertariflich, " : ""}Wunschdienstplan, kein Einspringen. Mach den Check: https://www.persos-personal.de/quiz`)}`}
         target="_blank" rel="noopener noreferrer"
         className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[13px] text-emerald-400 border border-emerald-500/25 hover:border-emerald-400/50 hover:bg-emerald-500/8 transition-all duration-200 flex items-center justify-center gap-2">
         <span>📲</span> Ergebnis per WhatsApp teilen

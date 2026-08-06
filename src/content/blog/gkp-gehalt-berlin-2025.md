@@ -1,10 +1,11 @@
 ---
 title: "Was verdient ein GKP in Berlin wirklich? Tarif vs. Zeitarbeit – die ehrlichen Zahlen"
+seoTitle: "GKP Gehalt Berlin 2026: Tarif vs. Zeitarbeit"
 description: "GKP Gehalt Berlin 2025: Wir zeigen Tariflohn, Zuschläge und was Zeitarbeit wirklich zahlt. Mit Beispielrechnung. Klingt gut? Ruf einfach an."
 pubDate: "2025-04-01"
 category: "Gehalt & Karriere"
 readingTime: "7 Min."
-heroImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+heroImage: "../../assets/jobs/fachkraefte-gkp.webp"
 keywords: ["GKP Gehalt Berlin", "Krankenpfleger Gehalt Berlin", "TV GVP Gehalt 2025", "Pflege Zeitarbeit Gehalt"]
 ---
 

@@ -1,4 +1,5 @@
 ---
+import { clamp, TITLE_MAX, DESCRIPTION_MAX } from '@/lib/seo';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RecruitingPage from '../../components/pages/RecruitingPage.tsx';
 import { recruitingPages, getRecruitingData } from '../../data/recruitingData';
@@ -26,8 +27,8 @@ const faqSchema = data.faqs.length > 0 ? {
 ---
 
 <BaseLayout
-  title={`${data.displayName} Jobs Berlin – bis zu 60% über Tarif | Persos Personal`}
-  description={data.heroSub.replace(/\*/g, '').slice(0, 155)}
+  title={clamp(`${data.displayName} Jobs Berlin`, TITLE_MAX - 9) + ' | PERSOS'}
+  description={clamp(data.heroSub.replace(/\*/g, ''), DESCRIPTION_MAX)}
   structuredData={faqSchema}
 >
   <RecruitingPage data={data} client:load />

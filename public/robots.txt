@@ -10,9 +10,7 @@ Disallow: /quiz/einrichtung
 Disallow: /pflegekraefte-v2
 Disallow: /prop-ed-med
 
-# Assets nicht crawlen (kein SEO-Wert, nur Last)
-Disallow: /_astro/
 
 # Sitemap
-Sitemap: https://persos-personal.de/sitemap-index.xml
+Sitemap: https://www.persos-personal.de/sitemap-index.xml
 

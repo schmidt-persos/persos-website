@@ -19,7 +19,7 @@ const SITEMAP_EXCLUDE = [
 ];
 
 export default defineConfig({
-  site: 'https://persos-personal.de',
+  site: 'https://www.persos-personal.de',
   integrations: [
     react(),
     tailwind({ applyBaseStyles: false }),

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JobDetailPage from '../../components/pages/JobDetailPage.tsx';
 import { jobsData } from '../../data/jobsData';
+import { jobSeoTitle, jobSeoDescription } from '@/lib/seo';
 import type { JobData } from '../../data/jobsData';
 
 export function getStaticPaths() {
@@ -14,21 +15,54 @@ export function getStaticPaths() {
 interface Props { job: JobData; }
 const { job } = Astro.props;
 
-// Datum dynamisch: bei jedem Build frisch, damit Stellen in der Google-Jobsuche
-// nicht veraltet wirken. validThrough liegt 90 Tage in der Zukunft.
-const _now = new Date();
-const datePosted = _now.toISOString().slice(0, 10);
-const validThrough = new Date(_now.getTime() + 90 * 24 * 60 * 60 * 1000)
-  .toISOString()
-  .slice(0, 10);
+// Stabiles Veroeffentlichungsdatum aus den Stammdaten. Vorher stand hier
+// new Date() — dadurch trug JEDE der 34 Stellen bei jedem Deploy das aktuelle
+// Datum. Google for Jobs wertet dauerhaft "taufrische" Stellen als
+// Manipulationsversuch; im Extremfall fliegt die Domain aus der Jobbox.
+// Baseline ist der Tag, an dem die Stellen ins Repo kamen (Git: 2026-04-06).
+const JOB_BASELINE_DATE = '2026-04-06';
+const datePosted = job.datePosted ?? JOB_BASELINE_DATE;
+
+// Google for Jobs will eine moeglichst vollstaendige Beschreibung, nicht nur den
+// Teaser. Aufgaben und Benefits liegen ohnehin strukturiert vor.
+const escape = (t: string) =>
+  t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const jobDescriptionHtml = [
+  `<p>${escape(job.introText)}</p>`,
+  job.aufgaben?.length
+    ? `<h3>Deine Aufgaben</h3><ul>${job.aufgaben
+        .map((a) => `<li><strong>${escape(a.title)}:</strong> ${escape(a.description)}</li>`)
+        .join('')}</ul>`
+    : '',
+  job.skills?.length
+    ? `<h3>Dein Profil</h3><ul>${job.skills
+        .map((s) => `<li>${escape(s.name)} — ${escape(s.hint)}</li>`)
+        .join('')}</ul>`
+    : '',
+  job.highlights?.length
+    ? `<h3>Was wir bieten</h3><ul>${job.highlights
+        .map((h) => `<li>${escape(h)}</li>`)
+        .join('')}</ul>`
+    : '',
+].filter(Boolean).join('');
 
 const jobSchema = {
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": job.title,
-  "description": job.introText,
+  "description": jobDescriptionHtml,
+  // Eindeutige, stabile Kennung der Stelle — Google nutzt sie zur Deduplizierung.
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "PERSOS Personal Services GmbH",
+    "value": job.slug
+  },
+  // Bewerbung laeuft direkt auf dieser Seite, nicht ueber ein Drittportal.
+  "directApply": true,
   "datePosted": datePosted,
-  "validThrough": validThrough,
+  // validThrough nur, wenn die Stelle wirklich befristet ausgeschrieben ist.
+  ...(job.validThrough ? { "validThrough": job.validThrough } : {}),
   "baseSalary": {
     "@type": "MonetaryAmount",
     "currency": "EUR",
@@ -42,8 +76,8 @@ const jobSchema = {
   "hiringOrganization": {
     "@type": "Organization",
     "name": "PERSOS Personal Services GmbH",
-    "sameAs": "https://persos-personal.de",
-    "logo": "https://persos-personal.de/logo-persos.png"
+    "sameAs": "https://www.persos-personal.de",
+    "logo": "https://www.persos-personal.de/og-persos.png"
   },
   "jobLocation": {
     "@type": "Place",
@@ -55,7 +89,10 @@ const jobSchema = {
       "addressCountry": "DE"
     }
   },
-  "employmentType": ["FULL_TIME", "TEMPORARY", "CONTRACTOR"],
+  // CONTRACTOR entfernt: Persos stellt sozialversicherungspflichtig nach AUeG an,
+  // das ist ausdruecklich KEIN freies Dienst-/Werkverhaeltnis. PART_TIME ergaenzt,
+  // weil Teilzeit ueberall angeboten wird ("Vollzeit oder Teilzeit").
+  "employmentType": ["FULL_TIME", "PART_TIME", "TEMPORARY"],
   "industry": "Gesundheitswesen & Pflege",
   "occupationalCategory": job.category,
   "workHours": "Vollzeit oder Teilzeit",
@@ -66,9 +103,9 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://persos-personal.de" },
-    { "@type": "ListItem", "position": 2, "name": "Pflegekräfte", "item": "https://persos-personal.de/pflegekraefte" },
-    { "@type": "ListItem", "position": 3, "name": job.title, "item": `https://persos-personal.de/jobs/${job.slug}` }
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.persos-personal.de" },
+    { "@type": "ListItem", "position": 2, "name": "Pflegekräfte", "item": "https://www.persos-personal.de/pflegekraefte" },
+    { "@type": "ListItem", "position": 3, "name": job.title, "item": `https://www.persos-personal.de/jobs/${job.slug}` }
   ]
 };
 
@@ -113,8 +150,9 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title={`${job.title} in Berlin – Persos Personal`}
-  description={`${job.heroTagline} – ${job.introText.slice(0, 140)}…`}
+  title={jobSeoTitle(job.title)}
+  description={jobSeoDescription(job.heroTagline, job.introText)}
+  ogTitle={`${job.title} in Berlin – PERSOS Personal`}
   structuredData={[jobSchema, breadcrumbSchema, faqSchema] as any}
 >
   <JobDetailPage job={job} client:load />
