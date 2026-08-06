@@ -20,6 +20,55 @@ Der erste Nachher-Lauf zeigte 92 / LCP 3,2 s — kalter CDN-Cache direkt nach de
 
 **Rückfallebene:** `main` stand vor dem Merge auf `6b64e846af18c496b9d9bce9415a0385e3f31f12`.
 
+## Welle 8 — Der bezahlte Funnel, vollständig nachgewiesen
+
+Deployed als `02ae9f8`. Rückfallebene davor: `9f37ca9`.
+
+### Der Defekt: unsere eigene CSP blockierte ein Ads-Tag
+
+Auf **jeder** Seite, auch auf allen fünf Anzeigen-Landingpages:
+
+```
+[csp] Script  googleads.g.doubleclick.net/pagead/viewthroughconversion/10840367167/
+              ?…&en=gtag.config&hn=www.googleadservices.com
+```
+
+`googleads.g.doubleclick.net` stand in `vercel.json` unter `img-src` und `connect-src`, aber nicht unter `script-src`. Folgen: der Konsolenfehler ließ `errors-in-console` durchfallen — **das waren die fehlenden vier Punkte bei Best Practices** — und das View-Through-Tag konnte seinen Cookie nicht setzen. Behoben, nach dem Deploy: null CSP-Blocks, leere Konsole, Best Practices 100.
+
+### Was nachweislich funktioniert
+
+Ende-zu-Ende gegen Produktion durchgespielt, mit abgefangenem HubSpot-Request — **kein echter Lead, keine echte Conversion entstanden**:
+
+```
+Anzeigenklick ?gclid=…&utm_*
+  → sessionStorage: persos_gclid + alle vier persos_utm_*
+  → Formular über die gerenderte Oberfläche abgesendet
+  → HubSpot-Nutzlast: firstname, lastname, phone, email, berufsgruppe,
+                      message, hs_google_click_id = <gclid>
+                      context.pageUri trägt die volle URL inkl. UTMs
+  → Weiterleitung auf /bewerbung_gesendet
+  → Ads-Conversion: gclid dabei, gcs=G111, zwei Transportwege = EIN Ereignis
+  → dataLayer-Kontext: form_id, lp_path, berufsgruppe
+```
+
+**Keine Conversion geht verloren, wenn Nutzer ablehnen:**
+
+| Consent-Zustand | Conversion | `gcs` | GCLID dabei |
+|---|---|---|---|
+| Banner ignoriert | **ja** | G100 | **ja** |
+| „Nur notwendige" | **ja** | G100 | **ja** |
+| „Alle akzeptieren" | **ja**, 2 Wege | G111 | **ja** |
+
+Bei abgelehnter Zustimmung sendet Consent Mode v2 cookielose Pings (`npa=1`), die Google modelliert.
+
+**Der 504 auf `gtm.js`** war ein Ausfall bei Google. Der Container lädt wieder vollständig (`GTM-M9DJNV4`, `AW-10840367167`, `G-6MFS8PWBLZ`), dataLayer: `gtm.js → consent:default → consent:update → gtm.dom → gtm.load`. Ein `onerror`-Wiederholversuch wurde erwogen und **verworfen** — er fasst die sensibelste Zeile im Projekt an, der Auslöser war ein seltener Fremdausfall.
+
+### Was ausdrücklich NICHT geprüft ist
+
+- **Der Quiz-Funnel wurde nicht komplett durchgespielt.** Nur die Trigger-Invariante (`form_type` enthält `quiz`) ist getestet, nicht der mehrstufige Ablauf mit echter Absendung.
+- **Ob HubSpot und Google die Anfragen annehmen.** Alle Tests fangen die ausgehenden Requests ab. Geprüft ist die Client-Seite: das Richtige wird gesendet, genau einmal, mit den richtigen Daten. Ein Blick in den HubSpot-Posteingang bleibt offen.
+- **Die UTM-Parameter gehen nicht als eigene HubSpot-Felder mit** — nur die GCLID. Sie stecken im `context.pageUri`. Für den Offline-Conversion-Import reicht die GCLID; für Kampagnen-Auswertung direkt in HubSpot wären eigene Felder besser. Kein Defekt, aber eine Lücke.
+
 ## Welle 6 — Anfrageketten, toter Code, Bildübermittlung
 
 Deployed als `cff1092`. Rückfallebene davor: `562b8e6`.
@@ -276,6 +325,7 @@ Feingranular: `git revert <commit>`. Die Wellen sind bewusst getrennt — Welle 
 | Datei | Zweck |
 |---|---|
 | [scripts/verify-tracking.mjs](../scripts/verify-tracking.mjs) | Regressionstest des Conversion-Pfads über das Chrome-DevTools-Protokoll, ohne Zusatz-Dependency. Läuft gegen `astro preview`. Nach **jeder** Änderung an `analytics.ts`, `conversion.ts`, `BaseLayout` oder `bewerbung_gesendet.astro` laufen lassen. |
+| [scripts/verify-ads-funnel.mjs](../scripts/verify-ads-funnel.mjs) | Ende-zu-Ende-Test des **bezahlten** Funnels gegen eine Live-Umgebung. Füllt das Formular über die gerenderte Oberfläche aus und schickt es ab — das deckt `verify-production.mjs` nicht ab. Prüft `hs_google_click_id` in der HubSpot-Nutzlast, die Weiterleitung, die Conversion mit GCLID und `gcs`, alle drei Consent-Zustände und alle fünf Landingpages. Nach außen geht nichts. **Zwei Fallen sind im Skript dokumentiert:** die Datenschutz-Checkbox ist eine Radix-Komponente (ein Klick auf das versteckte `input[type=checkbox]` ändert den Zustand **nicht**, die Validierung schlägt dann still fehl), und `Fetch.getRequestPostData` liefert bei `fetch()`-Bodies `null` — die Nutzlast ist nur über eine Überschreibung von `window.fetch` lesbar, abgelegt in `sessionStorage`, weil `onSubmit` danach weiterleitet. |
 | [scripts/verify-production.mjs](../scripts/verify-production.mjs) | Derselbe Pfad, aber gegen eine **Live**-Umgebung — ohne Tag Assistant und ohne HubSpot-Zugang. Die ausgehenden Requests an Google und HubSpot werden per CDP abgefangen und abgebrochen: sichtbar wird, dass das Ads-Tag feuert, mit welchem Label und wie oft, aber nach draußen geht nichts. Kein Testlead, keine Testconversion. Prüft zusätzlich `gcs` (Consent-Status). **Grenze:** geprüft wird die Client-Seite, nicht ob Google und HubSpot die Anfrage anschließend annehmen. |
 | [src/lib/imageVariants.ts](../src/lib/imageVariants.ts) + [ImageVariants.tsx](../src/components/shared/ImageVariants.tsx) | Bildvarianten für React-Islands. `getImage()` in der `.astro`-Seite, Map als ein Prop in den Island-Baum, `ResponsiveImg` hängt `srcset`/`sizes` an. Ohne Provider verhält es sich wie ein normales `<img>` — kein Aufrufer bricht. |
 | [src/lib/seo.ts](../src/lib/seo.ts) | `jobSeoTitle()` verdichtet Berufsbezeichnungen auf die Suchform, garantiert ≤ 60 Zeichen. `clamp()` schneidet an der Wortgrenze. |
