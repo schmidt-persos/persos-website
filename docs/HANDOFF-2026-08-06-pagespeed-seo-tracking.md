@@ -1,0 +1,205 @@
+# Handoff — PageSpeed, SEO, Tracking, Barrierefreiheit
+
+**Stand:** 2026-08-06 · **Branch:** `perf/welle-1-pagespeed` (5 Commits) · **Deploy-Status:** siehe Abschnitt 4
+
+Vier Wellen Optimierung, gebaut und gemessen gegen den echten Build. Am **GTM-Container und am Google-Ads-Konto wurde nichts geändert** — das war die harte Vorgabe. Der komplette Konto-Teil liegt als Einladung in [ADS_HANDOFF.md](ADS_HANDOFF.md).
+
+---
+
+## 1. Boot-Manifest — Lesereihenfolge
+
+1. **Dieses Dokument** vollständig.
+2. `git log --oneline origin/main..HEAD` — die 5 Commits, jede Message trägt Messwerte und Begründung.
+3. [ADS_HANDOFF.md](ADS_HANDOFF.md) — was am Ads-/GTM-Konto möglich wäre, mit Messwerten.
+4. [scripts/verify-tracking.mjs](../scripts/verify-tracking.mjs) — automatischer Regressionstest des Conversion-Pfads.
+5. [PAGESPEED-100-PLAN.md](PAGESPEED-100-PLAN.md) — Vorgänger-Dokument. **Enthält einen Fehler**, siehe Abschnitt 5.
+6. [SEO_WAR_ROOM.md](SEO_WAR_ROOM.md) — Wettbewerbsanalyse vom 17.06., weiterhin gültig, nicht neu erheben.
+
+---
+
+## 2. Was gebaut und verifiziert ist
+
+Fünf Commits, jeder einzeln zurückrollbar:
+
+| Commit | Inhalt |
+|---|---|
+| `b25ded0` | **Welle 1** — Hero-Doppel-Download, ungenutzte Preloads, tote Chunks |
+| `e8e432c` | **Welle 1b** — responsive Bildvarianten für React-Islands, Ads-Hero-Slideshow |
+| `12b951c` | **Welle 2** — www kanonisch, Titel/Descriptions, JobPosting repariert |
+| `7591096` | **Welle 3** — Tracking aktiviert, ohne GTM-/Ads-Eingriff |
+| `4747370` | **Welle 4** — Kontrast, Überschriften-Reihenfolge, Radien-Skala |
+
+**Gemessene Ergebnisse** (Lighthouse 13.4.1, lokal gegen den echten Build):
+
+| | vorher (live) | nachher |
+|---|---|---|
+| Startseite | 974 KB / 68 Req | **778 KB / 60 Req** |
+| Hero-Bild Mobile | 2 × ~70 KB | **1 × 22,8 KB** |
+| Ads-LP | 1.647 KB / 92 Req | **992 KB / 89 Req** |
+| Ads-LP Bilder | 786 KB / 15 | **154 KB / 9** |
+| `image-delivery` Ads-LP | 296 KiB | **19 KiB** |
+| Titel/Descriptions über Google-Limit | 15 Seiten | **0 von 63** |
+| Startseite `<h1>` | 2 | **1** |
+| Accessibility Ads-LP | 90 | **100** |
+
+Sichtprüfung: [_screens/welle-1/](_screens/welle-1/), [_screens/welle-1b/](_screens/welle-1b/), [_screens/welle-4/](_screens/welle-4/) — 18 Screenshots über 6 Seitentypen.
+
+### Drei Befunde, die erst beim Bauen auftauchten
+
+1. **`/hero-mobile.webp` wurde mit `fetchpriority="high"` auf allen 63 Seiten vorgeladen**, gerendert aber nur auf der Startseite. 70 KB Hochprioritäts-Ballast pro bezahltem Klick.
+2. **Der Ads-Hero ist eine 5-Bild-Slideshow, alle `inset-0` übereinander.** `loading="lazy"` greift dort nicht — es luden ~340 KB für ein sichtbares Bild.
+3. **`window.gtag` existiert nicht.** Astro hoistet das Consent-Script in ein ES-Modul, dort ist `function gtag()` modul-lokal. [analytics.ts](../src/lib/analytics.ts) bringt deshalb einen eigenen Shim mit, der das Arguments-Objekt direkt in den `dataLayer` pusht. **Relevant fürs GTM-Setup:** ein Custom-HTML-Tag mit `window.gtag(...)` läuft ins Leere.
+
+---
+
+## 3. Zum Thema „der Score ist auf 80 gefallen"
+
+**Der Score ist nicht schlechter geworden. Er wurde zweimal unterschiedlich gemessen.** Nachweis am 06.08., gegen dieselbe URL:
+
+| Prüfung | Ergebnis |
+|---|---|
+| `last-modified` der Live-Startseite | **`Mon, 03 Aug 2026 15:59:12 GMT`** |
+| `etag` / `content-length`, 6 Requests | konstant `3b093da0…` / `112481` |
+| Git | 5 Commits unpushed, kein Remote-Branch enthält HEAD |
+| Canonical live | `https://persos-personal.de/` (apex = alter Stand) |
+| `/og-persos.png` live | **404** — die neue Datei war noch nicht deployed |
+| Google-Skripte | unverändert — kein GTM-Container-Update |
+| Serverantwort, 6 Messungen | TTFB 76–90 ms, alle `x-vercel-cache: HIT` |
+| 5 Lighthouse-Läufe gegen live | 97–99, Spanne 2 Punkte |
+
+Live lief zum Messzeitpunkt der Stand vom 3. August. Diese Arbeit kann die Ursache nicht gewesen sein. Es bleibt Varianz in Googles Testumgebung.
+
+> **Merksatz:** Eine einzelne PSI-Zahl ist keine Messung, sondern eine Stichprobe. Median aus 5 Läufen bilden und jedes Mal einen **neuen** Test starten — ein `pagespeed.web.dev/analysis/<id>`-Link ist ein gespeicherter Report, kein frischer Lauf.
+
+---
+
+## 4. Deploy-Ablauf
+
+### Warum Produktion und **nicht** Preview *(mit dem Owner entschieden)*
+
+Der GTM-Trigger lautet „Page URL enthält `persos-personal.de/bewerbung_gesendet`":
+
+| URL | Trigger greift |
+|---|---|
+| `www.persos-personal.de/bewerbung_gesendet` | **ja** |
+| `persos-1-git-….vercel.app/bewerbung_gesendet` | **nein** |
+
+Preview wäre doppelt schlechter: die Conversion ließe sich dort **prinzipiell nicht** testen, GTM würde aber trotzdem GA4-Pings von einer Fremd-Domain senden. Produktion erzeugt keinen fremden Hostnamen in GA4 und ist die einzige Umgebung, in der der Conversion-Pfad echt prüfbar ist.
+
+### Was der Diff am Conversion-Pfad anfasst (geprüft)
+
+| Bereich | Befund |
+|---|---|
+| GTM-Loader, Container-ID, Consent-Default | **unverändert** — einzige Ergänzung: `<link rel="preconnect">` |
+| Redirect-Ziel `/bewerbung_gesendet` | **unverändert** in allen 10 Formularen |
+| Ausgelieferter Host | **unverändert** — `astro site` betrifft nur Canonical/Sitemap/Schema |
+| Quiz-Push | `event` und `form_type` erhalten, nur Zusatzfelder ergänzt |
+| www-Umstellung vs. Trigger | `www.persos-personal.de/…` **enthält** `persos-personal.de/…` |
+
+### Schritte
+
+**1 — Baseline messen, bevor irgendetwas passiert.** Fünf PSI-Läufe auf `https://www.persos-personal.de/` (Mobile), jeweils als **neuen** Test. Score und die fünf Metriken notieren, **Median** bilden. Gleiches für Desktop und `/pflege-jobs-berlin`.
+
+**2 — PR statt Direkt-Push.** Branch pushen, PR gegen `main`. Vorher die aktuelle Produktions-Deployment-ID in Vercel notieren — das ist die Rückfallebene.
+
+**3 — Merge, Deploy abwarten**, bis die Deployment-ID wechselt. Vercel deployt automatisch bei Push auf `main` ([DEPLOYMENT.md](DEPLOYMENT.md)), Build ca. 2–3 Minuten.
+
+**4 — Conversion-Pfad verifizieren, VOR jeder Score-Messung:**
+
+1. `https://www.persos-personal.de/pflege-jobs-berlin?gclid=TESTLAUF123`, Cookie-Banner **akzeptieren**
+2. Bewerbungsformular mit Testdaten absenden
+3. **HubSpot-Eingang** prüfen, inkl. `hs_google_click_id = TESTLAUF123`
+4. Redirect auf `/bewerbung_gesendet` erfolgt
+5. **Tag Assistant:** Ads-Conversion `AW-10840367167 / 8_3MCKbPjJEDEL_Ai7Eo` feuert **genau einmal**
+6. dataLayer der Danke-Seite: `form_id`, `lp_path`, `berufsgruppe` vorhanden — **kein zweites** `form_submit_success`
+7. Quiz absenden → Quiz-Conversion feuert weiter über `form_type` enthält `quiz`
+8. GA4 DebugView: `cta_click` und `form_start` kommen an
+
+> **Weicht Punkt 3, 5 oder 7 ab: sofort Rollback. Kein Nachbessern unter Zeitdruck.**
+
+**5 — Erst danach Score messen.** Wieder 5 Läufe je Formfaktor, Median gegen Baseline.
+
+### Rollback
+
+Vercel → Deployments → vorheriges Produktions-Deployment → „Promote to Production". Sofort wirksam, ohne Git-Operation.
+Feingranular: `git revert <commit>`. Die Wellen sind bewusst getrennt — Welle 3 (Tracking) ist isoliert zurücknehmbar, ohne Welle 1 zu verlieren. Siehe auch [ROLLBACK.md](ROLLBACK.md).
+
+---
+
+## 5. Anti-Carryover — was nicht wiederbelebt werden darf
+
+- **[PAGESPEED-100-PLAN.md](PAGESPEED-100-PLAN.md) nicht als Ausgangspunkt nehmen.** Dort steht, Radix Select komme aus Header/Hero — **falsch**, es kam aus `FloatingCTA` (unbedingt gerendertes `lazy()`-Modal). Bereits behoben.
+- **Kein Logo-`srcset`.** Wurde gemessen und zurückgenommen: die Variante lud *zusätzlich* zum Original, netto +3,8 KB statt −4,5 KB, weil Footer, ClinicsTeaser, LaraSection und die Modals dasselbe Logo ohne `srcset` verwenden. Begründung steht als Kommentar in [BaseLayout.astro](../src/layouts/BaseLayout.astro).
+- **Die „Orange-Dublette" ist keine.** `hsl(27,96%,61%)` und `hsl(25,95%,53%)` sind die Tokens `--orange-400`/`--orange-500` und bilden den Marken-Gradienten. Nicht „vereinheitlichen".
+- **`global.css` nicht weiter entschlacken.** 29 tote Regeln entfernt → CSS-Bundle sank um 162 Bytes. Tailwind purgte diese `@layer components`-Regeln ohnehin. Kein Hebel.
+- **Marken-Tokens `--sky-500` / `--orange-500` nicht abdunkeln.** Für Text auf hellem Grund existieren `--sky-700` / `--orange-700`. Die Basis-Tokens tragen weiße Schrift auf farbiger Fläche.
+- **Keine Preview-Deploys zur Verifikation** (Begründung in Abschnitt 4).
+- **Keine breiten Such-und-Ersetzen-Läufe über Farbklassen.** Ein solcher Sweep hat 27 `hover:`-Zustände miterwischt und musste zurückgenommen werden. Immer nur die von Lighthouse konkret benannten Stellen.
+- **Lokale Lighthouse-Zahlen sind keine PSI-Werte.** `astro preview` hat kein HTTP/2, keine Kompression und ist Single-Thread — Perf-Scores schwankten dort je nach Systemlast zwischen 63 und 98 auf derselben Seite. Übertragbar sind nur Byte-Zahlen und Audit-Listen.
+
+---
+
+## 6. Offene Owner-Entscheidungen
+
+| # | Punkt | Status |
+|---|---|---|
+| B2 | **Zugang zu Tag Assistant und HubSpot** für die Verifikation nach dem Deploy. Ohne diese Prüfung nicht messen, sondern zurückrollen. | blockiert Schritt 4 |
+| B3 | **apex-Redirect 307 → 308.** Sitzt in der Vercel-Domain-Konfiguration, nicht in `vercel.json`. Für eine Domain-Kanonisierung gehört dort ein permanenter Redirect. | unabhängig |
+| B4 | **Google-Search-Console-Export** (Queries + Pages + Länder, 12 Monate). Ohne diese Daten ist „welche Keywords greifen" nicht seriös beantwortbar — und wird auch nicht geraten. | blockiert SEO-Analyse |
+| B5 | **Final URLs der Ads-Kampagnen** — zeigen sie auf apex statt www? Dann frisst jeder bezahlte Klick 135 ms Redirect (gemessen: apex TTFB 211 ms mit 307 vs. www 76 ms). Reiner Lesevorgang in der Ads-UI. | offen |
+
+*B1 („deployt Vercel automatisch bei Push auf `main`?") ist geklärt: ja, siehe [DEPLOYMENT.md](DEPLOYMENT.md).*
+
+---
+
+## 7. Bekannte Lücken und Tech-Schuld
+
+- **`/berlin/pflege-zeitarbeit`: rund 40 Kontraststellen.** Eigene Baustelle, bewusst nicht am Ende einer langen Sitzung angefasst. Die Job-Seite hat eine Reststelle.
+- **Blog-Datumsangaben stehen auf April 2025.** Umdatieren ohne inhaltliche Überarbeitung wäre Geschichtsfälschung — Owner-Entscheidung.
+- **`unsplashImage` in `jobsData.ts`** ist ein toter Fallback (alle 33 Jobs haben lokale Bilder). ~3 KB pro Job-Seite im Payload.
+- **Kein Hostname-Guard am GTM-Loader.** Würde künftige Preview-/Localhost-Pings verhindern, fasst aber genau die Zeile an, die unangetastet bleiben sollte. Erst nach erfolgreichem Deploy besprechen.
+- **`unused-javascript` bleibt bei ~207 KiB** — davon ~200 KiB GTM/gtag, nicht ohne Container-Eingriff reduzierbar. Siehe [ADS_HANDOFF.md](ADS_HANDOFF.md) Abschnitt 2.5.
+
+---
+
+## 8. Wiederverwendbare Werkzeuge
+
+| Datei | Zweck |
+|---|---|
+| [scripts/verify-tracking.mjs](../scripts/verify-tracking.mjs) | Regressionstest des Conversion-Pfads über das Chrome-DevTools-Protokoll, ohne Zusatz-Dependency. Nach **jeder** Änderung an `analytics.ts`, `conversion.ts`, `BaseLayout` oder `bewerbung_gesendet.astro` laufen lassen. |
+| [src/lib/imageVariants.ts](../src/lib/imageVariants.ts) + [ImageVariants.tsx](../src/components/shared/ImageVariants.tsx) | Bildvarianten für React-Islands. `getImage()` in der `.astro`-Seite, Map als ein Prop in den Island-Baum, `ResponsiveImg` hängt `srcset`/`sizes` an. Ohne Provider verhält es sich wie ein normales `<img>` — kein Aufrufer bricht. |
+| [src/lib/seo.ts](../src/lib/seo.ts) | `jobSeoTitle()` verdichtet Berufsbezeichnungen auf die Suchform, garantiert ≤ 60 Zeichen. `clamp()` schneidet an der Wortgrenze. |
+| [src/lib/conversion.ts](../src/lib/conversion.ts) | `pushFormSubmitSuccess()` — genau ein dataLayer-Push pro Absenden, `form_type` wird zuletzt gespreadet und kann von nichts überschrieben werden. |
+
+**Verifikations-Kommandos:**
+
+```bash
+npm run build
+npx astro preview --port 4399 &
+node scripts/verify-tracking.mjs
+
+npx lighthouse "https://www.persos-personal.de/" \
+  --only-categories=performance,accessibility,best-practices,seo \
+  --form-factor=mobile --screenEmulation.mobile \
+  --output=json --output-path=./lh.json --quiet
+```
+
+---
+
+## 9. Werkzeug-Stand
+
+| | |
+|---|---|
+| Node-Tooling | Lighthouse 13.4.1 (via `npx`), sharp 0.33.5, Vercel CLI 52.0.0 |
+| Chrome | headless + CDP funktionieren, kein Puppeteer nötig |
+| PSI-API | **unbrauchbar ohne API-Key** — antwortet `429 / quota_limit_value: 0`. Für echte PSI-Zahlen die Weboberfläche nutzen. |
+| `pagespeed.web.dev`-Links | clientseitig gerendert, per Fetch **nicht** auslesbar |
+
+---
+
+## 10. Prozess-Learnings
+
+1. **Erst prüfen, ob überhaupt deployed ist.** Die halbe Diskussion um „der Score ist schlechter" löste sich mit einem Blick auf `last-modified`.
+2. **Jede Optimierung nachmessen statt annehmen.** Zwei eigene Regressionen wurden nur durchs Nachmessen gefangen: das Logo-`srcset` und der zu breite Farb-Sweep.
+3. **Beim Tracking gegen den echten Build testen, nicht gegen die Absicht.** Dass `window.gtag` nicht existiert, war im Quelltext nicht sichtbar — nur im CDP-Lauf.
+4. **Vorbefunde gegenprüfen.** Zwei Aussagen aus der eigenen Analyse waren falsch (Orange-Dublette, Herkunft von Radix Select), zwei Maßnahmen brachten nichts (global.css, Logo-`srcset`). Das gehört ins Handoff, nicht unter den Teppich.
