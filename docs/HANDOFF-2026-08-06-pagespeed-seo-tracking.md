@@ -20,6 +20,35 @@ Der erste Nachher-Lauf zeigte 92 / LCP 3,2 s — kalter CDN-Cache direkt nach de
 
 **Rückfallebene:** `main` stand vor dem Merge auf `6b64e846af18c496b9d9bce9415a0385e3f31f12`.
 
+## Welle 6 — Anfrageketten, toter Code, Bildübermittlung
+
+Deployed als `cff1092`. Rückfallebene davor: `562b8e6`.
+
+| | Welle 1–5 | Welle 6 |
+|---|---|---|
+| Performance (Median aus 5) | 98 | **99** |
+| LCP | 2,0 s | **1,9 s** |
+| Speed Index | — | **1,6 s** |
+| TBT | 90 ms | 90 ms |
+| Eigene Requests, Startseite | 41 | **36** |
+
+| Audit | vorher | nachher |
+|---|---|---|
+| `image-delivery` | 0,5 — 7 KiB | **1 — erledigt** |
+| `render-blocking` | 0,5 — **zwei** Dateien | 0,5 — **eine** Datei |
+| `unused-javascript` | 0,5 — 208 KiB | 0,5 — 208 KiB *(unverändert: zu 100 % Google)* |
+| `network-dependency-tree` | 0 | 0 |
+
+**Was gebaut wurde**
+
+1. **Toter Toaster entfernt.** Der `<Toaster />` lief per `client:idle` auf allen 63 Seiten, ohne dass irgendwo `toast()` oder `useToast()` aufgerufen wurde — er rendert eine leere Liste. Die beiden Chunks aus dem PageSpeed-Abhängigkeitsbaum (`toaster.B8E8…`, `index.hO61…`) gehörten beide dazu. Gewinn je Seite: 4 Requests, ~16 KB JS, 4,2 KB CSS (der Tailwind-Purge nimmt die Toast-Klassen mit).
+2. **Logo als Palette-WebP:** 8.062 → **2.274 B** (−72 %). Kein `srcset` — siehe Anti-Carryover.
+3. **Startseiten-CSS inline:** −111 B komprimiert **und** ein Render-blockierender Request weniger.
+
+**Was gemessen und verworfen wurde**
+
+`experimentalMinChunkSize` (Rollup) sollte die Anfrageketten kürzen. Ergebnis: −5 bis −16 Requests je Seite, aber die Bytes lagen im Rauschen (±2–5 KiB) und die Danke-Seite wurde 12 KiB schwerer. Das Audit `network-dependency-tree` blieb in **beiden** Builds auf 0, die Kettentiefe bei 2 (nur 36 → 31 Knoten). Für rund ein Prozent Seitengewicht ein experimentelles Flag einzubauen, das ein Rollup-Update über 63 Seiten still umbauen kann, ist der falsche Handel. **Nicht erneut versuchen, ohne vorher zu messen.**
+
 Vier Wellen Optimierung, gebaut und gemessen gegen den echten Build. Am **GTM-Container und am Google-Ads-Konto wurde nichts geändert** — das war die harte Vorgabe. Der komplette Konto-Teil liegt als Einladung in [ADS_HANDOFF.md](ADS_HANDOFF.md).
 
 ---
@@ -178,6 +207,9 @@ Feingranular: `git revert <commit>`. Die Wellen sind bewusst getrennt — Welle 
 - **Marken-Tokens `--sky-500` / `--orange-500` nicht abdunkeln.** Für Text auf hellem Grund existieren `--sky-700` / `--orange-700`. Die Basis-Tokens tragen weiße Schrift auf farbiger Fläche.
 - **Keine Preview-Deploys zur Verifikation** (Begründung in Abschnitt 4).
 - **Keine breiten Such-und-Ersetzen-Läufe über Farbklassen.** Ein solcher Sweep hat 27 `hover:`-Zustände miterwischt und musste zurückgenommen werden. Immer nur die von Lighthouse konkret benannten Stellen.
+- **Kein `experimentalMinChunkSize`.** Gemessen und verworfen, Begründung in Abschnitt „Welle 6".
+- **Das Logo nicht für „schlecht kodiert" halten.** Ein Neukodieren mit q80 ergibt exakt dieselbe Größe. Der Gewinn kam allein über den Formatwechsel auf eine Farbpalette.
+- **Nicht im Sekundentakt gegen die Live-Domain messen.** Ein Polling-Loop mit 15-Sekunden-Takt plus parallele Lighthouse-Läufe haben Vercels Bot-Schutz ausgelöst: die Domain lieferte für den messenden Client rund zehn Minuten lang HTTP 403 mit „Vercel Security Checkpoint". Echte Besucher waren nicht betroffen, es löste sich von selbst. Für Live-Messungen mindestens 45 Sekunden Abstand zwischen den Läufen.
 - **Lokale Lighthouse-Zahlen sind keine PSI-Werte.** `astro preview` hat kein HTTP/2, keine Kompression und ist Single-Thread — Perf-Scores schwankten dort je nach Systemlast zwischen 63 und 98 auf derselben Seite. Übertragbar sind nur Byte-Zahlen und Audit-Listen.
 
 ---
