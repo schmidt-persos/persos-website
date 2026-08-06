@@ -93,3 +93,14 @@ Beide Layouts enthalten:
    console.log(window.google_tag_manager['GTM-M9DJNV4'])
    ```
 4. Google Ads Conversion-Tag feuert auf `/bewerbung_gesendet`
+
+Vor dem Push zusätzlich den automatischen Regressionstest laufen lassen:
+
+```bash
+npm run build
+npx astro preview --port 4399 &
+node scripts/verify-tracking.mjs
+```
+
+Vollständiges Protokoll inkl. Rollback-Kriterien:
+[HANDOFF-2026-08-06-pagespeed-seo-tracking.md](HANDOFF-2026-08-06-pagespeed-seo-tracking.md) Abschnitt 4.

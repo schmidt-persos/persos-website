@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -96,7 +97,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
         }),
       });
     } catch (_) {}
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "quick_apply_modal", berufsgruppe: data.berufsgruppe });
     window.location.href = "/bewerbung_gesendet";
   };
 
@@ -237,7 +238,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
                   Berufsgruppe auswählen
                 </label>
                 <Select value={watch("berufsgruppe") || ""} onValueChange={(val) => setValue("berufsgruppe", val)}>
-                  <SelectTrigger className="h-11 rounded-xl border-slate-200 text-[14px]">
+                  <SelectTrigger aria-label="Berufsgruppe" className="h-11 rounded-xl border-slate-200 text-[14px]">
                     <SelectValue placeholder="Bitte auswählen" />
                   </SelectTrigger>
                   <SelectContent>

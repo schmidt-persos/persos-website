@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -130,7 +131,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
     } catch (_) {}
     reset();
     formStarted.current = false;
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "job_sidebar_form", berufsgruppe: mapJobTitleToQualifikation(jobTitle), job_slug: typeof window !== "undefined" ? window.location.pathname.split("/jobs/")[1]?.replace(/\/$/, "") : undefined });
     window.location.href = "/bewerbung_gesendet";
   };
 
@@ -230,7 +231,7 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
           </form>
 
           <div className="mt-5 pt-4 border-t border-slate-100 text-center">
-            <span className="text-xs text-slate-400">Oder direkt anrufen:</span>
+            <span className="text-xs text-slate-500">Oder direkt anrufen:</span>
             <a href="tel:+4930208475040" className="flex items-center justify-center gap-1.5 mt-1 text-sky-500 font-heading font-semibold text-sm hover:text-sky-600 transition-colors">
               <Phone className="w-3.5 h-3.5" /> +49 30 208 475 040
             </a>

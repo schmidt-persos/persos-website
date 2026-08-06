@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -65,7 +66,7 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
     } catch (_) {}
     reset();
     onClose();
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "recruiting_apply" });
     window.location.href = "/bewerbung_gesendet";
   };
 

@@ -23,6 +23,7 @@ import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import LaraSection from "@/components/shared/LaraSection";
 import AdsLandingSection from "@/components/ads/AdsLandingSection";
+import { ImageVariantsProvider, ResponsiveImg, type ImageVariantMap } from "@/components/shared/ImageVariants";
 import {
   Accordion,
   AccordionContent,
@@ -44,11 +45,14 @@ interface FuerFachkraefteProps {
   adsFaqs?: { q: string; a: string }[];
   adsKeywordShort?: string;
   adsKeywordPlural?: string;
+  /** Beim Build in der .astro-Seite erzeugt (src/lib/imageVariants.ts). */
+  imageVariants?: ImageVariantMap;
 }
 
-const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort, adsKeywordPlural }: FuerFachkraefteProps = {}) => {
+const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort, adsKeywordPlural, imageVariants }: FuerFachkraefteProps = {}) => {
   const [quickApplyOpen, setQuickApplyOpen] = useState(false);
 return (
+  <ImageVariantsProvider value={imageVariants}>
     <main>
       {/* SEKTION 1: HERO */}
       <FachkraefteHero onOpenModal={() => setQuickApplyOpen(true)} headline={headline} subheadline={subheadline} badge={badge} />
@@ -111,7 +115,7 @@ return (
             <p className="text-slate-500 text-[17px] max-w-[520px] mx-auto mb-2">
               Ohne Lebenslauf. Ohne Anschreiben. 100% unverbindlich.
             </p>
-            <p className="text-slate-400 text-[14px] max-w-[520px] mx-auto">
+            <p className="text-slate-500 text-[14px] max-w-[520px] mx-auto">
               Wir melden uns persönlich innerhalb von 24 Stunden. Kurzes Telefonat, ca. 5 Minuten.
             </p>
           </AnimatedSection>
@@ -158,6 +162,7 @@ return (
 
       <QuickApplyModal isOpen={quickApplyOpen} onClose={() => setQuickApplyOpen(false)} />
     </main>
+  </ImageVariantsProvider>
   );
 };
 
@@ -227,8 +232,9 @@ const ProcessSection = ({ onOpenModal }: { onOpenModal: () => void }) => (
               }}
             >
               <div className="relative overflow-hidden" style={{ height: 220 }}>
-                <img
+                <ResponsiveImg
                   src={imgSrc(step.image as any)}
+                  sizes="(min-width: 1024px) 33vw, 100vw"
                   alt={step.title}
                   className="w-full h-full object-cover"
                   style={{ transition: "transform 0.5s ease" }}
@@ -271,7 +277,7 @@ const ProcessSection = ({ onOpenModal }: { onOpenModal: () => void }) => (
                     className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-heading font-semibold text-[13px]"
                     style={
                       step.isOrange
-                        ? { background: "hsl(27,96%,95%)", color: "hsl(25,95%,45%)" }
+                        ? { background: "hsl(27,96%,95%)", color: "hsl(25,95%,36%)" }
                         : { background: "hsl(213,65%,92%)", color: "hsl(213,72%,30%)" }
                     }
                   >

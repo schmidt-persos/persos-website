@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DankePage from '../components/pages/DankePage.tsx';
+import { CONVERSION_CONTEXT_KEY } from '@/lib/conversion';
 ---
 
 <BaseLayout
@@ -8,5 +9,29 @@ import DankePage from '../components/pages/DankePage.tsx';
   description="Deine Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 24 Stunden persönlich bei dir."
   noIndex={true}
 >
+  {/*
+    Hier feuert die Google-Ads-Conversion (GTM-Trigger: Page URL enthält
+    /bewerbung_gesendet). Bisher kam sie ohne jeden Kontext an — nicht
+    auswertbar, von welcher Landingpage, welchem Formular, welcher Berufsgruppe.
+    Das Formular legt den Kontext beim Absenden in sessionStorage ab, hier wird
+    er VOR gtm.js in den dataLayer geschrieben.
+
+    Rein additiv: es wird KEIN Event gepusht, nur Variablen. Der bestehende
+    URL-Trigger bleibt unberührt und kann nicht doppelt feuern. Sobald jemand im
+    Ads-/GTM-Konto will, sind die Werte da und lassen sich als benutzerdefinierte
+    Variablen an den Conversion-Tag hängen.
+  */}
+  <script slot="head-datalayer" is:inline define:vars={{ key: CONVERSION_CONTEXT_KEY }}>
+    (function () {
+      try {
+        var raw = sessionStorage.getItem(key);
+        if (!raw) return;
+        sessionStorage.removeItem(key);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(JSON.parse(raw));
+      } catch (e) {}
+    })();
+  </script>
+
   <DankePage client:load />
 </BaseLayout>

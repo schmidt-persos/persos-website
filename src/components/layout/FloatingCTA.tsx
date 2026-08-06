@@ -7,6 +7,15 @@ const QuickApplyModal = lazy(() => import("@/components/ui/QuickApplyModal"));
 const FloatingCTA = () => {
   const [visible, setVisible] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  // Getrennt von modalOpen: steuert nur, OB der Lazy-Chunk überhaupt geladen wird.
+  // Bleibt nach dem ersten Öffnen true, damit AnimatePresence die Exit-Animation
+  // noch spielen kann und ein zweites Öffnen ohne Nachladen auskommt.
+  const [modalMounted, setModalMounted] = useState(false);
+
+  const openModal = () => {
+    setModalMounted(true);
+    setModalOpen(true);
+  };
 
   useEffect(() => {
     const handleScroll = () => setVisible(window.scrollY > 500);
@@ -29,7 +38,7 @@ const FloatingCTA = () => {
       <button
         onClick={() => {
           trackEvent("cta_click", { label: "floating-bewerben" });
-          setModalOpen(true);
+          openModal();
         }}
         className="flex items-center gap-2 text-white rounded-full pl-4 pr-5 py-3 hover:scale-105 active:scale-95"
         style={{
@@ -75,7 +84,11 @@ const FloatingCTA = () => {
       </a>
     </div>
 
-    <QuickApplyModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+    {modalMounted && (
+      <Suspense fallback={null}>
+        <QuickApplyModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+      </Suspense>
+    )}
     </>
   );
 };

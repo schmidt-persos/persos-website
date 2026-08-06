@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import { getImageVariants } from '@/lib/imageVariants';
+
+const imageVariants = await getImageVariants();
 ---
 <BaseLayout
-  title="Pflege Jobs Berlin – Zeitarbeit & Festanstellung | Persos Personal"
+  title="Pflege Jobs Berlin – Zeitarbeit & Festanstellung | PERSOS"
   description="Pflege-Jobs in Berlin mit außertariflicher Bezahlung. GKP, Altenpflege, Rettungsdienst & mehr. Flexibel, fair, 24/7 erreichbar."
 >
   <FuerFachkraeftePage client:load />

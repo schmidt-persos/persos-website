@@ -1,10 +1,11 @@
 ---
 title: "Wunschdienstplan in der Pflege – Mythos oder Realität? So funktioniert es wirklich."
+seoTitle: "Wunschdienstplan in der Pflege – so geht er wirklich"
 description: "Kann man in der Pflege wirklich selbst bestimmen wann man arbeitet? Was Wunschdienstplan bedeutet, was er nicht bedeutet – und wie Persos das umsetzt."
 pubDate: "2025-04-08"
 category: "Arbeitsalltag"
 readingTime: "5 Min."
-heroImage: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=80"
+heroImage: "../../assets/jobs/pflegekraefte-outdoor.webp"
 keywords: ["Wunschdienstplan Pflege", "Dienstplan Pflege selbst bestimmen", "Zeitarbeit Pflege Flexibilität", "Pflege Schichten selbst wählen"]
 ---
 

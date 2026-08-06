@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
+import { getImageVariants } from '@/lib/imageVariants';
+
+const imageVariants = await getImageVariants();
 ---
 <BaseLayout
-  title="Zeitarbeit Pflege Berlin – Flexibel & Außertariflich | Persos Personal"
+  title="Zeitarbeit Pflege Berlin – Flexibel | PERSOS"
   description="Zeitarbeit in der Pflege Berlin. Außertariflich bezahlt, Wunschdienstplan, 200+ Einrichtungen. Jetzt bewerben."
   noIndex={true}
 >
   <FuerFachkraeftePage
     client:load
+    imageVariants={imageVariants}
     headline="Zeitarbeit in der Pflege in Berlin"
     subheadline="Für Pflegefachkräfte mit außertariflicher Bezahlung und maximaler Flexibilität im Dienstplan"
     badge="Zeitarbeit Pflege Berlin"

@@ -184,7 +184,7 @@ const TaskCard = ({
               {/* Info bar */}
               <div className="p-4 flex items-start gap-3">
                 <div className="icon-pill-md !w-10 !h-10 !rounded-xl shrink-0">
-                  <TaskIcon className="w-5 h-5 text-sky-600" />
+                  <TaskIcon className="w-5 h-5 text-sky-700" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4 className="font-heading font-bold text-[15px] text-slate-900 leading-tight">
@@ -210,7 +210,7 @@ const TaskCard = ({
               {/* Header */}
               <div className="flex items-center gap-3 mb-3">
                 <div className="icon-pill-md !w-10 !h-10 !rounded-xl shrink-0">
-                  <TaskIcon className="w-5 h-5 text-sky-600" />
+                  <TaskIcon className="w-5 h-5 text-sky-700" />
                 </div>
                 <h4 className="font-heading font-bold text-[16px] text-slate-900 flex-1">
                   {task.title}
@@ -304,7 +304,7 @@ const TaskDetailModal = ({
         <div className="p-6 md:p-8">
           <div className="flex items-center gap-3 mb-3">
             <div className="icon-pill-md">
-              <TaskIcon className="w-7 h-7 text-sky-600" />
+              <TaskIcon className="w-7 h-7 text-sky-700" />
             </div>
             <h3 className="font-heading font-bold text-[22px] md:text-[26px] text-slate-900">
               {task.title}

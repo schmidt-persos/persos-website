@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -65,7 +66,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
       });
     } catch (_) {}
     reset();
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "leistung_anfrage" });
     window.location.href = "/bewerbung_gesendet";
   };
 
@@ -93,7 +94,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
               ].map((item) => (
                 <div key={item.text} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-sky-50 flex items-center justify-center shrink-0">
-                    <span className="text-sky-600 font-bold text-xs">{item.icon}</span>
+                    <span className="text-sky-700 font-bold text-xs">{item.icon}</span>
                   </div>
                   <span className="text-[15px] text-slate-700 font-medium">{item.text}</span>
                 </div>
@@ -101,7 +102,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
             </div>
             <div className="mt-8 pt-8 border-t border-slate-100">
               <p className="text-[13px] text-slate-400 mb-3">Oder direkt anrufen:</p>
-              <a href="tel:+4930208475040" className="flex items-center gap-2 text-sky-600 font-heading font-bold text-[18px] hover:text-sky-700 transition-colors">
+              <a href="tel:+4930208475040" className="flex items-center gap-2 text-sky-700 font-heading font-bold text-[18px] hover:text-sky-600 transition-colors">
                 <Phone className="w-5 h-5" /> +49 30 208 475 040
               </a>
             </div>
@@ -157,7 +158,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
                   />
                   <Label htmlFor="datenschutz" className="text-[13px] text-slate-500 leading-relaxed cursor-pointer">
                     Ich stimme der Verarbeitung meiner Daten gemäß der{" "}
-                    <a href="/datenschutz" className="text-sky-600 hover:underline">Datenschutzerklärung</a> zu. *
+                    <a href="/datenschutz" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
                   </Label>
                 </div>
                 {errors.datenschutz && <p className="text-xs text-red-500">{errors.datenschutz.message}</p>}

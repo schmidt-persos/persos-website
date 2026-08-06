@@ -67,7 +67,7 @@ const sections = [
       <div className="space-y-4">
         <p>Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten so genannte Google Fonts, die von Google bereitgestellt werden. Beim Aufruf einer Seite lädt Ihr Browser die benötigten Fonts in ihren Browsercache, um Texte und Schriftarten korrekt anzuzeigen.</p>
         <p>Zu diesem Zweck muss der von Ihnen verwendete Browser Verbindung zu den Servern von Google aufnehmen. Hierdurch erlangt Google Kenntnis darüber, dass über Ihre IP-Adresse unsere Website aufgerufen wurde. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
-        <p className="text-sky-600 font-medium">Hinweis: Die Umstellung auf lokal gehostete Schriftarten ist geplant, um eine Datenübertragung an Google zu vermeiden.</p>
+        <p className="text-sky-700 font-medium">Hinweis: Die Umstellung auf lokal gehostete Schriftarten ist geplant, um eine Datenübertragung an Google zu vermeiden.</p>
       </div>
     ),
   },

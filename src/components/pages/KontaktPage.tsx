@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -128,7 +129,7 @@ const TrackSelector = ({ onSelect }: { onSelect: (t: "fachkraft" | "einrichtung"
               <t.Icon size={32} />
             </div>
             <div className="flex-1">
-              <h3 className="font-heading font-bold text-[18px] text-slate-900 mb-1 group-hover:text-sky-700 transition-colors">{t.label}</h3>
+              <h3 className="font-heading font-bold text-[18px] text-slate-900 mb-1 group-hover:text-sky-600 transition-colors">{t.label}</h3>
               <p className="text-[13px] text-slate-500">{t.sub}</p>
             </div>
             <ArrowRight className="w-5 h-5 text-slate-300 group-hover:text-sky-500 group-hover:translate-x-1 transition-all duration-200 shrink-0 mt-1" />
@@ -167,7 +168,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
         }),
       });
     } catch (_) {}
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "kontakt_pflegekraft" });
     window.location.href = "/bewerbung_gesendet";
   };
 
@@ -219,7 +220,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
             <div>
               <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Berufsgruppe *</Label>
               <Select onValueChange={(v) => setValue("berufsgruppe", v)}>
-                <SelectTrigger><SelectValue placeholder="Berufsgruppe wählen" /></SelectTrigger>
+                <SelectTrigger aria-label="Berufsgruppe"><SelectValue placeholder="Berufsgruppe wählen" /></SelectTrigger>
                 <SelectContent>
                   {["GKP / Pflegefachkraft", "Altenpfleger/in", "FGKP mit Spezialisierung", "Pflegehelfer/in", "Rettungssanitäter/in", "MFA / Arzthelfer/in", "Sonstiges"].map((o) => (
                     <SelectItem key={o} value={o}>{o}</SelectItem>
@@ -237,7 +238,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
               <Checkbox id="ds-fk" onCheckedChange={(v) => setValue("datenschutz", v === true as any)} />
               <Label htmlFor="ds-fk" className="text-[13px] text-slate-500 leading-relaxed cursor-pointer">
                 Ich stimme der Verarbeitung meiner Daten gemäß der{" "}
-                <a href="/datenschutz" className="text-sky-600 hover:underline">Datenschutzerklärung</a> zu. *
+                <a href="/datenschutz" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
               </Label>
             </div>
             {errors.datenschutz && <p className="text-xs text-red-500">{errors.datenschutz.message}</p>}
@@ -280,7 +281,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
         }),
       });
     } catch (_) {}
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "kontakt_einrichtung" });
     window.location.href = "/bewerbung_gesendet";
   };
 
@@ -338,7 +339,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
             <div>
               <Label className="text-sm font-heading font-semibold text-slate-700 mb-1.5 block">Gewünschter Service *</Label>
               <Select onValueChange={(v) => setValue("service", v)}>
-                <SelectTrigger><SelectValue placeholder="Was brauchen Sie?" /></SelectTrigger>
+                <SelectTrigger aria-label="Ihr Anliegen"><SelectValue placeholder="Was brauchen Sie?" /></SelectTrigger>
                 <SelectContent>
                   {["Arbeitnehmerüberlassung (kurzfristig)", "Direktvermittlung (Festanstellung)", "Team-Coaching", "Kombination / Beratungsgespräch"].map((o) => (
                     <SelectItem key={o} value={o}>{o}</SelectItem>
@@ -356,7 +357,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
               <Checkbox id="ds-er" onCheckedChange={(v) => setValue("datenschutz", v === true as any)} />
               <Label htmlFor="ds-er" className="text-[13px] text-slate-500 leading-relaxed cursor-pointer">
                 Ich stimme der Verarbeitung meiner Daten gemäß der{" "}
-                <a href="/datenschutz" className="text-sky-600 hover:underline">Datenschutzerklärung</a> zu. *
+                <a href="/datenschutz" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
               </Label>
             </div>
             {errors.datenschutz && <p className="text-xs text-red-500">{errors.datenschutz.message}</p>}
@@ -378,7 +379,7 @@ const SuccessState = ({ name, onReset }: { name: string; onReset: () => void }) 
       <div className="persos-gradient-border-overlay" />
       <div className="persos-gradient-border-inner !p-10 text-center">
         <div className="w-16 h-16 rounded-full bg-sky-50 flex items-center justify-center mx-auto mb-5">
-          <Check className="w-8 h-8 text-sky-600" />
+          <Check className="w-8 h-8 text-sky-700" />
         </div>
         <h3 className="font-heading font-extrabold text-[24px] text-slate-900 mb-2">
           Danke, {name || ""}!
@@ -453,7 +454,7 @@ const KontaktPage = () => {
                       <c.Icon size={32} />
                     </div>
                     <div>
-                      <p className="font-heading font-bold text-[16px] text-slate-900 group-hover:text-sky-700 transition-colors">{c.title}</p>
+                      <p className="font-heading font-bold text-[16px] text-slate-900 group-hover:text-sky-600 transition-colors">{c.title}</p>
                       <p className="text-[13px] text-slate-500">{c.sub}</p>
                     </div>
                     <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-sky-500 group-hover:translate-x-1 transition-all ml-auto shrink-0" />

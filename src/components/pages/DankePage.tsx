@@ -146,7 +146,7 @@ function PflegekraftErgebnis({ result }: { result: QuizResult }) {
         <motion.div {...fade(1.6)} style={{ display: "flex", flexDirection: "column" as const, gap: 10 }}>
           <a href="/pflegekraefte" style={S.ctaMain}>Jetzt Stelle finden <ArrowRight size={16} /></a>
           <a href="tel:+4930208475040" style={S.ctaGhost}><Phone size={14} /> Direkt anrufen</a>
-          <a href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – Wunschdienstplan, kein Einspringen. Mach den Check: https://persos-personal.de/quiz`)}`} target="_blank" rel="noopener noreferrer"
+          <a href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – Wunschdienstplan, kein Einspringen. Mach den Check: https://www.persos-personal.de/quiz`)}`} target="_blank" rel="noopener noreferrer"
             style={{ ...S.ctaGhost, border: "1px solid rgba(52,211,153,0.2)", color: "rgba(52,211,153,0.65)" }}>📲 Ergebnis teilen</a>
         </motion.div>
 

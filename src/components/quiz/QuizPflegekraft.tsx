@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import React, { useState, useEffect, useRef } from "react";
 import { z } from "zod";
 import { sanitizeField, validateEmail, validateTelefon } from "@/lib/sanitize";
@@ -418,7 +419,7 @@ function LeadForm({ answers, onSubmit, loading }: {
           className="w-full h-[40px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Wird vorbereitet…</> : <>Mein Angebot anzeigen <ArrowRight className="w-4 h-4" /></>}
         </button>
-        <p className="text-white/30 text-[11px] text-center font-body">Deine Daten werden vertraulich behandelt · Datenschutzerklärung</p>
+        <p className="text-white/55 text-[11px] text-center font-body">Deine Daten werden vertraulich behandelt · Datenschutzerklärung</p>
         <HoneypotField value={honeypot} onChange={setHoneypot} />
       </div>
     </div>
@@ -518,7 +519,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       {/* BLOCK 5 – Trust-Anker */}
       <div className="flex items-center justify-center gap-4 mb-3">
         {["Seit 2017 in Berlin", "4,9 ★ Google", "TV GVP + außertariflich"].map(t => (
-          <span key={t} className="text-white/30 text-[10px] font-heading text-center leading-tight">{t}</span>
+          <span key={t} className="text-white/55 text-[10px] font-heading text-center leading-tight">{t}</span>
         ))}
       </div>
 
@@ -544,7 +545,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
 
       {/* WhatsApp Share – ohne € */}
       <a
-        href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – ${profil.isFachkraft ? "außertariflich, " : ""}Wunschdienstplan, kein Einspringen. Mach den Check: https://persos-personal.de/quiz`)}`}
+        href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – ${profil.isFachkraft ? "außertariflich, " : ""}Wunschdienstplan, kein Einspringen. Mach den Check: https://www.persos-personal.de/quiz`)}`}
         target="_blank" rel="noopener noreferrer"
         className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[13px] text-emerald-400 border border-emerald-500/25 hover:border-emerald-400/50 hover:bg-emerald-500/8 transition-all duration-200 flex items-center justify-center gap-2">
         <span>📲</span> Ergebnis per WhatsApp teilen
@@ -553,7 +554,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       <p className="text-white/20 text-[11px] text-center font-body mt-4">
         *Außertarifliche Vergütung nach TV GVP + individuelle Vereinbarung. Unverbindlich. Kostenlos.
       </p>
-      <p className="text-white/30 text-[12px] text-center mt-6 font-body">
+      <p className="text-white/55 text-[12px] text-center mt-6 font-body">
         Du wirst in wenigen Sekunden weitergeleitet...
       </p>
     </motion.div>
@@ -645,7 +646,7 @@ export default function QuizPflegekraft() {
         }),
       });
     } catch (_) {}
-    recordSubmit("quiz-pflegekraft"); setLoading(false); if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success", form_type: "quiz_pflegekraft" }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "pflegekraft", answers, vorname: data.vorname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
+    recordSubmit("quiz-pflegekraft"); setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_pflegekraft", extra: { form_type: "quiz_pflegekraft" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "pflegekraft", answers, vorname: data.vorname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
   };
 
   const slideVariants = {
@@ -704,7 +705,7 @@ export default function QuizPflegekraft() {
                   )}
                   <button type="button" onClick={goNext} disabled={!canNext}
                     className={cn("flex-1 h-[42px] rounded-xl font-heading font-bold text-[13px] text-white transition-all duration-300 flex items-center justify-center gap-2",
-                      canNext ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 shadow-[0_4px_20px_rgba(37,99,235,0.3)]" : "bg-white/10 cursor-not-allowed text-white/30")}>
+                      canNext ? "bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 shadow-[0_4px_20px_rgba(37,99,235,0.3)]" : "bg-white/10 cursor-not-allowed text-white/55")}>
                     Weiter <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>

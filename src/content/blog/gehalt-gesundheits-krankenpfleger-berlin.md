@@ -1,10 +1,11 @@
 ---
 title: "Gehalt als Gesundheits- und Krankenpfleger/in in Berlin 2025"
+seoTitle: "Gehalt Gesundheits- & Krankenpfleger/in Berlin"
 description: "Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst."
 pubDate: "2025-03-01"
 category: "Gehalt & Karriere"
 readingTime: "7 Min."
-heroImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+heroImage: "../../assets/jobs/krankenpfleger.webp"
 keywords: ["GKP Gehalt Berlin", "Krankenpfleger Gehalt", "Pflege Zeitarbeit Gehalt", "außertarifliche Bezahlung Pflege"]
 ---
 

@@ -37,6 +37,19 @@ export type JobData = {
   benefitsIntro: string;
   aufgaben: JobAufgabe[];
   skills: JobSkill[];
+  /**
+   * Veroeffentlichungsdatum der Stelle (ISO, YYYY-MM-DD). Wird im JobPosting-
+   * Schema ausgegeben. BEWUSST als Datenfeld und nicht als new Date() beim
+   * Build: ein mitwanderndes datePosted laesst alle Stellen bei jedem Deploy
+   * taufrisch wirken — fuer Google for Jobs ein Manipulationssignal.
+   * Nur anfassen, wenn eine Stelle tatsaechlich neu ausgeschrieben wird.
+   */
+  datePosted?: string;
+  /**
+   * Optionales Ablaufdatum. Bewusst meist leer: Persos schreibt die Berufsbilder
+   * dauerhaft aus. Ein rollierendes validThrough waere schlicht falsch.
+   */
+  validThrough?: string;
 };
 
 export type JobCategory = {

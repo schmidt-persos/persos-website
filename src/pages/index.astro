@@ -7,6 +7,32 @@ import StatsSection from '../components/sections/home/StatsSection.tsx';
 import FinalCTA from '../components/sections/home/FinalCTA.tsx';
 import GoogleReviews from '../components/shared/GoogleReviews.astro';
 import { buildReviewSchema } from '@/data/reviewStats';
+import { getImage } from 'astro:assets';
+import { getImageVariants } from '@/lib/imageVariants';
+import krankenschwester from '@/assets/krankenschwester.webp';
+import krankenschwesterOp from '@/assets/krankenschwester-1.webp';
+
+// Responsive Varianten des Hero-Bildes. Beide Quellen sind 1600px breit, deshalb
+// wird nicht hochskaliert. Die Kandidaten deckt der Browser über sizes="100vw" ab.
+const HERO_WIDTHS = [640, 960, 1280, 1600];
+
+async function responsiveHero(src: ImageMetadata, alt: string) {
+  const variants = await Promise.all(
+    HERO_WIDTHS.map((width) => getImage({ src, width, format: 'webp', quality: 72 }))
+  );
+  return {
+    alt,
+    src: variants[variants.length - 1].src,
+    srcSet: variants.map((v, i) => `${v.src} ${HERO_WIDTHS[i]}w`).join(', '),
+  };
+}
+
+const imageVariants = await getImageVariants();
+
+const heroSlides = [
+  await responsiveHero(krankenschwester, 'Pflegefachkraft mit Stethoskop'),
+  await responsiveHero(krankenschwesterOp, 'Krankenschwester im OP-Bereich'),
+];
 
 // AggregateRating + Review[] werden aus src/data/reviews.json generiert und stehen
 // nur hier — auf der einzigen Seite, die die Bewertungen auch sichtbar zeigt.
@@ -16,7 +42,7 @@ const localBusinessSchema = buildReviewSchema({
   "@type": "LocalBusiness",
   "name": "PERSOS Personal Services GmbH",
   "description": "Personalvermittlung für Pflege & Medizin in Berlin – Zeitarbeit, Festanstellung & Weiterbildung",
-  "url": "https://persos-personal.de",
+  "url": "https://www.persos-personal.de",
   "telephone": "+4930208475040",
   "email": "persos@persos-personal.de",
   "address": {
@@ -35,16 +61,24 @@ const localBusinessSchema = buildReviewSchema({
   title="Pflegejobs Berlin | Bis zu 60% über Tarif – PERSOS Personal"
   description="Pflegejobs Berlin: bis zu 60% über Tarif, Wunschdienstplan, kein Einspringen. GKP, Altenpflege, FGKP. Jetzt bewerben – Start in 48h."
   structuredData={localBusinessSchema}
+  preloadImage={{
+    href: heroSlides[0].src,
+    imagesrcset: heroSlides[0].srcSet,
+    imagesizes: '100vw',
+  }}
 >
-  <!-- Mobile LCP: statisches Hero-Bild im HTML vor React-Hydration -->
-  <!-- Verhindert ~1.7s Render-Delay auf Mobile. React-HeroSection übernimmt danach. -->
+  <!-- Mobile LCP: statisches Hero-Bild im HTML vor React-Hydration.
+       Verhindert ~1.7s Render-Delay auf Mobile. Nutzt exakt dieselbe URL wie
+       die React-HeroSection darunter — der Browser lädt also einmal, nicht zweimal. -->
   <div class="md:hidden" aria-hidden="true" style="position:relative;min-height:100svh;overflow:hidden;background:hsl(217,45%,9%);">
     <img
-      src="/hero-mobile.webp"
+      src={heroSlides[0].src}
+      srcset={heroSlides[0].srcSet}
+      sizes="100vw"
       alt=""
       role="presentation"
-      width="390"
-      height="844"
+      width="1600"
+      height="1067"
       fetchpriority="high"
       decoding="sync"
       loading="eager"
@@ -52,14 +86,13 @@ const localBusinessSchema = buildReviewSchema({
     />
     <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(15,23,42,0.85),rgba(15,23,42,0.65) 50%,rgba(15,23,42,0.4));"></div>
   </div>
-  <div class="md:hidden" style="margin-top:calc(-100svh);">
-    <HeroSection client:load />
-  </div>
-  <div class="hidden md:block">
-    <HeroSection client:load />
+  <!-- EINE HeroSection für alle Breakpoints. Vorher stand sie zweimal im Markup
+       (md:hidden + hidden md:block) — das erzeugte zwei identische <h1>. -->
+  <div class="-mt-[100svh] md:mt-0">
+    <HeroSection heroSlides={heroSlides} client:load />
   </div>
   <TrustBadges client:visible />
-  <ClinicsTeaser client:visible />
+  <ClinicsTeaser imageVariants={imageVariants} client:visible />
   <GoogleReviews />
   <StatsSection client:visible />
   <FinalCTA client:visible />

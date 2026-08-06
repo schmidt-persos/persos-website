@@ -91,7 +91,7 @@ export const SpecialistSidebar = () => {
 
         <div className="relative flex-1 overflow-hidden h-[20px]">
           <AnimatePresence mode="popLayout" initial={false}>
-            <motion.h3
+            <motion.h2
               key={active?.id ?? "root"}
               initial={{ opacity: 0, y: dir > 0 ? 10 : -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -100,7 +100,7 @@ export const SpecialistSidebar = () => {
               className="font-heading font-bold text-[15px] text-white leading-tight absolute inset-0 flex items-center"
             >
               {active ? active.label : "Andere Qualifikation?"}
-            </motion.h3>
+            </motion.h2>
           </AnimatePresence>
         </div>
       </div>

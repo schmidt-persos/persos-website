@@ -4,11 +4,16 @@ import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import GradientButton from "@/components/ui/GradientButton";
 import SectionLabel from "@/components/ui/SectionLabel";
-import HeroBackground from "@/components/home/HeroBackground";
+import HeroBackground, { type HeroSlide } from "@/components/home/HeroBackground";
 
-const HeroSection = () => (
+interface HeroSectionProps {
+  /** In index.astro via getImage() erzeugt — Astro kann Bildvarianten, React nicht. */
+  heroSlides: HeroSlide[];
+}
+
+const HeroSection = ({ heroSlides }: HeroSectionProps) => (
   <section className="relative min-h-[100svh] max-h-[100svh] flex items-center overflow-hidden">
-    <HeroBackground />
+    <HeroBackground slides={heroSlides} />
     <div className="relative z-10 container mx-auto px-4 pt-20 pb-10 lg:pt-0 lg:pb-0">
       <div className="flex items-center gap-8 lg:gap-16">
         <div className="flex-1 max-w-2xl">

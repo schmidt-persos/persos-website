@@ -1,3 +1,4 @@
+import { pushFormSubmitSuccess } from "@/lib/conversion";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -101,7 +102,7 @@ const KlinikenAnfrageForm = () => {
     } catch (_) {}
     reset();
     formStarted.current = false;
-    if (typeof window !== "undefined") { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "form_submit_success" }); }
+    pushFormSubmitSuccess({ form_id: "kliniken_anfrage" });
     window.location.href = "/bewerbung_gesendet";
   };
 
@@ -166,7 +167,7 @@ const KlinikenAnfrageForm = () => {
         <div>
           <Label className="text-sm font-heading font-semibold text-slate-700 mb-1 block">Einrichtungstyp *</Label>
           <Select onValueChange={(v) => setValue("einrichtungstyp", v)}>
-            <SelectTrigger className="mt-1">
+            <SelectTrigger aria-label="Anliegen" className="mt-1">
               <SelectValue placeholder="Einrichtungstyp wählen" />
             </SelectTrigger>
             <SelectContent>

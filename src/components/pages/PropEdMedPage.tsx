@@ -247,7 +247,7 @@ return (
                   </p>
 
                   {/* Bereiche als kompakte Cards */}
-                  <p className="text-white/30 text-[11px] uppercase tracking-[0.18em] font-semibold mb-4">Geschäftsbereiche</p>
+                  <p className="text-white/55 text-[11px] uppercase tracking-[0.18em] font-semibold mb-4">Geschäftsbereiche</p>
                   <div className="grid grid-cols-3 gap-3">
                     {[
                       { Icon: Building2, label: "Property", sub: "Immobilien" },
@@ -268,7 +268,7 @@ return (
                 {/* Right: Kontakt */}
                 <div className="p-8 md:p-10 flex flex-col justify-between">
                   <div>
-                    <p className="text-white/30 text-[11px] uppercase tracking-[0.18em] font-semibold mb-6">Direktkontakt</p>
+                    <p className="text-white/55 text-[11px] uppercase tracking-[0.18em] font-semibold mb-6">Direktkontakt</p>
 
                     <div className="space-y-5">
                       <a href="tel:+4930208475040"
@@ -278,7 +278,7 @@ return (
                           <Phone className="w-4 h-4 text-sky-400" />
                         </span>
                         <div>
-                          <p className="text-[11px] text-white/30 uppercase tracking-wider mb-0.5">Telefon</p>
+                          <p className="text-[11px] text-white/55 uppercase tracking-wider mb-0.5">Telefon</p>
                           <p className="text-[15px] font-heading font-semibold">+49 30 208 475 040</p>
                         </div>
                       </a>
@@ -290,7 +290,7 @@ return (
                           <Mail className="w-4 h-4 text-sky-400" />
                         </span>
                         <div>
-                          <p className="text-[11px] text-white/30 uppercase tracking-wider mb-0.5">E-Mail</p>
+                          <p className="text-[11px] text-white/55 uppercase tracking-wider mb-0.5">E-Mail</p>
                           <p className="text-[15px] font-heading font-semibold">haas@persos-personal.de</p>
                         </div>
                       </a>
@@ -303,7 +303,7 @@ return (
                           <Linkedin className="w-4 h-4 text-sky-400" />
                         </span>
                         <div>
-                          <p className="text-[11px] text-white/30 uppercase tracking-wider mb-0.5">LinkedIn</p>
+                          <p className="text-[11px] text-white/55 uppercase tracking-wider mb-0.5">LinkedIn</p>
                           <p className="text-[15px] font-heading font-semibold">Benjamin Haas</p>
                         </div>
                       </a>
