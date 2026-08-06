@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { grantConsent as pushConsentUpdate } from "@/lib/analytics";
 
 const STORAGE_KEY = "persos_cookie_consent";
 
@@ -8,17 +9,14 @@ const CookieConsent = () => {
   useEffect(() => {
     const consent = localStorage.getItem(STORAGE_KEY);
     if (!consent) setVisible(true);
-    if (consent === "all") grantConsent();
+    // Kein Consent-Update hier: liegt die Zustimmung schon vor, hat das
+    // Inline-Script in BaseLayout sie bereits vor gtm.js gepusht. Ein zweiter
+    // Push waere zwar idempotent, aber ueberfluessiges Rauschen im dataLayer.
+    if (consent === "all") optInPosthog();
   }, []);
 
-  const grantConsent = () => {
+  const optInPosthog = () => {
     try {
-      if ((window as any).gtag) {
-        (window as any).gtag("consent", "update", {
-          analytics_storage: "granted",
-          ad_storage: "granted",
-        });
-      }
       if ((window as any).posthog) {
         (window as any).posthog.opt_in_capturing();
       }
@@ -27,7 +25,10 @@ const CookieConsent = () => {
 
   const acceptAll = () => {
     localStorage.setItem(STORAGE_KEY, "all");
-    grantConsent();
+    // Geht ueber den dataLayer-Shim, nicht ueber window.gtag — das gibt es hier
+    // nicht. Siehe Begruendung an grantConsent() in src/lib/analytics.ts.
+    pushConsentUpdate();
+    optInPosthog();
     setVisible(false);
   };
 

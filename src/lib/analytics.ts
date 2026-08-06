@@ -66,6 +66,40 @@ function gtag(..._args: unknown[]) {
   window.dataLayer.push(arguments);
 }
 
+/**
+ * Zustimmung an Google weiterreichen (Consent Mode v2).
+ *
+ * Warum das hier steht und nicht in CookieConsent.tsx:
+ * Dort stand `if (window.gtag) gtag('consent','update',…)` — und window.gtag
+ * existiert nicht (siehe Kommentar am Shim oben). Die Bedingung war still
+ * falsch, der Klick auf "Alle akzeptieren" erreichte Google also NIE. Erst der
+ * naechste Seitenaufruf holte die Zustimmung ueber das Inline-Script in
+ * BaseLayout nach, das localStorage liest.
+ *
+ * Messbare Folge auf der Live-Seite (per CDP am gcs-Parameter geprueft):
+ * der Seitenaufruf, in dem zugestimmt wird, lief vollstaendig auf gcs=G100.
+ * Bei einem Anzeigenklick ist das genau die Landingpage mit ?gclid= — dort
+ * wurde deshalb kein _gcl_aw-Cookie gesetzt, das die GCLID an die spaetere
+ * Conversion bindet. Auf der Danke-Seite steht keine GCLID mehr in der URL.
+ *
+ * Die vier Signale sind bewusst identisch mit dem Inline-Script in
+ * BaseLayout.astro. Vorher granteten die beiden Stellen unterschiedlich viel
+ * (dort vier Signale, hier zwei) — je nachdem ob Erst- oder Folgebesuch.
+ */
+export function grantConsent() {
+  if (typeof window === "undefined") return;
+  try {
+    gtag("consent", "update", {
+      analytics_storage: "granted",
+      ad_storage: "granted",
+      ad_user_data: "granted",
+      ad_personalization: "granted",
+    });
+  } catch {
+    // Zustimmung darf niemals die Seite kippen.
+  }
+}
+
 export function trackEvent(name: EventName, data?: EventData) {
   if (import.meta.env.DEV) {
     console.log(`[Analytics] ${name}`, data);
