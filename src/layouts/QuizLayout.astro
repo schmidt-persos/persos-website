@@ -34,6 +34,9 @@ const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).h
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
 
+    <!-- Verbindung zu GTM vorwärmen, BEVOR der Loader unten das Script einhängt. -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+
     <!-- Google Consent Mode v2 — Default vor GTM -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -69,7 +72,6 @@ const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).h
     })(window,document,'script','dataLayer','GTM-M9DJNV4');</script>
     <!-- End Google Tag Manager -->
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://api.hsforms.com" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />

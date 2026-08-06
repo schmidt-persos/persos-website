@@ -1,5 +1,9 @@
-import { createContext, useContext, useState, useCallback, ReactNode } from "react";
-import PersosModal from "@/components/ui/PersosModal";
+import { createContext, useContext, useState, useEffect, useCallback, lazy, Suspense, ReactNode } from "react";
+
+// Bewusst lazy: PersosModal zieht framer-motion (~42 KB gz) nach. Der Provider
+// läuft per client:load auf JEDER Seite, das Modal sieht beim Laden aber niemand.
+// Statisch importiert lag die komplette Animationsbibliothek im kritischen Pfad.
+const PersosModal = lazy(() => import("@/components/ui/PersosModal"));
 
 interface PayDisclaimerContextType {
   open: () => void;
@@ -18,31 +22,41 @@ const DISCLAIMER_TEXT =
 
 export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const open = useCallback(() => setIsOpen(true), []);
+  // Getrennt von isOpen: steuert nur, OB der Lazy-Chunk geladen wird. Bleibt nach
+  // dem ersten Öffnen true, damit AnimatePresence die Exit-Animation spielen kann.
+  const [isMounted, setIsMounted] = useState(false);
+
+  const open = useCallback(() => {
+    setIsMounted(true);
+    setIsOpen(true);
+  }, []);
 
   // Lausche auf Custom Events von Islands außerhalb des Provider-Baums
-  useState(() => {
-    if (typeof window === "undefined") return;
-    const handler = () => setIsOpen(true);
+  useEffect(() => {
+    const handler = () => open();
     window.addEventListener("persos:pay-disclaimer", handler);
     return () => window.removeEventListener("persos:pay-disclaimer", handler);
-  });
+  }, [open]);
 
   return (
     <PayDisclaimerContext.Provider value={{ open }}>
       {children}
-      <PersosModal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        title="Hinweis zur Gesamtvergütung"
-        subtitle="Transparenz ist uns wichtig"
-        accentColor="brand"
-        size="md"
-      >
-        <p className="text-[15px] text-slate-600 leading-relaxed">
-          {DISCLAIMER_TEXT}
-        </p>
-      </PersosModal>
+      {isMounted && (
+        <Suspense fallback={null}>
+          <PersosModal
+            isOpen={isOpen}
+            onClose={() => setIsOpen(false)}
+            title="Hinweis zur Gesamtvergütung"
+            subtitle="Transparenz ist uns wichtig"
+            accentColor="brand"
+            size="md"
+          >
+            <p className="text-[15px] text-slate-600 leading-relaxed">
+              {DISCLAIMER_TEXT}
+            </p>
+          </PersosModal>
+        </Suspense>
+      )}
     </PayDisclaimerContext.Provider>
   );
 };

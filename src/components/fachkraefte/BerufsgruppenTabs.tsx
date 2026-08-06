@@ -170,6 +170,8 @@ const BerufsgruppenTabs = () => {
                     src={imgSrc(kat.image as any)}
                     alt={kat.label}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div
                     className="absolute inset-0 transition-opacity duration-300"
@@ -231,6 +233,8 @@ const BerufsgruppenTabs = () => {
                     src={imgSrc(job.image)}
                     alt={job.title}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
 

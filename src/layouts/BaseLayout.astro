@@ -10,6 +10,11 @@ import persosLogo from '@/assets/persos-logo.webp';
 import { reviewStats } from '@/data/reviewStats';
 import '../styles/global.css';
 
+// Bewusst KEIN srcset fürs Logo: es wird an ~10 Stellen (Header, Footer,
+// ClinicsTeaser, LaraSection, Modals …) aus derselben Quelle eingebunden. Eine
+// eigene Header-Variante wurde gemessen zusätzlich zum Original geladen — netto
+// +3,8 KB statt −4,5 KB. Eine URL für alle ist hier billiger als Varianten.
+
 interface Props {
   title: string;
   description: string;
@@ -19,6 +24,17 @@ interface Props {
   canonical?: string;
   noIndex?: boolean;
   structuredData?: object | object[];
+  /**
+   * LCP-Bild DIESER Seite. Nur setzen, wenn das Bild auf der Seite auch wirklich
+   * gerendert wird — ein Preload auf ein ungenutztes Bild belegt sonst High-Priority-
+   * Bandbreite und verdrängt das echte LCP-Element.
+   */
+  preloadImage?: {
+    href: string;
+    imagesrcset?: string;
+    imagesizes?: string;
+    media?: string;
+  };
 }
 
 const {
@@ -30,6 +46,7 @@ const {
   canonical,
   noIndex = false,
   structuredData,
+  preloadImage,
 } = Astro.props;
 
 const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
@@ -65,6 +82,12 @@ const orgSchema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light only" />
+
+    <!-- Verbindung zu GTM vorwärmen, BEVOR der Loader unten das Script einhängt.
+         gtm.js ist der Kopf einer seriellen Kette (gtm.js → gtag/js), deshalb
+         zahlt der eingesparte DNS/TCP/TLS-Handshake auf alles dahinter ein.
+         Ohne crossorigin: der Loader holt ein klassisches Script, kein CORS. -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
 
     <!-- Google Consent Mode v2 — Default vor GTM -->
     <script>
@@ -104,9 +127,18 @@ const orgSchema = {
     <!-- End Google Tag Manager -->
 
     <!-- Critical resource preloads -->
-    <link rel="preload" as="image" href="/hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
+    {preloadImage && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImage.href}
+        imagesrcset={preloadImage.imagesrcset}
+        imagesizes={preloadImage.imagesizes}
+        media={preloadImage.media}
+        fetchpriority="high"
+      />
+    )}
     <link rel="preload" as="image" href={persosLogo.src} />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://api.hsforms.com" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
