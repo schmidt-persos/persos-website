@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowRight, Phone, Mail, MapPin, Clock, MessageCircle, Send, Check } from "lucide-react";
-import { toast } from "sonner";
 import { imgSrc } from "@/lib/imageHelper";
 import { berufsgruppeNote } from "@/lib/hubspot";
 import bjoernImg from "@/assets/team/bjoern.webp";

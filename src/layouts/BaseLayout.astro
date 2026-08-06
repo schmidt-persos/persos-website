@@ -5,7 +5,6 @@ import FloatingCTA from '../components/layout/FloatingCTA.tsx';
 import ScrollProgressBar from '../components/layout/ScrollProgressBar.tsx';
 import CookieConsent from '../components/shared/CookieConsent.tsx';
 import PayDisclaimerWrapper from '../components/shared/PayDisclaimerWrapper.tsx';
-import { Toaster } from '../components/ui/toaster.tsx';
 import persosLogo from '@/assets/persos-logo.webp';
 import { reviewStats } from '@/data/reviewStats';
 import '../styles/global.css';
@@ -281,6 +280,5 @@ const orgSchema = {
     <FloatingCTA client:idle />
     <ScrollProgressBar client:idle />
     <CookieConsent client:idle />
-    <Toaster client:idle />
   </body>
 </html>

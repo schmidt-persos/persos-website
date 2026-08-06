@@ -1,7 +1,6 @@
 ---
 import CookieConsent from '../components/shared/CookieConsent.tsx';
 import PayDisclaimerWrapper from '../components/shared/PayDisclaimerWrapper.tsx';
-import { Toaster } from '../components/ui/toaster.tsx';
 import '../styles/global.css';
 
 interface Props {
@@ -150,6 +149,5 @@ const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).h
     </main>
 
     <CookieConsent client:idle />
-    <Toaster client:idle />
   </body>
 </html>
