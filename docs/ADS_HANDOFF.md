@@ -1,6 +1,6 @@
 # Übergabe an Google Ads / GTM
 
-**Stand:** 2026-08-12 · **Kontext:** Am Code wurde alles gebaut, was ohne Konto-Zugriff möglich ist.
+**Stand:** 2026-08-12 · **Offene Punkte:** siehe [OFFEN.md](OFFEN.md) · **Kontext:** Am Code wurde alles gebaut, was ohne Konto-Zugriff möglich ist.
 **Am GTM-Container und am Google-Ads-Konto wurde NICHTS geändert.** Kein Tag, kein Trigger, keine Einstellung.
 
 Dieses Dokument ist eine Einladung, keine Aufgabenliste mit Frist. Die Daten liegen ab sofort bereit — wer sie nutzen will, kann jederzeit andocken.
