@@ -1,4 +1,6 @@
 ---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import Header from '../components/layout/Header.tsx';
 import Footer from '../components/layout/Footer.astro';
 import FloatingCTA from '../components/layout/FloatingCTA.tsx';
@@ -49,6 +51,21 @@ const {
 } = Astro.props;
 
 const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+
+// ── Intro-Loader ────────────────────────────────────────────────────────────
+// Das Logo wird als Data-URI eingebettet, nicht als URL referenziert. Grund: Der
+// Loader deckt den Hero ab, sein Logo ist damit das erste sichtbare Element der
+// Seite. Als eigene Datei kostet es einen Request auf dem kritischen Pfad; inline
+// paintet es MIT dem HTML. Quelle ist dieselbe 2.274-Byte-WebP wie im Header
+// (base64: 3.032 Byte) — bewusst keine zweite Variante, siehe srcset-Kommentar oben.
+// output:'static' → dieser Lesevorgang laeuft zur BUILD-Zeit, nie zur Laufzeit.
+const loaderLogo =
+  'data:image/webp;base64,' +
+  readFileSync(join(process.cwd(), 'src/assets/persos-logo.webp')).toString('base64');
+
+// Die Ads-Conversion feuert auf /bewerbung_gesendet beim Laden. Diese Seite
+// bekommt keinen Overlay, damit an dem Pfad garantiert nichts wackelt.
+const showLoader = !Astro.url.pathname.startsWith('/bewerbung_gesendet');
 
 // Social-Plattformen folgen relativen Pfaden nicht — og:image/twitter:image
 // muessen absolut sein. Vorher stand hier "/logo-persos.png" (relativ, 972 KB,
@@ -249,7 +266,65 @@ const orgSchema = {
           transition-duration: 0.01ms !important;
         }
       }
+
     </style>
+
+    {/*
+      ── Intro-Loader, CSS ───────────────────────────────────────────────────
+      Dieser Kommentar ist ein ASTRO-Kommentar und landet NICHT im HTML. Ein
+      normaler <!-- --> Kommentar an dieser Stelle waere auf jeder Seite
+      mitgefahren, auch dort, wo der Loader gar nicht laeuft (gemessen: 831 Byte
+      pro Seite). Auch die CSS-Kommentare unten sind knapp gehalten, weil
+      is:inline von Astro NICHT minifiziert wird — was hier steht, geht 1:1 raus.
+
+      Warum ein eigener Block und nicht der gemeinsame <style> darueber:
+        1. Nur so ist er bedingt. Im gemeinsamen Block fuhren 1.724 Byte totes
+           Loader-CSS auf /bewerbung_gesendet mit.
+        2. is:inline heisst: Astro fasst es nicht an — kein Scoping, keine
+           Bundle-Extraktion. Das CSS steht garantiert im HTML, wenn der
+           Overlay paintet.
+
+      Warum die Blende reines CSS ist und kein requestAnimationFrame/Timer:
+      client:load-Hydration kann den Main-Thread blockieren; ein JS-getriebener
+      Fade wuerde dann ausgehungert, der Overlay bliebe liegen und verdeckte den
+      Content — LCP erst nach Sekunden. CSS-Animationen laufen unabhaengig vom
+      Main-Thread. Animiert werden ausschliesslich opacity und transform
+      (GPU-only, PERSOS_STANDARD §3.7): kein Layout, kein Paint, kein CLS.
+
+      z-index 100000 liegt ueber Skip-Link (9999) und Header/Cookie/Modal (50).
+      Der Gradient ist --gradient-brand aus global.css (Royal Blue → Orange).
+
+      FALLE, einmal reingetappt: In einem is:inline-Tag ist der Inhalt ROHTEXT,
+      kein JSX. Ein Wrapper wie <style is:inline>{`…`}</style> landet WOERTLICH
+      im HTML — die Seite hat dann ein <style>{`…`}</style> ohne Wirkung, und
+      dasselbe beim Script. Also Inhalt immer direkt hineinschreiben.
+    */}
+    {showLoader && (
+    <style is:inline>
+.site-loader{position:fixed;inset:0;z-index:100000;background:#fff;display:flex;
+align-items:center;justify-content:center;opacity:1;
+animation:site-loader-out .5s cubic-bezier(.16,1,.3,1) 1s forwards}
+@keyframes site-loader-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+.site-loader__inner{display:flex;flex-direction:column;align-items:center;
+gap:32px;transform:translateY(-2vh)}
+.site-loader__logo{width:clamp(190px,22vw,300px);height:auto;
+animation:site-loader-breathe 2.4s ease-in-out infinite alternate}
+@keyframes site-loader-breathe{0%{opacity:.9;transform:scale(1)}
+100%{opacity:1;transform:scale(1.025)}}
+.site-loader__bar{position:relative;width:clamp(170px,18vw,260px);height:2px;
+background:rgba(15,23,42,.08);border-radius:999px;overflow:hidden}
+.site-loader__bar-fill{position:absolute;inset:0;transform:scaleX(0);
+transform-origin:left center;border-radius:999px;
+background:linear-gradient(90deg,hsl(213,72%,39%) 0%,hsl(215,70%,45%) 45%,hsl(27,96%,61%) 100%);
+animation:site-loader-fill .95s ease-out forwards}
+@keyframes site-loader-fill{to{transform:scaleX(1)}}
+/* Die globale Reduced-Motion-Regel klemmt animation-DURATION auf 0.01ms, aber
+   NICHT den DELAY. Ohne diese Zeile stuende der Overlay 0,6s und verschwaende
+   dann schlagartig. Delay auf 0 = sofort weg. */
+@media (prefers-reduced-motion:reduce){
+.site-loader{animation-delay:0s}.site-loader__logo{animation:none}}
+</style>
+    )}
   </head>
 
   <body>
@@ -257,6 +332,55 @@ const orgSchema = {
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9DJNV4"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+
+    {/*
+      ── Intro-Loader, Markup + Steuerung ────────────────────────────────────
+      Astro-Kommentar, landet bewusst nicht im HTML (siehe Begruendung am
+      CSS-Block oben).
+
+      Statisches Markup ganz vorne im Body, damit der Overlay paintet BEVOR
+      irgendein React-Island hydratisiert. aria-hidden, weil er rein dekorativ
+      ist: Der echte Inhalt liegt vollstaendig im DOM dahinter, Screenreader
+      sind vom Overlay gar nicht betroffen. Eine Live-Region fuer etwas, das
+      nach 1 s wieder weg ist, waere nur Laerm.
+
+      Das Script macht NUR den Session-Skip und das Aufraeumen — das Ausblenden
+      macht ausschliesslich CSS. is:inline ist Pflicht, sonst hoistet Astro es
+      in ein ES-Modul und es laeuft verzoegert (derselbe Effekt hat laut
+      docs/HANDOFF-2026-08-06-pagespeed-seo-tracking.md, "Befund 3", schon
+      einmal window.gtag verschwinden lassen).
+
+      Das Entfernen per animationend ist Best-effort und unkritisch: durch
+      animation-fill-mode:forwards ist der Overlay ohnehin schon opacity:0,
+      visibility:hidden und pointer-events:none — auch wenn der Handler bei
+      blockiertem Main-Thread nie laufen sollte.
+    */}
+    {showLoader && (
+      <Fragment>
+      <div id="site-loader" class="site-loader" aria-hidden="true">
+        <div class="site-loader__inner">
+          <img
+            class="site-loader__logo"
+            src={loaderLogo}
+            alt=""
+            width="300"
+            height="125"
+            decoding="sync"
+            fetchpriority="high"
+          />
+          <div class="site-loader__bar">
+            <div class="site-loader__bar-fill"></div>
+          </div>
+        </div>
+      </div>
+      <script is:inline>
+(function(){var e=document.getElementById("site-loader");if(!e)return;
+try{if(sessionStorage.getItem("persos_loader_shown")==="1"){e.remove();return}
+sessionStorage.setItem("persos_loader_shown","1")}catch(x){}
+e.addEventListener("animationend",function(v){v.animationName==="site-loader-out"&&e.remove()})})();
+      </script>
+      </Fragment>
+    )}
 
     <!-- Skip Link Accessibility -->
     <a
