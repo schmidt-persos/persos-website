@@ -62,6 +62,10 @@ const JSON_OUT = arg('--json', join(ROOT, 'research/healthcheck/data/quiz-flows.
 // Conversions fuer Bewerbungen, die keine sind, und die Gebotsstrategie lernt
 // auf ein falsches Signal.
 const ECHT = argv.includes('--echt');
+// --base: gegen eine ausgelieferte Seite statt gegen den eigenen Build fahren.
+// Lokal gruen beweist nichts ueber live — Umgebungsvariablen, Header und CSP
+// machen die ausgelieferte Seite zu einem eigenen Messgegenstand.
+const EXTERN = arg('--base', null);
 const CHROME = arg('--chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
 const DIST = join(ROOT, 'dist');
 const GCLID = 'FLOWTEST';
@@ -110,7 +114,7 @@ const abort = (reason) => {
 
 // ── Vorflug ───────────────────────────────────────────────────────────────────
 if (!existsSync(CHROME)) abort(`Chrome nicht gefunden unter ${CHROME}`);
-if (!existsSync(join(DIST, 'quiz/index.html'))) abort('dist/quiz/index.html fehlt — erst `npm run build`.');
+if (!EXTERN && !existsSync(join(DIST, 'quiz/index.html'))) abort('dist/quiz/index.html fehlt — erst `npm run build`.');
 
 // dist darf nicht aelter sein als src — sonst misst der Lauf einen alten Stand.
 const neuesteMs = (dir, acc = { v: 0 }) => {
@@ -123,9 +127,9 @@ const neuesteMs = (dir, acc = { v: 0 }) => {
 };
 const srcMs = neuesteMs(join(ROOT, 'src'));
 const distMs = neuesteMs(DIST);
-if (distMs < srcMs) abort('dist/ ist aelter als src/ — erst `npm run build`.');
+if (!EXTERN && distMs < srcMs) abort('dist/ ist aelter als src/ — erst `npm run build`.');
 
-for (const port of [CDP_PORT, HTTP_PORT]) {
+for (const port of (EXTERN ? [CDP_PORT] : [CDP_PORT, HTTP_PORT])) {
   try {
     const c = await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(700) });
     if (c) abort(`Port ${port} ist belegt (fremder Prozess). PID ermitteln: lsof -ti tcp:${port}`);
@@ -148,8 +152,8 @@ server = createServer((req, res) => {
     res.end(body);
   } catch (_) { res.writeHead(404, { 'Content-Type': 'text/html' }); res.end('404'); }
 });
-await new Promise((r) => server.listen(HTTP_PORT, '127.0.0.1', r));
-const BASE = `http://127.0.0.1:${HTTP_PORT}`;
+if (!EXTERN) await new Promise((r) => server.listen(HTTP_PORT, '127.0.0.1', r));
+const BASE = EXTERN ? EXTERN.replace(/\/$/, '') : `http://127.0.0.1:${HTTP_PORT}`;
 
 // ── Browser ───────────────────────────────────────────────────────────────────
 chrome = spawn(CHROME, [
@@ -188,6 +192,7 @@ const ev = async (e) => (await send('Runtime.evaluate', { expression: e, awaitPr
 
 // ── Interception: nichts verlaesst die Maschine ───────────────────────────────
 const ALLOW_HOSTS = new Set(['127.0.0.1', 'localhost']);
+if (EXTERN) { try { ALLOW_HOSTS.add(new URL(EXTERN).hostname); } catch (_) {} }
 let hubspotSeen = [], googleBlocked = 0, escaped = [];
 let hubspotAntwort = 200;   // per Gegenprobe auf 400 umschaltbar
 const fremdbilder = new Set();
@@ -749,7 +754,8 @@ hubspotAntwort = 200;
 // ── Zweitzeuge im Bundle ──────────────────────────────────────────────────────
 curPath = 'bundle';
 const astroDir = join(DIST, '_astro');
-const chunks = readdirSync(astroDir).filter((f) => /^Quiz(Pflegekraft|Einrichtung)\..*\.js$/.test(f));
+const chunks = EXTERN ? [] : readdirSync(astroDir).filter((f) => /^Quiz(Pflegekraft|Einrichtung)\..*\.js$/.test(f));
+if (EXTERN) skip('bundle', 'Zweitzeuge im Bundle', 'Lauf gegen eine ausgelieferte Seite — dist/ ist hier nicht der Messgegenstand');
 for (const c of chunks) {
   const src = readFileSync(join(astroDir, c), 'utf8');
   // Zweitzeuge, browserunabhaengig: liest das ausgelieferte JavaScript eine
