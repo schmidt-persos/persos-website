@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-04T16:41:15.315Z",
+  "runnable": true,
+  "coverage": {
+    "hsformsMentions": 10,
+    "parsed": 10,
+    "complete": true
+  },
+  "guids": {
+    "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506": {
+      "form": "A",
+      "titel": "Quiz Pflegekraft"
+    },
+    "089ecfce-67be-4ecd-9008-287cb4c5ac28": {
+      "form": "B",
+      "titel": "Quiz Einrichtung"
+    },
+    "d071da07-8431-47a8-a70a-176478604cd4": {
+      "form": "C",
+      "titel": "Bewerbung Fachkraft"
+    },
+    "fad830ff-ff58-476b-a8e1-d1ea87babf3d": {
+      "form": "D",
+      "titel": "Anfrage Einrichtung"
+    }
+  },
+  "forms": [
+    {
+      "component": "src/components/jobs/JobSidebarForm.tsx",
+      "displayName": "JobSidebarForm",
+      "portalId": "26928242",
+      "guid": "d071da07-8431-47a8-a70a-176478604cd4",
+      "form": "C",
+      "formTitel": "Bewerbung Fachkraft",
+      "fields": [
+        "firstname",
+        "phone",
+        "email",
+        "berufsgruppe",
+        "message",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": true,
+      "pruefResponseOk": true,
+      "formId": "job_sidebar_form",
+      "usedOn": {
+        "routes": [],
+        "builtPages": 0,
+        "orphan": true
+      }
+    },
+    {
+      "component": "src/components/karriere/KarriereBewerbung.tsx",
+      "displayName": "KarriereBewerbung",
+      "portalId": "26928242",
+      "guid": "d071da07-8431-47a8-a70a-176478604cd4",
+      "form": "C",
+      "formTitel": "Bewerbung Fachkraft",
+      "fields": [
+        "firstname",
+        "lastname",
+        "phone",
+        "email",
+        "berufsgruppe",
+        "message",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": true,
+      "pruefResponseOk": true,
+      "formId": "karriere_bewerbung",
+      "usedOn": {
+        "routes": [
+          "/berlin/pflege-zeitarbeit",
+          "/jobs/[slug]",
+          "/krankenpfleger-berlin",
+          "/krankenschwester-berlin",
+          "/pflege-jobs-berlin",
+          "/pflegekraefte",
+          "/pflegekraefte-v2",
+          "/pflegeleasing-berlin",
+          "/zeitarbeit-pflege-berlin"
+        ],
+        "builtPages": 41,
+        "orphan": false
+      }
+    },
+    {
+      "component": "src/components/kliniken/KlinikenAnfrageForm.tsx",
+      "displayName": "KlinikenAnfrageForm",
+      "portalId": "26928242",
+      "guid": "fad830ff-ff58-476b-a8e1-d1ea87babf3d",
+      "form": "D",
+      "formTitel": "Anfrage Einrichtung",
+      "fields": [
+        "firstname",
+        "lastname",
+        "berufsgruppe",
+        "company",
+        "email",
+        "phone",
+        "message",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": false,
+      "pruefResponseOk": true,
+      "formId": "kliniken_anfrage",
+      "usedOn": {
+        "routes": [
+          "/einrichtungen"
+        ],
+        "builtPages": 1,
+        "orphan": false
+      }
+    },
+    {
+      "component": "src/components/kliniken/LeistungAnfrageForm.tsx",
+      "displayName": "LeistungAnfrageForm",
+      "portalId": "26928242",
+      "guid": "fad830ff-ff58-476b-a8e1-d1ea87babf3d",
+      "form": "D",
+      "formTitel": "Anfrage Einrichtung",
+      "fields": [
+        "firstname",
+        "lastname",
+        "berufsgruppe",
+        "company",
+        "phone",
+        "email",
+        "message",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": false,
+      "pruefResponseOk": true,
+      "formId": "leistung_anfrage",
+      "usedOn": {
+        "routes": [
+          "/einrichtungen/arbeitnehmerueberlassung",
+          "/einrichtungen/personalvermittlung",
+          "/einrichtungen/team-coaching"
+        ],
+        "builtPages": 3,
+        "orphan": false
+      }
+    },
+    {
+      "component": "src/components/pages/KontaktPage.tsx",
+      "displayName": "KontaktPage",
+      "portalId": "26928242",
+      "guid": "d071da07-8431-47a8-a70a-176478604cd4",
+      "form": "C",
+      "formTitel": "Bewerbung Fachkraft",
+      "fields": [
+        "firstname",
+        "lastname",
+        "email",
+        "phone",
+        "berufsgruppe",
+        "message",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": true,
+      "pruefResponseOk": true,
+      "formId": "kontakt_pflegekraft",
+      "usedOn": {
+        "routes": [
+          "/kontakt"
+        ],
+        "builtPages": 1,
+        "orphan": false
+      }
+    },
+    {
+      "component": "src/components/pages/KontaktPage.tsx",
+      "displayName": "KontaktPage",
+      "portalId": "26928242",
+      "guid": "fad830ff-ff58-476b-a8e1-d1ea87babf3d",
+      "form": "D",
+      "formTitel": "Anfrage Einrichtung",
+      "fields": [
+        "firstname",
+        "lastname",
+        "company",
+        "phone",
+        "email",
+        "message",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": true,
+      "pruefResponseOk": true,
+      "formId": "kontakt_einrichtung",
+      "usedOn": {
+        "routes": [
+          "/kontakt"
+        ],
+        "builtPages": 1,
+        "orphan": false
+      }
+    },
+    {
+      "component": "src/components/quiz/QuizEinrichtung.tsx",
+      "displayName": "QuizEinrichtung",
+      "portalId": "26928242",
+      "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+      "form": "B",
+      "formTitel": "Quiz Einrichtung",
+      "fields": [
+        "firstname",
+        "lastname",
+        "phone",
+        "email",
+        "company",
+        "message",
+        "quiz_typ",
+        "quiz_bereiche",
+        "quiz_dringlichkeit",
+        "quiz_erfahrung",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": true,
+      "pruefResponseOk": true,
+      "formId": "quiz_einrichtung",
+      "usedOn": {
+        "routes": [
+          "/quiz/einrichtung"
+        ],
+        "builtPages": 1,
+        "orphan": false
+      }
+    },
+    {
+      "component": "src/components/quiz/QuizPflegekraft.tsx",
+      "displayName": "QuizPflegekraft",
+      "portalId": "26928242",
+      "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+      "form": "A",
+      "formTitel": "Quiz Pflegekraft",
+      "fields": [
+        "firstname",
+        "lastname",
+        "phone",
+        "email",
+        "quiz_schmerz",
+        "berufsgruppe",
+        "message",
+        "quiz_fgkp",
+        "quiz_gkkp",
+        "quiz_erfahrung",
+        "quiz_status",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": true,
+      "pruefResponseOk": true,
+      "formId": "quiz_pflegekraft",
+      "usedOn": {
+        "routes": [
+          "/quiz"
+        ],
+        "builtPages": 1,
+        "orphan": false
+      }
+    },
+    {
+      "component": "src/components/recruiting/RecruitingApplyModal.tsx",
+      "displayName": "RecruitingApplyModal",
+      "portalId": "26928242",
+      "guid": "d071da07-8431-47a8-a70a-176478604cd4",
+      "form": "C",
+      "formTitel": "Bewerbung Fachkraft",
+      "fields": [
+        "firstname",
+        "lastname",
+        "phone",
+        "email",
+        "berufsgruppe",
+        "message",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": true,
+      "pruefResponseOk": true,
+      "formId": "recruiting_apply",
+      "usedOn": {
+        "routes": [
+          "/recruiting/[profession]"
+        ],
+        "builtPages": 3,
+        "orphan": false
+      }
+    },
+    {
+      "component": "src/components/ui/QuickApplyModal.tsx",
+      "displayName": "QuickApplyModal",
+      "portalId": "26928242",
+      "guid": "d071da07-8431-47a8-a70a-176478604cd4",
+      "form": "C",
+      "formTitel": "Bewerbung Fachkraft",
+      "fields": [
+        "firstname",
+        "lastname",
+        "phone",
+        "email",
+        "berufsgruppe",
+        "message",
+        "hs_google_click_id"
+      ],
+      "trackingReferenziert": true,
+      "trackingGebunden": true,
+      "berufsgruppeNoteGenutzt": true,
+      "pruefResponseOk": true,
+      "formId": "quick_apply_modal",
+      "usedOn": {
+        "routes": [
+          "/krankenpfleger-berlin",
+          "/krankenschwester-berlin",
+          "/pflege-jobs-berlin",
+          "/pflegekraefte",
+          "/pflegekraefte-v2",
+          "/pflegeleasing-berlin",
+          "/zeitarbeit-pflege-berlin"
+        ],
+        "builtPages": 7,
+        "orphan": false
+      }
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import ThankYouModal from "@/components/ui/ThankYouModal";
 import { trackEvent } from "@/lib/analytics";
-import { berufsgruppeNote } from "@/lib/hubspot";
+import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import laraImg from "@/assets/team/lara.webp";
 import { imgSrc } from "@/lib/imageHelper";
@@ -46,8 +46,9 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
 
   const onSubmit = async (data: FormData) => {
     trackEvent("form_submit", { source: "recruiting_apply_modal", profession, ...tracking });
+    let gesendet = true;
     try {
-      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
+      const res = await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -63,7 +64,11 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : "" },
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { meldeSendefehler("recruiting_apply_modal"); return; }
     reset();
     onClose();
     pushFormSubmitSuccess({ form_id: "recruiting_apply" });

@@ -1,0 +1,66 @@
+// Ein Befehl, der alles faehrt, was vor einem Deploy geprueft gehoert.
+//
+//   npm run vorflug
+//
+// WARUM EIN SAMMELBEFEHL: Sechs einzelne Aufrufe werden entweder unvollstaendig
+// oder mehrfach gemacht. Hier laeuft die Runde EINMAL, auf dem Stand, der
+// ausgeliefert wird, und druckt eine Tabelle.
+//
+// DREI ZUSTAENDE, NICHT ZWEI — und der wichtigste ist der mittlere:
+//   gemessen und sauber      → 0
+//   KONNTE NICHT LAUFEN      → 1   niemand weiss, was der Pruefer gesagt haette
+//   gemessen und gefallen    → 2
+// Ein Pruefer, der nicht laufen konnte, ist UNGEPRUEFT — nicht gruen. Ein
+// Prueflauf, der das verwechselt, meldet "alles gruen" und meint "nichts gemessen".
+//
+// Ein roter Build bricht sofort ab. Sonst messen alle folgenden Pruefer den
+// alten Ausgabestand und werden gruen.
+import { spawnSync } from 'node:child_process';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SCHRITTE = [
+  { name: 'Typen-Gate',       cmd: 'node', args: ['scripts/gate-typen.mjs'],       abbruchBeiRot: true },
+  { name: 'Build',            cmd: 'npm',  args: ['run', 'build'],                 abbruchBeiRot: true },
+  { name: 'Formular-Inventur',cmd: 'node', args: ['scripts/scan-formulare.mjs'] },
+  { name: 'Alle Formular-Flows', cmd: 'node', args: ['scripts/verify-quiz-flows.mjs'] },
+  { name: 'Funnel-Landkarte', cmd: 'node', args: ['scripts/build-funnel-landkarte.mjs'] },
+];
+
+const ergebnisse = [];
+let abgebrochen = null;
+
+for (const s of SCHRITTE) {
+  if (abgebrochen) { ergebnisse.push({ ...s, zustand: 'nicht gelaufen', code: null }); continue; }
+  process.stdout.write(`\n▶ ${s.name} …\n`);
+  const r = spawnSync(s.cmd, s.args, { cwd: ROOT, stdio: 'inherit' });
+  const code = r.status;
+  const zustand = code === 0 ? 'sauber' : code === 1 ? 'KONNTE NICHT LAUFEN' : 'gefallen';
+  ergebnisse.push({ ...s, zustand, code });
+  if (code !== 0 && s.abbruchBeiRot) abgebrochen = s.name;
+}
+
+console.log('\n\n╔════════════════════════════════════════════════════════════');
+console.log('║  Vorflug — alles, was vor einem Deploy geprueft gehoert');
+console.log('╚════════════════════════════════════════════════════════════\n');
+for (const e of ergebnisse) {
+  const z = { 'sauber': '✅ sauber', 'gefallen': '❌ gefallen',
+              'KONNTE NICHT LAUFEN': '⚠  KONNTE NICHT LAUFEN', 'nicht gelaufen': '⊘  nicht gelaufen' }[e.zustand];
+  console.log('  ' + e.name.padEnd(26) + z + (e.code === null ? '' : `   (Code ${e.code})`));
+}
+
+if (abgebrochen) {
+  console.log(`\n  ABGEBROCHEN nach "${abgebrochen}". Alles danach ist UNGEPRUEFT,`);
+  console.log('  nicht gruen — ein Pruefer auf einem roten Build misst den alten Stand.\n');
+  process.exit(1);
+}
+const nichtGelaufen = ergebnisse.filter((e) => e.zustand === 'KONNTE NICHT LAUFEN');
+const gefallen = ergebnisse.filter((e) => e.zustand === 'gefallen');
+if (nichtGelaufen.length) {
+  console.log(`\n  ${nichtGelaufen.length} Pruefer KONNTE NICHT LAUFEN. Das ist nicht gruen —`);
+  console.log('  niemand weiss, was er gesagt haette.\n');
+  process.exit(1);
+}
+if (gefallen.length) { console.log(`\n  ${gefallen.length} Pruefer gefallen. NICHT deployen.\n`); process.exit(2); }
+console.log('\n  Alles gemessen und sauber. Deployen.\n');

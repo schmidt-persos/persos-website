@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import ThankYouModal from "@/components/ui/ThankYouModal";
 import { trackEvent } from "@/lib/analytics";
-import { berufsgruppeNote } from "@/lib/hubspot";
+import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
 
@@ -112,8 +112,9 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
 
   const onSubmit = async (data: SidebarFormData) => {
     trackEvent("form_submit", { label: jobTitle, category: "job_application", ...tracking });
+    let gesendet = true;
     try {
-      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
+      const res = await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -128,7 +129,11 @@ const JobSidebarForm = ({ jobTitle, category }: JobSidebarFormProps) => {
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : "" },
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { meldeSendefehler("job_sidebar_form"); return; }
     reset();
     formStarted.current = false;
     pushFormSubmitSuccess({ form_id: "job_sidebar_form", berufsgruppe: mapJobTitleToQualifikation(jobTitle), job_slug: typeof window !== "undefined" ? window.location.pathname.split("/jobs/")[1]?.replace(/\/$/, "") : undefined });

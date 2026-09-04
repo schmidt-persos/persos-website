@@ -8,6 +8,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, Loader2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { useTrackingParams } from "@/hooks/useTrackingParams";
+import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import { ProgressDots, QuizShell, type AnswerMap } from "./QuizShared";
 
@@ -49,6 +51,39 @@ const GKKP_OPTS: Option[] = [
   { value: "gkkp-imc",         label: "GKKP Erfahrung IMC",            icon: "📡", sub: "" },
   { value: "gkkp-allgemein",   label: "Kinderkrankenpflege allgemein", icon: "👶", sub: "" },
 ];
+
+// ── Uebersetzung in die HubSpot-Auswahlliste ─────────────────────────────────
+// Das Quiz arbeitet mit kurzen Kuerzeln, das HubSpot-Feld "berufsgruppe" ist ein
+// Auswahlfeld und nimmt nur exakt die Werte aus src/lib/berufsgruppen.ts an.
+// Ein nicht passender Wert wird dort verworfen.
+//
+// Fuer Rettungsdienst, MFA und "weiss nicht" gibt es in der Auswahlliste bewusst
+// KEINEN Eintrag. Statt einen falschen zu erfinden, bleibt das Auswahlfeld leer —
+// die echte Angabe steht in jedem Fall im Freitextfeld (siehe QUIZ_KLARTEXT).
+const BERUF_ZU_HUBSPOT: Record<string, string> = {
+  gkp:        "Pflegefachkraft (3-jährig)",
+  ap:         "Altenpflegefachkraft",
+  gkkp:       "Pflegefachkraft (3-jährig)",
+  fgkp:       "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
+  ota:        "Funktionsfachkraft (ATA / OTA)",
+  hilfskraft: "Qualifizierte Pflegehilfskraft (APH / KPH / PFA u.a.)",
+};
+
+// Klartext fuer das Freitextfeld — damit im Kontakt lesbar steht, was gewaehlt
+// wurde, unabhaengig davon wie HubSpot konfiguriert ist.
+const QUIZ_KLARTEXT: Record<string, string> = {
+  gkp: "GKP / Pflegefachmann-frau", ap: "Altenpfleger/in", gkkp: "Gesundheits- & Kinderkrankenpfleger/in",
+  fgkp: "Fachweiterbildung (FGKP)", ota: "OTA / OP-Pflege", rettung: "Rettungsdienst (RS / NotSan)",
+  hilfskraft: "Pflegefachassistent/in / Hilfskraft", mfa: "Medizinische Fachangestellte/r (MFA)",
+  other: "Anderes / unsicher",
+  "0-2": "0-2 Jahre", "3-5": "3-5 Jahre", "6-10": "6-10 Jahre", "10+": "mehr als 10 Jahre",
+  klinik: "Festanstellung Klinik", pflege: "Festanstellung Altenpflege",
+  zeitarbeit: "bereits in Zeitarbeit", pause: "aktuell nicht berufstaetig",
+  dienstplan: "Dienstplan wird vorgesetzt", einspringen: "staendiges Einspringen",
+  gehalt: "Bezahlung nicht leistungsgerecht", wertschaetzung: "fehlende Wertschaetzung",
+  stress: "Dauerstress durch Unterbesetzung", entwicklung: "keine Entwicklungsmoeglichkeiten",
+};
+const klar = (v?: string) => (v || "").split(",").filter(Boolean).map((x) => QUIZ_KLARTEXT[x] || x).join(", ");
 
 const STEPS: Step[] = [
   {
@@ -563,6 +598,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 export default function QuizPflegekraft() {
+  const tracking = useTrackingParams();
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [multiSelected, setMultiSelected] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
@@ -624,8 +660,9 @@ export default function QuizPflegekraft() {
     if (!canSubmit("quiz-pflegekraft")) return; // Throttle
     setLoading(true);
     trackEvent("quiz_lead_submit", { beruf: answers.beruf, fgkp: answers.fgkp_typ, gkkp: answers.gkkp_typ });
+    let gesendet = true;
     try {
-      await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506`, {
+      const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -634,7 +671,18 @@ export default function QuizPflegekraft() {
             { name: "phone",          value: data.telefon },
             { name: "email",          value: data.email },
             { name: "quiz_schmerz",   value: answers.pain },
-            { name: "berufsgruppe",       value: answers.beruf },
+            { name: "berufsgruppe",       value: BERUF_ZU_HUBSPOT[answers.beruf] || "" },
+            { name: "message",            value: berufsgruppeNote(
+              BERUF_ZU_HUBSPOT[answers.beruf] || klar(answers.beruf),
+              [
+                `Aus dem Quiz fuer Pflegekraefte`,
+                `Beruf: ${klar(answers.beruf)}`,
+                answers.fgkp_typ ? `Fachweiterbildung: ${answers.fgkp_typ.replace("fgkp-", "")}` : "",
+                answers.gkkp_typ ? `Spezialisierung: ${answers.gkkp_typ.replace("gkkp-", "")}` : "",
+                `Berufserfahrung: ${klar(answers.erfahrung)}`,
+                `Aktuell: ${klar(answers.status)}`,
+                `Was zurueckhaelt: ${klar(answers.pain)}`,
+              ].filter(Boolean).join(" | ")) },
             { name: "quiz_fgkp",      value: answers.fgkp_typ || "" },
             { name: "quiz_gkkp",      value: answers.gkkp_typ || "" },
             { name: "quiz_erfahrung", value: answers.erfahrung },
@@ -645,7 +693,11 @@ export default function QuizPflegekraft() {
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : ""},
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { setLoading(false); meldeSendefehler("quiz_pflegekraft"); return; }
     recordSubmit("quiz-pflegekraft"); setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_pflegekraft", extra: { form_type: "quiz_pflegekraft" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "pflegekraft", answers, vorname: data.vorname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
   };
 

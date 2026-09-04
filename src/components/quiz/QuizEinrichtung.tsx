@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, Loader2, Check, CheckSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { useTrackingParams } from "@/hooks/useTrackingParams";
+import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import { z } from "zod";
 import { sanitizeField, validateEmail, validateTelefon } from "@/lib/sanitize";
 import { ProgressDots, OptionCard, QuizShell, type AnswerMap, type Step, type Option } from "./QuizShared";
@@ -284,6 +286,7 @@ const leadSchemaEinrichtung = z.object({
 });
 
 export default function QuizEinrichtung() {
+  const tracking = useTrackingParams();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -329,8 +332,9 @@ export default function QuizEinrichtung() {
   const handleLeadSubmit = async (data: typeof contact & {}) => {
     setLoading(true);
     trackEvent("quiz_einrichtung_lead", { typ: answers.typ, dringlichkeit: answers.dringlichkeit });
+    let gesendet = true;
     try {
-      await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28`, {
+      const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -339,7 +343,17 @@ export default function QuizEinrichtung() {
             { name: "phone",             value: data.telefon },
             { name: "email",             value: data.email },
             { name: "company",           value: data.einrichtung },
-            { name: "berufsgruppe",          value: data.position },
+            // Kein "berufsgruppe" mehr: eine Einrichtung hat keine. Position,
+            // Haus und alle Antworten stehen lesbar im Freitextfeld.
+            { name: "message", value: berufsgruppeNote("", [
+              `Anfrage einer Einrichtung`,
+              data.einrichtung ? `Haus: ${data.einrichtung}` : "",
+              data.position ? `Position: ${data.position}` : "",
+              answers.typ ? `Einrichtungstyp: ${answers.typ}` : "",
+              answers.bereiche ? `Gesuchte Bereiche: ${answers.bereiche}` : "",
+              answers.dringlichkeit ? `Dringlichkeit: ${answers.dringlichkeit}` : "",
+              answers.erfahrung ? `Erfahrung mit Zeitarbeit: ${answers.erfahrung}` : "",
+            ].filter(Boolean).join(" | ")) },
             { name: "quiz_typ",          value: answers.typ },
             { name: "quiz_bereiche",     value: answers.bereiche },
             { name: "quiz_dringlichkeit",value: answers.dringlichkeit },
@@ -350,7 +364,11 @@ export default function QuizEinrichtung() {
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : ""},
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { setLoading(false); meldeSendefehler("quiz_einrichtung"); return; }
     setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_einrichtung", extra: { form_type: "quiz_einrichtung" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "einrichtung", answers, vorname: data.vorname, nachname: data.nachname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
   };
 

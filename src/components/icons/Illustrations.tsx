@@ -13,7 +13,7 @@ export const EuroArrowIllustration = ({ size = 110 }: { size?: number }) => (
       </linearGradient>
     </defs>
     {/* Background circle */}
-    <circle cx="55" cy="68" r="42" fill={OG} />
+    <circle cx="55" cy="68" r="42" fill="url(#og)" />
     {/* Large € symbol */}
     <text
       x="14"

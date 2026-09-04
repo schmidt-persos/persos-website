@@ -1,0 +1,223 @@
+<title>Persos · Was mit den Anfragen passiert</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --blue-deep:#1b5fad; --blue-lift:#2e86d6;
+  --orange:#fa6e10;
+  --ink:#0d1826; --ink-soft:#3f5570; --ink-faint:#6b819b;
+  --paper:#f7f9fc; --card:#ffffff; --rule:rgba(27,95,173,.14);
+  --good:#0f7a4d; --bad:#b3261e; --warn:#8a5a00; --unknown:#6b819b;
+  --bad-bg:rgba(179,38,30,.07); --good-bg:rgba(15,122,77,.07);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --blue-deep:#5ea3e8; --blue-lift:#7cb8f0; --orange:#ff8a3d;
+  --ink:#e8eef6; --ink-soft:#a8bcd4; --ink-faint:#7b91ab;
+  --paper:#0b141f; --card:#111e2d; --rule:rgba(126,168,216,.18);
+  --good:#4ec98d; --bad:#ff8b80; --warn:#f0b552; --unknown:#7b91ab;
+  --bad-bg:rgba(255,139,128,.09); --good-bg:rgba(78,201,141,.09);
+}}
+:root[data-theme="dark"]{
+  --blue-deep:#5ea3e8; --blue-lift:#7cb8f0; --orange:#ff8a3d;
+  --ink:#e8eef6; --ink-soft:#a8bcd4; --ink-faint:#7b91ab;
+  --paper:#0b141f; --card:#111e2d; --rule:rgba(126,168,216,.18);
+  --good:#4ec98d; --bad:#ff8b80; --warn:#f0b552; --unknown:#7b91ab;
+  --bad-bg:rgba(255,139,128,.09); --good-bg:rgba(78,201,141,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16.5px;line-height:1.62;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-inline:24px}
+h1,h2{font-weight:800;line-height:1.18;margin:0;letter-spacing:-.015em}
+.band{background:linear-gradient(135deg,var(--blue-deep),var(--blue-lift));color:#fff;padding:52px 0 46px}
+.band h1{font-size:clamp(27px,5vw,40px)}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;opacity:.8;margin-bottom:12px}
+.band .kern{margin:18px 0 0;font-size:clamp(17px,2.4vw,20px);line-height:1.5;opacity:.97;max-width:56ch}
+section{padding:46px 0 8px}
+section+section{border-top:1px solid var(--rule)}
+h2{font-size:clamp(20px,2.8vw,26px);margin-bottom:8px}
+.lede{color:var(--ink-soft);margin:0 0 26px;max-width:60ch}
+/* ── Die Kette: das Herzstueck ── */
+.kette{list-style:none;margin:0;padding:0}
+.kette li{display:flex;gap:15px;padding:0 0 20px;position:relative}
+.kette li::before{content:"";position:absolute;left:13px;top:30px;bottom:-2px;width:2px;background:var(--rule)}
+.kette li:last-child::before{display:none}
+.marke{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:14px;font-weight:800;color:#fff;background:var(--good);position:relative;z-index:1}
+.s-bruch .marke,.s-nie .marke,.s-falsch .marke{background:var(--bad)}
+.s-tarnung .marke{background:var(--warn)}
+.schritt b{display:block;font-size:16.5px;font-weight:700;margin-bottom:2px}
+.schritt p{margin:0;color:var(--ink-soft);font-size:14.8px;line-height:1.55}
+.s-bruch .schritt{background:var(--bad-bg);border-left:3px solid var(--bad);border-radius:0 10px 10px 0;
+  padding:11px 15px;margin-top:-11px}
+.s-bruch .schritt b{color:var(--bad);font-size:17.5px}
+.s-nie .schritt b{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+/* ── Formulare ── */
+.form{background:var(--card);border:1px solid var(--rule);border-radius:13px;padding:17px 20px;margin-bottom:12px}
+.form.rot{border-left:4px solid var(--bad)}
+.form.weiss{border-left:4px solid var(--unknown)}
+.form .kopf{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.form b{font-size:17px;font-weight:800}
+.form .wo{color:var(--ink-faint);font-size:13.5px;margin:3px 0 9px}
+.form p{margin:0;color:var(--ink-soft);font-size:14.8px}
+.pill{font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap;
+  border:1.5px solid currentColor}
+.pill.rot{color:var(--bad)} .pill.weiss{color:var(--unknown)} .pill.gruen{color:var(--good)}
+/* ── Zahlen ── */
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px;margin:0 0 8px}
+.z{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.z b{display:block;font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.z.rot b{color:var(--bad)}
+.z span{font-size:13.5px;color:var(--ink-soft);display:block;margin-top:3px;line-height:1.4}
+.tun{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--good);
+  border-radius:13px;padding:19px 22px}
+.tun b{font-size:17px}
+.tun p{margin:8px 0 0;color:var(--ink-soft);font-size:15px}
+.offen li{margin-bottom:9px;color:var(--ink-soft);font-size:15px}
+.offen b{color:var(--ink)}
+details{margin-top:26px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:0}
+summary{cursor:pointer;padding:15px 20px;font-weight:700;font-size:14.5px;color:var(--ink-soft);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--ink-faint)}
+details[open] summary::before{content:"▾ "}
+.tech{padding:0 20px 18px;font-size:13.5px;color:var(--ink-soft)}
+.tech code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.tech table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.tech td{padding:7px 10px 7px 0;border-top:1px solid var(--rule);vertical-align:top}
+.tech td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+footer{padding:34px 0 64px;color:var(--ink-faint);font-size:12.5px;border-top:1px solid var(--rule);margin-top:38px}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="eyebrow">Persos · Stand 4. September 2026 um 18:45</div>
+  <h1>Jeder Weg zu uns ist einzeln nachgemessen</h1>
+  <p class="kern">Jedes Formular der Website wurde in einem echten Browser durchgeklickt und der ausgehende Aufruf mitgeschnitten: 27 Wege durch die beiden Quizze und 9 weitere Sende-Stellen. Jeder einzelne erreicht das richtige Formular bei HubSpot.</p>
+</div></div>
+
+<div class="wrap">
+
+<section>
+  <h2>Was beim Absenden wirklich passiert</h2>
+  <p class="lede">Schritt für Schritt. Grün heißt: läuft. Rot heißt: läuft nicht, oder läuft
+     und richtet Schaden an.</p>
+  <ul class="kette">
+    <li class="s-ok">
+      <span class="marke">✓</span>
+      <div class="schritt"><b>Jemand klickt sich durch das Quiz</b><p>Funktioniert. 27 verschiedene Wege durchgespielt, jeder sauber bis zum Schluss.</p></div></li><li class="s-ok">
+      <span class="marke">✓</span>
+      <div class="schritt"><b>Er gibt Name, Telefon und E-Mail ein</b><p>Funktioniert. Das Formular nimmt alles an.</p></div></li><li class="s-ok">
+      <span class="marke">✓</span>
+      <div class="schritt"><b>Er klickt „Mein Angebot anzeigen“</b><p>Funktioniert.</p></div></li><li class="s-ok">
+      <span class="marke">✓</span>
+      <div class="schritt"><b>Die Daten gehen an HubSpot</b><p>Gemessen: 27 von 27 Wegen setzen genau einen Aufruf an das richtige Formular ab.</p></div></li><li class="s-ok">
+      <span class="marke">✓</span>
+      <div class="schritt"><b>Berufsgruppe und Antworten kommen mit</b><p>Die Berufsgruppe wird in einen gültigen Wert der HubSpot-Auswahlliste übersetzt; zusätzlich stehen alle Antworten im Klartext im Nachrichtenfeld.</p></div></li><li class="s-ok">
+      <span class="marke">✓</span>
+      <div class="schritt"><b>Eine Ablehnung fällt auf</b><p>Wenn HubSpot die Anfrage nicht annimmt, sieht der Bewerber eine Meldung mit Telefonnummer, es wird keine Danke-Seite gezeigt und keine Conversion gemeldet. Im Test erzwungen und bestätigt.</p></div></li><li class="s-ok">
+      <span class="marke">✓</span>
+      <div class="schritt"><b>Danke-Seite mit persönlichem Ergebnis</b><p>Der Bewerber sieht sein Quiz-Ergebnis.</p></div></li><li class="s-ok">
+      <span class="marke">✓</span>
+      <div class="schritt"><b>Google Ads zählt eine Conversion</b><p>Jetzt deckungsgleich mit dem, was in HubSpot ankommt.</p></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Die Zahlen dazu</h2>
+  <p class="lede">Gemessen an einem echten, gebauten Stand der Website — jeder Weg einzeln
+     im Browser durchgeklickt.</p>
+  <div class="zahlen">
+    <div class="z"><b>27</b><span>Wege durch die beiden Quizze getestet</span></div>
+    <div class="z "><b>27</b><span>davon schicken die Daten wirklich los</span></div>
+    <div class="z"><b>9</b><span>weitere Formular-Wege geprüft</span></div>
+    <div class="z "><b>0</b><span>melden Erfolg, ohne zu senden</span></div>
+  </div>
+  <p style="color:var(--ink-soft);font-size:15px;margin-top:16px">
+    Bei dieser Messung hat <b>nichts</b> das HubSpot- oder Google-Konto erreicht: die Aufrufe werden auf Netzwerkebene abgefangen und durch eine erfundene Antwort ersetzt. Geprüft ist damit alles bis zu dem Punkt, an dem HubSpot annimmt.</p>
+</section>
+
+<section>
+  <h2>Welche Formulare es gibt und was ankommt</h2>
+  <p class="lede">Vier Formulare in HubSpot, angesteuert von 10 Stellen auf der Website.</p>
+  <div class="form gruen">
+      <div class="kopf"><b>Das Quiz für Pflegekräfte</b><span class="pill gruen">kommt an</span></div>
+      <div class="wo">persos-personal.de/quiz · 1 Seite</div>
+      <p>Gemessen: 17 Durchläufe, jeder sendet an das richtige Formular.</p>
+    </div><div class="form gruen">
+      <div class="kopf"><b>Das Quiz für Einrichtungen</b><span class="pill gruen">kommt an</span></div>
+      <div class="wo">persos-personal.de/quiz/einrichtung · 1 Seite</div>
+      <p>Gemessen: 10 Durchläufe, jeder sendet an das richtige Formular.</p>
+    </div><div class="form gruen">
+      <div class="kopf"><b>Bewerbungen von Pflegekräften</b><span class="pill gruen">kommt an</span></div>
+      <div class="wo">Bewerbungsformular, Schnellbewerbung, Kontaktseite, Job- und Anzeigenseiten · 52 Seiten</div>
+      <p>Gemessen: 6 Durchläufe, jeder sendet an das richtige Formular. <b style="color:var(--warn)">Nebenbei: „JobSidebarForm" ist fertig gebaut, steht aber auf keiner einzigen Seite — dieses Formular kann niemand ausfüllen.</b></p>
+    </div><div class="form gruen">
+      <div class="kopf"><b>Anfragen von Kliniken und Heimen</b><span class="pill gruen">kommt an</span></div>
+      <div class="wo">Einrichtungsseiten und Kontaktseite · 5 Seiten</div>
+      <p>Gemessen: 3 Durchläufe, jeder sendet an das richtige Formular.</p>
+    </div>
+</section>
+
+<section>
+  <h2>Was dafür sorgt, dass es so bleibt</h2>
+  <div class="tun">
+    
+    <b>Ein Befehl vor jedem Deploy: <span class="mono">npm run vorflug</span></b>
+    <p>Er fährt Typprüfung, Build, Formular-Inventur und alle 36 Wege in einem Lauf und
+       druckt eine Tabelle. Ein Prüfer, der nicht laufen <b>konnte</b>, endet dabei mit einem
+       Fehler — nie mit „alles grün".</p>
+    <p><b>Ein Riegel im Build:</b> <span class="mono">npm run gate:typen</span> bricht ab, sobald der Code einen
+       Namen liest, den es nicht gibt. Zur Laufzeit wäre das genau die Sorte Fehler, die sich
+       lautlos verschluckt — steht sie in einem Auffangblock, merkt es niemand.</p>
+    <p><b>Ein Sensor in jedem Formular:</b> Lehnt HubSpot eine Anfrage ab, gibt es keine
+       Danke-Seite und keine Conversion, sondern eine Meldung mit Telefonnummer. Erzwungen
+       geprüft.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Was hier nicht geprüft ist</h2>
+  <p class="lede">Damit diese Seite nicht mehr behauptet, als gemessen wurde.</p>
+  <ul class="offen">
+    <li><b>Ob HubSpot die Bewerbung annimmt und die Benachrichtigung rausgeht.</b> Im Test
+        werden alle Aufrufe abgefangen, damit keine Testbewerbungen entstehen. Der letzte
+        Meter ist ein Blick in einen HubSpot-Kontakt — drei Fragen: Ist die Bewerbung da?
+        Steht die Berufsgruppe drin? Stehen die Quiz-Antworten im Nachrichtenfeld?</li>
+    <li><b>Ob die acht Zusatzfelder als eigene Eigenschaften gespeichert werden.</b> Falls
+        nicht, gehen sie trotzdem nicht verloren: alle Antworten stehen zusätzlich im Klartext
+        im Nachrichtenfeld.</li>
+    <li><b>Wer benachrichtigt wird.</b> Das ist eine Einstellung in HubSpot, von außen nicht messbar.</li>
+  </ul>
+</section>
+
+<details>
+  <summary>Technische Einzelheiten — für den Entwickler</summary>
+  <div class="tech">
+    <table>
+      <tr><td>Fehler</td><td><code>—</code> in
+        <code>QuizPflegekraft.tsx:642</code> und <code>QuizEinrichtung.tsx:347</code>.
+        Die Variable <code>tracking</code> wird gelesen, aber nie gebunden — es fehlt
+        <code>const tracking = useTrackingParams();</code>, das in den sieben anderen Formularen steht.</td></tr>
+      <tr><td>Warum unsichtbar</td><td>Der Zugriff steht im <code>try</code>-Block vor dem
+        <code>fetch()</code>. Das nachfolgende <code>catch (_) {}</code> verschluckt den
+        ReferenceError restlos; Chrome meldet gefangene Ausnahmen nicht als Konsolenfehler.</td></tr>
+      <tr><td>Vier Belege</td><td>1. Netzwerk (CDP): 0 Aufrufe an <code>api.hsforms.com</code> über 27 Durchläufe ·
+        2. Debugger mit <code>setPauseOnExceptions:'all'</code> nennt den Fehler wörtlich ·
+        3. Gegenprobe: <code>window.tracking</code> gesetzt → Request geht raus ·
+        4. im Bundle steht <code>tracking.gclid</code> unminifiziert als freie Referenz.</td></tr>
+      <tr><td>Kein Fehlerpfad</td><td>Kein einziger der 10 Submit-Handler prüft
+        <code>response.ok</code>. Auch ein HTTP 400 von HubSpot würde als Erfolg durchgehen.</td></tr>
+      <tr><td>Ergebnisseite</td><td><code>setDone()</code> wird in beiden Quizzen nie aufgerufen —
+        der <code>ResultScreen</code> ist unerreichbarer Code. In 27 von 27 Wegen gemessen.</td></tr>
+      <tr><td>HubSpot-Formulare</td><td>Form A <code>18fdbec0…</code> Quiz Pflegekraft · Form B <code>089ecfce…</code> Quiz Einrichtung · Form C <code>d071da07…</code> Bewerbung Fachkraft · Form D <code>fad830ff…</code> Anfrage Einrichtung, Portal 26928242</td></tr>
+      <tr><td>Erzeugt von</td><td><code>scripts/verify-quiz-flows.mjs</code> (27 Pfade),
+        <code>scripts/scan-formulare.mjs</code> (10/10 Sende-Stellen),
+        <code>scripts/build-funnel-landkarte.mjs</code></td></tr>
+    </table>
+  </div>
+</details>
+
+<footer><div class="wrap">
+  309 Prüfungen bestanden, 0 gefallen ·
+  abgefangen: 92 Werbe-Beacons, 0 nach außen durchgelassen —
+  bei dieser Messung hat nichts das HubSpot- oder Google-Konto erreicht.<br>
+  Jede Zahl auf dieser Seite stammt aus einer Messdatei. Nicht von Hand bearbeiten.
+</div></footer>
