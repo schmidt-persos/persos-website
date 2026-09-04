@@ -79,3 +79,48 @@ context: {
 - `berufsgruppe` muss als Custom Property angelegt sein
 - Wenn `berufsgruppe` auf Dropdown gestellt ist, werden Werte die nicht in der Liste stehen abgelehnt — ohne Fehlermeldung, die ganze Submission fällt weg
 - Submissions von unbekannten Domains werden als Spam gefiltert
+
+
+---
+
+## Was die Website sendet — gemessen, nicht behauptet
+
+Jeder Sende-Weg wird vor einem Deploy einzeln im Browser durchgeklickt und der
+ausgehende Aufruf mitgeschnitten:
+
+```
+npm run verify:formulare     # jeder Weg einzeln, Aufrufe werden abgefangen
+npm run landkarte            # docs/FUNNEL-LANDKARTE.html aus den Messwerten
+npm run vorflug              # alles zusammen, mit Tabelle
+```
+
+Dabei erreicht **nichts** das HubSpot- oder Google-Konto: die Aufrufe werden auf
+Netzwerkebene abgefangen und durch eine erfundene Antwort ersetzt.
+
+### Zwei Eigenschaften der HubSpot-Schnittstelle, die man kennen muss
+
+**1. Eine Ablehnung wirft nicht.** `fetch()` erfüllt seine Zusage auch bei einem
+HTTP 400. Ein Formular, das nur `try { await fetch(...) } catch {}` hat, hält
+deshalb jede Ablehnung für einen Erfolg — es zeigt die Danke-Seite und meldet
+Google Ads eine Conversion, während nichts ankommt.
+
+Deshalb prüft **jeder** der zehn Sende-Wege den Antwortstatus. Bei einer
+Ablehnung greift `meldeSendefehler()` aus `src/lib/hubspot.ts`: keine
+Danke-Seite, keine Conversion, ein `form_error` im dataLayer und eine sichtbare
+Meldung mit Telefonnummer. Das ist im Prüflauf erzwungen und bestätigt.
+
+**2. Ein Auswahlfeld nimmt nur seine eigenen Werte.** `berufsgruppe` akzeptiert
+ausschließlich die Einträge aus `src/lib/berufsgruppen.ts`. Das Quiz arbeitet
+intern mit Kürzeln und übersetzt sie über `BERUF_ZU_HUBSPOT`; für Berufe ohne
+passenden Eintrag bleibt das Feld bewusst leer, statt einen falschen Wert zu
+erfinden.
+
+Unabhängig davon schreibt `berufsgruppeNote()` die Berufsgruppe **und** alle
+Quiz-Antworten zusätzlich als lesbaren Text in `message`. Damit steht die
+Information im Kontakt, egal wie die Eigenschaften in HubSpot konfiguriert sind.
+
+### Riegel im Build
+
+`npm run gate:typen` bricht ab, sobald ein Bezeichner gelesen wird, den es nicht
+gibt (`TS2304`). Zur Laufzeit wäre das ein `ReferenceError` — steht er in einem
+`try` mit leerem `catch`, fällt er nach außen gar nicht auf.

@@ -6,7 +6,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "gate:typen": "node scripts/gate-typen.mjs",
+    "verify:formulare": "node scripts/verify-quiz-flows.mjs",
+    "landkarte": "node scripts/scan-formulare.mjs && node scripts/build-funnel-landkarte.mjs",
+    "vorflug": "node scripts/vorflug.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^3.6.0",
