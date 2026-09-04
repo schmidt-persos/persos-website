@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { trackEvent } from "@/lib/analytics";
 import ThankYouModal from "@/components/ui/ThankYouModal";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
+import { meldeSendefehler } from "@/lib/hubspot";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 import GradientText from "@/components/ui/GradientText";
@@ -46,8 +47,9 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
 
   const onSubmit = async (data: FormData) => {
     trackEvent("form_submit", { source: `leistung_anfrage_${service}`, ...tracking });
+    let gesendet = true;
     try {
-      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d", {
+      const res = await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -64,7 +66,11 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : "" },
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { meldeSendefehler("leistung_anfrage"); return; }
     reset();
     pushFormSubmitSuccess({ form_id: "leistung_anfrage" });
     window.location.href = "/bewerbung_gesendet";

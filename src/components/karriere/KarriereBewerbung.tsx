@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 import { TempWorkIcon, PermanentIcon } from "@/components/icons/UtilityIcons";
 import { trackEvent } from "@/lib/analytics";
-import { berufsgruppeNote } from "@/lib/hubspot";
+import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import { BERUFSGRUPPEN } from "@/lib/berufsgruppen";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { HoneypotField, isBot } from "@/components/shared/HoneypotField";
@@ -50,6 +50,12 @@ const progressSteps = [
   { label: "Wünsche", active: false, color: "" },
 ];
 
+interface KarriereBewerbungProps {
+  className?: string;
+  /** Vorbelegung aus Job-Slug oder Anzeigen-Keyword. */
+  defaultBerufsgruppe?: string;
+}
+
 const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbungProps = {}) => {
   const [thankYouOpen, setThankYouOpen] = useState(false);
   const tracking = useTrackingParams();
@@ -77,8 +83,9 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
 
   const onSubmit = async (data: KarriereBewerbungData) => {
     trackEvent("form_submit", { source: "karriere_bewerbung", ...tracking });
+    let gesendet = true;
     try {
-      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
+      const res = await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -94,7 +101,11 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : ""},
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { meldeSendefehler("karriere_bewerbung"); return; }
     reset();
     pushFormSubmitSuccess({ form_id: "karriere_bewerbung", berufsgruppe: data.berufsgruppe });
     window.location.href = "/bewerbung_gesendet";

@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowRight, Phone, Mail, MapPin, Clock, MessageCircle, Send, Check } from "lucide-react";
 import { imgSrc } from "@/lib/imageHelper";
-import { berufsgruppeNote } from "@/lib/hubspot";
+import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import bjoernImg from "@/assets/team/bjoern.webp";
 import laraImg from "@/assets/team/lara.webp";
 import GradientText from "@/components/ui/GradientText";
@@ -149,8 +149,9 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
 
   const onSubmit = async (data: FachkraftData) => {
     trackEvent("form_submit", { source: "kontakt_fachkraft", ...tracking });
+    let gesendet = true;
     try {
-      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
+      const res = await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -166,7 +167,11 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : ""},
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { meldeSendefehler("kontakt"); return; }
     pushFormSubmitSuccess({ form_id: "kontakt_pflegekraft" });
     window.location.href = "/bewerbung_gesendet";
   };
@@ -262,8 +267,9 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
 
   const onSubmit = async (data: EinrichtungData) => {
     trackEvent("form_submit", { source: "kontakt_einrichtung", ...tracking });
+    let gesendet = true;
     try {
-      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d", {
+      const res = await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -279,7 +285,11 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : ""},
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { meldeSendefehler("kontakt"); return; }
     pushFormSubmitSuccess({ form_id: "kontakt_einrichtung" });
     window.location.href = "/bewerbung_gesendet";
   };

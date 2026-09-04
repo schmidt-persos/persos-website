@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { trackEvent } from "@/lib/analytics";
-import { berufsgruppeNote } from "@/lib/hubspot";
+import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import { BERUFSGRUPPEN } from "@/lib/berufsgruppen";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import persosLogo from "@/assets/persos-logo.webp";
@@ -79,8 +79,9 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
 
   const onSubmit = async (data: QuickApplyData) => {
     trackEvent("form_submit", { source: "quick_apply_modal", ...tracking });
+    let gesendet = true;
     try {
-      await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
+      const res = await fetch("https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fields: [
@@ -96,7 +97,11 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
           context: { pageUri: typeof window !== "undefined" ? window.location.href : "", pageName: typeof window !== "undefined" ? window.location.href : ""},
         }),
       });
-    } catch (_) {}
+        if (!res.ok) throw new Error("HubSpot " + res.status);
+    } catch (_) {
+      gesendet = false;
+    }
+    if (!gesendet) { meldeSendefehler("quick_apply_modal"); return; }
     pushFormSubmitSuccess({ form_id: "quick_apply_modal", berufsgruppe: data.berufsgruppe });
     window.location.href = "/bewerbung_gesendet";
   };
