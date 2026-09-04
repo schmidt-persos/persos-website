@@ -33,8 +33,8 @@ Vollständige Unterlage: **[ADS_HANDOFF.md](ADS_HANDOFF.md)** — die gibst du k
 
 | Aufgabe | Warum |
 |---|---|
-| **Eine Testbewerbung im HubSpot-Kontakt bestätigen** | Jeder Formular-Weg der Website ist automatisch geprüft — bis zu dem Punkt, an dem HubSpot annimmt. Die Tests fangen den Aufruf bewusst ab, damit keine Testbewerbungen entstehen. Diesen letzten Schritt kann kein Programm ersetzen. Drei Fragen am Kontakt: Ist die Bewerbung da? Steht die Berufsgruppe drin? Stehen die Quiz-Antworten im Nachrichtenfeld? |
-| **Vier Einträge mit `PROBE` in allen Feldern löschen** | Aus einer Formular-Prüfung entstanden, tragen `PROBE` in jedem Feld. |
+| **Einen `ZZTEST`-Kontakt in HubSpot ansehen** | Dass HubSpot annimmt, ist belegt (HTTP 200 für jeden Weg, auch gegen die Live-Seite). Offen ist nur, was im Kontakt **steht**: Ist die Berufsgruppe ein sauberer Auswahlwert? Stehen die Quiz-Antworten im Nachrichtenfeld? Das sieht man nur in HubSpot. |
+| **Testkontakte löschen** | 36 Einträge mit Vorname `ZZTEST` (Nachname = der geprüfte Weg) und vier ältere mit `PROBE` in jedem Feld. |
 | **Search-Console-Export** (Queries + Pages + Länder, 12 Monate) | Für „welche Suchbegriffe bringen wirklich Bewerbungen". Ohne die Daten wird nicht geraten. |
 | **apex-Redirect 307 → 308** | Vercel → Domain-Einstellungen, **nicht** `vercel.json`. Für eine Domain-Kanonisierung gehört dort ein permanenter Redirect. |
 
