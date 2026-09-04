@@ -57,6 +57,11 @@ const ONE_PATH = arg('--path', null);
 const CDP_PORT = Number(arg('--cdp-port', '9461'));
 const HTTP_PORT = Number(arg('--preview-port', '4499'));
 const JSON_OUT = arg('--json', join(ROOT, 'research/healthcheck/data/quiz-flows.json'));
+// --echt: die Aufrufe gehen WIRKLICH an HubSpot. Es entstehen echte Kontakte.
+// Google-Beacons bleiben auch dann abgebrochen — sonst zaehlt das Ads-Konto
+// Conversions fuer Bewerbungen, die keine sind, und die Gebotsstrategie lernt
+// auf ein falsches Signal.
+const ECHT = argv.includes('--echt');
 const CHROME = arg('--chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
 const DIST = join(ROOT, 'dist');
 const GCLID = 'FLOWTEST';
@@ -206,6 +211,7 @@ handlers.set('Fetch.requestPaused', async ({ requestId, request }) => {
       return;
     }
     hubspotSeen.push(url);
+    if (ECHT) { await send('Fetch.continueRequest', { requestId }); return; }
     await send('Fetch.fulfillRequest', {
       requestId, responseCode: hubspotAntwort, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }, ...cors],
       body: Buffer.from(JSON.stringify({ inlineMessage: 'abgefangen' })).toString('base64'),
@@ -224,6 +230,13 @@ handlers.set('Fetch.requestPaused', async ({ requestId, request }) => {
 });
 
 let caughtExceptions = [];
+// Im Echt-Lauf ist der Antwortstatus von HubSpot der eigentliche Messwert.
+const echteAntworten = [];
+handlers.set('Network.responseReceived', (p) => {
+  if (p?.response?.url && String(p.response.url).includes('api.hsforms.com') && p.response.status !== 204) {
+    echteAntworten.push({ status: p.response.status, url: p.response.url });
+  }
+});
 handlers.set('Debugger.paused', async (p) => {
   const d = p?.data?.description || p?.data?.className || '';
   if (d) caughtExceptions.push(String(d).split('\n')[0]);
@@ -374,7 +387,7 @@ const pk = (id, label, berufIdx, subIdx, sub, painSel, erf, st) => ({
     { step: 'erfahrung', multi: false, idx: [erf] },
     { step: 'status', multi: false, idx: [st] },
   ],
-  lead: ['Flow', 'Testlauf', '+493012345678', 'flowtest@example.invalid'],
+  lead: ['ZZTEST', id, '+493012345678', `zztest.${id}@funnelpruefung-persos.de`],
 });
 const BERUFE = ['gkp', 'ap', 'gkkp', 'fgkp', 'ota', 'rettung', 'hilfskraft', 'mfa', 'other'];
 const PK_PATHS = [];
@@ -396,7 +409,7 @@ for (const d of [0, 1, 2]) for (const e of [0, 1, 2]) {
       { step: 'dringlichkeit', multi: false, idx: [d] },
       { step: 'erfahrung', multi: false, idx: [e] },
     ],
-    lead: ['Flow', 'Testlauf', 'Testklinik Berlin', 'PDL', '+493012345678', 'flowtest@example.invalid'],
+    lead: ['ZZTEST', `ei-d${d}-e${e}`, 'ZZTEST Einrichtung', 'PDL', '+493012345678', `zztest.ei-d${d}-e${e}@funnelpruefung-persos.de`],
   });
   ei++;
 }
@@ -408,7 +421,7 @@ EI_PATHS.push({
     { step: 'dringlichkeit', multi: false, idx: [0] },
     { step: 'erfahrung', multi: false, idx: [1] },
   ],
-  lead: ['Flow', 'Testlauf', 'Testklinik Berlin', 'PDL', '+493012345678', 'flowtest@example.invalid'],
+  lead: ['ZZTEST', 'ei-max', 'ZZTEST Einrichtung', 'PDL', '+493012345678', 'zztest.ei-max@funnelpruefung-persos.de'],
 });
 
 let PATHS = [...PK_PATHS, ...EI_PATHS];
@@ -479,15 +492,19 @@ async function runPath(spec, opts = {}) {
 // ── Die uebrigen acht Sende-Stellen ──────────────────────────────────────────
 // Je ein Durchlauf pro Einbindungs-Typ, nicht 41x dasselbe Formular. Jede Stelle
 // braucht ihren eigenen Ablauf — sie sind zu verschieden fuer eine Tabelle.
-const KONTAKT = { vorname: 'Flow', nachname: 'Testlauf', telefon: '+493012345678', email: 'flowtest@example.invalid' };
-const B2B = { ...KONTAKT, einrichtung: 'Testklinik Berlin', position: 'PDL', bedarf: 'Pruefdurchlauf', nachricht: 'Pruefdurchlauf' };
+// Jeder Weg traegt seine eigene Kennung in Nachname und Adresse. So ist im
+// Kontakt ablesbar, WELCHER Weg angekommen ist — und nicht nur, dass einer kam.
+const kontaktFuer = (id) => ({ vorname: 'ZZTEST', nachname: id, telefon: '+493012345678',
+  email: `zztest.${id}@funnelpruefung-persos.de` });
+const b2bFuer = (id) => ({ ...kontaktFuer(id), einrichtung: 'ZZTEST Einrichtung', position: 'PDL',
+  bedarf: `Pruefdurchlauf ${id}`, nachricht: `Pruefdurchlauf ${id}` });
 
 const FORMULARE = [
   {
     id: 'karriere-pflegekraefte', name: 'Bewerbungsformular auf /pflegekraefte', url: '/pflegekraefte',
     async ablauf() {
       await scrolleZu('#bewerbung');
-      await fillByName(KONTAKT, "document.querySelector('#bewerbung form')");
+      await fillByName(kontaktFuer(this.id), "document.querySelector('#bewerbung form')");
       await waehleSelect('Berufsgruppe', 0);
       await setzeCheckbox("document.querySelector('#bewerbung form')");
       return klickeKnopfExakt('Bewerbung jetzt absenden');
@@ -498,7 +515,7 @@ const FORMULARE = [
     // Diese Route rendert das Formular ZWEIMAL (Desktop + md:hidden). Alle ids
     // sind doppelt — deshalb konsequent auf das erste <form> scopen.
     async ablauf() {
-      await fillByName(KONTAKT, "document.querySelectorAll('form')[0]");
+      await fillByName(kontaktFuer(this.id), "document.querySelectorAll('form')[0]");
       await setzeCheckbox("document.querySelectorAll('form')[0]");
       return klickeKnopfEnthaelt('Bewerbung jetzt absenden');
     },
@@ -507,7 +524,7 @@ const FORMULARE = [
     id: 'karriere-adsseite', name: 'Bewerbungsformular auf einer Anzeigen-Seite', url: '/pflege-jobs-berlin',
     async ablauf() {
       await scrolleZu('#bewerbung');
-      await fillByName(KONTAKT, "document.querySelector('#bewerbung form')");
+      await fillByName(kontaktFuer(this.id), "document.querySelector('#bewerbung form')");
       await setzeCheckbox("document.querySelector('#bewerbung form')");
       return klickeKnopfExakt('Bewerbung jetzt absenden');
     },
@@ -518,11 +535,12 @@ const FORMULARE = [
       await klickeKnopfEnthaelt('Jetzt in 30 Sekunden bewerben');
       await sleep(1600);
       // Schritt 1 hat KEIN <form> — auf den Dialog scopen, nicht auf 'form'.
-      await fillByName({ vorname: KONTAKT.vorname, nachname: KONTAKT.nachname, telefon: KONTAKT.telefon },
+      const k = kontaktFuer(this.id);
+      await fillByName({ vorname: k.vorname, nachname: k.nachname, telefon: k.telefon },
         "document.querySelector('[role=dialog]')");
       await clickWeiter();
       await sleep(700);
-      await fillByName({ email: KONTAKT.email }, "document.querySelector('[role=dialog]')");
+      await fillByName({ email: k.email }, "document.querySelector('[role=dialog]')");
       await waehleSelect('Berufsgruppe', 0, "document.querySelector('[role=dialog]')");
       await setzeCheckbox("document.querySelector('[role=dialog]')");
       return klickeKnopfExakt('Bewerbung absenden');
@@ -534,7 +552,7 @@ const FORMULARE = [
     async ablauf() {
       await klickeKnopfEnthaelt('Ich bin Pflegefachkraft');
       await sleep(900);
-      await fillByName({ ...KONTAKT, nachricht: B2B.nachricht });
+      await fillByName({ ...kontaktFuer(this.id), nachricht: `Pruefdurchlauf ${this.id}` });
       await waehleSelect('Berufsgruppe', 0);
       await setzeCheckbox();
       return klickeKnopfExakt('Nachricht senden');
@@ -545,7 +563,7 @@ const FORMULARE = [
     async ablauf() {
       await klickeKnopfEnthaelt('Ich vertrete eine Einrichtung');
       await sleep(900);
-      await fillByName(B2B);
+      await fillByName(b2bFuer(this.id));
       await waehleSelect('Ihr Anliegen', 0);
       await setzeCheckbox();
       return klickeKnopfExakt('Anfrage senden');
@@ -556,7 +574,7 @@ const FORMULARE = [
     async ablauf() {
       await klickeKnopfEnthaelt('Jetzt in 60 Sekunden bewerben');
       await sleep(1400);
-      await fillByName(KONTAKT, "document.querySelector('[role=dialog]')");
+      await fillByName(kontaktFuer(this.id), "document.querySelector('[role=dialog]')");
       await setzeCheckbox("document.querySelector('[role=dialog]')");
       return klickeKnopfEnthaelt('Bewerbung jetzt absenden');
     },
@@ -566,7 +584,7 @@ const FORMULARE = [
     async ablauf() {
       await scrolleZu('#anfrage');
       await sleep(600);
-      await fillByName(B2B);
+      await fillByName(b2bFuer(this.id));
       await waehleSelect('Anliegen', 0);   // aria-label ist "Anliegen", das Feld heisst einrichtungstyp
       await setzeCheckbox("document.querySelector('#anfrage')");
       return klickeKnopfExakt('Anfrage absenden');
@@ -577,7 +595,7 @@ const FORMULARE = [
     async ablauf() {
       await scrolleZu('#anfrage');
       await sleep(600);
-      await fillByName(B2B);
+      await fillByName(b2bFuer(this.id));
       await setzeCheckbox("document.querySelector('#anfrage')");
       return klickeKnopfExakt('Anfrage senden');
     },
@@ -616,7 +634,9 @@ async function runFormular(spec) {
 
 // ── Lauf ──────────────────────────────────────────────────────────────────────
 console.log(`\n╔══ Quiz-Pfade gegen ${BASE}  (${PATHS.length} Pfade)`);
-console.log(`╚══ HubSpot abgefangen, Beacons abgebrochen — nichts erreicht die Konten.\n`);
+console.log(ECHT
+  ? `╚══ ECHT-LAUF: die Aufrufe gehen WIRKLICH an HubSpot. Es entstehen Kontakte\n    mit Vorname ZZTEST. Google-Beacons bleiben abgebrochen.\n`
+  : `╚══ HubSpot abgefangen, Beacons abgebrochen — nichts erreicht die Konten.\n`);
 
 const results = [];
 for (const spec of PATHS) {
@@ -674,7 +694,7 @@ if (ONLY) {
 // ── Gegenprobe: schlaegt das Gate in BEIDE Richtungen aus? ────────────────────
 console.log(`\n  ═ Gegenprobe — dieselben Pfade mit window.tracking gesetzt`);
 const gegenproben = [];
-for (const id of [PATHS[0].id, PATHS.find((p) => p.quiz === 'einrichtung')?.id].filter(Boolean)) {
+for (const id of (ECHT ? [] :  [PATHS[0].id, PATHS.find((p) => p.quiz === 'einrichtung')?.id].filter(Boolean))) {
   const spec = PATHS.find((p) => p.id === id);
   curPath = `${id}/gegenprobe`;
   const rec = await runPath(spec, { injectTracking: true });
@@ -712,8 +732,9 @@ t('diagnose', 'kein-referenceerror-beim-absenden', !refErr,
 // Seite einen Erfolg, den es nicht gab — und dieser Pruefer haette es nicht
 // gesehen. Er MUSS hier also rot werden koennen.
 console.log(`\n  ═ Gegenprobe — HubSpot lehnt ab (400)`);
+if (ECHT) { curPath = 'gegenprobe'; skip('ablehnung', 'Ablehnung erzwingen', 'Echt-Lauf — der 400er waere nicht echt, HubSpot nimmt an'); }
 hubspotAntwort = 400;
-for (const id of [PATHS[0].id, PATHS.find((p) => p.quiz === 'einrichtung')?.id].filter(Boolean)) {
+for (const id of (ECHT ? [] : [PATHS[0].id, PATHS.find((p) => p.quiz === 'einrichtung')?.id].filter(Boolean))) {
   const spec = PATHS.find((p) => p.id === id);
   curPath = `${id}/ablehnung`;
   const rec = await runPath(spec);
@@ -756,6 +777,7 @@ writeFileSync(JSON_OUT, JSON.stringify({
   base: BASE, guids: GUIDS,
   guardrails: { hubspotIntercepted: results.reduce((a, r) => a + r.submit.count, 0), googleBlocked, escaped, fremdbilder: [...fremdbilder] },
   summary: { paths: results.length, checksPassed: passed, checksFailed: failed, checksSkipped: skipped },
+  echt: ECHT ? echteAntworten : null,
   verdict: {
     hubspotReached: sendende > 0, pathsSending: sendende, pathsTotal: results.length, diagnosis: diagnose,
     counterfactual: gegenproben,
@@ -767,6 +789,16 @@ writeFileSync(JSON_OUT, JSON.stringify({
 
 console.log(`\n  ${results.length} Quiz-Pfade · ${formResults.length} Formulare · ${skipped} uebersprungen`);
 console.log(`  abgefangen: HubSpot ${results.reduce((a, r) => a + r.submit.count, 0)} · Beacons ${googleBlocked} · nach aussen durchgelassen ${escaped.length}`);
+if (ECHT) {
+  const codes = {};
+  for (const a of echteAntworten) codes[a.status] = (codes[a.status] || 0) + 1;
+  console.log(`\n  ═ Antworten von HubSpot (Echt-Lauf)`);
+  for (const c of Object.keys(codes).sort()) console.log(`     HTTP ${c}: ${codes[c]}×`);
+  curPath = 'echt';
+  t('echt-angenommen', 'HubSpot hat jede Bewerbung angenommen',
+    echteAntworten.length > 0 && echteAntworten.every((a) => a.status === 200),
+    `${echteAntworten.filter((a) => a.status === 200).length} von ${echteAntworten.length} mit HTTP 200`);
+}
 console.log(`\n  DIAGNOSE: ${diagnose}`);
 console.log(`  ${sendende} von ${results.length} Pfaden senden. ${results.length - sendende} melden dem Nutzer trotzdem Erfolg.`);
 console.log(`  → ${JSON_OUT}`);
