@@ -75,9 +75,15 @@ context: {
 
 ## Wichtige Hinweise
 
-- HubSpot akzeptiert bei API-Submissions nur Felder die im Formular definiert sind ODER Standard-Properties
+- HubSpot akzeptiert bei API-Submissions nur Felder, die **im Formular definiert** sind.
+  Einen Sonderweg für Standard-Properties gibt es **nicht** — `firstname` und `message`
+  werden genauso verworfen wie ein eigenes Feld, wenn sie im Formular fehlen.
 - `berufsgruppe` muss als Custom Property angelegt sein
-- Wenn `berufsgruppe` auf Dropdown gestellt ist, werden Werte die nicht in der Liste stehen abgelehnt — ohne Fehlermeldung, die ganze Submission fällt weg
+- **Gemessen am 05.09.2026, entgegen der früheren Annahme:** Diese Formulare prüfen Feldnamen
+  **nicht**. Ein frei erfundener Feldname liefert `HTTP 200 {"inlineMessage":""}` — die Sendung
+  wird angenommen, das Feld **still verworfen**. Dasselbe gilt für einen Auswahlwert, der nicht
+  exakt passt. **Es geht nie die ganze Bewerbung verloren, aber jede Abweichung kostet lautlos
+  eine Angabe.** Genau deshalb gibt es `npm run gate:hubspot`.
 - Submissions von unbekannten Domains werden als Spam gefiltert
 
 
@@ -124,3 +130,36 @@ Information im Kontakt, egal wie die Eigenschaften in HubSpot konfiguriert sind.
 `npm run gate:typen` bricht ab, sobald ein Bezeichner gelesen wird, den es nicht
 gibt (`TS2304`). Zur Laufzeit wäre das ein `ReferenceError` — steht er in einem
 `try` mit leerem `catch`, fällt er nach außen gar nicht auf.
+
+
+---
+
+## Was die Formulare wirklich kennen (ausgelesen, nicht angenommen)
+
+Stand 05.09.2026, `GET /marketing/v3/forms`. **Diese Tabelle nie von Hand pflegen** —
+`npm run gate:hubspot` liest sie bei jedem Lauf neu und wird rot bei Abweichung.
+
+| Formular | Definierte Felder |
+|---|---|
+| **A — Quiz Pflegekraft** | firstname\*, lastname\*, email\*, phone\*, quiz_schmerz, **quiz_beruf**, quiz_fgkp, quiz_gkkp, quiz_erfahrung, quiz_status |
+| **B — Quiz Einrichtung** | firstname\*, lastname\*, **name**, **jobtitle**, phone\*, email\*, **quiz_einrichtungstyp**, **quiz_bedarf**, quiz_schicht, **quiz_start** |
+| **C — Bewerbung** | firstname\*, lastname\*, phone\*, email\*, **berufsgruppe\*** (radio, 8 Optionen), message |
+| **D — Einrichtung** | firstname\*, lastname\*, **name**, **jobtitle**, phone\*, email\*, message |
+
+`*` = Pflichtfeld. Beachte: **`company` gibt es nicht** — das Feld heißt `name`. Und Form A
+kennt **kein** `message`; die Antworten haben dort eigene Felder.
+
+### Offene Lücke, nur im Portal zu schließen
+
+`hs_google_click_id` ist in **keinem** der vier Formulare definiert. Solange das so ist,
+erfährt Google Ads nie, welche Anzeige eine Bewerbung gebracht hat — der Wert wird still
+verworfen.
+
+> Marketing → Formulare → Formular bearbeiten → Feld hinzufügen →
+> `hs_google_click_id` → als **verstecktes Feld** → speichern. Für alle vier.
+
+### Der Zugang
+
+Private App **„Funnel-Pruefstand"**, Bereich **nur `forms`** — kein Zugriff auf Kontakte,
+Deals oder sonstige Daten (Gegentest: `GET /crm/v3/objects/contacts` → **403**). Token liegt
+lokal in `.env` (gitignored) und als Repository-Secret `HUBSPOT_TOKEN` für den Wächter.
