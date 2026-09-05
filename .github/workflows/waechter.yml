@@ -79,6 +79,14 @@ jobs:
       - name: Alle Formular-Wege
         run: node scripts/verify-quiz-flows.mjs --chrome "${{ steps.chrome.outputs.pfad }}"
 
+      # Fragt die Gegenseite, was sie ueberhaupt annimmt. HubSpot verwirft ein
+      # Feld, das im Formular nicht definiert ist, STILL — und antwortet
+      # trotzdem mit 200. Nur dieser Abgleich macht das sichtbar.
+      - name: HubSpot-Felder
+        env:
+          HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
+        run: node scripts/gate-hubspot-felder.mjs
+
       # Der Sensor gegen die Wiederholung: rot, sobald eine Sende-Stelle
       # existiert, die kein Weg befaehrt. Ein Pruefer, der die defekte Stelle
       # nicht betritt, wird sonst gruen — genau daran ist der Vorgaenger
