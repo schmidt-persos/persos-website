@@ -141,9 +141,12 @@ const neuesteMs = (dir, acc = { v: 0 }) => {
   }
   return acc.v;
 };
-const srcMs = neuesteMs(join(ROOT, 'src'));
-const distMs = neuesteMs(DIST);
-if (!EXTERN && distMs < srcMs) abort('dist/ ist aelter als src/ — erst `npm run build`.');
+// Nur beim Lauf gegen den eigenen Build: dist/ existiert sonst gar nicht.
+if (!EXTERN) {
+  const srcMs = neuesteMs(join(ROOT, 'src'));
+  const distMs = neuesteMs(DIST);
+  if (distMs < srcMs) abort('dist/ ist aelter als src/ — erst `npm run build`.');
+}
 
 for (const port of (EXTERN ? [CDP_PORT] : [CDP_PORT, HTTP_PORT])) {
   try {
@@ -174,6 +177,10 @@ const BASE = EXTERN ? EXTERN.replace(/\/$/, '') : `http://127.0.0.1:${HTTP_PORT}
 // ── Browser ───────────────────────────────────────────────────────────────────
 chrome = spawn(CHROME, [
   '--headless=new', '--disable-gpu', '--no-sandbox', '--window-size=430,932',
+  // In einem Container ist /dev/shm standardmaessig 64 MB. Chrome legt seine
+  // Renderer dort ab und stirbt beim Start, sobald es eng wird — sichtbar nur
+  // als "CDP antwortet nicht", und sporadisch, was die Suche teuer macht.
+  '--disable-dev-shm-usage', '--disable-extensions', '--mute-audio',
   `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=/tmp/cdp-quiz-${Date.now()}`, 'about:blank',
 ], { stdio: 'ignore' });
 
@@ -189,11 +196,13 @@ for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { aufra
 process.on('uncaughtException', (e) => { console.log('\n  ⚠ KONNTE NICHT LAUFEN: ' + e.message + '\n'); aufraeumen(); process.exit(1); });
 
 let targets = null;
-for (let i = 0; i < 40; i++) {
+let letzterFehler = '';
+for (let i = 0; i < 90; i++) {   // bis 27 s — auf geteilten Runnern startet Chrome langsamer
   await sleep(300);
-  try { targets = await (await fetch(`http://127.0.0.1:${CDP_PORT}/json/list`)).json(); break; } catch (_) {}
+  try { targets = await (await fetch(`http://127.0.0.1:${CDP_PORT}/json/list`)).json(); break; }
+  catch (e) { letzterFehler = String(e && e.message || e); }
 }
-if (!targets) abort('Chrome ist nicht hochgekommen (CDP antwortet nicht).');
+if (!targets) abort(`Chrome ist nicht hochgekommen (CDP antwortet nicht: ${letzterFehler}). Binary: ${CHROME}`);
 
 const ws = new WebSocket(targets.find((x) => x.type === 'page').webSocketDebuggerUrl);
 await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
