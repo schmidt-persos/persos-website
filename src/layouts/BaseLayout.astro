@@ -65,7 +65,22 @@ const loaderLogo =
 
 // Die Ads-Conversion feuert auf /bewerbung_gesendet beim Laden. Diese Seite
 // bekommt keinen Overlay, damit an dem Pfad garantiert nichts wackelt.
-const showLoader = !Astro.url.pathname.startsWith('/bewerbung_gesendet');
+// Der Intro-Loader deckt den Hero 1,5 s ab (1 s Standzeit + 0,5 s Blende) und
+// setzt `pointer-events:none` erst im End-Keyframe. Hero-CTA, Bewerbungsformular
+// und Cookie-Banner sind so lange nicht anklickbar — beim ERSTEN Aufruf pro
+// Session, also bei genau dem Aufruf, den ein Anzeigenklick ausloest.
+//
+// Auf den fuenf bezahlten Landingpages ist das der teuerste Besucher der Seite.
+// Der Loader bleibt auf der uebrigen Website; hier zaehlt der sofortige Hero.
+const OHNE_LOADER = [
+  '/bewerbung_gesendet',
+  '/pflege-jobs-berlin',
+  '/zeitarbeit-pflege-berlin',
+  '/pflegeleasing-berlin',
+  '/krankenschwester-berlin',
+  '/krankenpfleger-berlin',
+];
+const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 
 // Social-Plattformen folgen relativen Pfaden nicht — og:image/twitter:image
 // muessen absolut sein. Vorher stand hier "/logo-persos.png" (relativ, 972 KB,
