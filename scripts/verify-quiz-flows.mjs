@@ -60,10 +60,17 @@ const BERUFSGRUPPEN = (() => {
   return [...block.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 })();
 const ERLAUBTE_FELDER = new Set([
-  'firstname', 'lastname', 'phone', 'email', 'berufsgruppe', 'message', 'company',
-  'hs_google_click_id', 'jobtitle',
-  'quiz_schmerz', 'quiz_fgkp', 'quiz_gkkp', 'quiz_erfahrung', 'quiz_status',
-  'quiz_typ', 'quiz_bereiche', 'quiz_dringlichkeit',
+  // Vereinigung der Felder, die die vier HubSpot-Formulare wirklich definieren
+  // — ausgelesen ueber GET /marketing/v3/forms, nicht aus dem Gedaechtnis.
+  // Wer hier etwas ergaenzt, ohne dass es im Formular existiert, baut einen
+  // stillen Verlust ein: HubSpot antwortet 200 und verwirft den Wert.
+  // Der Abgleich laeuft in scripts/gate-hubspot-felder.mjs.
+  'firstname', 'lastname', 'phone', 'email',
+  'name', 'jobtitle',                                   // Form B + D: Haus und Position
+  'berufsgruppe', 'message',                            // nur Form C und D
+  'quiz_schmerz', 'quiz_beruf', 'quiz_fgkp', 'quiz_gkkp', 'quiz_erfahrung', 'quiz_status',
+  'quiz_einrichtungstyp', 'quiz_bedarf', 'quiz_schicht', 'quiz_start',
+  'hs_google_click_id',                                 // fehlt in allen vier — offene Portal-Luecke
 ]);
 const argv = process.argv.slice(2);
 const arg = (n, d) => { const i = argv.indexOf(n); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };

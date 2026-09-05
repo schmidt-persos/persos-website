@@ -67,11 +67,11 @@ const GKKP_OPTS: Option[] = [
 // und von HubSpot still verworfen. Genau so ist BUG-14 entstanden.
 const BERUF_ZU_HUBSPOT: Record<string, Berufsgruppe> = {
   gkp:        "Pflegefachkraft (3-jährig)",
-  ap:         "Altenpflegefachkraft",
+  ap:         "Altenpflegefachkraft (Altenpfleger/in, AP)",
   gkkp:       "Pflegefachkraft (3-jährig)",
-  fgkp:       "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
+  fgkp:       "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)",
   ota:        "Funktionsfachkraft (ATA / OTA)",
-  hilfskraft: "Qualifizierte Pflegehilfskraft (APH / KPH / PFA u.a.)",
+  hilfskraft: "Qualifizierte Pflegehilfskraft (APH, KPH, PFA u. a.)",
 };
 
 // Klartext fuer das Freitextfeld — damit im Kontakt lesbar steht, was gewaehlt
@@ -675,23 +675,12 @@ export default function QuizPflegekraft() {
             { name: "lastname",       value: data.nachname },
             { name: "phone",          value: data.telefon },
             { name: "email",          value: data.email },
-            { name: "quiz_schmerz",   value: answers.pain },
-            { name: "berufsgruppe",       value: BERUF_ZU_HUBSPOT[answers.beruf] || "" },
-            { name: "message",            value: berufsgruppeNote(
-              BERUF_ZU_HUBSPOT[answers.beruf] || klar(answers.beruf),
-              [
-                `Aus dem Quiz fuer Pflegekraefte`,
-                `Beruf: ${klar(answers.beruf)}`,
-                answers.fgkp_typ ? `Fachweiterbildung: ${answers.fgkp_typ.replace("fgkp-", "")}` : "",
-                answers.gkkp_typ ? `Spezialisierung: ${answers.gkkp_typ.replace("gkkp-", "")}` : "",
-                `Berufserfahrung: ${klar(answers.erfahrung)}`,
-                `Aktuell: ${klar(answers.status)}`,
-                `Was zurueckhaelt: ${klar(answers.pain)}`,
-              ].filter(Boolean).join(" | ")) },
-            { name: "quiz_fgkp",      value: answers.fgkp_typ || "" },
-            { name: "quiz_gkkp",      value: answers.gkkp_typ || "" },
-            { name: "quiz_erfahrung", value: answers.erfahrung },
-            { name: "quiz_status",    value: answers.status },
+            { name: "quiz_schmerz",   value: klar(answers.pain) },
+            { name: "quiz_beruf",         value: BERUF_ZU_HUBSPOT[answers.beruf] || klar(answers.beruf) },
+            { name: "quiz_fgkp",      value: (answers.fgkp_typ || "").replace("fgkp-", "") },
+            { name: "quiz_gkkp",      value: (answers.gkkp_typ || "").replace("gkkp-", "") },
+            { name: "quiz_erfahrung", value: klar(answers.erfahrung) },
+            { name: "quiz_status",    value: klar(answers.status) },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],

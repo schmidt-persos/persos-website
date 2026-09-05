@@ -276,7 +276,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
           fields: [
             { name: "firstname",  value: data.vorname },
             { name: "lastname",   value: data.nachname },
-            { name: "company",    value: data.einrichtung },
+            { name: "name",       value: data.einrichtung },
             { name: "phone",      value: data.telefon },
             { name: "email",      value: data.email },
             { name: "message",    value: data.nachricht || "" },

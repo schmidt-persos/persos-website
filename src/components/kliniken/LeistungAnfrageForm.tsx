@@ -58,7 +58,8 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
             // Kein "berufsgruppe": eine Einrichtung hat keine. Die Position des
             // Ansprechpartners gehoert in den Freitext, nicht in ein Auswahlfeld
             // fuer Pflegeberufe — dort wird sie ohnehin still verworfen.
-            { name: "company",    value: data.einrichtung },
+            { name: "name",       value: data.einrichtung },
+            { name: "jobtitle",   value: data.position || "" },
             { name: "phone",      value: data.telefon },
             { name: "email",      value: data.email },
             { name: "message",    value: [data.bedarf || "",

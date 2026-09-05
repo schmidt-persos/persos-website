@@ -98,7 +98,11 @@ function LeadForm({ answers, onSubmit, loading }: {
     if (!f.nachname.trim())    e.nachname = "Nachname eingeben";
     if (!f.einrichtung.trim()) e.einrichtung = "Einrichtungsname eingeben";
     if (!f.telefon.trim())     e.telefon = "Telefon eingeben";
-    if (!f.email.trim() || !f.email.includes("@")) e.email = "Gültige E-Mail eingeben";
+    // Vorher stand hier nur eine Pruefung auf "@" — "a@b" kam damit durch, beim
+    // wertvollsten B2B-Weg. Das strenge Schema existierte bereits in dieser Datei
+    // und wurde nie aufgerufen. Jetzt schon.
+    if (!validateEmail(f.email)) e.email = "Gültige E-Mail eingeben";
+    if (!validateTelefon(f.telefon)) e.telefon = "Gültige Telefonnummer eingeben";
     return e;
   };
 
@@ -285,6 +289,18 @@ const leadSchemaEinrichtung = z.object({
   email:        z.string().trim().refine(v => validateEmail(v), { message: "Ungültige E-Mail-Adresse" }),
 });
 
+// Klartext statt Kuerzel. Ein Rohcode wie "krankenhaus" oder "sofort" ist im
+// CRM nicht lesbar; die Disposition braucht den Satz, nicht das Kuerzel.
+const KLARTEXT: Record<string, string> = {
+  krankenhaus: "Krankenhaus / Klinik", pflegeheim: "Pflegeheim / Seniorenresidenz",
+  ambulant: "Ambulanter Pflegedienst", reha: "Reha / Psychiatrie", praxis: "Arztpraxis / MVZ",
+  gkp: "Pflegefachkraefte (GKP / AP)", its: "Intensivstation / ITS", op: "OP-Pflege / OTA",
+  altenpflege: "Altenpflege", rettung: "Rettungsdienst", hilfskraefte: "Hilfskraefte / Assistenz",
+  sofort: "sofort - offene Schichten diese Woche", bald: "innerhalb von 2-4 Wochen",
+  planung: "strategische Planung",
+};
+const klar = (v?: string) => (v || "").split(",").filter(Boolean).map((x) => KLARTEXT[x] || x).join(", ");
+
 export default function QuizEinrichtung() {
   const tracking = useTrackingParams();
   const [step, setStep] = useState(0);
@@ -342,22 +358,20 @@ export default function QuizEinrichtung() {
             { name: "lastname",          value: data.nachname },
             { name: "phone",             value: data.telefon },
             { name: "email",             value: data.email },
-            { name: "company",           value: data.einrichtung },
+            { name: "name",              value: data.einrichtung },
+            { name: "jobtitle",          value: data.position || "" },
             // Kein "berufsgruppe" mehr: eine Einrichtung hat keine. Position,
             // Haus und alle Antworten stehen lesbar im Freitextfeld.
-            { name: "message", value: berufsgruppeNote("", [
-              `Anfrage einer Einrichtung`,
-              data.einrichtung ? `Haus: ${data.einrichtung}` : "",
-              data.position ? `Position: ${data.position}` : "",
-              answers.typ ? `Einrichtungstyp: ${answers.typ}` : "",
-              answers.bereiche ? `Gesuchte Bereiche: ${answers.bereiche}` : "",
-              answers.dringlichkeit ? `Dringlichkeit: ${answers.dringlichkeit}` : "",
-              answers.erfahrung ? `Erfahrung mit Zeitarbeit: ${answers.erfahrung}` : "",
-            ].filter(Boolean).join(" | ")) },
-            { name: "quiz_typ",          value: answers.typ },
-            { name: "quiz_bereiche",     value: answers.bereiche },
-            { name: "quiz_dringlichkeit",value: answers.dringlichkeit },
-            { name: "quiz_erfahrung",    value: answers.erfahrung },
+            // Form B kennt kein "message"-Feld — gemessen ueber die HubSpot-API.
+            // Ein Feld, das dort nicht definiert ist, wird still verworfen (HTTP 200
+            // ohne Wirkung). Die Antworten haben eigene Felder: quiz_einrichtungstyp,
+            // quiz_bedarf, quiz_start. Haus und Position stehen in name/jobtitle.
+            { name: "quiz_einrichtungstyp", value: klar(answers.typ) },
+            { name: "quiz_bedarf",       value: klar(answers.bereiche) },
+            { name: "quiz_start",        value: klar(answers.dringlichkeit) },
+            // "quiz_erfahrung" existiert in Form B nicht. Bis das Feld in
+            // HubSpot angelegt ist, wird es nicht gesendet — ein Feld, das
+            // still verworfen wird, taeuscht Vollstaendigkeit nur vor.
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],

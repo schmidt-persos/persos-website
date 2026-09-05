@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-05T08:27:03.730Z",
+  "generatedAt": "2026-09-05T10:41:20.313Z",
   "runnable": true,
   "abortReason": null,
   "base": "http://127.0.0.1:4499",
@@ -11,8 +11,8 @@
     "fad830ff-ff58-476b-a8e1-d1ea87babf3d": "Form D — Einrichtung Anfrage"
   },
   "guardrails": {
-    "hubspotIntercepted": 1,
-    "googleBlocked": 37,
+    "hubspotIntercepted": 27,
+    "googleBlocked": 92,
     "escaped": [],
     "fremdbilder": [
       "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d",
@@ -27,16 +27,16 @@
     ]
   },
   "summary": {
-    "paths": 1,
-    "checksPassed": 111,
+    "paths": 27,
+    "checksPassed": 459,
     "checksFailed": 0,
-    "checksSkipped": 4
+    "checksSkipped": 31
   },
   "echt": null,
   "verdict": {
     "hubspotReached": true,
-    "pathsSending": 1,
-    "pathsTotal": 1,
+    "pathsSending": 27,
+    "pathsTotal": 27,
     "diagnosis": "alle Pfade senden",
     "counterfactual": [
       {
@@ -62,15 +62,11 @@
           },
           {
             "name": "quiz_schmerz",
-            "value": "dienstplan"
+            "value": "Dienstplan wird vorgesetzt"
           },
           {
-            "name": "berufsgruppe",
+            "name": "quiz_beruf",
             "value": "Pflegefachkraft (3-jährig)"
-          },
-          {
-            "name": "message",
-            "value": "Berufsgruppe: Pflegefachkraft (3-jährig) | Aus dem Quiz fuer Pflegekraefte | Beruf: GKP / Pflegefachmann-frau | Berufserfahrung: 0-2 Jahre | Aktuell: Festanstellung Klinik | Was zurueckhaelt: Dienstplan wird vorgesetzt"
           },
           {
             "name": "quiz_fgkp",
@@ -82,11 +78,58 @@
           },
           {
             "name": "quiz_erfahrung",
-            "value": "0-2"
+            "value": "0-2 Jahre"
           },
           {
             "name": "quiz_status",
-            "value": "klinik"
+            "value": "Festanstellung Klinik"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ]
+      },
+      {
+        "id": "ei-d0-e0",
+        "attempted": true,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d0-e0"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d0-e0@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Krankenhaus / Klinik"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Pflegefachkraefte (GKP / AP)"
+          },
+          {
+            "name": "quiz_start",
+            "value": "sofort - offene Schichten diese Woche"
           },
           {
             "name": "hs_google_click_id",
@@ -171,15 +214,11 @@
           },
           {
             "name": "quiz_schmerz",
-            "value": "dienstplan"
+            "value": "Dienstplan wird vorgesetzt"
           },
           {
-            "name": "berufsgruppe",
+            "name": "quiz_beruf",
             "value": "Pflegefachkraft (3-jährig)"
-          },
-          {
-            "name": "message",
-            "value": "Berufsgruppe: Pflegefachkraft (3-jährig) | Aus dem Quiz fuer Pflegekraefte | Beruf: GKP / Pflegefachmann-frau | Berufserfahrung: 0-2 Jahre | Aktuell: Festanstellung Klinik | Was zurueckhaelt: Dienstplan wird vorgesetzt"
           },
           {
             "name": "quiz_fgkp",
@@ -191,11 +230,11 @@
           },
           {
             "name": "quiz_erfahrung",
-            "value": "0-2"
+            "value": "0-2 Jahre"
           },
           {
             "name": "quiz_status",
-            "value": "klinik"
+            "value": "Festanstellung Klinik"
           },
           {
             "name": "hs_google_click_id",
@@ -206,6 +245,3061 @@
         "context": {
           "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
           "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-ap",
+      "quiz": "pflegekraft",
+      "label": "AP",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-ap"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-ap@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "staendiges Einspringen"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Altenpflegefachkraft (Altenpfleger/in, AP)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "3-5 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Altenpflege"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-ota",
+      "quiz": "pflegekraft",
+      "label": "OTA",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            4
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            2
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-ota"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-ota@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Bezahlung nicht leistungsgerecht"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Funktionsfachkraft (ATA / OTA)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "6-10 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "bereits in Zeitarbeit"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-rettung",
+      "quiz": "pflegekraft",
+      "label": "RETTUNG",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            5
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            3
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-rettung"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-rettung@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "fehlende Wertschaetzung"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Rettungsdienst (RS / NotSan)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "mehr als 10 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "aktuell nicht berufstaetig"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-hilfskraft",
+      "quiz": "pflegekraft",
+      "label": "HILFSKRAFT",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            4
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            6
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            0
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-hilfskraft"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-hilfskraft@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Dauerstress durch Unterbesetzung"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Qualifizierte Pflegehilfskraft (APH, KPH, PFA u. a.)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "0-2 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Klinik"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-mfa",
+      "quiz": "pflegekraft",
+      "label": "MFA",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            5
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            7
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-mfa"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-mfa@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "keine Entwicklungsmoeglichkeiten"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Medizinische Fachangestellte/r (MFA)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "3-5 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Altenpflege"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-other",
+      "quiz": "pflegekraft",
+      "label": "OTHER",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            8
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            2
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-other"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-other@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Dienstplan wird vorgesetzt"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Anderes / unsicher"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "6-10 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "bereits in Zeitarbeit"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-fgkp-its",
+      "quiz": "pflegekraft",
+      "label": "FGKP → its",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "fgkp_typ",
+          "frage": "Welche Fachweiterbildung hast du?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            0,
+            2
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "fgkp_typ",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            0
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-fgkp-its"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-fgkp-its@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Dienstplan wird vorgesetzt, Bezahlung nicht leistungsgerecht"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": "its"
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "0-2 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Klinik"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-fgkp-anaesthesie",
+      "quiz": "pflegekraft",
+      "label": "FGKP → anaesthesie",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "fgkp_typ",
+          "frage": "Welche Fachweiterbildung hast du?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            1,
+            3
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "fgkp_typ",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-fgkp-anaesthesie"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-fgkp-anaesthesie@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "staendiges Einspringen, fehlende Wertschaetzung"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": "anaesthesie"
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "3-5 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Altenpflege"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-fgkp-imc",
+      "quiz": "pflegekraft",
+      "label": "FGKP → imc",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "fgkp_typ",
+          "frage": "Welche Fachweiterbildung hast du?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            2,
+            4
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "fgkp_typ",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            2
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-fgkp-imc"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-fgkp-imc@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Bezahlung nicht leistungsgerecht, Dauerstress durch Unterbesetzung"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": "imc"
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "6-10 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "bereits in Zeitarbeit"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-fgkp-op",
+      "quiz": "pflegekraft",
+      "label": "FGKP → op",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "fgkp_typ",
+          "frage": "Welche Fachweiterbildung hast du?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            3,
+            5
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "fgkp_typ",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            3
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-fgkp-op"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-fgkp-op@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "fehlende Wertschaetzung, keine Entwicklungsmoeglichkeiten"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": "op"
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "mehr als 10 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "aktuell nicht berufstaetig"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-fgkp-notfall",
+      "quiz": "pflegekraft",
+      "label": "FGKP → notfall",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "fgkp_typ",
+          "frage": "Welche Fachweiterbildung hast du?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            4,
+            0
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "fgkp_typ",
+          "idx": [
+            4
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            0
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-fgkp-notfall"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-fgkp-notfall@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Dauerstress durch Unterbesetzung, Dienstplan wird vorgesetzt"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": "notfall"
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "0-2 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Klinik"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-fgkp-andere",
+      "quiz": "pflegekraft",
+      "label": "FGKP → andere",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "fgkp_typ",
+          "frage": "Welche Fachweiterbildung hast du?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "fgkp_typ",
+          "idx": [
+            5
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-fgkp-andere"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-fgkp-andere@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Dienstplan wird vorgesetzt, staendiges Einspringen, Bezahlung nicht leistungsgerecht, fehlende Wertschaetzung, Dauerstress durch Unterbesetzung, keine Entwicklungsmoeglichkeiten"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": "andere"
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "3-5 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Altenpflege"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-gkkp-its",
+      "quiz": "pflegekraft",
+      "label": "GKKP → its",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "gkkp_typ",
+          "frage": "Welche Spezialisierung hast du als GKKP?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            0,
+            3
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "gkkp_typ",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            2
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-gkkp-its"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-gkkp-its@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Dienstplan wird vorgesetzt, fehlende Wertschaetzung"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Pflegefachkraft (3-jährig)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": "its"
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "3-5 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "bereits in Zeitarbeit"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-gkkp-anaesthesie",
+      "quiz": "pflegekraft",
+      "label": "GKKP → anaesthesie",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "gkkp_typ",
+          "frage": "Welche Spezialisierung hast du als GKKP?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            1,
+            4
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "gkkp_typ",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            3
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-gkkp-anaesthesie"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-gkkp-anaesthesie@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "staendiges Einspringen, Dauerstress durch Unterbesetzung"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Pflegefachkraft (3-jährig)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": "anaesthesie"
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "6-10 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "aktuell nicht berufstaetig"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-gkkp-imc",
+      "quiz": "pflegekraft",
+      "label": "GKKP → imc",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "gkkp_typ",
+          "frage": "Welche Spezialisierung hast du als GKKP?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            2,
+            5
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "gkkp_typ",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            0
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-gkkp-imc"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-gkkp-imc@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "Bezahlung nicht leistungsgerecht, keine Entwicklungsmoeglichkeiten"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Pflegefachkraft (3-jährig)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": "imc"
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "mehr als 10 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Klinik"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "pk-gkkp-allgemein",
+      "quiz": "pflegekraft",
+      "label": "GKKP → allgemein",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "pain",
+          "frage": "Was hält dich gerade zurück?"
+        },
+        {
+          "step": "beruf",
+          "frage": "Was bist du von Beruf?"
+        },
+        {
+          "step": "gkkp_typ",
+          "frage": "Welche Spezialisierung hast du als GKKP?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Wie viele Jahre Berufserfahrung hast du?"
+        },
+        {
+          "step": "status",
+          "frage": "Wo arbeitest du aktuell?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "pain",
+          "idx": [
+            3,
+            0
+          ]
+        },
+        {
+          "step": "beruf",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "gkkp_typ",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "status",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "pk-gkkp-allgemein"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.pk-gkkp-allgemein@funnelpruefung-persos.de"
+          },
+          {
+            "name": "quiz_schmerz",
+            "value": "fehlende Wertschaetzung, Dienstplan wird vorgesetzt"
+          },
+          {
+            "name": "quiz_beruf",
+            "value": "Pflegefachkraft (3-jährig)"
+          },
+          {
+            "name": "quiz_fgkp",
+            "value": ""
+          },
+          {
+            "name": "quiz_gkkp",
+            "value": "allgemein"
+          },
+          {
+            "name": "quiz_erfahrung",
+            "value": "0-2 Jahre"
+          },
+          {
+            "name": "quiz_status",
+            "value": "Festanstellung Altenpflege"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form A — Quiz Pflegekraft",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d0-e0",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 0 · Erfahrung 0",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            0
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d0-e0"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d0-e0@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Krankenhaus / Klinik"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Pflegefachkraefte (GKP / AP)"
+          },
+          {
+            "name": "quiz_start",
+            "value": "sofort - offene Schichten diese Woche"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d0-e1",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 0 · Erfahrung 1",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d0-e1"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d0-e1@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Pflegeheim / Seniorenresidenz"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Intensivstation / ITS, Altenpflege, Hilfskraefte / Assistenz"
+          },
+          {
+            "name": "quiz_start",
+            "value": "sofort - offene Schichten diese Woche"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d0-e2",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 0 · Erfahrung 2",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            2,
+            4,
+            0
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            2
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d0-e2"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d0-e2@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Ambulanter Pflegedienst"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "OP-Pflege / OTA, Rettungsdienst, Pflegefachkraefte (GKP / AP)"
+          },
+          {
+            "name": "quiz_start",
+            "value": "sofort - offene Schichten diese Woche"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d1-e0",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 1 · Erfahrung 0",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            0
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d1-e0"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d1-e0@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Reha / Psychiatrie"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Altenpflege"
+          },
+          {
+            "name": "quiz_start",
+            "value": "innerhalb von 2-4 Wochen"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d1-e1",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 1 · Erfahrung 1",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            4
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            4,
+            0,
+            2
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d1-e1"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d1-e1@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Arztpraxis / MVZ"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Rettungsdienst, Pflegefachkraefte (GKP / AP), OP-Pflege / OTA"
+          },
+          {
+            "name": "quiz_start",
+            "value": "innerhalb von 2-4 Wochen"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d1-e2",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 1 · Erfahrung 2",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            5,
+            1,
+            3
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            2
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d1-e2"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d1-e2@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Krankenhaus / Klinik"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Hilfskraefte / Assistenz, Intensivstation / ITS, Altenpflege"
+          },
+          {
+            "name": "quiz_start",
+            "value": "innerhalb von 2-4 Wochen"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d2-e0",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 2 · Erfahrung 0",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            1
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            0
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d2-e0"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d2-e0@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Pflegeheim / Seniorenresidenz"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Pflegefachkraefte (GKP / AP)"
+          },
+          {
+            "name": "quiz_start",
+            "value": "strategische Planung"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d2-e1",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 2 · Erfahrung 1",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d2-e1"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d2-e1@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Ambulanter Pflegedienst"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Intensivstation / ITS, Altenpflege, Hilfskraefte / Assistenz"
+          },
+          {
+            "name": "quiz_start",
+            "value": "strategische Planung"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-d2-e2",
+      "quiz": "einrichtung",
+      "label": "Dringlichkeit 2 · Erfahrung 2",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            3
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            2,
+            4,
+            0
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            2
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            2
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-d2-e2"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-d2-e2@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Reha / Psychiatrie"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "OP-Pflege / OTA, Rettungsdienst, Pflegefachkraefte (GKP / AP)"
+          },
+          {
+            "name": "quiz_start",
+            "value": "strategische Planung"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+        }
+      },
+      "landing": "/bewerbung_gesendet",
+      "diagnostics": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "caughtExceptions": []
+      },
+      "quizResultStored": false,
+      "ergebnisseiteGezeigt": true
+    },
+    {
+      "id": "ei-max",
+      "quiz": "einrichtung",
+      "label": "Alle Bereiche · sofort · negativ",
+      "status": "measured",
+      "stepsReached": [
+        {
+          "step": "typ",
+          "frage": "Was ist Ihre Einrichtung?"
+        },
+        {
+          "step": "bereiche",
+          "frage": "Für welche Bereiche suchen Sie Personal?"
+        },
+        {
+          "step": "dringlichkeit",
+          "frage": "Wie dringend ist Ihr Bedarf?"
+        },
+        {
+          "step": "erfahrung",
+          "frage": "Haben Sie bereits Erfahrung mit Zeitarbeit?"
+        }
+      ],
+      "selections": [
+        {
+          "step": "typ",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "bereiche",
+          "idx": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "step": "dringlichkeit",
+          "idx": [
+            0
+          ]
+        },
+        {
+          "step": "erfahrung",
+          "idx": [
+            1
+          ]
+        }
+      ],
+      "submit": {
+        "attempted": true,
+        "count": 1,
+        "guid": "089ecfce-67be-4ecd-9008-287cb4c5ac28",
+        "fields": [
+          {
+            "name": "firstname",
+            "value": "ZZTEST"
+          },
+          {
+            "name": "lastname",
+            "value": "ei-max"
+          },
+          {
+            "name": "phone",
+            "value": "+493012345678"
+          },
+          {
+            "name": "email",
+            "value": "zztest.ei-max@funnelpruefung-persos.de"
+          },
+          {
+            "name": "name",
+            "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
+          },
+          {
+            "name": "quiz_einrichtungstyp",
+            "value": "Krankenhaus / Klinik"
+          },
+          {
+            "name": "quiz_bedarf",
+            "value": "Pflegefachkraefte (GKP / AP), Intensivstation / ITS, OP-Pflege / OTA, Altenpflege, Rettungsdienst, Hilfskraefte / Assistenz"
+          },
+          {
+            "name": "quiz_start",
+            "value": "sofort - offene Schichten diese Woche"
+          },
+          {
+            "name": "hs_google_click_id",
+            "value": "FLOWTEST"
+          }
+        ],
+        "formName": "Form B — Quiz Einrichtung",
+        "context": {
+          "pageUri": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST",
+          "pageName": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
         }
       },
       "landing": "/bewerbung_gesendet",
@@ -305,11 +3399,11 @@
           },
           {
             "name": "berufsgruppe",
-            "value": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)"
+            "value": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)"
           },
           {
             "name": "message",
-            "value": "Berufsgruppe: Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.) | Arbeitsmodell: zeitarbeit"
+            "value": "Berufsgruppe: Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.) | Arbeitsmodell: zeitarbeit"
           },
           {
             "name": "hs_google_click_id",
@@ -520,7 +3614,7 @@
             "value": "kontakt-einrichtung"
           },
           {
-            "name": "company",
+            "name": "name",
             "value": "ZZTEST Einrichtung"
           },
           {
@@ -585,11 +3679,11 @@
           },
           {
             "name": "berufsgruppe",
-            "value": "Altenpflegefachkraft"
+            "value": "Altenpflegefachkraft (Altenpfleger/in, AP)"
           },
           {
             "name": "message",
-            "value": "Berufsgruppe: Altenpflegefachkraft | Von der Recruiting-Seite: altenpfleger"
+            "value": "Berufsgruppe: Altenpflegefachkraft (Altenpfleger/in, AP) | Von der Recruiting-Seite: altenpfleger"
           },
           {
             "name": "hs_google_click_id",
@@ -632,8 +3726,12 @@
             "value": "einrichtungen-anfrage"
           },
           {
-            "name": "company",
+            "name": "name",
             "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
           },
           {
             "name": "email",
@@ -688,8 +3786,12 @@
             "value": "leistung-anfrage"
           },
           {
-            "name": "company",
+            "name": "name",
             "value": "ZZTEST Einrichtung"
+          },
+          {
+            "name": "jobtitle",
+            "value": "PDL"
           },
           {
             "name": "phone",
@@ -772,21 +3874,21 @@
       "id": "payload",
       "name": "payload-vollstaendig",
       "state": "pass",
-      "detail": "12 Felder"
+      "detail": "11 Felder"
     },
     {
       "path": "pk-gkp",
       "id": "felder",
       "name": "nur bekannte Feldnamen",
       "state": "pass",
-      "detail": "12 Felder, alle bekannt"
+      "detail": "11 Felder, alle bekannt"
     },
     {
       "path": "pk-gkp",
       "id": "berufsgruppe",
       "name": "berufsgruppe ist ein gueltiger Auswahlwert",
-      "state": "pass",
-      "detail": "Pflegefachkraft (3-jährig)"
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
     },
     {
       "path": "pk-gkp",
@@ -825,6 +3927,2736 @@
     },
     {
       "path": "pk-gkp",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-ap",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-ap",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-ap",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → erfahrung → status"
+    },
+    {
+      "path": "pk-ap",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-ap",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-ap",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-ap",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-ap",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-ap",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-ap",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-ap",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-ap",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-ap",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-ap",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-ap",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-ota",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-ota",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-ota",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → erfahrung → status"
+    },
+    {
+      "path": "pk-ota",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-ota",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-ota",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-ota",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-ota",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-ota",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-ota",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-ota",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-ota",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-ota",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-ota",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-ota",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → erfahrung → status"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-rettung",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → erfahrung → status"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-hilfskraft",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → erfahrung → status"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-mfa",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-other",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-other",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-other",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → erfahrung → status"
+    },
+    {
+      "path": "pk-other",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-other",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-other",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-other",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-other",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-other",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-other",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-other",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-other",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-other",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-other",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-other",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → fgkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-fgkp-its",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → fgkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-fgkp-anaesthesie",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → fgkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-fgkp-imc",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → fgkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-fgkp-op",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → fgkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-fgkp-notfall",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → fgkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-fgkp-andere",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → gkkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-gkkp-its",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → gkkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-gkkp-anaesthesie",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → gkkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-gkkp-imc",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "6 Optionen sichtbar"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "pain → beruf → gkkp_typ → erfahrung → status"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "5 Felder"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form A — Quiz Pflegekraft"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "11 Felder"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "11 Felder, alle bekannt"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz?gclid=FLOWTEST"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "pk-gkkp-allgemein",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d0-e0",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d0-e1",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d0-e2",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d1-e0",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d1-e1",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d1-e2",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d2-e0",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d2-e1",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-d2-e2",
+      "id": "konsole",
+      "name": "keine-konsolenspur",
+      "state": "info",
+      "detail": "0 console.error, 0 pageerror"
+    },
+    {
+      "path": "ei-max",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-max",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-max",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-max",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-max",
+      "id": "hubspot-request",
+      "name": "hubspot-request-versucht",
+      "state": "pass",
+      "detail": "1× → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-max",
+      "id": "genau-einer",
+      "name": "genau-ein-request",
+      "state": "pass",
+      "detail": "1 Requests"
+    },
+    {
+      "path": "ei-max",
+      "id": "payload",
+      "name": "payload-vollstaendig",
+      "state": "pass",
+      "detail": "10 Felder"
+    },
+    {
+      "path": "ei-max",
+      "id": "felder",
+      "name": "nur bekannte Feldnamen",
+      "state": "pass",
+      "detail": "10 Felder, alle bekannt"
+    },
+    {
+      "path": "ei-max",
+      "id": "berufsgruppe",
+      "name": "berufsgruppe ist ein gueltiger Auswahlwert",
+      "state": "skip",
+      "detail": "Feld wird von diesem Weg nicht gesendet"
+    },
+    {
+      "path": "ei-max",
+      "id": "gclid",
+      "name": "gclid liegt innerhalb von fields",
+      "state": "pass",
+      "detail": "FLOWTEST"
+    },
+    {
+      "path": "ei-max",
+      "id": "telefon",
+      "name": "telefon ist gefuellt",
+      "state": "pass",
+      "detail": "+493012345678"
+    },
+    {
+      "path": "ei-max",
+      "id": "herkunft",
+      "name": "herkunft ist eine absolute URL",
+      "state": "pass",
+      "detail": "http://127.0.0.1:4499/quiz/einrichtung?gclid=FLOWTEST"
+    },
+    {
+      "path": "ei-max",
+      "id": "landung",
+      "name": "landung",
+      "state": "pass",
+      "detail": "/bewerbung_gesendet"
+    },
+    {
+      "path": "ei-max",
+      "id": "ergebnisseite",
+      "name": "ergebnis-auf-dankeseite",
+      "state": "pass",
+      "detail": "personalisiertes Ergebnis sichtbar"
+    },
+    {
+      "path": "ei-max",
       "id": "konsole",
       "name": "keine-konsolenspur",
       "state": "info",
@@ -926,7 +6758,7 @@
       "id": "berufsgruppe",
       "name": "berufsgruppe ist ein gueltiger Auswahlwert",
       "state": "pass",
-      "detail": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)"
+      "detail": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)"
     },
     {
       "path": "karriere-jobseite",
@@ -1241,7 +7073,7 @@
       "id": "berufsgruppe",
       "name": "berufsgruppe ist ein gueltiger Auswahlwert",
       "state": "pass",
-      "detail": "Altenpflegefachkraft"
+      "detail": "Altenpflegefachkraft (Altenpfleger/in, AP)"
     },
     {
       "path": "recruiting-modal",
@@ -1290,14 +7122,14 @@
       "id": "payload",
       "name": "payload-vollstaendig",
       "state": "pass",
-      "detail": "7 Felder"
+      "detail": "8 Felder"
     },
     {
       "path": "einrichtungen-anfrage",
       "id": "felder",
       "name": "nur bekannte Feldnamen",
       "state": "pass",
-      "detail": "7 Felder, alle bekannt"
+      "detail": "8 Felder, alle bekannt"
     },
     {
       "path": "einrichtungen-anfrage",
@@ -1353,14 +7185,14 @@
       "id": "payload",
       "name": "payload-vollstaendig",
       "state": "pass",
-      "detail": "7 Felder"
+      "detail": "8 Felder"
     },
     {
       "path": "leistung-anfrage",
       "id": "felder",
       "name": "nur bekannte Feldnamen",
       "state": "pass",
-      "detail": "7 Felder, alle bekannt"
+      "detail": "8 Felder, alle bekannt"
     },
     {
       "path": "leistung-anfrage",
@@ -1447,6 +7279,48 @@
       "detail": "hs_google_click_id = FLOWTEST"
     },
     {
+      "path": "ei-d0-e0/gegenprobe",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d0-e0/gegenprobe",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d0-e0/gegenprobe",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d0-e0/gegenprobe",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d0-e0/gegenprobe",
+      "id": "gegenprobe",
+      "name": "gegenprobe-request-kommt (ei-d0-e0)",
+      "state": "pass",
+      "detail": "Request geht raus → Form B — Quiz Einrichtung"
+    },
+    {
+      "path": "ei-d0-e0/gegenprobe",
+      "id": "gegenprobe-gclid",
+      "name": "gegenprobe-gclid-kommt-an (ei-d0-e0)",
+      "state": "pass",
+      "detail": "hs_google_click_id = FLOWTEST"
+    },
+    {
       "path": "diagnose",
       "id": "throttle-frei",
       "name": "throttle-nicht-aktiv",
@@ -1517,16 +7391,51 @@
       "detail": "bleibt auf /quiz, Nutzer bekommt eine Meldung"
     },
     {
+      "path": "ei-d0-e0/ablehnung",
+      "id": "throttle-frei",
+      "name": "throttle-nicht-aktiv",
+      "state": "pass",
+      "detail": "sessionStorage sauber"
+    },
+    {
+      "path": "ei-d0-e0/ablehnung",
+      "id": "hydriert",
+      "name": "hydriert",
+      "state": "pass",
+      "detail": "5 Optionen sichtbar"
+    },
+    {
+      "path": "ei-d0-e0/ablehnung",
+      "id": "schritte",
+      "name": "schritte-erwartet",
+      "state": "pass",
+      "detail": "typ → bereiche → dringlichkeit → erfahrung"
+    },
+    {
+      "path": "ei-d0-e0/ablehnung",
+      "id": "leadform",
+      "name": "leadform-erscheint",
+      "state": "pass",
+      "detail": "6 Felder"
+    },
+    {
+      "path": "ei-d0-e0/ablehnung",
+      "id": "ablehnung-erkannt",
+      "name": "ablehnung-wird-nicht-als-erfolg-gemeldet (ei-d0-e0)",
+      "state": "pass",
+      "detail": "bleibt auf /quiz/einrichtung, Nutzer bekommt eine Meldung"
+    },
+    {
       "path": "bundle",
       "id": "bundle",
-      "name": "keine-freie-referenz-im-bundle (QuizEinrichtung.BdPLSxpp.js)",
+      "name": "keine-freie-referenz-im-bundle (QuizEinrichtung._kbqAMlJ.js)",
       "state": "pass",
       "detail": "Bindung wird mitgeliefert"
     },
     {
       "path": "bundle",
       "id": "bundle",
-      "name": "keine-freie-referenz-im-bundle (QuizPflegekraft.D2hypFOf.js)",
+      "name": "keine-freie-referenz-im-bundle (QuizPflegekraft.BMuQ7R1E.js)",
       "state": "pass",
       "detail": "Bindung wird mitgeliefert"
     },
@@ -1535,7 +7444,7 @@
       "id": "dicht",
       "name": "nichts-nach-aussen",
       "state": "pass",
-      "detail": "37 Beacons abgebrochen"
+      "detail": "92 Beacons abgebrochen"
     }
   ]
 }
