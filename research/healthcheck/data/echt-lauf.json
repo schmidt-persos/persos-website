@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-09-05T21:07:48.115Z",
+  "base": "http://127.0.0.1:4499",
+  "zweck": "Echt-Lauf: die Aufrufe gingen WIRKLICH an HubSpot. Belegt nicht nur, was der Browser abschickt, sondern was die Gegenseite annimmt.",
+  "hinweis": "Erzeugt 42 echte Kontakte mit Vorname ZZTEST. Vom Owner zu loeschen.",
+  "sendungen": 42,
+  "codes": {
+    "200": 42
+  },
+  "antworten": [
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/089ecfce-67be-4ecd-9008-287cb4c5ac28"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/d071da07-8431-47a8-a70a-176478604cd4"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/fad830ff-ff58-476b-a8e1-d1ea87babf3d"
+    },
+    {
+      "status": 200,
+      "url": "https://api.hsforms.com/submissions/v3/integration/submit/26928242/18fdbec0-c6b6-49b8-9ba4-2ce0c3de6506"
+    }
+  ]
+}
