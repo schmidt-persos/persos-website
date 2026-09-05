@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-09-05T20:48:13.351Z",
+  "zweck": "Verhaelt sich das HubSpot-Pflichtfeld berufsgruppe (Form C) bei leerem, ungueltigem und gueltigem Wert?",
+  "portal": "26928242",
+  "formular": "d071da07-8431-47a8-a70a-176478604cd4",
+  "seite": "https://www.persos-personal.de/recruiting/rettungssanitaeter",
+  "hinweis": "Erzeugt echte ZZTEST-Kontakte. Vom Owner zu loeschen.",
+  "ergebnisse": [
+    {
+      "id": "leer",
+      "beschreibung": "berufsgruppe leer — der heutige Stand von /recruiting/rettungssanitaeter",
+      "gesendeteBerufsgruppe": "",
+      "erwartung": "400, wenn HubSpot das Pflichtfeld erzwingt",
+      "status": 400,
+      "antwort": "{\"status\":\"error\",\"message\":\"The request is not valid\",\"correlationId\":\"01a07354-248b-74c8-9163-8b2f1de451a1\",\"errors\":[{\"message\":\"Error in 'fields.berufsgruppe'. Required field 'berufsgruppe' is missing\",\"errorType\":\"REQUIRED_FIELD\"}]}",
+      "netzfehler": null
+    },
+    {
+      "id": "slug",
+      "beschreibung": "berufsgruppe = roher Slug — der Stand vor dem letzten Fluss",
+      "gesendeteBerufsgruppe": "rettungssanitaeter",
+      "erwartung": "unbekannt: 200 mit stillem Verwurf ODER 400 wegen ungueltiger Option",
+      "status": 200,
+      "antwort": "{\"inlineMessage\":\"\"}",
+      "netzfehler": null
+    },
+    {
+      "id": "gueltig",
+      "beschreibung": "berufsgruppe = gueltiger Auswahlwert — die geplante Reparatur",
+      "gesendeteBerufsgruppe": "Pflegehilfskraft mit Basiskurs",
+      "erwartung": "200",
+      "status": 200,
+      "antwort": "{\"inlineMessage\":\"\"}",
+      "netzfehler": null
+    }
+  ]
+}

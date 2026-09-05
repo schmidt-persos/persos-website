@@ -65,11 +65,24 @@ export const SLUG_ZU_BERUFSGRUPPE: Record<string, Berufsgruppe> = {
 };
 
 // ── Recruiting-Seite → Berufsgruppe ─────────────────────────────────────────
-// Fuer den Rettungsdienst gibt es in der Auswahlliste bewusst keinen Eintrag.
-// Solche Faelle bleiben leer; die echte Angabe steht im Freitextfeld. Einen
-// unpassenden Wert zu senden waere schlimmer als keinen — HubSpot verwirft ihn
-// still, und dann fehlt die Angabe UND niemand weiss warum.
+// JEDE Recruiting-Seite braucht hier einen Eintrag. Der Kommentar an dieser
+// Stelle begruendete frueher das Gegenteil: der Rettungsdienst solle leer
+// bleiben, weil ein unpassender Wert schlimmer sei als keiner. Das stimmt fuer
+// ein OPTIONALES Auswahlfeld — `berufsgruppe` ist in Form C aber ein
+// PFLICHTFELD (required: true, aus der HubSpot-API ausgelesen).
+//
+// Gemessen, nicht vermutet — research/healthcheck/data/pflichtfeld-beweis.json:
+//   berufsgruppe: ""                          -> HTTP 400  REQUIRED_FIELD
+//   berufsgruppe: "rettungssanitaeter"        -> HTTP 200
+//   berufsgruppe: "Pflegehilfskraft mit Basiskurs" -> HTTP 200
+//
+// Leer heisst also nicht "Angabe fehlt", sondern "Bewerbung abgewiesen":
+// Fehlerbanner statt Danke-Seite, keine Conversion. Die Zuordnung unten ist
+// dieselbe, die SLUG_ZU_BERUFSGRUPPE fuer den Rettungssanitaeter-Job seit jeher
+// verwendet — zwei Wahrheiten fuer denselben Beruf waren der eigentliche Fehler.
+// Die genaue Berufsbezeichnung steht zusaetzlich im Klartext in `message`.
 export const BERUF_SLUG_ZU_BERUFSGRUPPE: Record<string, Berufsgruppe> = {
   "gesundheits-und-krankenpfleger": "Pflegefachkraft (3-jährig)",
   "altenpfleger": "Altenpflegefachkraft (Altenpfleger/in, AP)",
+  "rettungssanitaeter": "Pflegehilfskraft mit Basiskurs",
 };
