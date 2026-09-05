@@ -1,6 +1,6 @@
 # Handoff — Formular-Funnel: jeder Weg kommt an und ist einzeln belegt
 
-**Stand:** 4. September 2026 · `main` auf `075af39` · gepusht, deployt, live verifiziert
+**Stand:** 5. September 2026 · gepusht, deployt, live verifiziert · Wächter läuft
 
 ---
 
@@ -21,6 +21,10 @@
 ```
 npm run vorflug          Typen-Gate · Build · Inventur · alle Wege · Landkarte
 ```
+
+**Und seit dem 5. September läuft es von selbst:** `.github/workflows/waechter.yml`
+prüft bei jedem Push und täglich um 05:17 UTC. Bei Rot schickt GitHub automatisch
+eine Mail. Manuell auslösbar mit `gh workflow run waechter.yml`.
 
 ---
 
@@ -52,6 +56,35 @@ Danke-Seite lief trotzdem — der Bewerber sah einen Erfolg, den es nicht gab.
 
 ---
 
+## 2b. Der Wächter — was er prüft und was er gefunden hat
+
+| Sensor | Fängt |
+|---|---|
+| `gate-typen.mjs` | einen **Namen**, den es nicht gibt (`TS2304`) und einen **Wert**, den die HubSpot-Auswahlliste nicht kennt (`TS2820`/`TS2322`) |
+| `scan-formulare.mjs` | Formulare, die gebaut, aber auf keiner Seite eingebunden sind |
+| `verify-quiz-flows.mjs` | jeden Sende-Weg einzeln im Browser, inklusive **fünf Wert-Prüfungen** auf die abgefangene Nutzlast |
+| `gate-deckung.mjs` | eine Sende-Stelle, die **kein Weg befährt** — der Sensor gegen die Wiederholung |
+
+Grundlage ist die eigene Historie: von 16 dokumentierten Defekten waren **13
+still**, und die häufigste Klasse (9 Vorkommen) ist *ein Wert, der an eine fremde
+Schnittstelle geht und dort nicht passt*.
+
+**Der Wächter hat beim ersten Einsatz fünf echte, stille Defekte gefunden:**
+
+1. `JobSidebarForm` trug eine zweite Kopie der Slug-Zuordnung mit Kurzwerten
+   (`"GKP"`, `"AP"`) — BUG-05 an einer nie reparierten Stelle
+2. `KontaktPage` bot eine eigene 7er-Liste an, von der HubSpot **keinen einzigen
+   Wert** kennt — jede Kontaktanfrage einer Pflegekraft kam ohne Berufsgruppe an
+3. `RecruitingApplyModal` sendete den Seiten-Slug (`"altenpfleger"`)
+4. + 5. Die beiden Kliniken-Formulare sendeten die **Position** des
+   Ansprechpartners (`"PDL"`) in ein Auswahlfeld für Pflegeberufe
+
+Alle behoben. Die Zuordnungen liegen jetzt **einmal** in `src/lib/berufsgruppen.ts`
+und sind an den Typ `Berufsgruppe` gebunden — ein falscher Wert bricht damit den
+Typecheck, statt still im CRM zu fehlen.
+
+---
+
 ## 3. Blocker / offene Owner-Entscheidungen
 
 | Was | Warum nur der Owner |
@@ -60,6 +93,7 @@ Danke-Seite lief trotzdem — der Bewerber sah einen Erfolg, den es nicht gab.
 | **Testkontakte löschen** | 36× Vorname `ZZTEST` (Nachname = geprüfter Weg), 4× `PROBE` in jedem Feld. |
 | **`JobSidebarForm` einbinden oder entfernen** | Vollständig gebautes Bewerbungsformular auf **null** Seiten. Produktentscheidung. |
 | **Hero-Bilder von `images.unsplash.com`** | Überträgt Besucher-IPs an einen Dritten, auf einer Seite mit Consent-Banner ein eigenes Thema. |
+| **Wächter-Mails gehen an `athleticbmx-bot`** | In den GitHub-Benachrichtigungseinstellungen eine Firmenadresse hinterlegen, sonst sieht niemand den Alarm. |
 
 ---
 
@@ -80,6 +114,22 @@ Danke-Seite lief trotzdem — der Bewerber sah einen Erfolg, den es nicht gab.
 
 ---
 
+## 4b. Was als Nächstes zählt
+
+Der Plan für den Wächter hatte sieben Schritte, fünf sind gebaut. Offen:
+
+| | Deckt |
+|---|---|
+| **Seiten-Audit über alle 63 gebauten Seiten** (statisch, ohne Browser, Sekunden) | Canonicals, Titel-/Description-Längen, tote Verweise, doppelte `aggregateRating`, Sitemap ↔ robots. Die Website hat 63 Seiten, alle Prüfer zusammen betreten **etwa 14** — darunter genau **eine** der 34 Job-Seiten. |
+| **Live-Header gegen `vercel.json`** | BUG-01: die CSP stand in einer Datei, die Vercel gar nicht liest. |
+
+Dazu die kleineren: vier der fünf Browser-Prüfer haben den macOS-Pfad zu Chrome
+fest verdrahtet; `verify-production`, `verify-tracking` und `verify-ads-funnel`
+sind zweiwertig und melden „konnte nicht laufen" als schlichtes Rot; die
+Messdaten kennen nur den letzten Lauf, „seit wann" ist unbeantwortbar.
+
+---
+
 ## 5. Env-Stand
 
 - **Kein Zugang nötig.** Portal-ID und Form-GUIDs stehen im Client-Code — die
@@ -89,6 +139,9 @@ Danke-Seite lief trotzdem — der Bewerber sah einen Erfolg, den es nicht gab.
 - **`tsc`** liegt in `node_modules/.bin`; `@astrojs/check` ist **nicht** installiert
   und wird nicht gebraucht.
 - **Deploy:** Push auf `main` → Vercel baut Produktion. Live verifiziert.
+- **GitHub Actions:** aktiviert, das Token hat den `workflow`-Scope (früher fehlte
+  er — deshalb lag `docs/reviews-refresh.workflow.yml` tot in `docs/`). In der
+  Cloud läuft Chrome nur mit `--disable-dev-shm-usage`.
 
 ---
 
@@ -103,5 +156,13 @@ Danke-Seite lief trotzdem — der Bewerber sah einen Erfolg, den es nicht gab.
   beantworteter CORS-Vorabcheck ließ jeden Versand scheitern, und ein Check suchte
   das Quiz-Ergebnis im Quiz statt auf der Danke-Seite. Beide hätten als
   Produktdefekt durchgehen können.
-- **Ein Prüfer, der nicht laufen konnte, endet mit Fehler — nie mit 0.** Zweimal
-  eingetreten (belegter Port), zweimal korrekt gestoppt.
+- **Ein Prüfer, der nicht laufen konnte, endet mit Fehler — nie mit 0.** Mehrfach
+  eingetreten (belegter Port, veralteter Build, Chrome kam nicht hoch), jedes Mal
+  korrekt gestoppt statt grün gemeldet.
+- **Der Prüfstand selbst ist Software und hat dieselben Krankheiten.** Vier Fehler
+  lagen im Prüfer, nicht im Produkt: ein unvollständig beantworteter CORS-Vorabcheck,
+  ein Check am falschen Ort, eine Build-Altersprüfung ohne Build, und Chrome, das in
+  einem Container an 64 MB `/dev/shm` starb. Alle vier hätten als Produktdefekt
+  durchgehen können.
+- **Lokal grün beweist nichts über die Zielumgebung** — das gilt für die Website
+  und für den Prüfstand gleichermaßen.
