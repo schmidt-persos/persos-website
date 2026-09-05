@@ -63,3 +63,13 @@ export const SLUG_ZU_BERUFSGRUPPE: Record<string, Berufsgruppe> = {
   "buchhaltung-sachbearbeitung": "Interne Karriere bei Persos (Disposition / Buchhaltung / Sachbearbeitung)",
   "intern-bei-persos-personalmanagement": "Interne Karriere bei Persos (Disposition / Buchhaltung / Sachbearbeitung)",
 };
+
+// ── Recruiting-Seite → Berufsgruppe ─────────────────────────────────────────
+// Fuer den Rettungsdienst gibt es in der Auswahlliste bewusst keinen Eintrag.
+// Solche Faelle bleiben leer; die echte Angabe steht im Freitextfeld. Einen
+// unpassenden Wert zu senden waere schlimmer als keinen — HubSpot verwirft ihn
+// still, und dann fehlt die Angabe UND niemand weiss warum.
+export const BERUF_SLUG_ZU_BERUFSGRUPPE: Record<string, Berufsgruppe> = {
+  "gesundheits-und-krankenpfleger": "Pflegefachkraft (3-jährig)",
+  "altenpfleger": "Altenpflegefachkraft",
+};

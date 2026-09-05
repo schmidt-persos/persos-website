@@ -55,11 +55,15 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
           fields: [
             { name: "firstname",  value: data.vorname },
             { name: "lastname",   value: data.nachname },
-            { name: "berufsgruppe",   value: data.position || "" },
+            // Kein "berufsgruppe": eine Einrichtung hat keine. Die Position des
+            // Ansprechpartners gehoert in den Freitext, nicht in ein Auswahlfeld
+            // fuer Pflegeberufe — dort wird sie ohnehin still verworfen.
             { name: "company",    value: data.einrichtung },
             { name: "phone",      value: data.telefon },
             { name: "email",      value: data.email },
-            { name: "message",    value: data.bedarf || "" },
+            { name: "message",    value: [data.bedarf || "",
+              data.position ? `Position: ${data.position}` : "",
+              data.einrichtung ? `Haus: ${data.einrichtung}` : ""].filter(Boolean).join(" | ") },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],

@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import ThankYouModal from "@/components/ui/ThankYouModal";
 import { trackEvent } from "@/lib/analytics";
 import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
+import { BERUF_SLUG_ZU_BERUFSGRUPPE } from "@/lib/berufsgruppen";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import laraImg from "@/assets/team/lara.webp";
 import { imgSrc } from "@/lib/imageHelper";
@@ -56,8 +57,8 @@ const RecruitingApplyModal = ({ isOpen, onClose, profession, displayName }: Recr
             { name: "lastname",  value: data.nachname },
             { name: "phone",     value: data.telefon },
             { name: "email",     value: data.email },
-            { name: "berufsgruppe",  value: profession || "" },
-            { name: "message",   value: berufsgruppeNote(profession) },
+            { name: "berufsgruppe",  value: BERUF_SLUG_ZU_BERUFSGRUPPE[profession] || "" },
+            { name: "message",   value: berufsgruppeNote(BERUF_SLUG_ZU_BERUFSGRUPPE[profession], `Von der Recruiting-Seite: ${profession}`) },
             ...(tracking.gclid ? [{ name: "hs_google_click_id", value: tracking.gclid }] : []),
 
           ],
