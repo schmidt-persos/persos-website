@@ -1,0 +1,120 @@
+# Der Waechter.
+#
+# Warum es ihn gibt: Der teuerste Ausfall dieses Projekts lief lange, ohne dass
+# irgendetwas ihn gemeldet hat. Gefunden wurde er, weil der Inhaber zufaellig
+# selbst getestet hat. 13 von 16 dokumentierten Defekten waren still — die
+# Website sah nach aussen einwandfrei aus, waehrend der Schaden lief.
+#
+# Dieser Lauf ist die Antwort darauf. Er braucht kein Backend, keinen Server und
+# keine Zugangsdaten: GitHub schickt bei einem fehlgeschlagenen Lauf automatisch
+# eine Mail an den Konto-Inhaber.
+#
+# EMPFEHLUNG: In den GitHub-Benachrichtigungseinstellungen eine Firmenadresse
+# hinterlegen — sonst geht die Mail nur an das Konto athleticbmx-bot.
+name: Waechter
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # taeglich 05:17 UTC. Krumme Minute mit Absicht: zur vollen Stunde sind
+    # GitHubs Warteschlangen am laengsten.
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  # ── Was ohne Browser geht: schnell, laeuft bei jedem Push ──────────────────
+  quelltext:
+    name: Quelltext und Bau
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+
+      # Faengt zwei Klassen, die zusammen den Grossteil der Historie ausmachen:
+      # einen Namen, den es nicht gibt (zur Laufzeit ein ReferenceError, der in
+      # einem leeren catch verschwindet), und einen Wert, den die HubSpot-
+      # Auswahlliste nicht kennt (wird dort still verworfen).
+      - name: Typen-Gate
+        run: npm run gate:typen
+
+      - name: Bau
+        run: npm run build
+
+      # Ein Formular, das gebaut aber auf keiner Seite eingebunden ist, kann
+      # niemand ausfuellen — und faellt sonst niemandem auf.
+      - name: Formular-Inventur
+        run: node scripts/scan-formulare.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: messwerte-quelltext
+          path: research/healthcheck/data/
+          retention-days: 30
+
+  # ── Was einen Browser braucht: jeder Formular-Weg einzeln ─────────────────
+  formulare:
+    name: Jeder Formular-Weg
+    runs-on: ubuntu-latest
+    needs: quelltext
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - run: npm run build
+
+      # ubuntu-latest bringt Chrome mit; der Pfad wird gelesen, nicht geraten.
+      - name: Chrome finden
+        id: chrome
+        run: echo "pfad=$(which google-chrome || which chromium-browser || echo /usr/bin/google-chrome)" >> "$GITHUB_OUTPUT"
+
+      # Alle Wege durch beide Quizze und alle uebrigen Sende-Stellen. HubSpot
+      # wird abgefangen, Google-Beacons abgebrochen — es entstehen KEINE
+      # Testkontakte und KEINE Conversions.
+      - name: Alle Formular-Wege
+        run: node scripts/verify-quiz-flows.mjs --chrome "${{ steps.chrome.outputs.pfad }}"
+
+      # Der Sensor gegen die Wiederholung: rot, sobald eine Sende-Stelle
+      # existiert, die kein Weg befaehrt. Ein Pruefer, der die defekte Stelle
+      # nicht betritt, wird sonst gruen — genau daran ist der Vorgaenger
+      # gescheitert.
+      - name: Deckungs-Gate
+        run: node scripts/gate-deckung.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: messwerte-formulare
+          path: research/healthcheck/data/
+          retention-days: 30
+
+  # ── Gegen die ausgelieferte Seite. Lokal gruen beweist nichts ueber live. ──
+  live:
+    name: Die ausgelieferte Seite
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - name: Chrome finden
+        id: chrome
+        run: echo "pfad=$(which google-chrome || which chromium-browser || echo /usr/bin/google-chrome)" >> "$GITHUB_OUTPUT"
+
+      # Umgebungsvariablen, Header und CSP machen die ausgelieferte Seite zu
+      # einem eigenen Messgegenstand. Aufrufe werden auch hier abgefangen.
+      - name: Formular-Wege gegen live
+        run: node scripts/verify-quiz-flows.mjs --base https://www.persos-personal.de --chrome "${{ steps.chrome.outputs.pfad }}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: messwerte-live
+          path: research/healthcheck/data/
+          retention-days: 90

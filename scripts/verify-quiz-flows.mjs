@@ -49,6 +49,22 @@ import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// Die gueltigen Auswahlwerte kommen aus der Quelle, nicht aus einer Kopie hier.
+// Neun der sechzehn dokumentierten Defekte waren ein Wert, den HubSpot nicht
+// kennt und still verwirft — deshalb wird die Nutzlast gegen diese Liste
+// geprueft, nicht nur auf ihre Laenge.
+const BERUFSGRUPPEN = (() => {
+  const src = readFileSync(join(ROOT, 'src/lib/berufsgruppen.ts'), 'utf8');
+  const block = src.slice(src.indexOf('export const BERUFSGRUPPEN'), src.indexOf('] as const'));
+  return [...block.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+})();
+const ERLAUBTE_FELDER = new Set([
+  'firstname', 'lastname', 'phone', 'email', 'berufsgruppe', 'message', 'company',
+  'hs_google_click_id', 'jobtitle',
+  'quiz_schmerz', 'quiz_fgkp', 'quiz_gkkp', 'quiz_erfahrung', 'quiz_status',
+  'quiz_typ', 'quiz_bereiche', 'quiz_dringlichkeit',
+]);
 const argv = process.argv.slice(2);
 const arg = (n, d) => { const i = argv.indexOf(n); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 const VERBOSE = argv.includes('-v');
@@ -380,6 +396,42 @@ const validierungsfehler = () => ev(`[...document.querySelectorAll('.text-red-50
 
 const scrolleZu = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return false; e.scrollIntoView(); return true; })()`);
 
+// ── Die Nutzlast gegen Sollwerte pruefen ─────────────────────────────────────
+// Jede Zeile hier faengt einen Defekt, den es in diesem Projekt schon gab.
+function pruefeNutzlast(rec) {
+  const f = rec.submit.fields;
+  if (!f) { skip('werte', 'nutzlast-werte', 'keine Nutzlast mitgeschnitten'); return; }
+  const wert = (n) => (f.find((x) => x.name === n) || {}).value;
+  const hat = (n) => f.some((x) => x.name === n);
+
+  // BUG-04: ein Feldname, den HubSpot nicht kennt, wird still verworfen.
+  const unbekannt = f.map((x) => x.name).filter((n) => !ERLAUBTE_FELDER.has(n));
+  t('felder', 'nur bekannte Feldnamen', unbekannt.length === 0,
+    unbekannt.length ? `unbekannt: ${unbekannt.join(', ')}` : `${f.length} Felder, alle bekannt`);
+
+  // BUG-05 / BUG-14: ein Auswahlwert, den die Liste nicht kennt.
+  const bg = wert('berufsgruppe');
+  if (bg === undefined) {
+    skip('berufsgruppe', 'berufsgruppe ist ein gueltiger Auswahlwert', 'Feld wird von diesem Weg nicht gesendet');
+  } else {
+    const ok = bg === '' || BERUFSGRUPPEN.includes(bg);
+    t('berufsgruppe', 'berufsgruppe ist ein gueltiger Auswahlwert', ok,
+      ok ? (bg || '(leer, Klartext steht in message)') : `"${bg}" steht nicht in der Auswahlliste`);
+  }
+
+  // BUG-07: der Wert lag ausserhalb des fields-Arrays — HubSpot verwarf ALLES.
+  t('gclid', 'gclid liegt innerhalb von fields', hat('hs_google_click_id'),
+    hat('hs_google_click_id') ? String(wert('hs_google_click_id')) : 'fehlt (kein gclid im Aufruf?)');
+
+  // BUG-13: ein Lead ohne Telefonnummer ist unbrauchbar.
+  t('telefon', 'telefon ist gefuellt', !!wert('phone'), String(wert('phone') || 'LEER'));
+
+  // BUG-08: pageName war ein Label statt der URL — man sah nicht, woher der Lead kam.
+  const pn = rec.submit.context && rec.submit.context.pageName;
+  if (pn === undefined) skip('herkunft', 'herkunft ist eine absolute URL', 'kein context mitgeschnitten');
+  else t('herkunft', 'herkunft ist eine absolute URL', /^https?:\/\//.test(String(pn)), String(pn).slice(0, 60));
+}
+
 // ── Pfadmatrix ────────────────────────────────────────────────────────────────
 // Indizes entsprechen der Reihenfolge im Quelltext.
 const PAIN = [0, 1, 2, 3, 4, 5];
@@ -481,7 +533,7 @@ async function runPath(spec, opts = {}) {
   }
 
   const box = await ev(`sessionStorage.getItem('__flowtest')`);
-  if (box) { try { rec.submit.fields = JSON.parse(JSON.parse(box)[0].body).fields; } catch (_) {} }
+  if (box) { try { const b = JSON.parse(JSON.parse(box)[0].body); rec.submit.fields = b.fields; rec.submit.context = b.context; } catch (_) {} }
 
   rec.landing = await ev(`location.pathname`);
   rec.quizResultStored = await ev(`sessionStorage.getItem('persosQuizResult') ? true : false`);
@@ -628,7 +680,7 @@ async function runFormular(spec) {
     rec.submit.formName = GUIDS[guid] || 'UNBEKANNT';
   }
   const box = await ev(`sessionStorage.getItem('__flowtest')`);
-  if (box) { try { rec.submit.fields = JSON.parse(JSON.parse(box)[0].body).fields; } catch (_) {} }
+  if (box) { try { const b = JSON.parse(JSON.parse(box)[0].body); rec.submit.fields = b.fields; rec.submit.context = b.context; } catch (_) {} }
 
   rec.landing = await ev(`location.pathname`);
   rec.knopfGefunden = abgeschickt;
@@ -655,6 +707,7 @@ for (const spec of PATHS) {
   if (rec.submit.attempted) {
     t('genau-einer', 'genau-ein-request', rec.submit.count === 1, `${rec.submit.count} Requests`);
     t('payload', 'payload-vollstaendig', !!rec.submit.fields && rec.submit.fields.length >= 4, `${rec.submit.fields?.length ?? 0} Felder`);
+    pruefeNutzlast(rec);
   } else {
     skip('genau-einer', 'genau-ein-request', 'kein Request abgesetzt');
     skip('payload', 'payload-vollstaendig', 'kein Request abgesetzt');
@@ -682,6 +735,7 @@ if (ONLY) {
     if (rec.submit.attempted) {
       t('genau-einer', 'genau-ein-request', rec.submit.count === 1, `${rec.submit.count} Requests`);
       t('payload', 'payload-vollstaendig', !!rec.submit.fields && rec.submit.fields.length >= 4, `${rec.submit.fields?.length ?? 0} Felder`);
+      pruefeNutzlast(rec);
       t('landung', 'landung', rec.landing === '/bewerbung_gesendet', rec.landing || '?');
     } else {
       skip('genau-einer', 'genau-ein-request', 'kein Request abgesetzt');

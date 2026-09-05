@@ -12,6 +12,15 @@
 //
 // Ein Bezeichner, den es nicht gibt, kommt hier nicht mehr durch.
 //
+// ZWEITE KLASSE, genauso teuer: ein WERT, den eine fremde Schnittstelle nicht
+// kennt. Neun der sechzehn dokumentierten Defekte sind davon — ein Feldname
+// oder ein Auswahlwert, der nicht passt, wird von HubSpot still verworfen. Die
+// Zuordnungstabellen sind deshalb an `Berufsgruppe` gebunden statt an `string`.
+// TypeScript meldet einen Tippfehler dort als TS2820 ("Did you mean …?") oder
+// TS2322 — beides faengt dieses Gate, aber TS2322 NUR dann, wenn die Meldung
+// einen Wert der Auswahlliste nennt. Sonst wuerde es an den framer-motion-Typen
+// haengenbleiben, die es zu Hunderten gibt und die hier nichts zur Sache tun.
+//
 // Drei Zustaende, nicht zwei:
 //   0  gemessen und sauber
 //   1  konnte nicht laufen (tsc fehlt, kein Ergebnis) — NICHT gruen
@@ -42,15 +51,23 @@ try {
   }
 }
 
-const treffer = ausgabe.split('\n').filter((z) => z.includes('error TS2304'));
+const BERUFSGRUPPEN_WERTE = /Pflegefachkraft|Altenpflegefachkraft|Fachpflegekraft|Funktionsfachkraft|Pflegehilfskraft|Interne Karriere bei Persos/;
+const zeilen = ausgabe.split('\n');
+const treffer = zeilen.filter((z) =>
+  z.includes('error TS2304') ||                                    // Name existiert nicht
+  z.includes('error TS2820') ||                                    // Tippfehler bei einem Literaltyp
+  (z.includes('error TS2322') && BERUFSGRUPPEN_WERTE.test(z)));    // Wert nicht in der Auswahlliste
 
-console.log(`\n╔══ Typen-Gate: Bezeichner, die es nicht gibt (TS2304)`);
+console.log(`\n╔══ Typen-Gate: Namen und Werte, die es nicht gibt`);
 if (treffer.length === 0) {
   console.log('╚══ ✅ keine — sauber\n');
   process.exit(0);
 }
 console.log('╚══ ❌ gefunden:\n');
 for (const z of treffer) console.log('   ' + z.trim());
-console.log(`\n  ${treffer.length} Vorkommen. Jedes davon ist zur Laufzeit ein ReferenceError.`);
-console.log('  Steht er in einem try mit leerem catch, faellt er nach aussen gar nicht auf.\n');
+console.log(`\n  ${treffer.length} Vorkommen.`);
+console.log('  TS2304  → zur Laufzeit ein ReferenceError. Steht er in einem try mit');
+console.log('            leerem catch, faellt er nach aussen gar nicht auf.');
+console.log('  TS2820  → ein Wert, den die Auswahlliste nicht kennt (Tippfehler).');
+console.log('  TS2322  → dasselbe, nur ohne Vorschlag. HubSpot verwirft ihn still.\n');
 process.exit(2);
