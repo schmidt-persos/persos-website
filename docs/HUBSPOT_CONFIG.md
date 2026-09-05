@@ -35,20 +35,24 @@ POST https://api.hsforms.com/submissions/v3/integration/submit/26928242/{FORM_ID
 
 ## Berufsgruppen-Dropdown (exakte Werte)
 
-Diese 8 Werte müssen **exakt** in der HubSpot-Property `berufsgruppe` als Dropdown-Optionen hinterlegt sein:
+**Die Werte stehen hier bewusst NICHT.** Sie standen hier, in der alten Schreibweise mit
+Schrägstrichen, während der Code längst Kommata führte — genau die Sorte Abweichung, die
+eine Angabe lautlos kostet, weil HubSpot einen unpassenden Auswahlwert still verwirft und
+trotzdem `200` antwortet.
+
+**Die eine Wahrheit ist `src/lib/berufsgruppen.ts`.** Sie ist an den Typ `Berufsgruppe`
+gebunden: ein Wert, den die Auswahlliste nicht kennt, bricht den Typecheck, statt erst im
+CRM als fehlende Angabe aufzufallen.
+
+**Geprüft wird zeichengenau gegen das Portal:**
 
 ```
-Pflegefachkraft (3-jährig)
-Altenpflegefachkraft
-Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)
-Funktionsfachkraft (ATA / OTA)
-Qualifizierte Pflegehilfskraft (APH / KPH / PFA u.a.)
-Pflegehilfskraft mit Basiskurs
-Pflegehilfskraft ohne Erfahrung (Quereinstieg willkommen)
-Interne Karriere bei Persos (Disposition / Buchhaltung / Sachbearbeitung)
+npm run gate:hubspot
 ```
 
-**Zentrale Quelle im Code:** `src/lib/berufsgruppen.ts`
+Das Gate liest die Optionsliste bei jedem Lauf frisch über die HubSpot-API und wird rot,
+sobald Code und Portal auseinanderlaufen. Eine zweite, von Hand gepflegte Liste in dieser
+Datei kann das nur wieder kaputtmachen.
 
 ## Bekannte Domains (müssen eingetragen sein)
 

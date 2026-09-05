@@ -1,13 +1,15 @@
 # Was ist noch offen?
 
-**Stand: 12. August 2026** · `main` auf `5c18336` · Arbeitsverzeichnis sauber, alles gepusht
+**Stand: 5. September 2026** · Arbeitsverzeichnis sauber, alles gepusht
 
 > Diese Datei ist die Antwort auf „was ist noch offen". Sie wird bei jeder Änderung mitgepflegt.
 > Wer tiefer will: [HANDOFF-2026-08-06-pagespeed-seo-tracking.md](HANDOFF-2026-08-06-pagespeed-seo-tracking.md).
 > Was von der Website wo ankommt, steht gemessen in [FUNNEL-LANDKARTE.html](FUNNEL-LANDKARTE.html).
 > Vor jedem Deploy: `npm run vorflug` — ein Befehl, der alles fährt und eine Tabelle druckt.
 
-**Am Code der Website ist die Arbeit abgeschlossen.** Performance 99 · Barrierefreiheit 100 · Best Practices 100 · SEO 100 (Median aus 5 Läufen gegen live). Alles, was unten steht, liegt **außerhalb** des Repos — in Konten, Dashboards oder im Posteingang.
+**Am Code der Website ist die Arbeit weitgehend abgeschlossen.** Das meiste, was unten steht, liegt **außerhalb** des Repos — in Konten, Dashboards oder im Posteingang.
+
+> **Zur Zahl „Performance 99":** Sie stammt aus einem Lauf gegen live, der **vor** dem Intro-Loader gemessen wurde. Der Loader kam danach dazu und ist inzwischen auf den fünf Anzeigen-Landingpages wieder abgeschaltet. Damit ist die Zahl für den heutigen Stand **unbelegt** — sie gehört nach dem nächsten Deploy neu gemessen, statt weitergereicht zu werden.
 
 ---
 
@@ -33,8 +35,9 @@ Vollständige Unterlage: **[ADS_HANDOFF.md](ADS_HANDOFF.md)** — die gibst du k
 
 | Aufgabe | Warum |
 |---|---|
-| **Einen `ZZTEST`-Kontakt in HubSpot ansehen** | Dass HubSpot annimmt, ist belegt (HTTP 200 für jeden Weg, auch gegen die Live-Seite). Offen ist nur, was im Kontakt **steht**: Ist die Berufsgruppe ein sauberer Auswahlwert? Stehen die Quiz-Antworten im Nachrichtenfeld? Das sieht man nur in HubSpot. |
-| **Testkontakte löschen** | 36 Einträge mit Vorname `ZZTEST` (Nachname = der geprüfte Weg) und vier ältere mit `PROBE` in jedem Feld. |
+| **Einen `ZZTEST`-Kontakt in HubSpot ansehen** | Dass HubSpot annimmt, ist jetzt **echt** belegt: 42 vollständig ausgefüllte Sendungen über jeden Weg der Website, alle `HTTP 200` (`research/healthcheck/data/echt-lauf.json`). Offen bleibt nur, was im Kontakt **steht** — Berufsgruppe als sauberer Auswahlwert, Quiz-Antworten im Nachrichtenfeld. Das sieht man nur im Portal. |
+| **`hs_google_click_id` in allen vier Formularen ergänzen** | Der Code sendet es korrekt, aber **kein** Formular kennt das Feld — HubSpot verwirft es still und antwortet 200. Solange das so ist, erfährt Google Ads nie, welche Anzeige eine Bewerbung gebracht hat. Marketing → Formulare → bearbeiten → Feld hinzufügen → als **verstecktes Feld**. Für alle vier. |
+| **Testkontakte löschen** | Filter: Vorname ist `ZZTEST`. Darunter die älteren Prüfläufe, **42 aus dem Echt-Lauf** (`research/healthcheck/data/echt-lauf.json`) und **3 aus dem Pflichtfeld-Beweis** (`Pflichtfeld-leer`, `-slug`, `-gueltig`). Dazu vier ältere mit `PROBE` in jedem Feld. |
 | **Search-Console-Export** (Queries + Pages + Länder, 12 Monate) | Für „welche Suchbegriffe bringen wirklich Bewerbungen". Ohne die Daten wird nicht geraten. |
 | **apex-Redirect 307 → 308** | Vercel → Domain-Einstellungen, **nicht** `vercel.json`. Für eine Domain-Kanonisierung gehört dort ein permanenter Redirect. |
 
@@ -48,7 +51,6 @@ Vollständige Unterlage: **[ADS_HANDOFF.md](ADS_HANDOFF.md)** — die gibst du k
 - **UTM-Parameter gehen nicht als eigene HubSpot-Felder mit** — nur die GCLID. Für den Offline-Import reicht das; für Auswertung direkt in HubSpot wären eigene Felder nötig.
 - **Kein Hostname-Guard am GTM-Loader.** Würde Preview-/Localhost-Pings verhindern, fasst aber die sensibelste Zeile im Projekt an.
 - **Hero-Bilder kommen von `images.unsplash.com`.** Beim Prüflauf gemessen: mehrere Seiten laden Bilder von einem Fremd-Host. Das kostet Tempo und überträgt die IP-Adresse der Besucher an einen Dritten — für eine Seite mit Consent-Banner ein eigenes Thema. Lokale Kopien wären der Weg.
-- **`JobSidebarForm` ist auf keiner Seite eingebunden.** Vollständig gebautes Bewerbungsformular, über die Oberfläche nicht erreichbar. Entweder einbinden oder entfernen.
 
 ---
 
@@ -64,6 +66,10 @@ Damit niemand doppelt arbeitet:
 - ~~Funnel-Beweis Anzeigenklick → Conversion~~ — Ende-zu-Ende belegt
 - ~~Jeder Formular-Weg der Website einzeln geprüft~~ — 27 Quiz-Pfade und 9 weitere Sende-Stellen, jeder mit einem echten Durchlauf im Browser belegt: `npm run verify:formulare`
 - ~~Ein abgelehnter Versand fällt auf~~ — erzwungen geprüft: keine Danke-Seite, keine Conversion, sichtbare Meldung mit Telefonnummer
+- ~~Jede der fünf Anzeigen-Landingpages wird geprüft~~ — vorher betrat nur `/pflege-jobs-berlin` ein Prüfer; jetzt alle fünf, als eigener Sende-Weg
+- ~~Ein Pflichtfeld kann leer rausgehen, ohne dass es auffällt~~ — `npm run gate:hubspot` liest `required` aus der HubSpot-API und wird rot
+- ~~Der Prüfstand deckt Sende-Stellen nur nach Anzahl ab~~ — jeder Weg benennt jetzt die Komponente, die er befährt
+- ~~Der Intro-Loader verdeckt den Einstieg auf bezahlten Klicks~~ — auf den fünf LPs abgeschaltet, gemessen mit `npm run sicht:ads`
 - ~~Berufsgruppe und Quiz-Antworten kommen im Kontakt an~~ — Berufsgruppe wird in einen gültigen Wert der HubSpot-Auswahlliste übersetzt, alle Antworten zusätzlich im Klartext im Nachrichtenfeld
 
 ---
@@ -71,16 +77,20 @@ Damit niemand doppelt arbeitet:
 ## Vor dem nächsten Deploy
 
 ```bash
-npm run build
-npx astro preview --port 4399 &
-node scripts/verify-tracking.mjs          # muss grün sein
+npm run vorflug          # EIN Befehl: Typen · Build · Inventur · alle Wege ·
+                         # HubSpot-Felder · Deckung · erster Moment auf den Ads-LPs
 ```
+
+Läuft einmal, auf dem Stand, der ausgeliefert wird. Rot bricht ab — sonst messen alle
+folgenden Prüfer den alten Build.
 
 ## Nach jedem Deploy
 
+Nur noch, was lokal gar nicht messbar ist:
+
 ```bash
+npm run verify:ads                        # alle 5 Ads-LPs, Consent, Conversion, CSP — gegen live
 node scripts/verify-production.mjs        # Conversion, Consent, CSP
-node scripts/verify-ads-funnel.mjs        # kompletter bezahlter Funnel
 ```
 
 Beide fangen die ausgehenden Requests ab — **es entsteht kein Testlead und keine Testconversion**. Mindestens 45 Sekunden Abstand zwischen Läufen gegen die Live-Domain, sonst greift Vercels Bot-Schutz.
