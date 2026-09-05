@@ -25,6 +25,7 @@ const SCHRITTE = [
   { name: 'Build',            cmd: 'npm',  args: ['run', 'build'],                 abbruchBeiRot: true },
   { name: 'Formular-Inventur',cmd: 'node', args: ['scripts/scan-formulare.mjs'] },
   { name: 'Alle Formular-Flows', cmd: 'node', args: ['scripts/verify-quiz-flows.mjs'] },
+  { name: 'HubSpot-Felder',   cmd: 'node', args: ['scripts/gate-hubspot-felder.mjs'] },
   { name: 'Funnel-Landkarte', cmd: 'node', args: ['scripts/build-funnel-landkarte.mjs'] },
 ];
 

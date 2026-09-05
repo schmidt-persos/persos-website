@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-04T17:18:54.525Z",
+  "generatedAt": "2026-09-05T10:48:19.414Z",
   "runnable": true,
   "coverage": {
-    "hsformsMentions": 10,
-    "parsed": 10,
+    "hsformsMentions": 9,
+    "parsed": 9,
     "complete": true
   },
   "guids": {
@@ -26,32 +26,6 @@
     }
   },
   "forms": [
-    {
-      "component": "src/components/jobs/JobSidebarForm.tsx",
-      "displayName": "JobSidebarForm",
-      "portalId": "26928242",
-      "guid": "d071da07-8431-47a8-a70a-176478604cd4",
-      "form": "C",
-      "formTitel": "Bewerbung Fachkraft",
-      "fields": [
-        "firstname",
-        "phone",
-        "email",
-        "berufsgruppe",
-        "message",
-        "hs_google_click_id"
-      ],
-      "trackingReferenziert": true,
-      "trackingGebunden": true,
-      "berufsgruppeNoteGenutzt": true,
-      "pruefResponseOk": true,
-      "formId": "job_sidebar_form",
-      "usedOn": {
-        "routes": [],
-        "builtPages": 0,
-        "orphan": true
-      }
-    },
     {
       "component": "src/components/karriere/KarriereBewerbung.tsx",
       "displayName": "KarriereBewerbung",
@@ -99,8 +73,8 @@
       "fields": [
         "firstname",
         "lastname",
-        "berufsgruppe",
-        "company",
+        "name",
+        "jobtitle",
         "email",
         "phone",
         "message",
@@ -129,8 +103,8 @@
       "fields": [
         "firstname",
         "lastname",
-        "berufsgruppe",
-        "company",
+        "name",
+        "jobtitle",
         "phone",
         "email",
         "message",
@@ -190,7 +164,7 @@
       "fields": [
         "firstname",
         "lastname",
-        "company",
+        "name",
         "phone",
         "email",
         "message",
@@ -221,17 +195,16 @@
         "lastname",
         "phone",
         "email",
-        "company",
-        "message",
-        "quiz_typ",
-        "quiz_bereiche",
-        "quiz_dringlichkeit",
-        "quiz_erfahrung",
+        "name",
+        "jobtitle",
+        "quiz_einrichtungstyp",
+        "quiz_bedarf",
+        "quiz_start",
         "hs_google_click_id"
       ],
       "trackingReferenziert": true,
       "trackingGebunden": true,
-      "berufsgruppeNoteGenutzt": true,
+      "berufsgruppeNoteGenutzt": false,
       "pruefResponseOk": true,
       "formId": "quiz_einrichtung",
       "usedOn": {
@@ -255,8 +228,7 @@
         "phone",
         "email",
         "quiz_schmerz",
-        "berufsgruppe",
-        "message",
+        "quiz_beruf",
         "quiz_fgkp",
         "quiz_gkkp",
         "quiz_erfahrung",
@@ -265,7 +237,7 @@
       ],
       "trackingReferenziert": true,
       "trackingGebunden": true,
-      "berufsgruppeNoteGenutzt": true,
+      "berufsgruppeNoteGenutzt": false,
       "pruefResponseOk": true,
       "formId": "quiz_pflegekraft",
       "usedOn": {

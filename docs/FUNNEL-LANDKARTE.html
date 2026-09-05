@@ -88,7 +88,7 @@ footer{padding:34px 0 64px;color:var(--ink-faint);font-size:12.5px;border-top:1p
 </style>
 
 <div class="band"><div class="wrap">
-  <div class="eyebrow">Persos · Stand 4. September 2026 um 19:24</div>
+  <div class="eyebrow">Persos · Stand 5. September 2026 um 12:52</div>
   <h1>Jeder Weg zu uns ist einzeln nachgemessen</h1>
   <p class="kern">Jedes Formular der Website wurde in einem echten Browser durchgeklickt und der ausgehende Aufruf mitgeschnitten: 27 Wege durch die beiden Quizze und 9 weitere Sende-Stellen. Jeder einzelne erreicht das richtige Formular bei HubSpot.</p>
 </div></div>
@@ -136,7 +136,7 @@ footer{padding:34px 0 64px;color:var(--ink-faint);font-size:12.5px;border-top:1p
 
 <section>
   <h2>Welche Formulare es gibt und was ankommt</h2>
-  <p class="lede">Vier Formulare in HubSpot, angesteuert von 10 Stellen auf der Website.</p>
+  <p class="lede">Vier Formulare in HubSpot, angesteuert von 9 Stellen auf der Website.</p>
   <div class="form gruen">
       <div class="kopf"><b>Das Quiz für Pflegekräfte</b><span class="pill gruen">kommt an</span></div>
       <div class="wo">persos-personal.de/quiz · 1 Seite</div>
@@ -148,7 +148,7 @@ footer{padding:34px 0 64px;color:var(--ink-faint);font-size:12.5px;border-top:1p
     </div><div class="form gruen">
       <div class="kopf"><b>Bewerbungen von Pflegekräften</b><span class="pill gruen">kommt an</span></div>
       <div class="wo">Bewerbungsformular, Schnellbewerbung, Kontaktseite, Job- und Anzeigenseiten · 52 Seiten</div>
-      <p>Gemessen: 6 Durchläufe, jeder sendet an das richtige Formular. <b style="color:var(--warn)">Nebenbei: „JobSidebarForm" ist fertig gebaut, steht aber auf keiner einzigen Seite — dieses Formular kann niemand ausfüllen.</b></p>
+      <p>Gemessen: 6 Durchläufe, jeder sendet an das richtige Formular.</p>
     </div><div class="form gruen">
       <div class="kopf"><b>Anfragen von Kliniken und Heimen</b><span class="pill gruen">kommt an</span></div>
       <div class="wo">Einrichtungsseiten und Kontaktseite · 5 Seiten</div>
@@ -203,20 +203,20 @@ footer{padding:34px 0 64px;color:var(--ink-faint);font-size:12.5px;border-top:1p
         2. Debugger mit <code>setPauseOnExceptions:'all'</code> nennt den Fehler wörtlich ·
         3. Gegenprobe: <code>window.tracking</code> gesetzt → Request geht raus ·
         4. im Bundle steht <code>tracking.gclid</code> unminifiziert als freie Referenz.</td></tr>
-      <tr><td>Kein Fehlerpfad</td><td>Kein einziger der 10 Submit-Handler prüft
+      <tr><td>Kein Fehlerpfad</td><td>Kein einziger der 9 Submit-Handler prüft
         <code>response.ok</code>. Auch ein HTTP 400 von HubSpot würde als Erfolg durchgehen.</td></tr>
       <tr><td>Ergebnisseite</td><td><code>setDone()</code> wird in beiden Quizzen nie aufgerufen —
         der <code>ResultScreen</code> ist unerreichbarer Code. In 27 von 27 Wegen gemessen.</td></tr>
       <tr><td>HubSpot-Formulare</td><td>Form A <code>18fdbec0…</code> Quiz Pflegekraft · Form B <code>089ecfce…</code> Quiz Einrichtung · Form C <code>d071da07…</code> Bewerbung Fachkraft · Form D <code>fad830ff…</code> Anfrage Einrichtung, Portal 26928242</td></tr>
       <tr><td>Erzeugt von</td><td><code>scripts/verify-quiz-flows.mjs</code> (27 Pfade),
-        <code>scripts/scan-formulare.mjs</code> (10/10 Sende-Stellen),
+        <code>scripts/scan-formulare.mjs</code> (9/9 Sende-Stellen),
         <code>scripts/build-funnel-landkarte.mjs</code></td></tr>
     </table>
   </div>
 </details>
 
 <footer><div class="wrap">
-  309 Prüfungen bestanden, 0 gefallen ·
+  459 Prüfungen bestanden, 0 gefallen ·
   abgefangen: 92 Werbe-Beacons, 0 nach außen durchgelassen —
   bei dieser Messung hat nichts das HubSpot- oder Google-Konto erreicht.<br>
   Jede Zahl auf dieser Seite stammt aus einer Messdatei. Nicht von Hand bearbeiten.
