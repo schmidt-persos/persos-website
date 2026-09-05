@@ -6,6 +6,7 @@ import { z } from "zod";
 import { ArrowRight, Phone, Mail, MapPin, Clock, MessageCircle, Send, Check } from "lucide-react";
 import { imgSrc } from "@/lib/imageHelper";
 import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
+import { BERUFSGRUPPEN } from "@/lib/berufsgruppen";
 import bjoernImg from "@/assets/team/bjoern.webp";
 import laraImg from "@/assets/team/lara.webp";
 import GradientText from "@/components/ui/GradientText";
@@ -226,7 +227,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
               <Select onValueChange={(v) => setValue("berufsgruppe", v)}>
                 <SelectTrigger aria-label="Berufsgruppe"><SelectValue placeholder="Berufsgruppe wählen" /></SelectTrigger>
                 <SelectContent>
-                  {["GKP / Pflegefachkraft", "Altenpfleger/in", "FGKP mit Spezialisierung", "Pflegehelfer/in", "Rettungssanitäter/in", "MFA / Arzthelfer/in", "Sonstiges"].map((o) => (
+                  {BERUFSGRUPPEN.map((o) => (
                     <SelectItem key={o} value={o}>{o}</SelectItem>
                   ))}
                 </SelectContent>

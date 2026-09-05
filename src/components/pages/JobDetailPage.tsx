@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { SLUG_ZU_BERUFSGRUPPE } from "@/lib/berufsgruppen";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowLeft, ArrowRight, ChevronRight, Check, MapPin } from "lucide-react";
 import { TopPaymentHeroIcon, CalendarChoiceHeroIcon } from "@/components/icons/HeroIcons";
@@ -57,49 +58,6 @@ function getUspItems(job: JobData) {
 interface Props { job: JobData; }
 
 
-const SLUG_TO_QUAL: Record<string, string> = {
-  // Pflegefachkraft (3-jährig)
-  "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp": "Pflegefachkraft (3-jährig)",
-  "job-als-krankenschwester-und-krankenpfleger": "Pflegefachkraft (3-jährig)",
-  "job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp": "Pflegefachkraft (3-jährig)",
-  // Altenpflegefachkraft
-  "job-als-examinierte-altenpfleger-in-ap": "Altenpflegefachkraft",
-  // Fachpflegekraft
-  "job-als-ota-op-schwester": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "job-als-imc-intensiv-kraft": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-geriatrie": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-gerontopsychiatrie": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-imc": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-its": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-neurologie-rehabilitation": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-notfallpflege": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-onkologie": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-op-pflege": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-palliativ-hospiz": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-psychiatrie": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-rehabilitation-langzeit": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "fgkp-stroke-unit": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "gkkp-anaesthesie": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "gkkp-imc": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  "gkkp-its-erwachsene": "Fachpflegekraft (ITS / Beatmung / OP / Onkologie u.a.)",
-  // Funktionsfachkraft
-  "job-als-einzelbetreuer-in-sitzwache": "Funktionsfachkraft (ATA / OTA)",
-  "job-als-stationsassistent-in-stat": "Funktionsfachkraft (ATA / OTA)",
-  // Qualifizierte Pflegehilfskraft
-  "job-als-alten-und-krankenpflegehelfer-in-aph-kph": "Qualifizierte Pflegehilfskraft (APH / KPH / PFA u.a.)",
-  "job-als-pflegefachassistent-in": "Qualifizierte Pflegehilfskraft (APH / KPH / PFA u.a.)",
-  // Pflegehilfskraft mit Basiskurs
-  "job-als-rettungssanitaeter-in": "Pflegehilfskraft mit Basiskurs",
-  "job-als-rettungsassistent-in-bzw-notfallsanitaeter-in": "Pflegehilfskraft mit Basiskurs",
-  "medizinische-fachangestellte-mfa": "Pflegehilfskraft mit Basiskurs",
-  "job-als-sozialassistent-in": "Pflegehilfskraft mit Basiskurs",
-  // Pflegehilfskraft ohne Erfahrung
-  "job-als-pflegehelfer-in-ph": "Pflegehilfskraft ohne Erfahrung (Quereinstieg willkommen)",
-  "job-in-wachkoma-beatmung": "Pflegehilfskraft ohne Erfahrung (Quereinstieg willkommen)",
-  // Interne Karriere
-  "buchhaltung-sachbearbeitung": "Interne Karriere bei Persos (Disposition / Buchhaltung / Sachbearbeitung)",
-  "intern-bei-persos-personalmanagement": "Interne Karriere bei Persos (Disposition / Buchhaltung / Sachbearbeitung)",
-};
 
 
 const JobDetailPage = ({ job }: Props) => {
@@ -171,7 +129,7 @@ const JobDetailPage = ({ job }: Props) => {
             </div>
             <div className="md:col-span-2">
               <AnimatedSection delay={200}>
-                <KarriereBewerbung defaultBerufsgruppe={SLUG_TO_QUAL[job.slug] || job.category} />
+                <KarriereBewerbung defaultBerufsgruppe={SLUG_ZU_BERUFSGRUPPE[job.slug] || job.category} />
               </AnimatedSection>
             </div>
           </div>
@@ -239,7 +197,7 @@ const JobDetailPage = ({ job }: Props) => {
       <div className="md:hidden">
         <section className="py-12 bg-gradient-to-br from-slate-50 to-sky-50/30">
           <div className="container mx-auto px-4">
-            <KarriereBewerbung defaultBerufsgruppe={SLUG_TO_QUAL[job.slug] || job.category} />
+            <KarriereBewerbung defaultBerufsgruppe={SLUG_ZU_BERUFSGRUPPE[job.slug] || job.category} />
           </div>
         </section>
       </div>

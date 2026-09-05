@@ -1,4 +1,5 @@
 import { pushFormSubmitSuccess } from "@/lib/conversion";
+import type { Berufsgruppe } from "@/lib/berufsgruppen";
 import React, { useState, useEffect, useRef } from "react";
 import { z } from "zod";
 import { sanitizeField, validateEmail, validateTelefon } from "@/lib/sanitize";
@@ -60,7 +61,11 @@ const GKKP_OPTS: Option[] = [
 // Fuer Rettungsdienst, MFA und "weiss nicht" gibt es in der Auswahlliste bewusst
 // KEINEN Eintrag. Statt einen falschen zu erfinden, bleibt das Auswahlfeld leer —
 // die echte Angabe steht in jedem Fall im Freitextfeld (siehe QUIZ_KLARTEXT).
-const BERUF_ZU_HUBSPOT: Record<string, string> = {
+// An die Auswahlliste GEBUNDEN, nicht nur danebengeschrieben: der Werttyp ist
+// `Berufsgruppe`, nicht `string`. Ein Tippfehler — etwa "(3-jaehrig)" statt
+// "(3-jährig)" — wuerde sonst sauber kompilieren, jeden Prueflauf gruen lassen
+// und von HubSpot still verworfen. Genau so ist BUG-14 entstanden.
+const BERUF_ZU_HUBSPOT: Record<string, Berufsgruppe> = {
   gkp:        "Pflegefachkraft (3-jährig)",
   ap:         "Altenpflegefachkraft",
   gkkp:       "Pflegefachkraft (3-jährig)",
