@@ -11,7 +11,10 @@
     "verify:formulare": "node scripts/verify-quiz-flows.mjs",
     "landkarte": "node scripts/scan-formulare.mjs && node scripts/build-funnel-landkarte.mjs",
     "vorflug": "node scripts/vorflug.mjs",
-    "gate:hubspot": "node scripts/gate-hubspot-felder.mjs"
+    "gate:hubspot": "node scripts/gate-hubspot-felder.mjs",
+    "gate:deckung": "node scripts/gate-deckung.mjs",
+    "verify:ads": "node scripts/verify-ads-funnel.mjs",
+    "sicht:ads": "node scripts/sicht-ads-lp.mjs --bilder"
   },
   "dependencies": {
     "@astrojs/react": "^3.6.0",

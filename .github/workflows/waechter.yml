@@ -87,12 +87,27 @@ jobs:
           HUBSPOT_TOKEN: ${{ secrets.HUBSPOT_TOKEN }}
         run: node scripts/gate-hubspot-felder.mjs
 
+      # Die Inventur MUSS hier noch einmal laufen. Sie erzeugt forms.json, und
+      # das entsteht sonst im Job "quelltext" — auf einem anderen Runner, dessen
+      # Ergebnis dieser Job nie herunterlaedt. Ohne diesen Schritt misst das
+      # Deckungs-Gate eine frisch gemessene quiz-flows.json gegen eine
+      # EINGECHECKTE, womoeglich alte forms.json und wird gruen, obwohl ein
+      # neues Formular ungeprueft ist.
+      - name: Formular-Inventur (Nenner fuer das Deckungs-Gate)
+        run: node scripts/scan-formulare.mjs
+
       # Der Sensor gegen die Wiederholung: rot, sobald eine Sende-Stelle
       # existiert, die kein Weg befaehrt. Ein Pruefer, der die defekte Stelle
       # nicht betritt, wird sonst gruen — genau daran ist der Vorgaenger
       # gescheitert.
       - name: Deckungs-Gate
         run: node scripts/gate-deckung.mjs
+
+      # Liegt auf einer bezahlten Landingpage etwas ueber Hero und CTA? Der
+      # Intro-Loader tat das 1,5 s lang, bei genau dem Aufruf, den ein
+      # Anzeigenklick ausloest. Ohne --bilder: misst nur, schreibt nichts.
+      - name: Erster Moment auf den Ads-Landingpages
+        run: node scripts/sicht-ads-lp.mjs --chrome "${{ steps.chrome.outputs.pfad }}"
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -126,3 +141,26 @@ jobs:
           name: messwerte-live
           path: research/healthcheck/data/
           retention-days: 90
+
+  # ── Die bezahlten Landingpages. Vier von fuenf hat vorher NIE ein Pruefer ──
+  # ── betreten; die einzige Liste aller fuenf lag in einem Skript, das kein  ──
+  # ── Befehl je aufrief.                                                     ──
+  ads:
+    name: Bezahlter Funnel (5 Landingpages)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: 'npm' }
+      - run: npm ci
+      - name: Chrome finden
+        id: chrome
+        run: echo "pfad=$(which google-chrome || which chromium-browser || echo /usr/bin/google-chrome)" >> "$GITHUB_OUTPUT"
+
+      # Rundgang ueber alle fuenf Anzeigen-Landingpages, echtes Absenden auf
+      # einer davon, dazu die drei Consent-Zustaende. HubSpot-Aufruf und
+      # Conversion-Beacons werden abgefangen — kein Testlead, keine
+      # Testconversion in den Konten.
+      - name: Ads-Funnel gegen live
+        run: node scripts/verify-ads-funnel.mjs --chrome "${{ steps.chrome.outputs.pfad }}" --base https://www.persos-personal.de

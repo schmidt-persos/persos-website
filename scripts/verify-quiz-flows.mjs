@@ -505,7 +505,10 @@ if (PATHS.length === 0) abort(`kein Pfad passt auf --path ${ONE_PATH}`);
 
 // ── Ein Pfad ──────────────────────────────────────────────────────────────────
 async function runPath(spec, opts = {}) {
-  const rec = { id: spec.id, quiz: spec.quiz, label: spec.label, status: 'measured', stepsReached: [], selections: [], submit: { attempted: false, count: 0, guid: null, fields: null }, landing: null, diagnostics: {} };
+  // `deckt` benennt die Komponente, die dieser Weg wirklich befaehrt. Das
+  // Deckungs-Gate zaehlte frueher nur Wege je Ziel-Formular — sechs Wege auf
+  // DIESELBE Komponente galten damit als vier gedeckte Sende-Stellen.
+  const rec = { id: spec.id, quiz: spec.quiz, deckt: spec.quiz === 'pflegekraft' ? 'QuizPflegekraft' : 'QuizEinrichtung', label: spec.label, status: 'measured', stepsReached: [], selections: [], submit: { attempted: false, count: 0, guid: null, fields: null }, landing: null, diagnostics: {} };
   hubspotSeen = []; consoleErrors = []; pageErrors = []; caughtExceptions = [];
 
   await goto(`${BASE}${spec.url}?gclid=${GCLID}`);
@@ -574,7 +577,7 @@ const b2bFuer = (id) => ({ ...kontaktFuer(id), einrichtung: 'ZZTEST Einrichtung'
 
 const FORMULARE = [
   {
-    id: 'karriere-pflegekraefte', name: 'Bewerbungsformular auf /pflegekraefte', url: '/pflegekraefte',
+    deckt: 'KarriereBewerbung', id: 'karriere-pflegekraefte', name: 'Bewerbungsformular auf /pflegekraefte', url: '/pflegekraefte',
     async ablauf() {
       await scrolleZu('#bewerbung');
       await fillByName(kontaktFuer(this.id), "document.querySelector('#bewerbung form')");
@@ -584,7 +587,7 @@ const FORMULARE = [
     },
   },
   {
-    id: 'karriere-jobseite', name: 'Bewerbungsformular auf einer Job-Seite', url: '/jobs/fgkp-its',
+    deckt: 'KarriereBewerbung', id: 'karriere-jobseite', name: 'Bewerbungsformular auf einer Job-Seite', url: '/jobs/fgkp-its',
     // Diese Route rendert das Formular ZWEIMAL (Desktop + md:hidden). Alle ids
     // sind doppelt — deshalb konsequent auf das erste <form> scopen.
     async ablauf() {
@@ -594,7 +597,19 @@ const FORMULARE = [
     },
   },
   {
-    id: 'karriere-adsseite', name: 'Bewerbungsformular auf einer Anzeigen-Seite', url: '/pflege-jobs-berlin',
+    deckt: 'KarriereBewerbung', id: 'karriere-adsseite', name: 'Bewerbungsformular auf einer Anzeigen-Seite', url: '/pflege-jobs-berlin',
+    async ablauf() {
+      await scrolleZu('#bewerbung');
+      await fillByName(kontaktFuer(this.id), "document.querySelector('#bewerbung form')");
+      await setzeCheckbox("document.querySelector('#bewerbung form')");
+      return klickeKnopfExakt('Bewerbung jetzt absenden');
+    },
+  },
+  // Die vier UEBRIGEN Anzeigen-Landingpages. Bis hierher betrat der Pruefstand
+  // genau eine von fuenf; fuer die anderen vier war "laeuft" eine Folgerung aus
+  // gleichen Bundles, kein Messwert. Fuer bezahlte Klicks ist das zu wenig.
+  {
+    deckt: 'KarriereBewerbung', id: 'ads-zeitarbeit', name: 'Bewerbung auf /zeitarbeit-pflege-berlin', url: '/zeitarbeit-pflege-berlin',
     async ablauf() {
       await scrolleZu('#bewerbung');
       await fillByName(kontaktFuer(this.id), "document.querySelector('#bewerbung form')");
@@ -603,7 +618,34 @@ const FORMULARE = [
     },
   },
   {
-    id: 'schnellbewerbung', name: 'Schnellbewerbung (Modal, zweistufig)', url: '/pflegekraefte',
+    deckt: 'KarriereBewerbung', id: 'ads-pflegeleasing', name: 'Bewerbung auf /pflegeleasing-berlin', url: '/pflegeleasing-berlin',
+    async ablauf() {
+      await scrolleZu('#bewerbung');
+      await fillByName(kontaktFuer(this.id), "document.querySelector('#bewerbung form')");
+      await setzeCheckbox("document.querySelector('#bewerbung form')");
+      return klickeKnopfExakt('Bewerbung jetzt absenden');
+    },
+  },
+  {
+    deckt: 'KarriereBewerbung', id: 'ads-krankenschwester', name: 'Bewerbung auf /krankenschwester-berlin', url: '/krankenschwester-berlin',
+    async ablauf() {
+      await scrolleZu('#bewerbung');
+      await fillByName(kontaktFuer(this.id), "document.querySelector('#bewerbung form')");
+      await setzeCheckbox("document.querySelector('#bewerbung form')");
+      return klickeKnopfExakt('Bewerbung jetzt absenden');
+    },
+  },
+  {
+    deckt: 'KarriereBewerbung', id: 'ads-krankenpfleger', name: 'Bewerbung auf /krankenpfleger-berlin', url: '/krankenpfleger-berlin',
+    async ablauf() {
+      await scrolleZu('#bewerbung');
+      await fillByName(kontaktFuer(this.id), "document.querySelector('#bewerbung form')");
+      await setzeCheckbox("document.querySelector('#bewerbung form')");
+      return klickeKnopfExakt('Bewerbung jetzt absenden');
+    },
+  },
+  {
+    deckt: 'QuickApplyModal', id: 'schnellbewerbung', name: 'Schnellbewerbung (Modal, zweistufig)', url: '/pflegekraefte',
     async ablauf() {
       await klickeKnopfEnthaelt('Jetzt in 30 Sekunden bewerben');
       await sleep(1600);
@@ -620,7 +662,7 @@ const FORMULARE = [
     },
   },
   {
-    id: 'kontakt-fachkraft', name: 'Kontaktseite — Pflegefachkraft', url: '/kontakt',
+    deckt: 'KontaktPage', id: 'kontakt-fachkraft', name: 'Kontaktseite — Pflegefachkraft', url: '/kontakt',
     // Keine Tabs, sondern eine Weiche: vor der Wahl existiert kein Feld im DOM.
     async ablauf() {
       await klickeKnopfEnthaelt('Ich bin Pflegefachkraft');
@@ -632,7 +674,7 @@ const FORMULARE = [
     },
   },
   {
-    id: 'kontakt-einrichtung', name: 'Kontaktseite — Einrichtung', url: '/kontakt',
+    deckt: 'KontaktPage', id: 'kontakt-einrichtung', name: 'Kontaktseite — Einrichtung', url: '/kontakt',
     async ablauf() {
       await klickeKnopfEnthaelt('Ich vertrete eine Einrichtung');
       await sleep(900);
@@ -643,7 +685,7 @@ const FORMULARE = [
     },
   },
   {
-    id: 'recruiting-modal', name: 'Bewerbung auf einer Recruiting-Seite', url: '/recruiting/altenpfleger',
+    deckt: 'RecruitingApplyModal', id: 'recruiting-modal', name: 'Bewerbung auf einer Recruiting-Seite', url: '/recruiting/altenpfleger',
     async ablauf() {
       await klickeKnopfEnthaelt('Jetzt in 60 Sekunden bewerben');
       await sleep(1400);
@@ -653,7 +695,25 @@ const FORMULARE = [
     },
   },
   {
-    id: 'einrichtungen-anfrage', name: 'Anfrage auf /einrichtungen', url: '/einrichtungen',
+    // Die DRITTE Recruiting-Seite. Sie stand nie im Pruefstand, und genau dort
+    // kennt BERUF_SLUG_ZU_BERUFSGRUPPE den Slug nicht — `berufsgruppe` geht leer
+    // raus, obwohl HubSpot das Feld als Pflichtfeld fuehrt (gemessen:
+    // research/healthcheck/data/pflichtfeld-beweis.json, HTTP 400 REQUIRED_FIELD).
+    // ACHTUNG: Dieser Weg allein wird NICHT rot. Die HubSpot-Antwort ist hier
+    // erfunden (siehe oben, Fetch-Abfang), also landet der Lauf auch mit leerem
+    // Pflichtfeld auf der Danke-Seite. Rot wird gate-hubspot-felder.mjs, das die
+    // echte Felddefinition kennt. Dieser Weg liefert dem Gate die Nutzlast.
+    deckt: 'RecruitingApplyModal', id: 'recruiting-rettungssanitaeter', name: 'Bewerbung Recruiting Rettungsdienst', url: '/recruiting/rettungssanitaeter',
+    async ablauf() {
+      await klickeKnopfEnthaelt('Jetzt in 60 Sekunden bewerben');
+      await sleep(1400);
+      await fillByName(kontaktFuer(this.id), "document.querySelector('[role=dialog]')");
+      await setzeCheckbox("document.querySelector('[role=dialog]')");
+      return klickeKnopfEnthaelt('Bewerbung jetzt absenden');
+    },
+  },
+  {
+    deckt: 'KlinikenAnfrageForm', id: 'einrichtungen-anfrage', name: 'Anfrage auf /einrichtungen', url: '/einrichtungen',
     async ablauf() {
       await scrolleZu('#anfrage');
       await sleep(600);
@@ -664,7 +724,7 @@ const FORMULARE = [
     },
   },
   {
-    id: 'leistung-anfrage', name: 'Anfrage auf einer Leistungs-Seite', url: '/einrichtungen/team-coaching',
+    deckt: 'LeistungAnfrageForm', id: 'leistung-anfrage', name: 'Anfrage auf einer Leistungs-Seite', url: '/einrichtungen/team-coaching',
     async ablauf() {
       await scrolleZu('#anfrage');
       await sleep(600);
@@ -676,7 +736,7 @@ const FORMULARE = [
 ];
 
 async function runFormular(spec) {
-  const rec = { id: spec.id, quiz: 'formular', label: spec.name, status: 'measured',
+  const rec = { id: spec.id, quiz: 'formular', deckt: spec.deckt || null, label: spec.name, status: 'measured',
     stepsReached: [], selections: [], submit: { attempted: false, count: 0, guid: null, fields: null },
     landing: null, diagnostics: {} };
   hubspotSeen = []; consoleErrors = []; pageErrors = []; caughtExceptions = [];
@@ -763,7 +823,6 @@ if (ONLY) {
   // wird ausdruecklich benannt statt still uebergangen — sonst faellt es aus
   // der Bilanz und wirkt wie "geprueft".
   curPath = 'job-sidebar';
-  skip('orphan', 'JobSidebarForm', 'auf keiner Seite eingebunden — ueber die Oberflaeche nicht erreichbar');
 }
 
 // ── Gegenprobe: schlaegt das Gate in BEIDE Richtungen aus? ────────────────────

@@ -36,6 +36,7 @@
 //     Seitenwechsel nicht.
 // ───────────────────────────────────────────────────────────────────────────
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 const argv = process.argv.slice(2);
@@ -51,17 +52,42 @@ const LPS = [
   '/krankenschwester-berlin', '/krankenpfleger-berlin',
 ];
 
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const PORT = 9451;
+// DREI ZUSTAENDE, nie zwei: gemessen (0) · konnte nicht laufen (1) · gefallen (2).
+// Frueher endete dieses Skript bei BEIDEN letzteren mit 1 — ein Pruefstand, der
+// gar nicht hochkam, sah aus wie ein gefundener Defekt und umgekehrt.
+const abbruch = (grund) => {
+  console.log(`\n  ⚠ KONNTE NICHT LAUFEN: ${grund}\n`);
+  try { chrome && chrome.kill(); } catch (_) {}
+  process.exit(1);
+};
+
+// Der macOS-Pfad war fest verdrahtet — auf einem Linux-Runner lief das Skript nie.
+const CHROME = arg('--chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+const PORT = Number(arg('--port', '9451'));
+if (!existsSync(CHROME)) abbruch(`Chrome nicht gefunden: ${CHROME}  (--chrome <pfad>)`);
+
 const chrome = spawn(CHROME, [
   '--headless=new', '--disable-gpu', '--no-sandbox', '--window-size=390,900',
+  // In einem Container sind /dev/shm oft nur 64 MB — Chrome stirbt dann still.
+  '--disable-dev-shm-usage',
   `--remote-debugging-port=${PORT}`, `--user-data-dir=/tmp/cdp-funnel-${Date.now()}`, 'about:blank',
 ], { stdio: 'ignore' });
-await sleep(2500);
+chrome.on('error', (e) => abbruch(`Chrome liess sich nicht starten: ${e.message}`));
 
-const targets = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+// Blindes sleep(2500) ersetzt: warten, bis der Debug-Port wirklich antwortet.
+let targets = null;
+for (let i = 0; i < 90; i++) {
+  await sleep(300);
+  try {
+    const r = await fetch(`http://127.0.0.1:${PORT}/json/list`);
+    if (r.ok) { const j = await r.json(); if (j.some((t) => t.type === 'page')) { targets = j; break; } }
+  } catch (_) { /* Port noch nicht da — weiter warten */ }
+}
+if (!targets) abbruch(`Chrome kam auf Port ${PORT} nicht hoch (27 s gewartet)`);
+
 const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
-await new Promise((r) => { ws.onopen = r; });
+await new Promise((r, j) => { ws.onopen = r; ws.onerror = () => j(new Error('WebSocket')); })
+  .catch(() => abbruch('CDP-Verbindung kam nicht zustande'));
 let msgId = 0; const pending = new Map(), handlers = new Map();
 ws.onmessage = (m) => {
   const x = JSON.parse(m.data);
@@ -115,7 +141,7 @@ for (const p of LPS) {
   const ok = form >= 1 && gclid === GCLID && gtm && /noindex/.test(robots) && cspBlocked.length === 0;
   t(p, ok, `Formular ${form} · gclid ${gclid === GCLID ? 'ok' : 'FEHLT'} · GTM ${gtm} · ${robots || 'kein robots'} · CSP-Blocks ${cspBlocked.length}${cspBlocked.length ? ' (' + cspBlocked[0].slice(0, 60) + ')' : ''}`);
 }
-if (ONLY_LPS) { console.log(fails === 0 ? '\n  ALLE CHECKS BESTANDEN\n' : `\n  ${fails} FEHLGESCHLAGEN\n`); ws.close(); chrome.kill(); process.exit(fails === 0 ? 0 : 1); }
+if (ONLY_LPS) { console.log(fails === 0 ? '\n  ALLE CHECKS BESTANDEN\n' : `\n  ${fails} FEHLGESCHLAGEN\n`); ws.close(); chrome.kill(); process.exit(fails === 0 ? 0 : 2); }
 
 // ═══ B) Echtes Absenden: gclid bis in die HubSpot-Nutzlast ═════════════════
 console.log('\n=== B) Formular absenden — Kette bis HubSpot und Conversion ===');
@@ -209,4 +235,4 @@ for (const [name, pattern] of [['Banner ignoriert', null], ['Nur notwendige', 'N
 
 console.log(fails === 0 ? '\n  ALLE CHECKS BESTANDEN\n' : `\n  ${fails} CHECK(S) FEHLGESCHLAGEN\n`);
 ws.close(); chrome.kill();
-process.exit(fails === 0 ? 0 : 1);
+process.exit(fails === 0 ? 0 : 2);

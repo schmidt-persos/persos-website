@@ -26,6 +26,13 @@ const SCHRITTE = [
   { name: 'Formular-Inventur',cmd: 'node', args: ['scripts/scan-formulare.mjs'] },
   { name: 'Alle Formular-Flows', cmd: 'node', args: ['scripts/verify-quiz-flows.mjs'] },
   { name: 'HubSpot-Felder',   cmd: 'node', args: ['scripts/gate-hubspot-felder.mjs'] },
+  // Lief bisher NUR im Waechter. Lokal gruen hiess damit nicht, dass der
+  // Pruefstand ueberhaupt jede Sende-Stelle betritt — genau die Luecke, an der
+  // der Vorgaenger gescheitert ist.
+  { name: 'Deckung des Pruefstands', cmd: 'node', args: ['scripts/gate-deckung.mjs'] },
+  // Der erste Moment auf den fuenf bezahlten Landingpages: liegt etwas ueber
+  // Hero und CTA? Ohne Bilder — die schreibt `npm run sicht:ads` auf Zuruf.
+  { name: 'Erster Moment (Ads-LPs)', cmd: 'node', args: ['scripts/sicht-ads-lp.mjs'] },
   { name: 'Funnel-Landkarte', cmd: 'node', args: ['scripts/build-funnel-landkarte.mjs'] },
 ];
 
@@ -39,7 +46,7 @@ for (const s of SCHRITTE) {
   const code = r.status;
   const zustand = code === 0 ? 'sauber' : code === 1 ? 'KONNTE NICHT LAUFEN' : 'gefallen';
   ergebnisse.push({ ...s, zustand, code });
-  if (code !== 0 && s.abbruchBeiRot) abgebrochen = s.name;
+  if (code !== 0 && s.abbruchBeiRot) abgebrochen = { name: s.name, code };
 }
 
 console.log('\n\n╔════════════════════════════════════════════════════════════');
@@ -52,9 +59,13 @@ for (const e of ergebnisse) {
 }
 
 if (abgebrochen) {
-  console.log(`\n  ABGEBROCHEN nach "${abgebrochen}". Alles danach ist UNGEPRUEFT,`);
+  console.log(`\n  ABGEBROCHEN nach "${abgebrochen.name}". Alles danach ist UNGEPRUEFT,`);
   console.log('  nicht gruen — ein Pruefer auf einem roten Build misst den alten Stand.\n');
-  process.exit(1);
+  // Frueher endete jeder Abbruch mit 1 = "konnte nicht laufen". Ein GEFUNDENER
+  // Befund (Code 2) wurde damit zum Werkzeugproblem umetikettiert — ausgerechnet
+  // an der Stelle, fuer die es die drei Zustaende gibt. Der Grund bleibt jetzt
+  // erhalten.
+  process.exit(abgebrochen.code === 2 ? 2 : 1);
 }
 const nichtGelaufen = ergebnisse.filter((e) => e.zustand === 'KONNTE NICHT LAUFEN');
 const gefallen = ergebnisse.filter((e) => e.zustand === 'gefallen');

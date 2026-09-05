@@ -52,27 +52,55 @@ for (const p of [...(FLOWS.paths || []), ...(FLOWS.formulare || [])]) {
   if (p.submit && p.submit.guid) befahren.add(p.submit.guid);
 }
 
-// Und welche Komponenten? Die Weg-Ids tragen den Namen nicht, deshalb wird ueber
-// die GUID gedeckt UND zusaetzlich gezaehlt, ob je Ziel-Formular mindestens so
-// viele Wege gefahren wurden wie es Sende-Stellen gibt.
-const jeGuid = {};
-for (const f of stellen) (jeGuid[f.guid] = jeGuid[f.guid] || []).push(f.displayName);
-const wegeJeGuid = {};
+// Und welche Komponenten? Frueher wurde hier GEZAEHLT: "je Ziel-Formular
+// mindestens so viele Wege wie Sende-Stellen". Das ist zu schwach — Form C hat
+// vier Sende-Stellen und sechs Wege; sechs Wege auf DIESELBE Komponente haetten
+// die Bedingung ebenso erfuellt, waehrend QuickApplyModal nie angefasst wird.
+// Genau die Luecke, gegen die dieses Gate gebaut wurde, blieb damit offen.
+//
+// Jetzt benennt jeder Weg in verify-quiz-flows.mjs ausdruecklich, WELCHE
+// Komponente er befaehrt (`deckt`). Verglichen wird Komponente gegen Komponente,
+// je Ziel-Formular — KontaktPage gibt es zweimal, einmal je Formular.
+const schluessel = (name, guid) => `${name}@${guid}`;
+
+const soll = new Map();
+for (const f of stellen) soll.set(schluessel(f.displayName, f.guid), f);
+
+const ist = new Map();
+let ohneAngabe = 0;
 for (const p of [...(FLOWS.paths || []), ...(FLOWS.formulare || [])]) {
-  if (p.submit && p.submit.guid) wegeJeGuid[p.submit.guid] = (wegeJeGuid[p.submit.guid] || 0) + 1;
+  const g = p.submit && p.submit.guid;
+  if (!g) continue;
+  if (!p.deckt) { ohneAngabe++; continue; }
+  const k = schluessel(p.deckt, g);
+  if (!ist.has(k)) ist.set(k, []);
+  ist.get(k).push(p.id);
 }
 
 let luecken = 0;
 console.log(`\n╔══ Deckungs-Gate: betritt der Pruefstand jede Sende-Stelle?`);
-console.log(`╚══ ${stellen.length} eingebundene Sende-Stellen · ${befahren.size} Ziel-Formulare befahren\n`);
+console.log(`╚══ ${soll.size} eingebundene Sende-Stellen · ${ist.size} Komponente/Formular-Paare befahren\n`);
 
-for (const guid of Object.keys(jeGuid)) {
-  const namen = jeGuid[guid];
-  const wege = wegeJeGuid[guid] || 0;
-  const ok = wege >= namen.length;
+for (const [k, f] of [...soll.entries()].sort()) {
+  const wege = ist.get(k) || [];
+  const ok = wege.length > 0;
   if (!ok) luecken++;
-  const kurz = guid.slice(0, 8);
-  console.log(`  ${ok ? '✅' : '❌'} ${kurz}…  ${String(namen.length).padStart(2)} Sende-Stelle(n), ${String(wege).padStart(2)} Weg(e)   ${namen.join(', ')}`);
+  console.log(`  ${ok ? '✅' : '❌'} ${f.displayName.padEnd(22)} ${f.guid.slice(0, 8)}…  ${String(wege.length).padStart(2)} Weg(e)   ${wege.slice(0, 4).join(', ')}${wege.length > 4 ? ' …' : ''}`);
+}
+
+// Ein Weg OHNE Deckungsangabe ist kein Beleg — er zaehlt fuer nichts und wird
+// benannt, statt still unter den Tisch zu fallen.
+if (ohneAngabe) {
+  console.log(`\n  ⚠ ${ohneAngabe} Weg(e) ohne \`deckt\`-Angabe — sie decken nichts ab.`);
+  console.log(`    In scripts/verify-quiz-flows.mjs am Weg \`deckt: '<Komponente>'\` ergaenzen.`);
+}
+
+// Gegenrichtung: eine Deckungsangabe, die auf keine Sende-Stelle passt, ist ein
+// Tippfehler — und wuerde sonst als erfuellte Deckung durchgehen.
+for (const [k, wege] of ist.entries()) {
+  if (soll.has(k)) continue;
+  luecken++;
+  console.log(`  ❌ ${k} — kein solcher Eintrag in der Inventur (Tippfehler in \`deckt\`?)  ${wege.join(', ')}`);
 }
 
 for (const w of waisen) {
@@ -87,8 +115,8 @@ if (!FORMS.coverage.complete) {
 }
 
 if (luecken) {
-  console.log(`\n  ❌ ${luecken} Ziel-Formular(e) werden von weniger Wegen befahren als es`);
-  console.log(`     Sende-Stellen gibt. Ein Pruefer, der die Stelle nicht betritt, wird gruen —`);
+  console.log(`\n  ❌ ${luecken} Sende-Stelle(n) werden von keinem Weg befahren.`);
+  console.log(`     Ein Pruefer, der die Stelle nicht betritt, wird gruen —`);
   console.log(`     und genau daran ist der Vorgaenger gescheitert.`);
   console.log(`     Fehlende Wege in FORMULARE bzw. PATHS in scripts/verify-quiz-flows.mjs ergaenzen.\n`);
   process.exit(2);
