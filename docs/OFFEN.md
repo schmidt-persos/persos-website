@@ -9,7 +9,11 @@
 
 **Am Code der Website ist die Arbeit weitgehend abgeschlossen.** Das meiste, was unten steht, liegt **außerhalb** des Repos — in Konten, Dashboards oder im Posteingang.
 
-> **Zur Zahl „Performance 99":** Sie stammt aus einem Lauf gegen live, der **vor** dem Intro-Loader gemessen wurde. Der Loader kam danach dazu und ist inzwischen auf den fünf Anzeigen-Landingpages wieder abgeschaltet. Damit ist die Zahl für den heutigen Stand **unbelegt** — sie gehört nach dem nächsten Deploy neu gemessen, statt weitergereicht zu werden.
+> **Zur Zahl „Performance 99":** Sie stammt aus einem Lauf gegen live, der **vor** dem Intro-Loader gemessen wurde. Der Loader kam danach dazu und ist inzwischen auf den fünf Anzeigen-Landingpages wieder abgeschaltet. Damit ist die Zahl für den heutigen Stand **unbelegt** — sie gehört neu gemessen, statt weitergereicht zu werden.
+> Ein Versuch am 5. September lief ins Leere: die PageSpeed-API weist ohne eigenen Schlüssel
+> ab (`Quota exceeded … Queries per day`). Entweder einen API-Schlüssel hinterlegen oder die
+> Messung über die Weboberfläche von PageSpeed Insights machen — **nicht** durch eine lokale
+> Lighthouse-Zahl ersetzen, das misst eine andere Maschine und ein anderes Netz.
 
 ---
 
