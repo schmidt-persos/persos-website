@@ -1,34 +1,46 @@
 // Die Seite, die ein Bewerber nach dem Absenden sieht — und die Seite, auf der
 // die Google-Ads-Conversion feuert.
 //
-// ZWEI DINGE, DIE HIER NIEMAND ANFASSEN DARF:
+// DREI DINGE, DIE HIER NIEMAND ANFASSEN DARF:
 //
 // 1. Die Conversion haengt am URL-Trigger auf /bewerbung_gesendet und an dem
 //    Inline-Script im head-datalayer-Slot von bewerbung_gesendet.astro. Diese
 //    Komponente darf NIEMALS selbst etwas in den dataLayer schieben — ein
 //    zweites `form_submit_success` zaehlt die Conversion doppelt.
 //
-// 2. Der Pruefstand (scripts/verify-quiz-flows.mjs) sucht im sichtbaren Text
-//    nach "Dein persoenliches Ergebnis" bzw. "Ihre Anfrage". Beide Wendungen
-//    stehen unten als Zwischenueberschrift. Wer sie umformuliert, aendert im
-//    selben Commit den Pruefer mit — sonst steht er gruen auf einer Seite, die
-//    er nicht mehr versteht.
+// 2. Drei Wendungen sind Pruefstands-Anker und muessen im sichtbaren Text
+//    bleiben: "Vielen Dank" (Hero, in allen Zustaenden), "Dein persoenliches
+//    Ergebnis" (Pflegekraft) und "Ihre Anfrage" (Einrichtung). Geprueft von
+//    scripts/verify-quiz-flows.mjs:563 und scripts/sicht-danke.mjs. Wer sie
+//    umformuliert, aendert im selben Commit den Pruefer mit.
 //
-// WARUM SIE HELL IST: Die Website ist `color-scheme: light only` (global.css)
-// und PERSOS_STANDARD.md verlangt Tokens aus global.css statt Inline-Styles.
-// Die frühere Fassung war ein fast schwarzer Vollbild-Block mit eigenem
-// Style-Objekt — ein Fremdkoerper genau an der Stelle, an der Vertrauen
-// entsteht.
+// 3. Der Hero-Text ist in allen drei Zustaenden IDENTISCH. Er wird schon
+//    serverseitig gerendert; das Quiz-Ergebnis kommt erst nach der Hydration
+//    aus sessionStorage. Ein zustandsabhaengiger Hero wuerde sichtbar
+//    umspringen — deshalb steht die Personalisierung ausschliesslich in dem
+//    Block darunter.
+//
+// GESTALTUNG: nach der Owner-Vorlage (Mockup Desktop + Mobil). Gebaut mit den
+// Tokens aus global.css, nicht mit den Farben des Mockups — dessen Blau liegt
+// rund 6 Grad neben dem Markenverlauf, das ist Generator-Rauschen und waere ein
+// Bruch mit dem Rest der Website.
 //
 // KEIN framer-motion: Auf der Conversion-Seite waere ein eigener ~124-KB-Chunk
 // der teuerste Ort im Projekt. Bewegung kommt aus AnimatedSection (CSS +
-// IntersectionObserver) und einer CSS-Keyframe fuer das Haekchen.
+// IntersectionObserver).
 import { useEffect, useState } from "react";
-import { ArrowRight, Phone, Check, Star, MapPin } from "lucide-react";
+import { ArrowRight, Phone, Check, Star, MapPin, Clock, Users, Heart, Sprout } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import GradientButton from "@/components/ui/GradientButton";
 import GradientText from "@/components/ui/GradientText";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
+import {
+  ImageVariantsProvider,
+  useImageSrcSet,
+  KiHinweis,
+  type ImageVariantMap,
+} from "@/components/shared/ImageVariants";
+import { brauchtKiHinweis } from "@/data/bildherkunft";
 import {
   getProfil,
   PAIN_ANTWORTEN,
@@ -44,8 +56,94 @@ interface QuizErgebnis {
   nachname?: string;
 }
 
+interface DankePageProps {
+  imageVariants?: ImageVariantMap;
+  logo: string;
+  /** Querformat 16:9 — das Mobil-Band. */
+  fotoQuer: string;
+  /** Hochformat — die Blobform auf Desktop. */
+  fotoHoch: string;
+}
+
+/** Zwei Fassungen nebeneinander, eine per CSS ausgeblendet — siehe global.css
+ *  und das Inline-Script in bewerbung_gesendet.astro. */
+const Anrede = ({ du, sie }: { du: React.ReactNode; sie: React.ReactNode }) => (
+  <>
+    <span className="anrede-du">{du}</span>
+    <span className="anrede-sie">{sie}</span>
+  </>
+);
+
 const TELEFON = "+4930208475040";
 const TELEFON_TEXT = "030 20847504-0";
+
+/* ── Die beiden organischen Formen ────────────────────────────────────────────
+   Aus der Owner-Vorlage abgemessen: linke Kante und Unterkante des Fotos Spalte
+   fuer Spalte aus dem Mockup gelesen, dann als Bezierzug nachgezogen.
+
+   `clipPathUnits="objectBoundingBox"` rechnet in Anteilen der Elementgroesse —
+   die Form skaliert damit ohne Zutun mit. Referenziert wird ueber
+   `clip-path: url(#…)`; die bequemere CSS-Form `clip-path: path()` kommt NICHT
+   zum Einsatz, die kann Safari erst spaet. Welche der beiden Formen greift,
+   entscheidet die Media-Query an `.danke-foto` in global.css. */
+const Formen = () => (
+  <svg width="0" height="0" aria-hidden="true" focusable="false" className="absolute">
+    <defs>
+      <clipPath id="danke-foto-desktop" clipPathUnits="objectBoundingBox">
+        <path
+          d="M0.178 0 L1 0 L1 0.83
+             C0.90 0.90, 0.78 0.995, 0.63 0.992
+             C0.48 0.989, 0.33 0.945, 0.205 0.892
+             C0.115 0.80, 0.045 0.58, 0.027 0.40
+             C0.012 0.25, 0.065 0.10, 0.178 0 Z"
+        />
+      </clipPath>
+      <clipPath id="danke-foto-mobil" clipPathUnits="objectBoundingBox">
+        <path
+          d="M0 0.02
+             C0.18 0.09, 0.38 0.125, 0.60 0.08
+             C0.78 0.045, 0.90 0.015, 1 0
+             L1 0.84
+             C0.86 0.93, 0.72 0.995, 0.55 0.985
+             C0.38 0.975, 0.20 0.90, 0.08 0.93
+             C0.045 0.94, 0.02 0.95, 0 0.955 Z"
+        />
+      </clipPath>
+      <linearGradient id="danke-welle-vorn" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stopColor="hsl(213,60%,82%)" stopOpacity="0.55" />
+        <stop offset="55%" stopColor="hsl(213,65%,88%)" stopOpacity="0.45" />
+        <stop offset="100%" stopColor="hsl(26,97%,85%)" stopOpacity="0.75" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
+/* ── Der Wellen-Trenner ───────────────────────────────────────────────────────
+   Die Kurve stammt aus dem Alphakanal der gelieferten Wellen-Datei, Spalte fuer
+   Spalte ausgelesen (Oberkante in % der Hoehe: 34 · 53 · 63 · 64 · 57 · 46 · 40
+   · 48 · 49 · 37 · 24). Als SVG statt als 480-KB-PNG: skaliert verlustfrei und
+   kostet auf der Conversion-Seite nichts. */
+const WELLE_VORN =
+  "M0 68 C120 100, 240 124, 360 128 C480 132, 570 106, 648 92 " +
+  "C730 78, 790 78, 835 80 C940 86, 1010 98, 1080 96 " +
+  "C1180 93, 1300 74, 1440 48 L1440 200 L0 200 Z";
+const WELLE_HINTEN =
+  "M0 104 C130 132, 250 150, 380 152 C500 154, 590 132, 668 118 " +
+  "C750 104, 810 104, 860 108 C960 114, 1030 124, 1100 122 " +
+  "C1200 118, 1310 102, 1440 78 L1440 200 L0 200 Z";
+
+const WellenTrenner = () => (
+  <div className="relative w-full" aria-hidden="true">
+    <svg
+      viewBox="0 0 1440 200"
+      preserveAspectRatio="none"
+      className="block w-full h-[90px] sm:h-[130px] md:h-[170px]"
+    >
+      <path d={WELLE_HINTEN} fill="hsl(213,60%,82%)" fillOpacity="0.28" />
+      <path d={WELLE_VORN} fill="url(#danke-welle-vorn)" />
+    </svg>
+  </div>
+);
 
 /** Vergütungsaussagen enden auf "*" — der Stern ist die Pflichtangabe. */
 const mitStern = (text: string) =>
@@ -73,21 +171,6 @@ const Headline = ({ text }: { text: string }) => {
     </h2>
   );
 };
-
-const Haken = () => (
-  <div className="danke-haken" aria-hidden="true">
-    <svg viewBox="0 0 52 52" width="34" height="34">
-      <path
-        d="M14 27.5 L22.5 36 L38 18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  </div>
-);
 
 const Punkt = ({ children }: { children: React.ReactNode }) => (
   <li className="flex items-start gap-3">
@@ -147,8 +230,8 @@ const Schritte = ({ schritte, orangeAb = 2 }: { schritte: typeof SCHRITTE_B2C; o
   </div>
 );
 
-const Vertrauenszeile = () => (
-  <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-slate-500">
+const Vertrauensangaben = ({ className = "" }: { className?: string }) => (
+  <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-slate-500 ${className}`}>
     <span className="inline-flex items-center gap-1.5">
       <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
       <strong className="text-slate-700 font-heading font-semibold">4,9</strong> Google
@@ -197,28 +280,162 @@ const Aktionen = ({
   </div>
 );
 
-/* ── Der Kopf: identisch in allen drei Zustaenden ──────────────────────────
-   Er wird schon serverseitig gerendert. Frueher stand hier `return null`, bis
-   sessionStorage gelesen war — der erste Paint war leer, ausgerechnet auf der
-   Conversion-Seite. Jetzt steht die Bestaetigung sofort, und das persoenliche
-   Ergebnis kommt darunter dazu, sobald es gelesen ist. Kein Aufblitzen falscher
-   Inhalte, weil sich der Kopf nie aendert. */
-const Kopf = ({ vorname }: { vorname?: string }) => (
-  <div className="text-center">
-    <Haken />
-    <h1 className="mt-6 font-heading font-extrabold text-[30px] md:text-[42px] leading-[1.1] tracking-[-0.02em] text-slate-900">
-      {vorname ? `Danke, ${vorname}!` : "Vielen Dank!"}
-    </h1>
-    {/* Bewusst OHNE "du" und ohne "Sie": Derselbe Kopf steht ueber allen drei
-        Zustaenden — Pflegekraefte werden geduzt, Einrichtungen gesiezt. Eine
-        Anrede hier waere in einem Drittel der Faelle falsch, und sie wuerde nach
-        der Hydration sichtbar umspringen. Die Anrede steht darunter, im
-        Abschnitt, der zum Absender passt. */}
-    <p className="mt-3 text-[16px] md:text-[17px] text-slate-500 max-w-[460px] mx-auto leading-relaxed">
-      Die Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 24 Stunden
-      persönlich.
-    </p>
-  </div>
+/* ── Kopfleiste ───────────────────────────────────────────────────────────────
+   Reines Markup, kein Island: BaseLayout laesst den normalen Header auf dieser
+   Seite weg (OHNE_SEITENRAHMEN). Bewusste Abweichung von der Vorlage: kein
+   Burger-Symbol auf Mobil — ein Menuesymbol, das kein Menue oeffnet, ist eine
+   kaputte Zusage. Das Logo fuehrt zurueck zur Startseite. */
+const Kopfleiste = ({ logo }: { logo: string }) => (
+  <header className="relative z-20">
+    <div className="container mx-auto px-4">
+      <div className="flex items-center justify-between gap-4 py-5 md:py-7">
+        <a href="/" className="flex items-center gap-4 shrink-0" aria-label="Zur Startseite">
+          <img src={logo} alt="Persos Personal" width={300} height={125} className="h-9 md:h-10 w-auto" />
+          <span className="hidden sm:block w-px h-9 bg-slate-200" />
+          <span className="hidden sm:block text-[14px] leading-[1.35] text-slate-500">
+            Menschen
+            <br />
+            machen Pflege.
+          </span>
+        </a>
+        <div className="hidden md:flex items-center gap-4">
+          <span className="font-heading font-semibold text-[11px] uppercase tracking-[0.2em] text-right leading-[1.6] text-slate-600">
+            Gemeinsam mehr
+            <br />
+            möglich machen.
+          </span>
+          <span className="w-16 h-px bg-slate-300" />
+        </div>
+      </div>
+    </div>
+  </header>
+);
+
+/* ── Das Hero-Foto ────────────────────────────────────────────────────────────
+   Art Direction: hochkant auf Desktop (die Blobform ist fast quadratisch),
+   quer auf Mobil. Deshalb <picture> statt <ResponsiveImg> — sonst laedt der
+   Browser beide Motive. Die srcsets kommen trotzdem aus derselben Quelle
+   (useImageSrcSet), und der KI-Hinweis wird ueber brauchtKiHinweis() aus
+   src/data/bildherkunft.ts entschieden, nicht hier hartkodiert. */
+const HeroFoto = ({ fotoQuer, fotoHoch }: { fotoQuer: string; fotoHoch: string }) => {
+  const srcSetQuer = useImageSrcSet(fotoQuer);
+  const srcSetHoch = useImageSrcSet(fotoHoch);
+  const kiHinweisNoetig = brauchtKiHinweis(fotoQuer) || brauchtKiHinweis(fotoHoch);
+
+  return (
+    <div className="danke-foto absolute inset-0">
+      <picture>
+        <source media="(min-width: 768px)" srcSet={srcSetHoch ?? fotoHoch} sizes="52vw" />
+        <img
+          src={fotoQuer}
+          srcSet={srcSetQuer}
+          sizes="100vw"
+          alt="Pflegekräfte des Persos-Teams in einer Klinik"
+          className="w-full h-full object-cover"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
+      <span
+        className="absolute top-[13%] left-[6%] right-auto text-left md:left-auto md:right-[7%] md:text-right font-script text-[17px] md:text-[25px] leading-[1.3] -rotate-6 select-none pointer-events-none"
+        style={{ color: "hsl(219,68%,41%)", textShadow: "0 1px 3px rgba(255,255,255,0.75)" }}
+        aria-hidden="true"
+      >
+        Pflege
+        <br />
+        verbindet
+        <br />
+        Menschen
+        <span className="block text-[16px] md:text-[20px]">♥</span>
+      </span>
+      {kiHinweisNoetig && <KiHinweis />}
+    </div>
+  );
+};
+
+/* ── Der Hero ─────────────────────────────────────────────────────────────────
+   In allen drei Zustaenden identisch (siehe Kopfkommentar Punkt 3). Der
+   Pruefstands-Anker "Vielen Dank" steht im ersten Satz des Absatzes. */
+const Hero = ({ fotoQuer, fotoHoch }: { fotoQuer: string; fotoHoch: string }) => (
+  <section className="relative">
+    {/* Das Foto: auf Mobil ein Band im Fluss, ab md absolut in der rechten Haelfte. */}
+    <div className="danke-foto-huelle relative w-full h-[300px] sm:h-[380px] md:absolute md:top-0 md:right-0 md:h-full md:w-[52%] md:z-0">
+      <HeroFoto fotoQuer={fotoQuer} fotoHoch={fotoHoch} />
+    </div>
+
+    <div className="relative z-10 container mx-auto px-4">
+      <div className="md:w-[52%] md:min-h-[600px] flex flex-col justify-center py-10 md:py-16">
+        <AnimatedSection>
+          <p className="font-heading font-semibold text-[12px] md:text-[13px] uppercase tracking-[0.2em] text-blue-500">
+            <Anrede du="Bewerbung angekommen" sie="Anfrage angekommen" />
+          </p>
+          <h1 className="mt-4 font-heading font-extrabold text-slate-900 leading-[1.04] tracking-[-0.03em] text-[clamp(34px,7.5vw,64px)]">
+            Wir melden uns
+            <br />
+            innerhalb von{" "}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{ backgroundImage: "var(--gradient-brand)" }}
+            >
+              24&nbsp;Stunden
+            </span>
+            <br />
+            <Anrede du="persönlich bei dir." sie="persönlich bei Ihnen." />
+          </h1>
+          <p className="mt-5 max-w-[480px] text-[16px] md:text-[17px] leading-[1.7] text-slate-500">
+            {/* Pruefstands-Anker "Vielen Dank" — steht in beiden Fassungen. */}
+            <Anrede
+              du="Vielen Dank – deine Bewerbung ist bei unserem Team angekommen. Wir schauen uns deine Angaben persönlich an und melden uns zeitnah bei dir."
+              sie="Vielen Dank – Ihre Anfrage ist bei unserem Team angekommen. Wir schauen uns Ihre Angaben persönlich an und melden uns zeitnah bei Ihnen."
+            />
+          </p>
+        </AnimatedSection>
+
+        <AnimatedSection delay={120}>
+          <div
+            className="mt-8 max-w-[480px] bg-white rounded-[20px] p-5 flex items-center gap-5"
+            style={{ boxShadow: "var(--card-shadow-rest)" }}
+          >
+            <span className="shrink-0 w-[68px] h-[68px] rounded-full bg-sky-100 flex items-center justify-center">
+              <Clock className="w-8 h-8 text-slate-800" strokeWidth={1.5} />
+            </span>
+            <span className="w-px self-stretch bg-slate-200" />
+            <span className="min-w-0">
+              <span className="block font-heading font-semibold text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-slate-400">
+                Persönliche Rückmeldung
+              </span>
+              <span className="block mt-1 font-heading font-bold text-[17px] md:text-[19px] text-slate-900">
+                Innerhalb von 24 Stunden
+              </span>
+              <span className="block mt-0.5 text-[13px] md:text-[14px] text-slate-500">
+                Ein echter Mensch. Persönlich. Verlässlich.
+              </span>
+            </span>
+          </div>
+        </AnimatedSection>
+
+        <AnimatedSection delay={220}>
+          <p className="mt-9 md:mt-11 font-script text-[34px] md:text-[42px] leading-[1] text-sky-700">
+            <Anrede du="Schön, dass du da bist." sie="Schön, dass Sie da sind." />
+            <svg
+              viewBox="0 0 320 16"
+              className="block w-[240px] md:w-[300px] h-[14px] mt-1 ml-6 text-sky-600"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 11 C60 3, 120 14, 180 7 C230 1, 280 6, 316 4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </p>
+        </AnimatedSection>
+      </div>
+    </div>
+  </section>
 );
 
 /* ── Zustand A: nach dem Pflegekraft-Quiz ────────────────────────────────── */
@@ -233,10 +450,10 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
 
   return (
     <>
-      <AnimatedSection className="mt-14 text-center" delay={60}>
+      <AnimatedSection className="text-center" delay={60}>
         {/* Prüfstands-Anker: "Dein persönliches Ergebnis" */}
         <span className="text-[13px] font-heading font-semibold uppercase tracking-[0.1em] bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent">
-          Dein persönliches Ergebnis
+          {ergebnis.vorname ? `${ergebnis.vorname}, dein persönliches Ergebnis` : "Dein persönliches Ergebnis"}
         </span>
         <div className="mt-3">
           <Headline text={profil.headline} />
@@ -284,7 +501,6 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
         </h3>
         <Schritte schritte={SCHRITTE_B2C} />
         <Aktionen href={profil.jobHref} label={profil.jobLabel} />
-        <Vertrauenszeile />
       </AnimatedSection>
     </>
   );
@@ -297,7 +513,7 @@ const ErgebnisEinrichtung = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
 
   return (
     <>
-      <AnimatedSection className="mt-14 text-center" delay={60}>
+      <AnimatedSection className="text-center" delay={60}>
         {/* Prüfstands-Anker: "Ihre Anfrage" */}
         <span className="text-[13px] font-heading font-semibold uppercase tracking-[0.1em] bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent">
           Ihre Anfrage
@@ -338,29 +554,61 @@ const ErgebnisEinrichtung = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
         </h3>
         <Schritte schritte={sofort ? SCHRITTE_B2B_SOFORT : SCHRITTE_B2B} />
         <Aktionen href="/einrichtungen" label="Alle Leistungen ansehen" sieDuzen={false} />
-        <Vertrauenszeile />
       </AnimatedSection>
     </>
   );
 };
 
-/* ── Zustand C: alle uebrigen Formulare (14 von 41 Wegen) ────────────────── */
-const AllgemeinerDank = () => (
-  <AnimatedSection className="mt-10" delay={60}>
-    <p className="text-[16px] text-slate-600 text-center max-w-[520px] mx-auto leading-relaxed mb-8">
-      Wir melden uns telefonisch, per WhatsApp oder per E-Mail — du entscheidest, was dir
-      lieber ist.
-    </p>
-    <h3 className="font-heading font-bold text-[20px] md:text-[24px] text-slate-900 text-center mb-6">
-      Deine nächsten Schritte
-    </h3>
-    <Schritte schritte={SCHRITTE_B2C} />
-    <Aktionen href="/pflegekraefte" label="Jobs ansehen" />
-    <Vertrauenszeile />
-  </AnimatedSection>
+/* ── Die drei Vertrauenspunkte aus der Vorlage ───────────────────────────── */
+const PUNKTE = [
+  { Icon: Users, titel: "Ein erfahrenes Team", text: "Persönlich. Nah. Verlässlich." },
+  { Icon: Heart, titel: "Sinnvolle Perspektiven", text: "In starken Einrichtungen." },
+  { Icon: Sprout, titel: "Gemeinsam wachsen", text: "Für eine bessere Pflege von morgen." },
+];
+
+const Vertrauenspunkte = () => (
+  <div className="container mx-auto px-4">
+    <div className="grid gap-8 sm:grid-cols-3 max-w-[900px] mx-auto text-center">
+      {PUNKTE.map(({ Icon, titel, text }, i) => (
+        <AnimatedSection key={titel} delay={i * 90}>
+          <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sky-50 mb-3">
+            <Icon className="w-6 h-6 text-slate-800" strokeWidth={1.6} />
+          </span>
+          <p className="font-heading font-bold text-[15px] text-slate-900">{titel}</p>
+          <p className="mt-1 text-[13px] text-slate-500">{text}</p>
+        </AnimatedSection>
+      ))}
+    </div>
+  </div>
 );
 
-export default function DankePage() {
+/* ── Fussleiste ──────────────────────────────────────────────────────────────
+   Ersetzt den grossen Website-Footer auf dieser einen Seite (OHNE_SEITENRAHMEN
+   in BaseLayout). Die drei Angaben sind dieselben wie ueberall — eine Kopie
+   waere eine zweite Wahrheit. */
+const Fussleiste = ({ logo }: { logo: string }) => (
+  <footer className="container mx-auto px-4">
+    <div className="border-t border-slate-200 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="flex items-center gap-4">
+        <img src={logo} alt="Persos Personal" width={300} height={125} className="h-7 w-auto" />
+        <span className="hidden sm:block w-px h-5 bg-slate-200" />
+        <span className="hidden sm:block font-heading font-medium text-[11px] uppercase tracking-[0.18em] text-slate-400">
+          Menschen machen Pflege.
+        </span>
+      </div>
+      <Vertrauensangaben />
+    </div>
+    <div className="pb-8 text-center sm:text-right text-[12px] text-slate-400">
+      <a href="/impressum" className="hover:text-slate-600">Impressum</a>
+      <span className="mx-2">·</span>
+      <a href="/datenschutz" className="hover:text-slate-600">Datenschutz</a>
+      <span className="mx-2">·</span>
+      <a href="/bildnachweis" className="hover:text-slate-600">Bildnachweis</a>
+    </div>
+  </footer>
+);
+
+export default function DankePage({ imageVariants, logo, fotoQuer, fotoHoch }: DankePageProps) {
   const [ergebnis, setErgebnis] = useState<QuizErgebnis | null>(null);
   const [gelesen, setGelesen] = useState(false);
 
@@ -379,29 +627,45 @@ export default function DankePage() {
     setGelesen(true);
   }, []);
 
+  const personalisiert =
+    gelesen && ergebnis?.quiz === "pflegekraft" ? (
+      <ErgebnisPflegekraft ergebnis={ergebnis} />
+    ) : gelesen && ergebnis?.quiz === "einrichtung" ? (
+      <ErgebnisEinrichtung ergebnis={ergebnis} />
+    ) : null;
+
   return (
-    <section className="relative py-14 md:py-20 overflow-x-clip">
-      {/* Heller Verlauf statt Vollbild-Schwarz — dieselbe Flaeche wie auf den
-          uebrigen Seiten (vgl. TrustBadges.tsx). */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, hsl(213,70%,97%) 0%, hsl(210,40%,99%) 60%)",
-        }}
-      />
-      <div className="relative container mx-auto px-4">
-        <div className="max-w-[680px] mx-auto">
-          <Kopf vorname={ergebnis?.vorname} />
-          {!gelesen ? null : ergebnis?.quiz === "pflegekraft" ? (
-            <ErgebnisPflegekraft ergebnis={ergebnis} />
-          ) : ergebnis?.quiz === "einrichtung" ? (
-            <ErgebnisEinrichtung ergebnis={ergebnis} />
-          ) : (
-            <AllgemeinerDank />
+    <ImageVariantsProvider value={imageVariants}>
+      <div className="relative overflow-x-clip bg-white">
+        {/* Die weiche Farbwolke aus der Vorlage — als CSS statt als 2,5-MB-PNG.
+            Dasselbe Muster wie in QuizShared.tsx. */}
+        <div
+          className="absolute inset-x-0 top-0 h-[900px] pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 45% at 18% 22%, hsla(213,72%,50%,0.10) 0%, transparent 70%)," +
+              "radial-gradient(ellipse 45% 40% at 88% 12%, hsla(27,96%,61%,0.10) 0%, transparent 70%)," +
+              "linear-gradient(180deg, hsl(210,40%,99%) 0%, hsl(0,0%,100%) 60%)",
+          }}
+        />
+        <div className="relative">
+          <Formen />
+          <Kopfleiste logo={logo} />
+          <Hero fotoQuer={fotoQuer} fotoHoch={fotoHoch} />
+
+          {personalisiert && (
+            <div className="container mx-auto px-4">
+              <div className="max-w-[680px] mx-auto pt-4 pb-6 md:pt-10 md:pb-10">{personalisiert}</div>
+            </div>
           )}
+
+          <WellenTrenner />
+          <div className="pb-12 md:pb-16">
+            <Vertrauenspunkte />
+          </div>
+          <Fussleiste logo={logo} />
         </div>
       </div>
-    </section>
+    </ImageVariantsProvider>
   );
 }

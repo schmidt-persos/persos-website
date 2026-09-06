@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Danke-Seite: Vorlage gegen Ergebnis</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --bg:#f7f8fa; --fg:#0f172a; --mut:#64748b; --li:#e2e8f0; --ka:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1521; --fg:#e8edf5; --mut:#93a3b8; --li:#22304a; --ka:#131e2f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--fg);
+         font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { font-size:22px; margin:0 0 4px; letter-spacing:-.02em; }
+  p.sub { color:var(--mut); margin:0 0 28px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.12em; color:var(--mut);
+       margin:34px 0 12px; font-weight:600; }
+  .paar { display:grid; gap:16px; grid-template-columns:1fr; }
+  @media (min-width:900px) { .paar { grid-template-columns:1fr 1fr; } }
+  figure { margin:0; background:var(--ka); border:1px solid var(--li); border-radius:12px;
+           overflow:hidden; }
+  figcaption { padding:9px 13px; font-size:12px; font-weight:600; letter-spacing:.06em;
+               text-transform:uppercase; color:var(--mut); border-bottom:1px solid var(--li); }
+  img { display:block; width:100%; height:auto; }
+  .schmal { max-width:420px; }
+  .hinweis { margin-top:34px; padding:14px 16px; border-left:3px solid #f59e0b;
+             background:var(--ka); border-radius:0 8px 8px 0; color:var(--mut); font-size:14px; }
+</style>
+<h1>Danke-Seite — Vorlage gegen gebautes Ergebnis</h1>
+<p class="sub">Links die gelieferte Vorlage, rechts der Screenshot der echten Route
+  <code>/bewerbung_gesendet</code> aus dem gebauten Stand.</p>
+
+<h2>Desktop · ohne Quiz (die Vorlage 1:1)</h2>
+<div class="paar">
+  <figure><figcaption>Vorlage</figcaption><img src="vorlage-danke-desktop.jpg" alt="Vorlage Desktop"></figure>
+  <figure><figcaption>Gebaut</figcaption><img src="danke-allgemein-desktop.jpg" alt="Ergebnis Desktop"></figure>
+</div>
+
+<h2>Mobil · ohne Quiz</h2>
+<div class="paar">
+  <figure class="schmal"><figcaption>Vorlage</figcaption><img src="vorlage-danke-mobil.jpg" alt="Vorlage Mobil"></figure>
+  <figure class="schmal"><figcaption>Gebaut</figcaption><img src="danke-allgemein.jpg" alt="Ergebnis Mobil"></figure>
+</div>
+
+<h2>Mit Quiz — die Personalisierung sitzt im Rahmen der Vorlage</h2>
+<div class="paar">
+  <figure><figcaption>Desktop · Pflegekraft</figcaption><img src="danke-quiz-pflegekraft-desktop.jpg" alt="Pflegekraft Desktop"></figure>
+  <figure><figcaption>Desktop · Einrichtung</figcaption><img src="danke-quiz-einrichtung-desktop.jpg" alt="Einrichtung Desktop"></figure>
+</div>
+<div class="paar" style="margin-top:16px">
+  <figure class="schmal"><figcaption>Mobil · Pflegekraft</figcaption><img src="danke-quiz-pflegekraft.jpg" alt="Pflegekraft Mobil"></figure>
+  <figure class="schmal"><figcaption>Mobil · Einrichtung</figcaption><img src="danke-quiz-einrichtung.jpg" alt="Einrichtung Mobil"></figure>
+</div>
+
+<p class="hinweis">Die Farben stammen aus den Tokens in <code>global.css</code>, nicht aus der
+  Vorlage: deren Blau liegt rund 6&nbsp;Grad neben dem Markenverlauf. Gemessen wurde beides —
+  die Abweichung ist Generator-Rauschen, kein Gestaltungswille.</p>

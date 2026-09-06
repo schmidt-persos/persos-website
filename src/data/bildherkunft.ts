@@ -42,6 +42,11 @@ export const KI_HINWEIS = "KI-generiert";
 const ki = (hinweis: string): Bildeintrag => ({ herkunft: "ki-foto", hinweis });
 
 export const BILDHERKUNFT: Record<string, Bildeintrag> = {
+  // ── Danke-Seite ───────────────────────────────────────────────────────────
+  // Aus derselben Bilderzeugung wie die Mockup-Vorlage. Kein Zweifelsfall.
+  "danke-team-quer": ki("KI-erzeugt, aus der Mockup-Vorlage uebernommen"),
+  "danke-team-hoch": ki("KI-erzeugt, aus der Mockup-Vorlage uebernommen"),
+
   // ── Fachpflege-Serie: ein Batch, 1600x900, ein Commit ─────────────────────
   // Angesehen: erfundene Monitorwerte, unlesbare Namensschilder, unmoegliche
   // Geraete. Alle zwoelf einzeln geprueft, nicht hochgerechnet.
