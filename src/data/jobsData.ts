@@ -30,7 +30,6 @@ export type JobData = {
   heroTagline: string;
   heroStats: string;
   introText: string;
-  unsplashImage: string;
   highlights: string[];
   expandableBenefits: string[];
   ctaText: string;
@@ -138,7 +137,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Menschen begleiten • Kreativ gestalten • Sinnvoll arbeiten",
     heroStats: "150+ Mitarbeiter bei Persos • Ø 4.7/5 Zufriedenheit",
     introText: "Als Sozialassistent/in bei Persos bist du mehr als nur Betreuer/in – du bist Ansprechpartner, Vertrauensperson und Alltagsbegleiter für Menschen, die deine Unterstützung brauchen. Besonders Kinder und Jugendliche profitieren von deiner Empathie und Kreativität.",
-    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
@@ -178,7 +176,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Aufmerksam da sein • Leben schützen • Sicherheit geben",
     heroStats: "Über 200 Einsätze pro Monat • Höchste Flexibilität • Sofortiger Einsatz möglich",
     introText: "Als Einzelbetreuer/in (Sitzwache) übernimmst du eine verantwortungsvolle Aufgabe: Du bist die konstante, schützende Präsenz für Patienten, die besondere Aufmerksamkeit benötigen. Deine Wachsamkeit kann Leben retten – täglich.",
-    unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
@@ -217,7 +214,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Station am Laufen halten • Pflegekräfte entlasten • Unverzichtbar im Team",
     heroStats: "60+ Stationsassistenten bei Persos • Top Bezahlung • Klare Aufgaben",
     introText: "Als Stationsassistent/in bist du das Rückgrat jeder Station. Du entlastest Pflegefachkräfte, hältst die Station organisiert und sorgst dafür, dass alles reibungslos läuft. Ohne dich würde der Stationsalltag nicht funktionieren.",
-    unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
@@ -257,7 +253,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Grundpflege mit Herz • Pflegeteam unterstützen • Menschen Würde geben",
     heroStats: "Über 100 Pflegehelfer im Einsatz • Einstieg ohne Vorerfahrung möglich",
     introText: "Als Pflegehelfer/in bist du täglich für Menschen da, die auf Unterstützung angewiesen sind. Du übernimmst die Grundpflege, gibst Würde und Lebensqualität zurück. Eine sinnvolle Tätigkeit, die wirklich einen Unterschied macht.",
-    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
@@ -297,7 +292,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Qualifizierte Assistenz • Fachkräfte entlasten • Mehr als Grundpflege",
     heroStats: "Anerkannte Ausbildung • Top Bezahlung • Entwicklungsmöglichkeiten",
     introText: "Als Alten- oder Krankenpflegehelfer/in mit abgeschlossener 1-jähriger Ausbildung bist du qualifizierte Assistenz für Pflegefachkräfte. Du übernimmst eigenverantwortlich Aufgaben und bist ein unverzichtbarer Teil des Pflegeteams.",
-    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
@@ -336,7 +330,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Qualifizierte Assistenz • Fachkräfte entlasten • Mehr als Grundpflege",
     heroStats: "Anerkannte Ausbildung • Top Bezahlung • Entwicklungsmöglichkeiten",
     introText: "Als Pflegefachassistent/in mit abgeschlossener Ausbildung bist du qualifizierte Assistenz für Pflegefachkräfte. Du übernimmst eigenverantwortlich Aufgaben und bist ein unverzichtbarer Teil des Pflegeteams.",
-    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
@@ -375,7 +368,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Erste Hilfe leisten • Leben retten • Unter Druck funktionieren",
     heroStats: "24/7 Einsatzbereitschaft • Top-Ausrüstung • Starkes Team",
     introText: "Als Rettungssanitäter/in bist du oft die erste professionelle Hilfe am Unfallort. Du versorgst Notfallpatienten, stabilisierst lebensbedrohliche Zustände und transportierst sicher ins Krankenhaus. Jeder Einsatz zählt.",
-    unsplashImage: "https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
@@ -415,7 +407,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Höchste Qualifikation • Eigenverantwortlich handeln • Leben retten täglich",
     heroStats: "Premium-Gehalt • Weiterbildungen inklusive • Modernste Ausstattung",
     introText: "Als Notfallsanitäter/in bist du die höchste nichtärztliche Qualifikation im Rettungsdienst. Du triffst eigenverantwortlich lebensrettende Entscheidungen, führst erweiterte Maßnahmen durch und bist Teamleiter im Rettungswagen. Elite-Level.",
-    unsplashImage: "https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
@@ -455,7 +446,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Würde im Alter • Professionelle Pflege • Lebensqualität schenken",
     heroStats: "40+ Altenpfleger bei Persos • Top Bezahlung • Wertschätzung",
     introText: "Als examinierte Altenpflegekraft schenkst du älteren Menschen Würde, Lebensqualität und professionelle Pflege. Du bist Vertrauensperson, medizinische Fachkraft und oft der wichtigste Mensch im Leben deiner Bewohner.",
-    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
@@ -496,7 +486,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Professionelle Pflege • Medizinische Kompetenz • Menschen helfen",
     heroStats: "80+ GKP bei Persos • Flexible Einsatzorte • Top-Konditionen",
     introText: "Als examinierte Pflegefachkraft bist du der Fels in der Brandung für Patienten und Angehörige. Deine Fachkompetenz und Menschlichkeit machen den Unterschied zwischen guter und exzellenter Versorgung.",
-    unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
@@ -537,7 +526,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Tradition trifft Moderne • Erfahrung zählt • Pflege mit Herz",
     heroStats: "Alle Altersgruppen willkommen • Quereinsteiger mit Anerkennung • Top Bezahlung",
     introText: "Du bist staatlich anerkannte Krankenschwester oder Krankenpfleger und suchst einen Arbeitgeber, der deine Erfahrung schätzt? Bei Persos bekommst du überdurchschnittliche Bezahlung und echte Anerkennung!",
-    unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
@@ -578,7 +566,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Präzision im OP • Elite-Qualifikation • Leben retten täglich",
     heroStats: "Premium-Gehalt • Modernste OPs • Freie Einsatzplanung",
     introText: "Als Operationstechnische/r Assistent/in bist du das Rückgrat jeder erfolgreichen Operation. Deine Präzision, dein Fachwissen und deine Ruhe unter Druck machen den Unterschied zwischen Routine und Exzellenz im OP.",
-    unsplashImage: "https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
@@ -619,7 +606,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Höchste Pflegestufe • Komplexe Fälle • Jede Sekunde zählt",
     heroStats: "Top-Gehalt • Modernste Intensivstationen • Elite-Team",
     introText: "Du hast eine Fachweiterbildung oder einschlägige Erfahrung in der Intensivpflege (inkl. A&I Qualifikation) und suchst einen Arbeitgeber, der deine Expertise wertschätzt? Bei Persos bekommst du bis zu 6.200€ brutto* – weil du es kannst!",
-    unsplashImage: "https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
@@ -660,7 +646,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Beatmungspflege Berlin • Stationär & Ambulant • Spezialisten gesucht",
     heroStats: "Top-Kliniken Berlin • Wunschdienstplan • 24/7 Ansprechpartner",
     introText: "Beatmungspflege ist das anspruchsvollste was die Pflege zu bieten hat. Du arbeitest mit beatmungspflichtigen Patienten, überwachst Beatmungsgeräte und triffst Entscheidungen die zählen. Persos bringt dich in die passende Einrichtung in Berlin, zahlt was du verdienst und lässt dich selbst bestimmen wann du arbeitest.",
-    unsplashImage: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – auch Nacht- und Wochenenddienste nach deinen Wünschen",
@@ -700,7 +685,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Kleine Patienten • Große Verantwortung • Herz für Kinder",
     heroStats: "Kinderabteilungen & Neonatologie • Top-Bezahlung • Sinnvolle Arbeit",
     introText: "Kinder zu pflegen erfordert nicht nur medizinisches Fachwissen, sondern auch ein besonderes Gespür. Du bist Pflegefachkraft, Tröster, Spielgefährte und Vertrauensperson für kleine Patienten und deren Familien.",
-    unsplashImage: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
@@ -741,7 +725,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Patienten betreuen • Arzt unterstützen • Medizin hautnah",
     heroStats: "Kliniken & Arztpraxen bundesweit • Moderne Ausstattung • Top Bezahlung",
     introText: "Als Medizinische Fachangestellte (MFA) bist du das Herzstück jeder Arztpraxis oder Klinik-Ambulanz. Du betreust Patienten einfühlsam, assistierst bei medizinischen Maßnahmen und organisierst den Praxisablauf. Eine abwechslungsreiche und sinnvolle Tätigkeit, die medizinisches Wissen mit menschlicher Nähe verbindet.",
-    unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – überdurchschnittlich für deine Qualifikation",
       "📅 Flexible Schichtplanung – du entscheidest mit",
@@ -781,7 +764,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Zahlen im Griff • Homeoffice möglich • Familiäres Team",
     heroStats: "Flache Hierarchien • Entwicklungschancen • Wertschätzung pur",
     introText: "Werde Teil unseres internen Persos-Teams! Als Buchhalter/in oder Sachbearbeiter/in sorgst du dafür, dass im Hintergrund alles reibungslos läuft. Ohne dich könnten wir unseren 150+ Mitarbeitern nicht den erstklassigen Service bieten.",
-    unsplashImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – mit Entwicklungspotenzial",
       "🏠 Homeoffice möglich",
@@ -821,7 +803,6 @@ export const jobsData: JobData[] = [
     heroTagline: "People & Culture • Organisation • Wachsendes Unternehmen",
     heroStats: "Startup-Feeling • Gestaltungsspielraum • Direkt am Puls",
     introText: "Du willst mehr als nur einen Job? Als HR & Officemanager/in bei Persos gestaltest du aktiv mit, entwickelst Prozesse und bist mittendrin statt nur dabei. Perfekt für Macher mit Organisationstalent und People-Skills.",
-    unsplashImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Top Bezahlung – mit Wachstumspotenzial",
       "🚀 Startup-Feeling – du gestaltest aktiv mit",
@@ -863,7 +844,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Erfahrung in der Altenpflege • Fachweiterbildung Geriatrie • Top-Gehalt in Berlin",
     heroStats: "Geriatrie-Fachkräfte bei Persos besonders gefragt • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Du hast die Fachweiterbildung Geriatrie abgeschlossen und weißt, dass ältere Menschen mehr brauchen als Grundpflege – sie brauchen Expertise. Bei Persos wirst du als Fachspezialist eingesetzt, fair bezahlt und gezielt in Berlins besten geriatrischen Einrichtungen vermittelt.",
-    unsplashImage: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Früh, Spät, Nacht – du bestimmst deinen Rhythmus",
@@ -905,7 +885,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Psychiatrie trifft Geriatrie • Hochspezialisierte Pflege • Top Bezahlung Berlin",
     heroStats: "Seltene Fachkompetenz – hohe Nachfrage • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Gerontopsychiatrie ist eine der anspruchsvollsten Spezialisierungen in der Pflege. Du verstehst sowohl psychiatrische als auch geriatrische Krankheitsbilder, kannst Menschen mit Demenz, Depression oder Psychose im Alter kompetent begleiten – und weißt, dass diese Arbeit mehr Wertschätzung verdient.",
-    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – deine Spezialisierung Gerontopsychiatrie wird bei uns überdurchschnittlich vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – gerontopsychiatrische Einrichtungen in ganz Berlin nach deinen Wünschen",
@@ -947,7 +926,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Zwischen Normalstation und Intensiv • Hochkompetente Überwachungspflege • Top-Gehalt",
     heroStats: "IMC-Fachkräfte in Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Die Intermediate Care ist der anspruchsvolle Bereich zwischen Normalstation und Intensivstation. Du überwachst instabile Patienten, erkennst Verschlechterungen sofort und handelst entschieden. Deine Weiterbildung hat Gewicht – und bei Persos auch auf deinem Gehaltszettel.",
-    unsplashImage: "https://images.unsplash.com/photo-1551190822-a9333d879b1f?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – IMC-Weiterbildung wird mit deutlich über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – IMC-Dienste in Top-Berliner Kliniken nach deinen Präferenzen",
@@ -989,7 +967,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Leben retten auf höchstem Niveau • ITS-Expertise • Premium-Gehalt Berlin",
     heroStats: "ITS-Fachkräfte dringend gesucht • Bis zu 60% über Tarif • Top-Berliner Kliniken",
     introText: "Intensivpflege ist die Königsdisziplin der Pflege. Du pflegst beatmete, polytraumatisierte und kritisch kranke Patienten auf Spezialistenniveau. Deine Weiterbildung Anästhesie und Intensivpflege hat dich geprägt – und bei Persos öffnet sie dir die Türen zu Berlins besten Intensivstationen.",
-    unsplashImage: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Intensivdienste in Berlins Top-Kliniken nach deinen Präferenzen",
@@ -1031,7 +1008,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Neurologische Pflege • Rehabilitation begleiten • Leben zurückgewinnen",
     heroStats: "Neurologie-Fachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Du pflegst Menschen nach Schlaganfall, Schädel-Hirn-Trauma oder mit chronischen neurologischen Erkrankungen – und begleitest sie auf dem Weg zurück ins Leben. Neurologie und Rehabilitation ist einer der bedeutsamsten Bereiche der Pflege. Bei Persos wird dein spezialisiertes Wissen entsprechend vergütet.",
-    unsplashImage: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Neurologische Stationen und Reha-Einrichtungen in ganz Berlin",
@@ -1073,7 +1049,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Zentrale Notaufnahme • Entscheidungen in Sekunden • Höchste Fachkompetenz",
     heroStats: "ZNA-Fachkräfte in Berlin sehr gesucht • Bis zu 60% über Tarif • Top-Kliniken",
     introText: "Die Zentrale Notaufnahme ist das Herzstück jedes Krankenhauses. Du triagierst, stabilisierst und priorisierst unter extremem Druck – und triffst dabei täglich Entscheidungen, die Leben retten. Mit deiner Fachweiterbildung Notfallpflege bist du in Berlin sehr gefragt. Bei Persos wird das entsprechend vergütet.",
-    unsplashImage: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – ZNA-Dienste in Berlins Top-Notaufnahmen nach deinen Wünschen",
@@ -1115,7 +1090,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Onkologische Fachpflege • Menschen in der schwersten Zeit begleiten • Top Bezahlung",
     heroStats: "Onkologie-Fachkräfte Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Onkologische Pflege ist mehr als medizinische Versorgung – du begleitest Menschen durch die vielleicht schwerste Zeit ihres Lebens. Mit deiner Fachweiterbildung Onkologie kennst du Zytostatika, Nebenwirkungsmanagement und Palliativpflege. Dein Wissen rettet nicht nur Leben – es gibt Würde.",
-    unsplashImage: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – onkologische Stationen und Tageskliniken in Berlin nach deinen Präferenzen",
@@ -1157,7 +1131,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Präzision im OP • Instrumentieren & Circulieren • Top-Gehalt Berlin",
     heroStats: "OP-Pflegefachkräfte Berlin dringend gesucht • Bis zu 60% über Tarif • Top-OPs",
     introText: "OP-Pflege ist Präzisionsarbeit. Als Instrumentier- oder Circulations-Pflegekraft bist du integraler Teil jedes Eingriffs – deine Vorbereitung, dein Überblick und deine Fachkompetenz machen erfolgreiche Operationen erst möglich. Bei Persos wirst du für diese anspruchsvolle Arbeit entsprechend bezahlt.",
-    unsplashImage: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – OP-Dienste in Berlins besten Kliniken nach deinen Präferenzen",
@@ -1199,7 +1172,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Würde am Lebensende • Schmerz lindern • Begleitung mit Herz",
     heroStats: "Palliativfachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Sinnvolle Arbeit",
     introText: "Palliativpflege ist eine Berufung. Du begleitest Menschen am Ende ihres Lebens so, dass jeder letzte Moment Würde und Ruhe hat. Deine Fachweiterbildung Palliativpflege macht dich zu einem der wertvollsten Spezialisten im Pflegesystem – und bei Persos wird das wirklich honoriert.",
-    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Palliativstationen, Hospize und SAPV-Teams in Berlin nach deinen Wünschen",
@@ -1241,7 +1213,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Psychiatrische Fachpflege • Krisen deeskalieren • Menschen stabilisieren",
     heroStats: "Psychiatrie-Fachkräfte in Berlin stark nachgefragt • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Psychiatrische Pflege ist eine der komplexesten und gesellschaftlich wichtigsten Disziplinen. Du pflegst Menschen in psychischen Krisen, begleitest sie durch die Behandlung und hilfst ihnen zurück in ein stabiles Leben. Deine Fachweiterbildung Psychiatrie ist in Berlin sehr gefragt – und bei Persos wirst du dafür bezahlt.",
-    unsplashImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – psychiatrische Stationen und Tageskliniken in ganz Berlin",
@@ -1283,7 +1254,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Rehabilitation begleiten • Langzeitpflege gestalten • Lebensqualität erhalten",
     heroStats: "Reha-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "In der Rehabilitation und Langzeitpflege begleitest du Menschen über lange Zeiträume – und erlebst echte Fortschritte. Du förderst Selbstständigkeit, erhältst Lebensqualität und arbeitest eng mit einem multidisziplinären Team zusammen. Deine Geduld und Fachkompetenz machen den Unterschied.",
-    unsplashImage: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Reha-Einrichtungen und Langzeitpflegezentren in Berlin nach deinen Wünschen",
@@ -1325,7 +1295,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Schlaganfall-Spezialist • Zeit ist Gehirn • Höchste Fachkompetenz",
     heroStats: "Stroke-Unit-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Top-Kliniken",
     introText: "Auf der Stroke Unit zählt jede Minute. Du erkennst neurologische Verschlechterungen sofort, beherrschst Schlaganfall-spezifisches Monitoring und arbeitest im schnellsten medizinischen Team der Klinik. Deine Spezialisierung rettet Gehirnzellen – und bei Persos wird sie entsprechend vergütet.",
-    unsplashImage: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Stroke Units in Berlins Top-Neurologiezentren",
@@ -1368,7 +1337,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Kindgerechte Anästhesiepflege • Höchste Verantwortung • Top Bezahlung Berlin",
     heroStats: "GKKP Anästhesie in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Kinder in der Anästhesie zu begleiten ist eine der verantwortungsvollsten Aufgaben in der Pflege. Du verbindest kindgerechte Zuwendung mit hochspezialisiertem Anästhesie-Know-how – und gibst Kindern und Eltern in einem angstbesetzten Moment das Gefühl von Sicherheit.",
-    unsplashImage: "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Pädiatrische Anästhesie in Berlins Kinderkliniken nach deinen Wünschen",
@@ -1410,7 +1378,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Pädiatrische Intermediate Care • Überwachung auf höchstem Niveau • Top-Gehalt",
     heroStats: "GKKP IMC in Berliner Kinderkliniken sehr gesucht • Bis zu 60% über Tarif",
     introText: "Die pädiatrische IMC ist der Bereich zwischen Kinderstation und Kinderintensiv. Du überwachst kritisch kranke Kinder mit Fachkompetenz und kindgerechter Wärme – und weißt, wann ein Kind mehr braucht als die IMC bieten kann.",
-    unsplashImage: "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – GKKP mit IMC-Erfahrung überdurchschnittlich vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – pädiatrische IMC in Berlins Kinderkliniken nach deinen Wünschen",
@@ -1452,7 +1419,6 @@ export const jobsData: JobData[] = [
     heroTagline: "Kinderpflege trifft Intensivmedizin • Doppelte Expertise • Premium-Gehalt",
     heroStats: "Seltenes Profil – hohe Nachfrage • Bis zu 60% über Tarif • Top-Berliner Kliniken",
     introText: "Als GKKP mit Erfahrung auf der Erwachsenen-Intensivstation bist du ein sehr seltenes und gefragtes Profil. Du kannst sowohl in pädiatrischen Einrichtungen als auch auf Erwachsenen-ITS eingesetzt werden – das macht dich flexibel und besonders wertvoll. Bei Persos wird diese doppelte Kompetenz entsprechend vergütet.",
-    unsplashImage: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1920&q=80",
     highlights: [
       "💰 Außertarifliche Bezahlung – doppelte Expertise (GKKP + ITS Erwachsene) wird überdurchschnittlich vergütet, inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – sowohl pädiatrische als auch Erwachsenen-ITS in Berlin möglich",

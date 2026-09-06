@@ -1,4 +1,10 @@
 import { useState } from "react";
+import krankenhausModern from "@/assets/extern/krankenhaus-modern.jpg";
+import pflegeheim from "@/assets/extern/pflegeheim-seniorenresidenz.jpg";
+import ambulantePflege from "@/assets/extern/ambulante-pflege.jpg";
+import rehaKlinik from "@/assets/extern/rehabilitationsklinik.jpg";
+import intensivpflegeBeatmung from "@/assets/extern/intensivpflege-beatmung.jpg";
+import arztpraxisMvz from "@/assets/extern/arztpraxis-mvz.jpg";
 import { imgSrc } from "@/lib/imageHelper";
 
 
@@ -514,12 +520,12 @@ const WhyPersosSection = () => {
 
 /* ── Einrichtungstypen mit Fotos ── */
 const facilityTypes = [
-  { icon: Building2, title: "Krankenhäuser & Kliniken", body: "Stationsbesetzung, OP-Personal, Intensivpflege – wir liefern qualifiziertes Personal für alle Bereiche.", image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80&auto=format" },
-  { icon: Home, title: "Pflegeheime & Seniorenresidenzen", body: "Examinierte Altenpfleger, Pflegehelfer und Betreuungskräfte für stationäre Langzeitpflege.", image: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=600&q=80&auto=format" },
-  { icon: Stethoscope, title: "Ambulante Pflegedienste", body: "Flexible Unterstützung für Ihre Touren – zuverlässige Fachkräfte, die Ihre Patienten kennenlernen.", image: "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=600&q=80&auto=format" },
-  { icon: Activity, title: "Rehabilitationskliniken", body: "Spezialisiertes Personal für Reha-Maßnahmen, Therapiebegleitung und Übergangspflege.", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80&auto=format" },
-  { icon: HeartPulse, title: "Intensivpflege & Beatmung", body: "Hochqualifizierte ICU-Fachkräfte und Beatmungspfleger für anspruchsvollste Einsätze.", image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600&q=80&auto=format" },
-  { icon: Briefcase, title: "Arztpraxen & MVZ", body: "MFA, medizinisches Fachpersonal und Praxismanagement – passgenau für Ihre Praxis.", image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80&auto=format" },
+  { icon: Building2, title: "Krankenhäuser & Kliniken", body: "Stationsbesetzung, OP-Personal, Intensivpflege – wir liefern qualifiziertes Personal für alle Bereiche.", image: krankenhausModern.src },
+  { icon: Home, title: "Pflegeheime & Seniorenresidenzen", body: "Examinierte Altenpfleger, Pflegehelfer und Betreuungskräfte für stationäre Langzeitpflege.", image: pflegeheim.src },
+  { icon: Stethoscope, title: "Ambulante Pflegedienste", body: "Flexible Unterstützung für Ihre Touren – zuverlässige Fachkräfte, die Ihre Patienten kennenlernen.", image: ambulantePflege.src },
+  { icon: Activity, title: "Rehabilitationskliniken", body: "Spezialisiertes Personal für Reha-Maßnahmen, Therapiebegleitung und Übergangspflege.", image: rehaKlinik.src },
+  { icon: HeartPulse, title: "Intensivpflege & Beatmung", body: "Hochqualifizierte ICU-Fachkräfte und Beatmungspfleger für anspruchsvollste Einsätze.", image: intensivpflegeBeatmung.src },
+  { icon: Briefcase, title: "Arztpraxen & MVZ", body: "MFA, medizinisches Fachpersonal und Praxismanagement – passgenau für Ihre Praxis.", image: arztpraxisMvz.src },
 ];
 
 const FacilityTypesSection = () => {

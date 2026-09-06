@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { SLUG_ZU_BERUFSGRUPPE } from "@/lib/berufsgruppen";
+import { KiHinweis } from "@/components/shared/ImageVariants";
+import { brauchtKiHinweis } from "@/data/bildherkunft";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowLeft, ArrowRight, ChevronRight, Check, MapPin } from "lucide-react";
 import { TopPaymentHeroIcon, CalendarChoiceHeroIcon } from "@/components/icons/HeroIcons";
@@ -65,8 +67,11 @@ const JobDetailPage = ({ job }: Props) => {
     trackEvent("job_view", { label: job.slug, category: job.category });
   }, [job.slug]);
 
-  const heroImage = jobHeroImages[job.slug] ?? job.unsplashImage;
-  const heroSrc = typeof heroImage === "string" ? heroImage : (heroImage as any).src;
+  // Der frühere Fallback `?? job.unsplashImage` ist entfallen. Gemessen: alle 33
+  // Job-Slugs haben ein lokales Bild, in beide Richtungen deckungsgleich — der
+  // Fallback konnte nie greifen und lud im Ernstfall von einem Fremd-Host.
+  const heroImage = jobHeroImages[job.slug];
+  const heroSrc = typeof heroImage === "string" ? heroImage : (heroImage as any)?.src;
 
   return (
     <>
@@ -74,6 +79,7 @@ const JobDetailPage = ({ job }: Props) => {
       <section className="relative h-[45vh] md:h-[60vh] min-h-[360px] md:min-h-[480px] flex items-end overflow-hidden">
         <div className="absolute inset-0">
           <img src={heroSrc} alt={`Hero-Bild für die Stelle ${job.title}`} className="w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
+          {brauchtKiHinweis(heroSrc) && <KiHinweis />}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/50 to-slate-900/25" />
         </div>
         <div className="relative container mx-auto px-4 pb-8 md:pb-12">

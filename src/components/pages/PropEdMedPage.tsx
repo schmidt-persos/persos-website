@@ -1,5 +1,6 @@
 
 import { Building2, GraduationCap, Stethoscope, Target, TrendingUp, Shield, Building, ArrowRight, Check, Mail, Phone, Linkedin } from "lucide-react";
+import unternehmensplanung from "@/assets/extern/unternehmensplanung.jpg";
 import { imgSrc } from "@/lib/imageHelper";
 
 import heroImg from "@/assets/team/prop-ed-med-team.webp";
@@ -122,7 +123,7 @@ return (
             <AnimatedSection delay={150} className="order-1 md:order-2">
               <div className="rounded-2xl overflow-hidden shadow-sky">
                 <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&auto=format&fit=crop"
+                  src={unternehmensplanung.src}
                   alt="Strategische Unternehmensplanung"
                   className="w-full h-[400px] object-cover"
                   loading="lazy"

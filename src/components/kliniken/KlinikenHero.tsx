@@ -1,4 +1,8 @@
 import { useState, useEffect, useRef } from "react";
+import krankenhausModern from "@/assets/extern/krankenhaus-modern.jpg";
+import beratungsgespraech from "@/assets/extern/beratungsgespraech.jpg";
+import pflegeteamArbeit from "@/assets/extern/pflegeteam-bei-der-arbeit.jpg";
+import pflegeteamEinsatz from "@/assets/extern/pflegeteam-im-einsatz.jpg";
 import { ArrowRight, Star } from "lucide-react";
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
@@ -6,10 +10,10 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import GradientButton from "@/components/ui/GradientButton";
 
 const SLIDES = [
-  { src: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1920&q=80&auto=format&fit=crop", alt: "Modernes Krankenhaus" },
-  { src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1920&q=80&auto=format&fit=crop", alt: "Geschäftliches Beratungsgespräch" },
-  { src: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=1920&q=80&auto=format&fit=crop", alt: "Pflegeteam bei der Arbeit" },
-  { src: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1920&q=80&auto=format&fit=crop", alt: "Professionelle Pflege" },
+  { src: krankenhausModern.src, alt: "Modernes Krankenhaus" },
+  { src: beratungsgespraech.src, alt: "Geschäftliches Beratungsgespräch" },
+  { src: pflegeteamArbeit.src, alt: "Pflegeteam bei der Arbeit" },
+  { src: pflegeteamEinsatz.src, alt: "Professionelle Pflege" },
 ];
 
 const INTERVAL = 5000;

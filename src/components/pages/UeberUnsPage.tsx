@@ -1,4 +1,8 @@
 import { imgSrc } from "@/lib/imageHelper";
+import teambesprechung from "@/assets/extern/teambesprechung.jpg";
+import unternehmensplanung from "@/assets/extern/unternehmensplanung.jpg";
+import berlinWilmersdorf from "@/assets/extern/berlin-wilmersdorf.jpg";
+import pflegeteamEinsatz from "@/assets/extern/pflegeteam-im-einsatz.jpg";
 import { useEffect, useState, useCallback } from "react";
 
 
@@ -80,9 +84,9 @@ const TeamCard = ({ member, delay }: { member: TeamMember; delay: number }) => (
 );
 
 const heroImages = [
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1560969184-10fe8719e047?w=1920&q=80&auto=format&fit=crop",
+  teambesprechung.src,
+  unternehmensplanung.src,
+  berlinWilmersdorf.src,
 ];
 
 const values = [
@@ -218,7 +222,7 @@ useEffect(() => {
             <AnimatedSection>
               <div className="rounded-2xl overflow-hidden shadow-sky">
                 <img
-                  src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80&auto=format&fit=crop"
+                  src={pflegeteamEinsatz.src}
                   alt="Pflege-Team im Einsatz"
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
@@ -372,7 +376,7 @@ useEffect(() => {
             <AnimatedSection delay={150}>
               <div className="rounded-2xl overflow-hidden shadow-sky">
                 <img
-                  src="https://images.unsplash.com/photo-1560969184-10fe8719e047?w=800&q=80&auto=format&fit=crop"
+                  src={berlinWilmersdorf.src}
                   alt="Berlin Wilmersdorf"
                   className="w-full h-[350px] object-cover"
                   loading="lazy"

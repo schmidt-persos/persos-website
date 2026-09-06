@@ -1,4 +1,6 @@
 import { jobsData, jobCategories } from "@/data/jobsData";
+import { KiHinweis } from "@/components/shared/ImageVariants";
+import { brauchtKiHinweis } from "@/data/bildherkunft";
 import { jobHeroImages } from "@/data/jobImages";
 import GlassCard from "@/components/ui/GlassCard";
 import AnimatedSection from "@/components/ui/AnimatedSection";
@@ -29,7 +31,9 @@ const RelatedJobs = ({ currentSlug, categorySlug, category }: RelatedJobsProps) 
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {related.map((job, i) => {
-            const img = jobHeroImages[job.slug] ?? job.unsplashImage;
+            // Fallback auf Unsplash entfallen: alle 33 Slugs haben ein lokales Bild.
+            const img = jobHeroImages[job.slug];
+            const imgSrc = typeof img === "string" ? img : (img as any)?.src;
             return (
               <AnimatedSection key={job.slug} delay={i * 80}>
                 <a
@@ -38,12 +42,13 @@ const RelatedJobs = ({ currentSlug, categorySlug, category }: RelatedJobsProps) 
                 >
                   <div className="relative h-[180px] overflow-hidden">
                     <img
-                      src={typeof img === "string" ? img : (img as any).src}
+                      src={imgSrc}
                       alt={job.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
+                    {brauchtKiHinweis(imgSrc) && <KiHinweis />}
                   </div>
                   <div className="p-5">
                     <p className="text-[11px] font-heading font-semibold uppercase tracking-widest text-sky-500 mb-1">
