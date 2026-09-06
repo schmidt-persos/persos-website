@@ -13,8 +13,10 @@
     "vorflug": "node scripts/vorflug.mjs",
     "gate:hubspot": "node scripts/gate-hubspot-felder.mjs",
     "gate:deckung": "node scripts/gate-deckung.mjs",
+    "gate:bilder": "node scripts/gate-bildherkunft.mjs",
     "verify:ads": "node scripts/verify-ads-funnel.mjs",
-    "sicht:ads": "node scripts/sicht-ads-lp.mjs --bilder"
+    "sicht:ads": "node scripts/sicht-ads-lp.mjs --bilder",
+    "sicht:danke": "node scripts/sicht-danke.mjs --bilder"
   },
   "dependencies": {
     "@astrojs/react": "^3.6.0",

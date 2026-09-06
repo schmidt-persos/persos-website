@@ -24,6 +24,9 @@ const SCHRITTE = [
   { name: 'Typen-Gate',       cmd: 'node', args: ['scripts/gate-typen.mjs'],       abbruchBeiRot: true },
   { name: 'Build',            cmd: 'npm',  args: ['run', 'build'],                 abbruchBeiRot: true },
   { name: 'Formular-Inventur',cmd: 'node', args: ['scripts/scan-formulare.mjs'] },
+  // Jedes Bild muss eine Herkunft haben. Ohne diesen Schritt haengt die
+  // KI-Kennzeichnung daran, dass jemand daran denkt.
+  { name: 'Bildherkunft',     cmd: 'node', args: ['scripts/gate-bildherkunft.mjs'] },
   { name: 'Alle Formular-Flows', cmd: 'node', args: ['scripts/verify-quiz-flows.mjs'] },
   { name: 'HubSpot-Felder',   cmd: 'node', args: ['scripts/gate-hubspot-felder.mjs'] },
   // Lief bisher NUR im Waechter. Lokal gruen hiess damit nicht, dass der
@@ -33,6 +36,9 @@ const SCHRITTE = [
   // Der erste Moment auf den fuenf bezahlten Landingpages: liegt etwas ueber
   // Hero und CTA? Ohne Bilder — die schreibt `npm run sicht:ads` auf Zuruf.
   { name: 'Erster Moment (Ads-LPs)', cmd: 'node', args: ['scripts/sicht-ads-lp.mjs'] },
+  // Die Danke-Seite hat drei Gesichter, man sieht immer nur eines. Ohne diesen
+  // Schritt prueft man beim Entwickeln eines und behauptet die anderen zwei.
+  { name: 'Danke-Seite (3 Zustaende)', cmd: 'node', args: ['scripts/sicht-danke.mjs'] },
   { name: 'Funnel-Landkarte', cmd: 'node', args: ['scripts/build-funnel-landkarte.mjs'] },
 ];
 

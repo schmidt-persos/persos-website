@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-05T21:16:45.571Z",
+  "generatedAt": "2026-09-06T08:38:31.998Z",
   "runnable": true,
   "abortReason": null,
   "base": "http://127.0.0.1:4499",
@@ -12,19 +12,9 @@
   },
   "guardrails": {
     "hubspotIntercepted": 27,
-    "googleBlocked": 102,
+    "googleBlocked": 92,
     "escaped": [],
-    "fremdbilder": [
-      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d",
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7",
-      "https://images.unsplash.com/photo-1581056771107-24ca5f033842",
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef",
-      "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289",
-      "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb",
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b",
-      "https://images.unsplash.com/photo-1516549655169-df83a0774514",
-      "https://images.unsplash.com/photo-1629909613654-28e377c37b09"
-    ]
+    "fremdbilder": []
   },
   "summary": {
     "paths": 27,
@@ -7982,7 +7972,7 @@
       "id": "diagnose",
       "name": "kein-referenceerror-beim-absenden",
       "state": "pass",
-      "detail": "keiner (1 andere Ausnahmen gefangen)"
+      "detail": "keiner (0 andere Ausnahmen gefangen)"
     },
     {
       "path": "pk-gkp/ablehnung",
@@ -8057,14 +8047,14 @@
     {
       "path": "bundle",
       "id": "bundle",
-      "name": "keine-freie-referenz-im-bundle (QuizEinrichtung._kbqAMlJ.js)",
+      "name": "keine-freie-referenz-im-bundle (QuizEinrichtung.CUuRWLbJ.js)",
       "state": "pass",
       "detail": "Bindung wird mitgeliefert"
     },
     {
       "path": "bundle",
       "id": "bundle",
-      "name": "keine-freie-referenz-im-bundle (QuizPflegekraft.BMuQ7R1E.js)",
+      "name": "keine-freie-referenz-im-bundle (QuizPflegekraft.B1OJ0NKu.js)",
       "state": "pass",
       "detail": "Bindung wird mitgeliefert"
     },
@@ -8073,7 +8063,7 @@
       "id": "dicht",
       "name": "nichts-nach-aussen",
       "state": "pass",
-      "detail": "102 Beacons abgebrochen"
+      "detail": "92 Beacons abgebrochen"
     }
   ]
 }
