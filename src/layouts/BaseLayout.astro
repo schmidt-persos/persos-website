@@ -87,6 +87,13 @@ const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 const OHNE_FLOATING_CTA = ['/bewerbung_gesendet'];
 const showFloatingCTA = !OHNE_FLOATING_CTA.some((p) => Astro.url.pathname.startsWith(p));
 
+// Die Danke-Seite bringt Kopf und Fussleiste selbst mit — reduziert, ohne
+// Navigation. Wer gerade beworben hat, braucht kein Menue und schon gar keinen
+// zweiten "Jetzt bewerben"-Knopf. Nebeneffekt: das Header-Island (client:load)
+// faellt auf der Conversion-Seite ganz weg.
+const OHNE_SEITENRAHMEN = ['/bewerbung_gesendet'];
+const zeigeSeitenrahmen = !OHNE_SEITENRAHMEN.some((p) => Astro.url.pathname.startsWith(p));
+
 // Social-Plattformen folgen relativen Pfaden nicht — og:image/twitter:image
 // muessen absolut sein. Vorher stand hier "/logo-persos.png" (relativ, 972 KB,
 // 1500x1500); jetzt ein 1200x630-Card mit 70 KB.
@@ -413,13 +420,13 @@ e.addEventListener("animationend",function(v){v.animationName==="site-loader-out
     <!-- PayDisclaimer Provider – muss als Island laufen damit Modal global verfügbar ist -->
     <PayDisclaimerWrapper client:load />
 
-    <Header client:load />
+    {zeigeSeitenrahmen && <Header client:load />}
 
     <main id="main-content" class="flex-1 flex flex-col min-h-screen">
       <slot />
     </main>
 
-    <Footer />
+    {zeigeSeitenrahmen && <Footer />}
 
     {showFloatingCTA && <FloatingCTA client:idle />}
     <ScrollProgressBar client:idle />

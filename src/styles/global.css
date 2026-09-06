@@ -5,6 +5,9 @@
 @import '@fontsource/plus-jakarta-sans/latin-800.css';
 @import '@fontsource/dm-sans/latin-400.css';
 @import '@fontsource/dm-sans/latin-500.css';
+/* Nur fuer die handschriftliche Zeile auf der Danke-Seite. Ein Schnitt,
+   latin-only — deshalb 600 und nicht die Variable Font. */
+@import '@fontsource/caveat/latin-600.css';
 
 @tailwind base;
 @tailwind components;
@@ -229,29 +232,35 @@
      ImageVariants.tsx). Klein und ruhig: Es soll lesbar sein, ohne das Motiv zu
      erschlagen oder einen CTA zu stoeren. Welche Bilder ihn bekommen, steht in
      src/data/bildherkunft.ts; scripts/gate-bildherkunft.mjs haelt das dicht. */
-  /* Das Haekchen auf der Danke-Seite. Bewusst CSS statt framer-motion: auf der
-     Seite, auf der die Ads-Conversion feuert, waere ein eigener JS-Chunk der
-     teuerste Ort im Projekt. Die globale Reduced-Motion-Regel in BaseLayout
-     klemmt die Dauer auf 0.01ms — der Haken steht dann sofort fertig da, was
-     genau richtig ist. */
-  .danke-haken {
-    @apply inline-flex items-center justify-center w-[72px] h-[72px] rounded-full;
-    color: #fff;
-    background: var(--gradient-brand-sky);
-    box-shadow: 0 8px 28px -6px rgba(27, 95, 173, 0.45);
-    animation: danke-haken-auf 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  /* Die Danke-Seite spricht Pflegekraefte mit "du" an und Einrichtungen mit
+     "Sie". Beide Fassungen stehen im Markup; welche gilt, entscheidet das
+     Attribut an <html>, gesetzt von einem Inline-Script in
+     bewerbung_gesendet.astro — also VOR dem ersten Bild. Wuerde React das
+     entscheiden, spraenge die Anrede nach der Hydration sichtbar um. */
+  .anrede-sie { display: none; }
+  html[data-anrede="sie"] .anrede-du { display: none; }
+  html[data-anrede="sie"] .anrede-sie { display: inline; }
+
+  /* Die Danke-Seite: das Hero-Foto laeuft in einer organischen Form aus der
+     Owner-Vorlage. Die Form steckt als <clipPath> im Markup (DankePage.tsx) und
+     wird ueber url(#…) referenziert — nicht ueber clip-path: path(), das kann
+     Safari erst spaet. Mobil ein Band, ab md die grosse Blobform rechts. */
+  .danke-foto {
+    clip-path: url(#danke-foto-mobil);
   }
-  .danke-haken svg path {
-    stroke-dasharray: 48;
-    stroke-dashoffset: 48;
-    animation: danke-haken-strich 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+  @media (min-width: 768px) {
+    .danke-foto {
+      clip-path: url(#danke-foto-desktop);
+    }
   }
-  @keyframes danke-haken-auf {
-    from { opacity: 0; transform: scale(0.82); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-  @keyframes danke-haken-strich {
-    to { stroke-dashoffset: 0; }
+  /* Der KI-Hinweis sitzt sonst unten rechts — dort liegt hier die Wellenkante,
+     der Beschnitt wuerde ihn abschneiden. Oben rechts ist in beiden Formen
+     Flaeche. */
+  .danke-foto .ki-hinweis {
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: auto;
   }
 
   .ki-hinweis {

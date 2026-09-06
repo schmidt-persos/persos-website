@@ -2,6 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DankePage from '../components/pages/DankePage.tsx';
 import { CONVERSION_CONTEXT_KEY } from '@/lib/conversion';
+import { getImageVariants } from '@/lib/imageVariants';
+import logoPersos from '@/assets/persos-logo.webp';
+import fotoQuer from '@/assets/danke/danke-team-quer.webp';
+import fotoHoch from '@/assets/danke/danke-team-hoch.webp';
+
+// Die Varianten entstehen beim Build (astro:assets). React kann getImage()
+// nicht aufrufen, deshalb kommen sie als Prop in das Island — dasselbe Muster
+// wie auf der Startseite (index.astro -> ClinicsTeaser).
+const imageVariants = await getImageVariants();
 ---
 
 <BaseLayout
@@ -33,5 +42,33 @@ import { CONVERSION_CONTEXT_KEY } from '@/lib/conversion';
     })();
   </script>
 
-  <DankePage client:load />
+  {/*
+    Anrede: Pflegekraefte werden geduzt, Einrichtungen gesiezt. Welche der beiden
+    Fassungen gilt, steht im sessionStorage — das liest sonst erst React, also
+    NACH dem ersten Bild, und die Anrede wuerde sichtbar umspringen. Deshalb hier
+    ein eigenes, winziges Script: es setzt nur ein Attribut an <html>, CSS blendet
+    die falsche Fassung aus. Beide stehen im Markup.
+
+    Bewusst ein ZWEITES Script und keine Zeile im Conversion-Script darueber: an
+    dem haengt die Ads-Zaehlung, es bleibt unberuehrt. Der Schluessel wird hier
+    nur GELESEN — geloescht wird er weiterhin genau einmal, in DankePage.
+  */}
+  <script slot="head-datalayer" is:inline>
+    (function () {
+      try {
+        var roh = sessionStorage.getItem('persosQuizResult');
+        if (roh && JSON.parse(roh).quiz === 'einrichtung') {
+          document.documentElement.setAttribute('data-anrede', 'sie');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <DankePage
+    client:load
+    imageVariants={imageVariants}
+    logo={logoPersos.src}
+    fotoQuer={fotoQuer.src}
+    fotoHoch={fotoHoch.src}
+  />
 </BaseLayout>

@@ -8,7 +8,7 @@
 
 1. **Dieses Dokument**, Abschnitt 3 — was an der Danke-Seite unantastbar ist
 2. **`src/data/bildherkunft.ts`**, Kopfkommentar — warum die Zuordnung nicht messbar ist
-3. **`docs/screenshots/danke-*.png`** und `ki-hinweis-jobseite.png` — ansehen, nicht lesen
+3. **`docs/screenshots/danke-*.png`** und `ki-hinweis-jobseite.jpg` — ansehen, nicht lesen
 4. **`docs/OFFEN.md`**, Abschnitt 2 — die sieben Bilder, die auf eine Auskunft warten
 5. **`docs/HANDOFF-2026-09-05-ads-seiten-und-pflichtfelder.md`** — der Tag davor
 

@@ -18,6 +18,7 @@ export default {
       fontFamily: {
         heading: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
         body: ['"DM Sans"', "system-ui", "sans-serif"],
+        script: ["Caveat", "ui-rounded", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",

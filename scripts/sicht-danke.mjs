@@ -28,6 +28,10 @@ const PORT = Number(arg('--port', '9473'));
 const HTTP = Number(arg('--http', '4502'));
 const BILDER = argv.includes('--bilder');
 const OUT = join(ROOT, 'docs/screenshots');
+// Aufnahme als JPEG, nicht als PNG: Vollseiten-Bilder einer 3300 px hohen
+// Seite sind als PNG rund ein Megabyte. Bei jedem Lauf werden sechs davon neu
+// geschrieben — das Repo waechst dann pro Sitzung um sechs Megabyte, ohne dass
+// die Bilder besser waeren. Zum Ansehen reicht JPEG 82 bei einem Zehntel.
 
 let chrome = null, server = null;
 const abbruch = (grund) => {
@@ -67,16 +71,42 @@ const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebugge
 await new Promise((r) => { ws.onopen = r; });
 let id = 0; const warten = new Map();
 ws.onmessage = (m) => { const x = JSON.parse(m.data); if (x.id && warten.has(x.id)) { warten.get(x.id)(x); warten.delete(x.id); } };
-const send = (m, p = {}) => new Promise((r) => { const i = ++id; warten.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+const send = (m, p = {}) => new Promise((r, j) => {
+  const i = ++id;
+  // Ein CDP-Aufruf, der nie antwortet, hing hier frueher unbegrenzt: Node auf
+  // 0 % CPU, kein Zeichen, kein Exitcode. Ein Pruefer, der nicht laufen KONNTE,
+  // muss mit einem Fehler enden — nie stumm haengen.
+  const frist = setTimeout(() => { warten.delete(i); j(new Error(`CDP ${m} antwortet seit 30 s nicht`)); }, 30000);
+  warten.set(i, (x) => { clearTimeout(frist); r(x); });
+  ws.send(JSON.stringify({ id: i, method: m, params: p }));
+});
 const ev = async (e) => (await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true })).result?.result?.value;
 
 await send('Page.enable'); await send('Runtime.enable');
-await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 932, deviceScaleFactor: 2, mobile: true });
+const viewport = (w, h, dpr, mobile) =>
+  send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile });
+await viewport(430, 932, 2, true);
 
 const goto = async (pfad) => {
   await send('Page.navigate', { url: `http://127.0.0.1:${HTTP}${pfad}` });
+  // Die Zustimmung vorwegnehmen: das Banner ist `fixed` und landet im
+  // Ganzseiten-Bild mitten im Inhalt — es verdeckte die 24-Stunden-Karte.
+  // Der Schluessel steht in src/components/shared/CookieConsent.tsx:4.
+  await ev(`try{localStorage.setItem('persos_cookie_consent','necessary')}catch(e){} true`);
   for (let i = 0; i < 90; i++) { await sleep(100); if (await ev('document.readyState') === 'complete') break; }
   await sleep(700);            // React-Island: Hydration + der eine useEffect
+  // Einmal durchscrollen und zurueck. AnimatedSection blendet ueber einen
+  // IntersectionObserver ein — was nie im Sichtfeld war, steht im Ganzseiten-Bild
+  // halbtransparent da und sieht aus wie ein Defekt. Der Nutzer sieht das nie.
+  // Weiches Scrollen abschalten: global steht `scroll-behavior: smooth`
+  // (global.css:124). Sonst ist der Weg zurueck nach oben noch unterwegs, wenn
+  // gemessen wird — auf den langen Quiz-Zustaenden lag der KI-Hinweis dann
+  // "ausserhalb", ohne dass an der Seite irgendetwas falsch war.
+  await ev(`document.documentElement.style.scrollBehavior = 'auto'; true`);
+  await ev(`window.scrollTo(0, document.body.scrollHeight); true`);
+  await sleep(900);
+  await ev(`window.scrollTo(0, 0); true`);
+  await sleep(400);
 };
 
 // Die drei Gesichter. `vorher` legt genau das ab, was die Quizze ablegen —
@@ -84,17 +114,18 @@ const goto = async (pfad) => {
 const ZUSTAENDE = [
   {
     id: 'quiz-pflegekraft', name: 'nach dem Pflegekraft-Quiz',
-    erwartet: /Dein persönliches Ergebnis/i,
+    erwartet: /Dein persönliches Ergebnis/i, anrede: /persönlich bei dir/i, falscheAnrede: /persönlich bei Ihnen/i,
     ergebnis: { quiz: 'pflegekraft', vorname: 'Sandra',
       answers: { pain: 'dienstplan,einspringen,gehalt', beruf: 'fgkp', fgkp_typ: 'fgkp-imc', erfahrung: '6-10', status: 'klinik' } },
   },
   {
     id: 'quiz-einrichtung', name: 'nach dem Einrichtungs-Quiz',
-    erwartet: /Ihre Anfrage/i,
+    erwartet: /Ihre Anfrage/i, anrede: /persönlich bei Ihnen/i, falscheAnrede: /persönlich bei dir/i,
     ergebnis: { quiz: 'einrichtung', vorname: 'Björn', nachname: 'Meyer',
       answers: { typ: 'krankenhaus', bereiche: 'gkp,its', dringlichkeit: 'sofort', erfahrung: 'negativ' } },
   },
-  { id: 'allgemein', name: 'nach allen uebrigen Formularen', erwartet: /Vielen Dank/i, ergebnis: null },
+  { id: 'allgemein', name: 'nach allen uebrigen Formularen', erwartet: /Vielen Dank/i,
+    anrede: /persönlich bei dir/i, falscheAnrede: /persönlich bei Ihnen/i, ergebnis: null },
 ];
 
 let fails = 0;
@@ -118,17 +149,64 @@ for (const z of ZUSTAENDE) {
   const floating = await ev(`!![...document.querySelectorAll('a,button')].find(function(x){
     var r=x.getBoundingClientRect(); return /bewerben/i.test(x.textContent||'') && getComputedStyle(x).position==='fixed' && r.width>0; })`);
   const leer = (text || '').trim().length < 120;
+  // Der reduzierte Rahmen: BaseLayout laesst Header und Footer auf dieser Seite
+  // weg (OHNE_SEITENRAHMEN), die Seite bringt eigene mit. Ein Tippfehler in der
+  // Pfadliste faellt sonst niemandem auf — die Seite saehe nur wieder aus wie
+  // vorher. Gegenprobe auf einer normalen Seite steht weiter unten.
+  const grosserHeader = await ev(`!!document.getElementById('main-header')`);
+  // Der KI-Hinweis am Hero-Foto. Nicht zaehlen, sondern nachsehen, ob er an
+  // seiner eigenen Stelle obenauf liegt — im Beschnitt der Blobform landet ein
+  // falsch platzierter Hinweis ausserhalb der sichtbaren Flaeche.
+  const kiHero = await ev(`(function(){
+    var e=document.querySelector('.danke-foto .ki-hinweis'); if(!e) return 'fehlt';
+    var r=e.getBoundingClientRect();
+    if(r.width===0||r.height===0) return 'ohne Groesse';
+    if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth) return 'ausserhalb';
+    var t=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2);
+    return (t && t.closest('.danke-foto-huelle')) ? 'sichtbar' : 'verdeckt';
+  })()`);
 
-  const ok = ankerDa && !loader && !floating && !leer;
+  // Anrede: Pflegekraefte werden geduzt, Einrichtungen gesiezt. Beide Fassungen
+  // stehen im Markup, eine ist per CSS ausgeblendet — innerText sieht nur die
+  // sichtbare. Beide Richtungen, sonst wuesste man nicht, ob die Pruefung greift.
+  const anredeOk = z.anrede.test(text || '') && !z.falscheAnrede.test(text || '');
+
+  const ok = ankerDa && !loader && !floating && !leer && !grosserHeader && kiHero === 'sichtbar' && anredeOk;
   if (!ok) fails++;
-  console.log(`  ${ok ? '✅' : '❌'} ${z.name.padEnd(34)} Anker ${ankerDa ? 'da' : 'FEHLT'} · Loader ${loader ? 'DA' : 'weg'} · Floating-CTA ${floating ? 'DA' : 'weg'} · ${(text || '').trim().length} Zeichen`);
+  console.log(`  ${ok ? '✅' : '❌'} ${z.name.padEnd(34)} Anker ${ankerDa ? 'da' : 'FEHLT'} · Loader ${loader ? 'DA' : 'weg'} · Floating-CTA ${floating ? 'DA' : 'weg'} · Website-Header ${grosserHeader ? 'DA' : 'weg'} · KI-Hinweis ${kiHero} · Anrede ${anredeOk ? 'stimmt' : 'FALSCH'} · ${(text || '').trim().length} Zeichen`);
   if (!ankerDa) console.log(`       erwartet im sichtbaren Text: ${z.erwartet}`);
 
   if (BILDER) {
-    const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
-    writeFileSync(join(OUT, `danke-${z.id}.png`), Buffer.from(shot.result.data, 'base64'));
+    const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82, captureBeyondViewport: true });
+    writeFileSync(join(OUT, `danke-${z.id}.jpg`), Buffer.from(shot.result.data, 'base64'));
   }
 }
+
+// Dieselben drei Zustaende noch einmal auf Desktopbreite — die Blobform, die
+// zweispaltige Aufteilung und der Wellen-Trenner sehen dort voellig anders aus
+// als mobil. Nur Bilder: die Pruefungen sind oben schon gelaufen.
+if (BILDER) {
+  await viewport(1440, 1000, 1, false);
+  for (const z of ZUSTAENDE) {
+    await goto('/');
+    await ev(`try{sessionStorage.clear()}catch(e){} true`);
+    if (z.ergebnis) {
+      await ev(`try{sessionStorage.setItem('persosQuizResult', ${JSON.stringify(JSON.stringify(z.ergebnis))})}catch(e){} true`);
+    }
+    await goto('/bewerbung_gesendet');
+    const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82, captureBeyondViewport: true });
+    writeFileSync(join(OUT, `danke-${z.id}-desktop.jpg`), Buffer.from(shot.result.data, 'base64'));
+  }
+  await viewport(430, 932, 2, true);
+}
+
+// Gegenprobe zum reduzierten Rahmen: auf einer normalen Seite MUSS der
+// Website-Header stehen. Ohne diese Richtung wuesste man nicht, ob die Pruefung
+// oben ueberhaupt je etwas findet.
+await goto('/pflegekraefte');
+const headerNormal = await ev(`!!document.getElementById('main-header')`);
+if (!headerNormal) fails++;
+console.log(`  ${headerNormal ? '✅' : '❌'} Gegenprobe /pflegekraefte          Website-Header ${headerNormal ? 'da' : 'FEHLT'} — nur die Danke-Seite laesst ihn weg`);
 
 // Und der KI-Hinweis dort, wo er hingehoert: auf einem KI-Job-Hero.
 //
@@ -155,8 +233,8 @@ const okKi = hinweise >= 1 && /KI/i.test(hinweisText) && sichtbar === 'sichtbar'
 if (!okKi) fails++;
 console.log(`  ${okKi ? '✅' : '❌'} KI-Hinweis auf /jobs/fgkp-its       ${hinweise}x im DOM, Text "${hinweisText}", ${sichtbar}`);
 if (BILDER) {
-  const shot = await send('Page.captureScreenshot', { format: 'png' });
-  writeFileSync(join(OUT, 'ki-hinweis-jobseite.png'), Buffer.from(shot.result.data, 'base64'));
+  const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 82 });
+  writeFileSync(join(OUT, 'ki-hinweis-jobseite.jpg'), Buffer.from(shot.result.data, 'base64'));
 }
 
 // Gegenprobe: auf einem Team-Foto (echte Person) darf KEIN Hinweis stehen.
@@ -166,7 +244,7 @@ const okGegen = falschPositiv === 0;
 if (!okGegen) fails++;
 console.log(`  ${okGegen ? '✅' : '❌'} Gegenprobe /ueber-uns              ${falschPositiv} Hinweis(e) — echte Fotos duerfen keinen tragen`);
 
-console.log(BILDER ? `\n  Screenshots: docs/screenshots/danke-*.png` : `\n  (Screenshots mit --bilder)`);
+console.log(BILDER ? `\n  Screenshots: docs/screenshots/danke-*.jpg (mobil) und danke-*-desktop.jpg` : `\n  (Screenshots mit --bilder)`);
 console.log(fails === 0 ? '\n  ✅ alle drei Zustaende stimmen, Anker stehen\n' : `\n  ❌ ${fails} Befund(e)\n`);
 try { ws.close(); } catch (_) {}
 chrome.kill(); server.close();
