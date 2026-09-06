@@ -80,6 +80,27 @@ sprechenden Dateinamen statt Foto-IDs.
 
 ---
 
+## 2b. Stand: deployt und gegen die echte Adresse geprüft
+
+`main` auf `ed7827a`, gepusht, live. Sechs atomare Commits, keine Fremddatei darin.
+
+**Vor dem Deploy — `npm run vorflug`, zehn von zehn:** Typen · Build · Formular-Inventur ·
+**Bildherkunft** · alle Formular-Wege · HubSpot-Felder · Deckung · erster Moment auf den Ads-LPs
+· **Danke-Seite (3 Zustände)** · Landkarte. Dazu `verify-tracking.mjs` grün (Pflicht nach jeder
+Änderung an `BaseLayout`).
+
+**Nach dem Deploy, nur was lokal nicht messbar ist** — `npm run verify:ads` gegen
+`www.persos-personal.de`: alle fünf Landingpages, Absenden bis HubSpot, Ads-Conversion feuert
+**genau einmal** mit gclid, `gcs=G111`, und die Conversion greift in allen drei
+Consent-Zuständen. Das war der wichtige Nachweis: heute wurden `BaseLayout` und die Danke-Seite
+angefasst — genau die zwei Stellen, an denen die bezahlte Kette hängt.
+
+Live stichprobenhaft bestätigt: `/bildnachweis` liefert 200 und enthält den Hinweistext, die
+Job-Seite trägt `ki-hinweis`, `/ueber-uns` lädt **null** Bilder mehr von `images.unsplash.com`,
+der Footer verlinkt den Bildnachweis.
+
+---
+
 ## 3. Unantastbar an `/bewerbung_gesendet`
 
 | Was | Warum |
@@ -106,6 +127,28 @@ ohnehin das, was der Formular-Prüfstand aus demselben Grund benutzt.
 | **Testkontakte löschen** | Filter: Vorname `ZZTEST` |
 | **PSI neu messen** | Die „99" stammt aus der Zeit vor dem Intro-Loader. Die API weist ohne eigenen Schlüssel ab |
 | **Firmenadresse für GitHub-Alarme** | Wächter-Mails gehen an `athleticbmx-bot` |
+
+---
+
+## 4b. Bekannte Lücken und Tech-Schuld
+
+- **Es gibt keine `docs/STATUS.html`.** Jedes andere Projekt hat eine; hier ist
+  `docs/FUNNEL-LANDKARTE.html` der nächste Verwandte, deckt aber nur den Formular-Funnel ab.
+  Die Messdateien für eine echte Statusseite liegen bereits vor
+  (`research/healthcheck/data/*.json`). Wurde angeboten, noch nicht beauftragt.
+- **7 Bilder auf `unklar`** — siehe Abschnitt 4. Kein Fehler, aber auch keine Auskunft.
+- **Die 12 lokalisierten Unsplash-Bilder liegen als JPEG** (zusammen ~2,1 MB). `sips` kann auf
+  dieser macOS-Version kein WebP schreiben, und die drei betroffenen Seiten reichen keine
+  `imageVariants` durch — deshalb keine WebP-Varianten. Wer sie will, hängt
+  `/src/assets/extern/*.jpg` in `SOURCES` in `src/lib/imageVariants.ts` und gibt den Seiten
+  einen `ImageVariantsProvider`.
+- **Der `steps`-Array in `AdsLandingSection.tsx` ist toter Code** (definiert, nie gerendert).
+  Die Prozessbilder der Ads-Seiten kommen aus `FuerFachkraeftePage`.
+- **`ThankYouModal.tsx` und die beiden `ResultScreen`s sind weiterhin unerreichbar.** Sie
+  wurden nicht gelöscht, weil das Quiz-Profil jetzt über `src/lib/quizProfil.ts` läuft und sie
+  damit keine zweite Wahrheit mehr tragen.
+- **Der Plan dieser Sitzung** liegt als `docs/plaene/PLAN-2026-09-06-dankeseite-und-ki-kennzeichnung.md`
+  im Repo — die Fassung unter `~/.claude/plans/` ist ephemer.
 
 ---
 
