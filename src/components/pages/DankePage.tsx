@@ -63,6 +63,8 @@ interface DankePageProps {
   fotoQuer: string;
   /** Hochformat — die Blobform auf Desktop. */
   fotoHoch: string;
+  /** Der Wellen-Trenner, aus der Owner-Vorlage. */
+  welle: string;
 }
 
 /** Zwei Fassungen nebeneinander, eine per CSS ausgeblendet — siehe global.css
@@ -109,40 +111,27 @@ const Formen = () => (
              C0.045 0.94, 0.02 0.95, 0 0.955 Z"
         />
       </clipPath>
-      <linearGradient id="danke-welle-vorn" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stopColor="hsl(213,60%,82%)" stopOpacity="0.55" />
-        <stop offset="55%" stopColor="hsl(213,65%,88%)" stopOpacity="0.45" />
-        <stop offset="100%" stopColor="hsl(26,97%,85%)" stopOpacity="0.75" />
-      </linearGradient>
     </defs>
   </svg>
 );
 
 /* ── Der Wellen-Trenner ───────────────────────────────────────────────────────
-   Die Kurve stammt aus dem Alphakanal der gelieferten Wellen-Datei, Spalte fuer
-   Spalte ausgelesen (Oberkante in % der Hoehe: 34 · 53 · 63 · 64 · 57 · 46 · 40
-   · 48 · 49 · 37 · 24). Als SVG statt als 480-KB-PNG: skaliert verlustfrei und
-   kostet auf der Conversion-Seite nichts. */
-const WELLE_VORN =
-  "M0 68 C120 100, 240 124, 360 128 C480 132, 570 106, 648 92 " +
-  "C730 78, 790 78, 835 80 C940 86, 1010 98, 1080 96 " +
-  "C1180 93, 1300 74, 1440 48 L1440 200 L0 200 Z";
-const WELLE_HINTEN =
-  "M0 104 C130 132, 250 150, 380 152 C500 154, 590 132, 668 118 " +
-  "C750 104, 810 104, 860 108 C960 114, 1030 124, 1100 122 " +
-  "C1200 118, 1310 102, 1440 78 L1440 200 L0 200 Z";
+   Die gelieferte Datei selbst, nicht mein Nachbau: als WebP 45 kB, dafuer
+   stimmen Strichfuehrung und Farbverlauf aufs Pixel. Der durchsichtige Rand ist
+   abgeschnitten, damit die Hoehe der Klasse auch die sichtbare Hoehe ist.
 
-const WellenTrenner = () => (
-  <div className="relative w-full" aria-hidden="true">
-    <svg
-      viewBox="0 0 1440 200"
-      preserveAspectRatio="none"
-      className="block w-full h-[90px] sm:h-[130px] md:h-[170px]"
-    >
-      <path d={WELLE_HINTEN} fill="hsl(213,60%,82%)" fillOpacity="0.28" />
-      <path d={WELLE_VORN} fill="url(#danke-welle-vorn)" />
-    </svg>
-  </div>
+   `object-fill` staucht die Welle senkrecht — in der Vorlage ist sie flacher als
+   die Rohdatei, das ist also gewollt und nicht Nachlaessigkeit. Sie liegt mit
+   negativem Abstand dicht unter dem Hero: in der Vorlage sitzt der Wellenkamm
+   auf Hoehe der Schreibschrift, nicht 120 px darunter. */
+const WellenTrenner = ({ src }: { src: string }) => (
+  <img
+    src={src}
+    alt=""
+    aria-hidden="true"
+    className="relative z-[1] block w-full h-[62px] sm:h-[86px] md:h-[104px] -mt-3 md:-mt-6 pointer-events-none select-none"
+    style={{ objectFit: "fill" }}
+  />
 );
 
 /** Vergütungsaussagen enden auf "*" — der Stern ist die Pflichtangabe. */
@@ -365,7 +354,7 @@ const Hero = ({ fotoQuer, fotoHoch }: { fotoQuer: string; fotoHoch: string }) =>
     </div>
 
     <div className="relative z-10 container mx-auto px-4">
-      <div className="md:w-[52%] md:min-h-[600px] flex flex-col justify-center py-10 md:py-16">
+      <div className="md:w-[52%] md:min-h-[600px] flex flex-col justify-center pt-9 pb-8 md:pt-6 md:pb-10">
         <AnimatedSection>
           <p className="font-heading font-semibold text-[12px] md:text-[13px] uppercase tracking-[0.2em] text-blue-500">
             <Anrede du="Bewerbung angekommen" sie="Anfrage angekommen" />
@@ -416,7 +405,7 @@ const Hero = ({ fotoQuer, fotoHoch }: { fotoQuer: string; fotoHoch: string }) =>
         </AnimatedSection>
 
         <AnimatedSection delay={220}>
-          <p className="mt-9 md:mt-11 font-script text-[34px] md:text-[42px] leading-[1] text-sky-700">
+          <p className="mt-8 md:mt-9 font-script text-[34px] md:text-[42px] leading-[1] text-sky-700">
             <Anrede du="Schön, dass du da bist." sie="Schön, dass Sie da sind." />
             <svg
               viewBox="0 0 320 16"
@@ -568,10 +557,10 @@ const PUNKTE = [
 
 const Vertrauenspunkte = () => (
   <div className="container mx-auto px-4">
-    <div className="grid gap-8 sm:grid-cols-3 max-w-[900px] mx-auto text-center">
+    <div className="grid gap-4 sm:gap-8 sm:grid-cols-3 max-w-[900px] mx-auto text-center">
       {PUNKTE.map(({ Icon, titel, text }, i) => (
         <AnimatedSection key={titel} delay={i * 90}>
-          <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sky-50 mb-3">
+          <span className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/70 mb-2 sm:mb-3">
             <Icon className="w-6 h-6 text-slate-800" strokeWidth={1.6} />
           </span>
           <p className="font-heading font-bold text-[15px] text-slate-900">{titel}</p>
@@ -588,27 +577,33 @@ const Vertrauenspunkte = () => (
    waere eine zweite Wahrheit. */
 const Fussleiste = ({ logo }: { logo: string }) => (
   <footer className="container mx-auto px-4">
-    <div className="border-t border-slate-200 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div className="flex items-center gap-4">
+    {/* EINE Zeile, wie in der Vorlage. Die Rechtslinks standen frueher darunter
+        und machten die Seite allein rund 90 px hoeher — bei einer Vorlage, die
+        auf einen Bildschirm passt, ist das ein Fuenftel des Fusses. Erreichbar
+        bleiben muessen sie trotzdem: der grosse Website-Footer faellt auf dieser
+        Seite weg. */}
+    <div className="border-t border-slate-200 py-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2">
         <img src={logo} alt="Persos Personal" width={300} height={125} className="h-7 w-auto" />
         <span className="hidden sm:block w-px h-5 bg-slate-200" />
         <span className="hidden sm:block font-heading font-medium text-[11px] uppercase tracking-[0.18em] text-slate-400">
           Menschen machen Pflege.
         </span>
+        <span className="hidden lg:block w-px h-5 bg-slate-200" />
+        <span className="text-[12px] text-slate-400">
+          <a href="/impressum" className="hover:text-slate-600">Impressum</a>
+          <span className="mx-1.5">·</span>
+          <a href="/datenschutz" className="hover:text-slate-600">Datenschutz</a>
+          <span className="mx-1.5">·</span>
+          <a href="/bildnachweis" className="hover:text-slate-600">Bildnachweis</a>
+        </span>
       </div>
-      <Vertrauensangaben />
-    </div>
-    <div className="pb-8 text-center sm:text-right text-[12px] text-slate-400">
-      <a href="/impressum" className="hover:text-slate-600">Impressum</a>
-      <span className="mx-2">·</span>
-      <a href="/datenschutz" className="hover:text-slate-600">Datenschutz</a>
-      <span className="mx-2">·</span>
-      <a href="/bildnachweis" className="hover:text-slate-600">Bildnachweis</a>
+      <Vertrauensangaben className="justify-center lg:justify-end pb-1" />
     </div>
   </footer>
 );
 
-export default function DankePage({ imageVariants, logo, fotoQuer, fotoHoch }: DankePageProps) {
+export default function DankePage({ imageVariants, logo, fotoQuer, fotoHoch, welle }: DankePageProps) {
   const [ergebnis, setErgebnis] = useState<QuizErgebnis | null>(null);
   const [gelesen, setGelesen] = useState(false);
 
@@ -659,8 +654,19 @@ export default function DankePage({ imageVariants, logo, fotoQuer, fotoHoch }: D
             </div>
           )}
 
-          <WellenTrenner />
-          <div className="pb-12 md:pb-16">
+          <WellenTrenner src={welle} />
+          {/* Die drei Punkte gehoeren in DIESELBE Flaeche wie die Welle, dicht
+              darunter: in der Vorlage liegen zwischen Wellenkamm und den Kreisen
+              keine 9 % der Seitenhoehe. Frueher standen sie 120 px tiefer auf
+              weissem Grund und lasen sich wie ein eigener, loser Block. */}
+          <div
+            className="pt-4 pb-9 md:pt-6 md:pb-11"
+            style={{
+              background:
+                "linear-gradient(180deg, hsl(213,70%,97%) 0%, hsl(213,62%,98%) 72%, hsl(0,0%,100%) 100%)," +
+                "radial-gradient(ellipse 60% 100% at 92% 0%, hsla(27,96%,61%,0.10) 0%, transparent 70%)",
+            }}
+          >
             <Vertrauenspunkte />
           </div>
           <Fussleiste logo={logo} />

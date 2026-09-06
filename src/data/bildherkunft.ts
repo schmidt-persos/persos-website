@@ -46,6 +46,7 @@ export const BILDHERKUNFT: Record<string, Bildeintrag> = {
   // Aus derselben Bilderzeugung wie die Mockup-Vorlage. Kein Zweifelsfall.
   "danke-team-quer": ki("KI-erzeugt, aus der Mockup-Vorlage uebernommen"),
   "danke-team-hoch": ki("KI-erzeugt, aus der Mockup-Vorlage uebernommen"),
+  "danke-welle": { herkunft: "ki-illustration", hinweis: "Wellen-Trenner aus der Mockup-Vorlage" },
 
   // ── Fachpflege-Serie: ein Batch, 1600x900, ein Commit ─────────────────────
   // Angesehen: erfundene Monitorwerte, unlesbare Namensschilder, unmoegliche
