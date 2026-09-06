@@ -82,6 +82,11 @@ const OHNE_LOADER = [
 ];
 const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 
+// Der schwebende "Jetzt bewerben"-Knopf ist auf der Danke-Seite eine Sackgasse:
+// Der Besucher HAT gerade beworben. Dieselbe Pfad-Mechanik wie beim Loader.
+const OHNE_FLOATING_CTA = ['/bewerbung_gesendet'];
+const showFloatingCTA = !OHNE_FLOATING_CTA.some((p) => Astro.url.pathname.startsWith(p));
+
 // Social-Plattformen folgen relativen Pfaden nicht — og:image/twitter:image
 // muessen absolut sein. Vorher stand hier "/logo-persos.png" (relativ, 972 KB,
 // 1500x1500); jetzt ein 1200x630-Card mit 70 KB.
@@ -416,7 +421,7 @@ e.addEventListener("animationend",function(v){v.animationName==="site-loader-out
 
     <Footer />
 
-    <FloatingCTA client:idle />
+    {showFloatingCTA && <FloatingCTA client:idle />}
     <ScrollProgressBar client:idle />
     <CookieConsent client:idle />
   </body>

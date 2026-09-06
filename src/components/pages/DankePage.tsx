@@ -1,290 +1,407 @@
+// Die Seite, die ein Bewerber nach dem Absenden sieht — und die Seite, auf der
+// die Google-Ads-Conversion feuert.
+//
+// ZWEI DINGE, DIE HIER NIEMAND ANFASSEN DARF:
+//
+// 1. Die Conversion haengt am URL-Trigger auf /bewerbung_gesendet und an dem
+//    Inline-Script im head-datalayer-Slot von bewerbung_gesendet.astro. Diese
+//    Komponente darf NIEMALS selbst etwas in den dataLayer schieben — ein
+//    zweites `form_submit_success` zaehlt die Conversion doppelt.
+//
+// 2. Der Pruefstand (scripts/verify-quiz-flows.mjs) sucht im sichtbaren Text
+//    nach "Dein persoenliches Ergebnis" bzw. "Ihre Anfrage". Beide Wendungen
+//    stehen unten als Zwischenueberschrift. Wer sie umformuliert, aendert im
+//    selben Commit den Pruefer mit — sonst steht er gruen auf einer Seite, die
+//    er nicht mehr versteht.
+//
+// WARUM SIE HELL IST: Die Website ist `color-scheme: light only` (global.css)
+// und PERSOS_STANDARD.md verlangt Tokens aus global.css statt Inline-Styles.
+// Die frühere Fassung war ein fast schwarzer Vollbild-Block mit eigenem
+// Style-Objekt — ein Fremdkoerper genau an der Stelle, an der Vertrauen
+// entsteht.
+//
+// KEIN framer-motion: Auf der Conversion-Seite waere ein eigener ~124-KB-Chunk
+// der teuerste Ort im Projekt. Bewegung kommt aus AnimatedSection (CSS +
+// IntersectionObserver) und einer CSS-Keyframe fuer das Haekchen.
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Phone, Check, MapPin, Star } from "lucide-react";
+import { ArrowRight, Phone, Check, Star, MapPin } from "lucide-react";
+import AnimatedSection from "@/components/ui/AnimatedSection";
+import GradientButton from "@/components/ui/GradientButton";
+import GradientText from "@/components/ui/GradientText";
+import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
+import {
+  getProfil,
+  PAIN_ANTWORTEN,
+  ERFAHRUNG_KLARTEXT,
+  type AnswerMap,
+  type Profil,
+} from "@/lib/quizProfil";
 
-type AnswerMap = Record<string, string>;
-interface QuizResult { quiz: "pflegekraft" | "einrichtung"; answers: AnswerMap; vorname: string; nachname?: string; }
-interface Profil { label: string; vergütung: string; headline: string[]; subline: string; vorteile: string[]; jobHref: string; jobLabel: string; isFachkraft: boolean; }
-
-const PAIN_ANTWORTEN: Record<string, string> = {
-  dienstplan: "Dein Dienstplan. Deine Regeln. Ab Tag 1.",
-  einspringen: "Kein Anruf mehr wenn du frei hast. Garantiert.",
-  gehalt: "Außertariflich – weit über dem was du jetzt bekommst.",
-  wertschaetzung: "Du bist keine Nummer. Persönliche Betreuung durch Team Persos.",
-  stress: "Planbare Einsätze. 200+ Einrichtungen = immer eine Lösung.",
-  entwicklung: "200+ Einrichtungen. Neue Bereiche. Echter Erfahrungszuwachs.",
-};
-
-function getProfil(answers: AnswerMap): Profil {
-  const b = answers.beruf || "other";
-  const g = answers.gkkp_typ || answers.fgkp_typ || "";
-  if (b === "fgkp") {
-    const m: Record<string, Profil> = {
-      its: { label: "Fachpfleger/in ITS", vergütung: "Außertarifliche Vergütung", headline: ["Intensivstation.", "Außertariflich vergütet."], subline: "ITS-Erfahrung ist Gold wert. Wir zahlen es dir zurück.", vorteile: ["Außertarifliche Vergütung", "Top Berliner ITS-Kliniken", "Wunschdienstplan", "Kein Einspringen"], jobHref: "/jobs/fgkp-its", jobLabel: "ITS-Jobs ansehen", isFachkraft: true },
-      anaesthesie: { label: "Fachpfleger/in Anästhesie", vergütung: "Außertarifliche Vergütung", headline: ["Anästhesie.", "Außertariflich in Berlin."], subline: "Deine Spezialisierung. Dein Marktpreis.", vorteile: ["Außertarifliche Vergütung", "Führende Berliner OP-Häuser", "Wunschdienstplan", "Kein Einspringen"], jobHref: "/jobs/fgkp-anaesthesie", jobLabel: "Anästhesie-Jobs", isFachkraft: true },
-      op: { label: "OTA / Fachpfleger OP", vergütung: "Außertariflich · Funktionsdienst", headline: ["OP-Pflege.", "Außertariflich bezahlt."], subline: "Viele Berliner OP-Einrichtungen. Du wählst.", vorteile: ["Außertarifliche Vergütung", "Führende Berliner OP-Einrichtungen", "Wunschdienstplan ab Tag 1", "Kein Einspringen"], jobHref: "/jobs/job-als-ota-op-schwester", jobLabel: "OP-Jobs ansehen", isFachkraft: true },
-    };
-    return m[g] || m["its"];
-  }
-  if (b === "gkkp") {
-    const m: Record<string, Profil> = {
-      imc: { label: "GKKP IMC", vergütung: "Außertarifliche Vergütung", headline: ["GKKP IMC.", "Außertariflich in Berlin."], subline: "Deine IMC-Erfahrung öffnet die besten Berliner Kliniken.", vorteile: ["Außertarifliche Vergütung", "Kinderkliniken & IMC-Einsätze", "Wunschdienstplan", "200+ Einrichtungen"], jobHref: "/jobs/gkkp-imc", jobLabel: "GKKP IMC-Jobs", isFachkraft: true },
-      allgemein: { label: "GKKP", vergütung: "Außertarifliche Vergütung", headline: ["GKKP.", "Außertariflich bezahlt."], subline: "Kinderkrankenpflege in ganz Berlin. Dein Wunschdienstplan.", vorteile: ["Außertarifliche Vergütung", "Alle Berliner Kinderkliniken", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"], jobHref: "/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp", jobLabel: "GKKP-Jobs ansehen", isFachkraft: true },
-    };
-    return m[g] || m["allgemein"];
-  }
-  const map: Record<string, Profil> = {
-    gkp: { label: "GKP", vergütung: "Bis zu 60% über Tariflohn", headline: ["Außertariflich.", "Bis zu 60% über Tarif."], subline: "Wunschdienstplan. Kein Einspringen. Nachtdienste steuerfrei.", vorteile: ["Außertariflich – bis zu 60% über TV GVP", "Wunschdienstplan: du entscheidest", "Kein ungeplantes Einspringen", "Nachtdienste brutto = netto (§ 3 EStG)"], jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", jobLabel: "GKP-Jobs ansehen", isFachkraft: true },
-    ap: { label: "Altenpfleger/in", vergütung: "Bis zu 60% über Tariflohn", headline: ["Außertariflich.", "Altenpflege ohne Dauerstress."], subline: "Dein Plan, deine Einrichtung, deine Bedingungen. Ab Tag 1.", vorteile: ["Außertariflich – bis zu 60% über TV GVP", "Pflegeheime & ambulant: deine Wahl", "Wunschdienstplan – du entscheidest", "Kein ungeplantes Einspringen"], jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap", jobLabel: "AP-Jobs ansehen", isFachkraft: true },
-    ota: { label: "OTA", vergütung: "Außertariflich · Funktionsdienst", headline: ["OTA.", "Außertariflich in Berlin."], subline: "Viele Berliner OP-Einrichtungen. Wunschdienstplan. Du wählst.", vorteile: ["Außertarifliche Vergütung", "Führende Berliner OP-Einrichtungen", "Wunschdienstplan ab Tag 1", "Kein Einspringen"], jobHref: "/jobs/job-als-ota-op-schwester", jobLabel: "OTA-Jobs ansehen", isFachkraft: true },
-    rettung: { label: "Rettungsdienst", vergütung: "Außertarifliche Bezahlung", headline: ["Rettungsdienst.", "Außertariflich bezahlt."], subline: "Notaufnahmen, ZNA, Rettung – planbar und fair vergütet.", vorteile: ["Außertarifliche Vergütung", "Notaufnahmen & ZNA in ganz Berlin", "Planbare Schichten nach Wunsch", "200+ Berliner Einrichtungen"], jobHref: "/jobs/job-als-rettungssanitaeter-in", jobLabel: "Rettungsdienst-Jobs", isFachkraft: true },
-    hilfskraft: { label: "Pflegeassistent/in", vergütung: "Top Bezahlung über Markt", headline: ["Top Bezahlung.", "Direkt. Ohne Umwege."], subline: "Kein Lebenslauf. Kein Warten. Einstieg oft in 48 Stunden.", vorteile: ["Top Bezahlung über Marktdurchschnitt", "Kein Lebenslauf nötig", "Planbare Einsätze, kein Dauerstress", "Persönliche Betreuung durch Team Persos"], jobHref: "/jobs/job-als-pflegehelfer-in-ph", jobLabel: "Hilfskraft-Jobs ansehen", isFachkraft: false },
-    mfa: { label: "MFA", vergütung: "Top Bezahlung über Markt", headline: ["MFA.", "Top Bezahlt in Berlin."], subline: "MVZ, Praxen, ambulante Einrichtungen – flexible Einsätze nach deinem Plan.", vorteile: ["Top Bezahlung über Marktdurchschnitt", "MVZ, Praxen & ambulant in Berlin", "Flexible Arbeitszeiten nach Wunsch", "Persönliche Betreuung durch Team Persos"], jobHref: "/jobs/medizinische-fachangestellte-mfa", jobLabel: "MFA-Jobs ansehen", isFachkraft: false },
-    other: { label: "Pflegekraft", vergütung: "Außertarifliche Bezahlung", headline: ["Außertariflich.", "In Berlin richtig bezahlt."], subline: "Wir finden das passende Angebot – egal welche Qualifikation.", vorteile: ["Außertarifliche oder Top-Bezahlung", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen", "200+ Berliner Einrichtungen"], jobHref: "/pflegekraefte", jobLabel: "Alle Jobs ansehen", isFachkraft: true },
-  };
-  return map[b] || map["other"];
+interface QuizErgebnis {
+  quiz: "pflegekraft" | "einrichtung";
+  answers: AnswerMap;
+  vorname: string;
+  nachname?: string;
 }
 
-const Noise = () => (
-  <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.04, pointerEvents: "none", zIndex: 0 }}>
-    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
-    <rect width="100%" height="100%" filter="url(#n)" />
-  </svg>
+const TELEFON = "+4930208475040";
+const TELEFON_TEXT = "030 20847504-0";
+
+/** Vergütungsaussagen enden auf "*" — der Stern ist die Pflichtangabe. */
+const mitStern = (text: string) =>
+  text.endsWith("*") ? (
+    <>
+      {text.slice(0, -1)}
+      <PayAsterisk />
+    </>
+  ) : (
+    text
+  );
+
+/** Zweizeilige Headline aus quizProfil: zweite Zeile im Markengradient. */
+const Headline = ({ text }: { text: string }) => {
+  const [oben, unten] = text.split("\n");
+  return (
+    <h2 className="font-heading font-extrabold text-[28px] md:text-[38px] leading-[1.12] tracking-[-0.02em] text-slate-900">
+      {mitStern(oben)}
+      {unten && (
+        <>
+          <br />
+          <GradientText>{mitStern(unten)}</GradientText>
+        </>
+      )}
+    </h2>
+  );
+};
+
+const Haken = () => (
+  <div className="danke-haken" aria-hidden="true">
+    <svg viewBox="0 0 52 52" width="34" height="34">
+      <path
+        d="M14 27.5 L22.5 36 L38 18"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </div>
 );
 
-const S = {
-  page: { minHeight: "100vh", background: "#050508", position: "relative" as const, overflow: "hidden" as const },
-  inner: { maxWidth: 560, margin: "0 auto", padding: "48px 20px 80px", position: "relative" as const, zIndex: 1 },
-  logo: { textAlign: "center" as const, marginBottom: 48, fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 800, fontSize: 14, letterSpacing: "0.28em", color: "rgba(255,255,255,0.28)", textTransform: "uppercase" as const },
-  tag: (active: boolean) => ({ display: "inline-block", fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 800, fontSize: 12, letterSpacing: "0.3em", textTransform: "uppercase" as const, padding: "7px 18px", borderRadius: 999, border: `1px solid rgba(249,115,22,${active ? 0.4 : 0.25})`, background: `rgba(249,115,22,${active ? 0.1 : 0.06})`, color: `rgba(249,115,22,${active ? 1 : 0.7})`, marginBottom: 20 }),
-  h1: { fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 900, fontSize: "clamp(36px,8vw,56px)", lineHeight: 1.06, letterSpacing: "-0.03em", color: "#fff" },
-  grad: { background: "linear-gradient(135deg,#93c5fd 0%,#f97316 100%)", WebkitBackgroundClip: "text" as const, WebkitTextFillColor: "transparent" as const },
-  card: { borderRadius: 20, border: "1px solid rgba(255,255,255,0.09)", background: "rgba(255,255,255,0.04)", padding: "24px 24px" },
-  cardBlue: { borderRadius: 20, border: "1px solid rgba(37,99,235,0.22)", background: "linear-gradient(135deg,rgba(37,99,235,0.16),rgba(37,99,235,0.06))", padding: "24px 24px" },
-  cardOrange: { borderRadius: 20, border: "1px solid rgba(249,115,22,0.2)", background: "rgba(249,115,22,0.07)", padding: "16px 20px" },
-  label: { fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 10, fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.2)", marginBottom: 14 },
-  ctaMain: { display: "flex" as const, alignItems: "center" as const, justifyContent: "center" as const, gap: 8, height: 54, borderRadius: 14, background: "linear-gradient(135deg,#f97316,#ea580c)", boxShadow: "0 4px 32px rgba(249,115,22,0.35)", fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 800, fontSize: 15, color: "#fff", textDecoration: "none" as const },
-  ctaGhost: { display: "flex" as const, alignItems: "center" as const, justifyContent: "center" as const, gap: 8, height: 48, borderRadius: 14, border: "1px solid rgba(255,255,255,0.11)", background: "rgba(255,255,255,0.03)", fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 700, fontSize: 14, color: "rgba(255,255,255,0.45)", textDecoration: "none" as const },
+const Punkt = ({ children }: { children: React.ReactNode }) => (
+  <li className="flex items-start gap-3">
+    <span className="mt-[3px] shrink-0 w-5 h-5 rounded-full bg-sky-50 border border-sky-200 flex items-center justify-center">
+      <Check className="w-3 h-3 text-sky-700" strokeWidth={3} />
+    </span>
+    <span className="text-[15px] text-slate-600 leading-relaxed">{children}</span>
+  </li>
+);
+
+/** Die Signature-Karte der Seite: 2px Markengradient, weiss innen. */
+const Karte = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <div className={`persos-gradient-border ${className}`}>
+    <div className="persos-gradient-border-overlay" />
+    <div className="persos-gradient-border-inner">{children}</div>
+  </div>
+);
+
+const SCHRITTE_B2C = [
+  { zeit: "24h", titel: "Team Persos meldet sich", text: "Telefon, WhatsApp oder E-Mail — du entscheidest." },
+  { zeit: "Gespräch", titel: "Deine Bedingungen", text: "Wunschdienstplan, Einsatzort, Vergütung. Alles offen." },
+  { zeit: "48h", titel: "Erster Einsatz", text: "Viele starten schon in der Woche darauf." },
+];
+
+const SCHRITTE_B2B_SOFORT = [
+  { zeit: "2h", titel: "Björn ruft an", text: "Ihr Bedarf ist dringend — er prüft sofort verfügbare Fachkräfte." },
+  { zeit: "Analyse", titel: "Bedarf & Profile", text: "Vorqualifizierte Kandidatenprofile, passend zu Ihrer Station." },
+  { zeit: "48h", titel: "Einsatzstart", text: "In der Regel innerhalb von zwei Tagen." },
+];
+
+const SCHRITTE_B2B = [
+  { zeit: "24h", titel: "Björn meldet sich", text: "Persönlich, mit einem individuellen Angebot." },
+  { zeit: "Analyse", titel: "Bedarf & Profile", text: "Vorqualifizierte Kandidatenprofile, passend zu Ihrer Station." },
+  { zeit: "48h", titel: "Einsatzstart", text: "In der Regel innerhalb von zwei Tagen." },
+];
+
+const Schritte = ({ schritte, orangeAb = 2 }: { schritte: typeof SCHRITTE_B2C; orangeAb?: number }) => (
+  <div className="grid gap-4 sm:grid-cols-3">
+    {schritte.map((s, i) => (
+      <AnimatedSection key={s.titel} delay={i * 90}>
+        <div className="persos-card h-full p-5">
+          <span
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-white font-heading font-bold text-[13px] mb-3"
+            style={{
+              background: i >= orangeAb ? "var(--gradient-brand-orange)" : "var(--gradient-brand-sky)",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
+            }}
+          >
+            {i + 1}
+          </span>
+          <h4 className="font-heading font-bold text-[16px] text-slate-900 mb-1">{s.titel}</h4>
+          <p className="text-[14px] text-slate-500 leading-relaxed">{s.text}</p>
+          <span className="mt-3 inline-flex badge-sky">{s.zeit}</span>
+        </div>
+      </AnimatedSection>
+    ))}
+  </div>
+);
+
+const Vertrauenszeile = () => (
+  <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-slate-500">
+    <span className="inline-flex items-center gap-1.5">
+      <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+      <strong className="text-slate-700 font-heading font-semibold">4,9</strong> Google
+    </span>
+    <span className="w-px h-4 bg-slate-200 hidden sm:block" />
+    <span className="inline-flex items-center gap-1.5">
+      <MapPin className="w-4 h-4" /> Berlin seit 2017
+    </span>
+    <span className="w-px h-4 bg-slate-200 hidden sm:block" />
+    <span>200+ Einrichtungen</span>
+  </div>
+);
+
+const Aktionen = ({
+  href,
+  label,
+  sieDuzen = true,
+}: {
+  href: string;
+  label: string;
+  sieDuzen?: boolean;
+}) => (
+  <div className="mt-8">
+    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href={href} className="inline-block">
+        <GradientButton variant="accent" className="w-full sm:w-auto">
+          {label} <ArrowRight className="w-4 h-4" />
+        </GradientButton>
+      </a>
+      {/* NICHT GradientButton variant="outline": das ist weisse Schrift auf
+          transparent, gebaut fuer dunkle Flaechen — auf dieser hellen Seite
+          unsichtbar. Gemerkt hat das erst der Screenshot. Dies ist das helle
+          Sekundaer-Muster aus ThankYouModal.tsx. */}
+      <a
+        href={`tel:${TELEFON}`}
+        className="inline-flex items-center justify-center gap-2 h-[52px] px-7 rounded-xl border border-slate-200 bg-white text-slate-700 font-heading font-semibold text-[15px] transition-colors hover:border-sky-300 hover:text-sky-700"
+      >
+        <Phone className="w-4 h-4" /> {TELEFON_TEXT}
+      </a>
+    </div>
+    <p className="mt-3 text-[13px] text-slate-500 italic text-center">
+      {sieDuzen
+        ? "Unverbindlich. Kostenlos. Keine Weitergabe deiner Daten."
+        : "Unverbindlich. Kostenlos. Keine Weitergabe Ihrer Daten."}
+    </p>
+  </div>
+);
+
+/* ── Der Kopf: identisch in allen drei Zustaenden ──────────────────────────
+   Er wird schon serverseitig gerendert. Frueher stand hier `return null`, bis
+   sessionStorage gelesen war — der erste Paint war leer, ausgerechnet auf der
+   Conversion-Seite. Jetzt steht die Bestaetigung sofort, und das persoenliche
+   Ergebnis kommt darunter dazu, sobald es gelesen ist. Kein Aufblitzen falscher
+   Inhalte, weil sich der Kopf nie aendert. */
+const Kopf = ({ vorname }: { vorname?: string }) => (
+  <div className="text-center">
+    <Haken />
+    <h1 className="mt-6 font-heading font-extrabold text-[30px] md:text-[42px] leading-[1.1] tracking-[-0.02em] text-slate-900">
+      {vorname ? `Danke, ${vorname}!` : "Vielen Dank!"}
+    </h1>
+    {/* Bewusst OHNE "du" und ohne "Sie": Derselbe Kopf steht ueber allen drei
+        Zustaenden — Pflegekraefte werden geduzt, Einrichtungen gesiezt. Eine
+        Anrede hier waere in einem Drittel der Faelle falsch, und sie wuerde nach
+        der Hydration sichtbar umspringen. Die Anrede steht darunter, im
+        Abschnitt, der zum Absender passt. */}
+    <p className="mt-3 text-[16px] md:text-[17px] text-slate-500 max-w-[460px] mx-auto leading-relaxed">
+      Die Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 24 Stunden
+      persönlich.
+    </p>
+  </div>
+);
+
+/* ── Zustand A: nach dem Pflegekraft-Quiz ────────────────────────────────── */
+const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
+  const profil: Profil = getProfil(ergebnis.answers);
+  const schmerzpunkte = (ergebnis.answers.pain || "")
+    .split(",")
+    .map((p) => p.trim())
+    .filter((p) => PAIN_ANTWORTEN[p])
+    .slice(0, 3);
+  const erfahrung = ERFAHRUNG_KLARTEXT[ergebnis.answers.erfahrung || ""];
+
+  return (
+    <>
+      <AnimatedSection className="mt-14 text-center" delay={60}>
+        {/* Prüfstands-Anker: "Dein persönliches Ergebnis" */}
+        <span className="text-[13px] font-heading font-semibold uppercase tracking-[0.1em] bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent">
+          Dein persönliches Ergebnis
+        </span>
+        <div className="mt-3">
+          <Headline text={profil.headline} />
+        </div>
+        <p className="mt-3 text-[16px] text-slate-500 max-w-[520px] mx-auto leading-relaxed">
+          {profil.subline}
+        </p>
+      </AnimatedSection>
+
+      <AnimatedSection className="mt-8" delay={120}>
+        <Karte>
+          <div className="flex flex-wrap items-center gap-2 mb-4">
+            <span className="badge-orange">{profil.label}</span>
+            {erfahrung && <span className="badge-sky">{erfahrung}</span>}
+          </div>
+          <p className="font-heading font-bold text-[19px] text-slate-900 mb-4">
+            {mitStern(profil.vergütung)}
+          </p>
+          <ul className="space-y-3">
+            {profil.vorteile.map((v) => (
+              <Punkt key={v}>{v}</Punkt>
+            ))}
+          </ul>
+        </Karte>
+      </AnimatedSection>
+
+      {schmerzpunkte.length > 0 && (
+        <AnimatedSection className="mt-6" delay={180}>
+          <div className="persos-card p-5">
+            <h3 className="font-heading font-bold text-[16px] text-slate-900 mb-3">
+              Was das für dich bedeutet
+            </h3>
+            <ul className="space-y-3">
+              {schmerzpunkte.map((p) => (
+                <Punkt key={p}>{PAIN_ANTWORTEN[p]}</Punkt>
+              ))}
+            </ul>
+          </div>
+        </AnimatedSection>
+      )}
+
+      <AnimatedSection className="mt-12" delay={60}>
+        <h3 className="font-heading font-bold text-[20px] md:text-[24px] text-slate-900 text-center mb-6">
+          Was jetzt passiert
+        </h3>
+        <Schritte schritte={SCHRITTE_B2C} />
+        <Aktionen href={profil.jobHref} label={profil.jobLabel} />
+        <Vertrauenszeile />
+      </AnimatedSection>
+    </>
+  );
 };
 
-const ease = [0.16, 1, 0.3, 1];
-const fade = (delay: number, y = 20) => ({ initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.65, delay, ease } });
-
-function PflegekraftErgebnis({ result }: { result: QuizResult }) {
-  const profil = getProfil(result.answers);
-  const pains = (result.answers.pain || "").split(",").filter(Boolean);
-  const socialCount = 247 + (Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000) % 31) + Math.floor(Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000) / 7) * 3;
+/* ── Zustand B: nach dem Einrichtungs-Quiz ───────────────────────────────── */
+const ErgebnisEinrichtung = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
+  const sofort = ergebnis.answers.dringlichkeit === "sofort";
+  const schlechteErfahrung = ergebnis.answers.erfahrung === "negativ";
 
   return (
-    <div style={S.page}>
-      <Noise />
-      <div style={{ position: "absolute", top: "-25%", left: "50%", transform: "translateX(-50%)", width: 800, height: 800, borderRadius: "50%", background: "radial-gradient(circle,rgba(37,99,235,0.11) 0%,transparent 70%)", pointerEvents: "none" }} />
-      <div style={{ position: "absolute", bottom: "-15%", right: "-15%", width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle,rgba(249,115,22,0.07) 0%,transparent 70%)", pointerEvents: "none" }} />
-      <div style={S.inner}>
-        <motion.p {...fade(0)} style={S.logo}>PERSOS · BERLIN</motion.p>
+    <>
+      <AnimatedSection className="mt-14 text-center" delay={60}>
+        {/* Prüfstands-Anker: "Ihre Anfrage" */}
+        <span className="text-[13px] font-heading font-semibold uppercase tracking-[0.1em] bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent">
+          Ihre Anfrage
+        </span>
+        <div className="mt-3">
+          <Headline
+            text={
+              sofort
+                ? "Björn meldet sich\nin 2 Stunden."
+                : "Anfrage erfolgreich\nübermittelt."
+            }
+          />
+        </div>
+        <p className="mt-3 text-[16px] text-slate-500 max-w-[520px] mx-auto leading-relaxed">
+          {sofort
+            ? "Ihr Bedarf ist dringend — Björn prüft sofort verfügbare Fachkräfte und meldet sich persönlich bei Ihnen."
+            : "Björn erstellt Ihnen ein individuelles Angebot mit vorqualifizierten Kandidatenprofilen."}
+        </p>
+      </AnimatedSection>
 
-        <motion.div {...fade(0.15)} style={{ textAlign: "center", marginBottom: 36 }}>
-          <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.3)", marginBottom: 14 }}>
-            {result.vorname} · Dein persönliches Ergebnis
-          </p>
-          <motion.span {...fade(0.3)} style={S.tag(true)}>{profil.label}</motion.span>
-          <motion.h1 {...fade(0.45, 24)} style={{ ...S.h1, marginTop: 8 }}>
-            {profil.headline[0]}<br />
-            <span style={S.grad}>{profil.headline[1]}</span>
-          </motion.h1>
-        </motion.div>
+      {schlechteErfahrung && (
+        <AnimatedSection className="mt-8" delay={120}>
+          <Karte>
+            <h3 className="font-heading font-bold text-[17px] text-slate-900 mb-2">
+              Wir haben Ihre Erfahrung gelesen
+            </h3>
+            <p className="text-[15px] text-slate-600 leading-relaxed">
+              Schlechte Erfahrungen entstehen meist durch fehlende Qualitätskontrolle. Bei Persos
+              wird jede Fachkraft persönlich geprüft, bevor sie zu Ihnen kommt.
+            </p>
+          </Karte>
+        </AnimatedSection>
+      )}
 
-        <motion.div {...fade(0.65)} style={{ display: "flex", justifyContent: "center", marginBottom: 32 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 999, padding: "8px 16px" }}>
-            <div style={{ display: "flex" }}>{["🧑‍⚕️","👩‍⚕️","🩺"].map((e,i) => <span key={i} style={{ fontSize: 13, width: 24, height: 24, borderRadius: "50%", background: "rgba(255,255,255,0.07)", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(255,255,255,0.1)", marginLeft: i > 0 ? -5 : 0 }}>{e}</span>)}</div>
-            <span style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 12, color: "rgba(255,255,255,0.4)" }}><strong style={{ color: "rgba(255,255,255,0.8)" }}>{socialCount}</strong> Pflegekräfte diese Woche</span>
-          </div>
-        </motion.div>
-
-        <motion.div {...fade(0.8)} style={{ ...S.cardBlue, marginBottom: 14 }}>
-          <div style={{ position: "absolute", top: -40, right: -40, width: 120, height: 120, borderRadius: "50%", background: "rgba(249,115,22,0.12)", filter: "blur(40px)" }} />
-          <p style={S.label}>Deine Vergütung als {profil.label}</p>
-          <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 900, fontSize: "clamp(20px,4vw,28px)", color: "#fff", letterSpacing: "-0.02em", marginBottom: 20, lineHeight: 1.2 }}>{profil.vergütung}</p>
-          <div style={{ display: "flex", flexDirection: "column" as const, gap: 10 }}>
-            {profil.vorteile.map((v, i) => (
-              <motion.div key={v} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 1.0 + i * 0.07 }} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 20, height: 20, borderRadius: "50%", background: "rgba(52,211,153,0.13)", border: "1px solid rgba(52,211,153,0.28)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Check size={11} color="#34d399" strokeWidth={3} /></div>
-                <span style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.78)" }}>{v}</span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {pains.length > 0 && (
-          <motion.div {...fade(1.1)} style={{ marginBottom: 14 }}>
-            <p style={{ ...S.label, textAlign: "center" as const, marginBottom: 10 }}>Was das für dich bedeutet</p>
-            <div style={{ display: "flex", flexDirection: "column" as const, gap: 8 }}>
-              {pains.slice(0, 3).filter(p => PAIN_ANTWORTEN[p]).map((p, i) => (
-                <motion.div key={p} whileHover={{ rotate: 0, scale: 1.01 }} initial={{ rotate: i % 2 === 0 ? -0.3 : 0.3 }}
-                  style={{ padding: "13px 18px", borderRadius: 14, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", display: "flex", alignItems: "center", gap: 12, marginLeft: i % 2 !== 0 ? 8 : 0, marginRight: i % 2 === 0 ? 8 : 0 }}>
-                  <span style={{ color: "rgba(249,115,22,0.7)", fontWeight: 700, flexShrink: 0 }}>→</span>
-                  <span style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.72)", lineHeight: 1.4 }}>{PAIN_ANTWORTEN[p]}</span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        )}
-
-        <motion.div {...fade(1.3)} style={{ display: "flex", justifyContent: "center", gap: 20, marginBottom: 28 }}>
-          {[{ i: <Star size={10} />, t: "4,9 Google" }, { i: <MapPin size={10} />, t: "Berlin seit 2017" }, { i: <span style={{ fontSize: 10 }}>✓</span>, t: "TV GVP + außertariflich" }].map(({ i, t }) => (
-            <div key={t} style={{ display: "flex", alignItems: "center", gap: 5, color: "rgba(255,255,255,0.22)" }}>{i}<span style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 11, fontWeight: 600 }}>{t}</span></div>
-          ))}
-        </motion.div>
-
-        <motion.div {...fade(1.45)} style={{ ...S.cardBlue, display: "flex", alignItems: "center", gap: 16, marginBottom: 20 }}>
-          <div style={{ width: 44, height: 44, borderRadius: "50%", background: "linear-gradient(135deg,#2563eb,#38bdf8)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 900, fontSize: 18, color: "#fff" }}>P</div>
-          <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, lineHeight: 1.55, color: "rgba(255,255,255,0.65)", margin: 0 }}>
-            <strong style={{ color: "#fff" }}>Team Persos</strong> bereitet jetzt dein Angebot vor – mit passendem Job als {profil.label} und deinen Wunschbedingungen. Meldung innerhalb von <strong style={{ color: "#fff" }}>24h</strong>.
-          </p>
-        </motion.div>
-
-        <motion.div {...fade(1.6)} style={{ display: "flex", flexDirection: "column" as const, gap: 10 }}>
-          <a href="/pflegekraefte" style={S.ctaMain}>Jetzt Stelle finden <ArrowRight size={16} /></a>
-          <a href="tel:+4930208475040" style={S.ctaGhost}><Phone size={14} /> Direkt anrufen</a>
-          <a href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – Wunschdienstplan, kein Einspringen. Mach den Check: https://www.persos-personal.de/quiz`)}`} target="_blank" rel="noopener noreferrer"
-            style={{ ...S.ctaGhost, border: "1px solid rgba(52,211,153,0.2)", color: "rgba(52,211,153,0.65)" }}>📲 Ergebnis teilen</a>
-        </motion.div>
-
-        <motion.p {...fade(1.8, 0)} style={{ textAlign: "center" as const, fontSize: 11, color: "rgba(255,255,255,0.16)", marginTop: 28, fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", lineHeight: 1.6 }}>
-          Außertarifliche Vergütung nach TV GVP + individuelle Vereinbarung.<br />Unverbindlich. Kostenlos. Kein Spam.
-        </motion.p>
-      </div>
-    </div>
+      <AnimatedSection className="mt-12" delay={60}>
+        <h3 className="font-heading font-bold text-[20px] md:text-[24px] text-slate-900 text-center mb-6">
+          Was als Nächstes passiert
+        </h3>
+        <Schritte schritte={sofort ? SCHRITTE_B2B_SOFORT : SCHRITTE_B2B} />
+        <Aktionen href="/einrichtungen" label="Alle Leistungen ansehen" sieDuzen={false} />
+        <Vertrauenszeile />
+      </AnimatedSection>
+    </>
   );
-}
+};
 
-function EinrichtungErgebnis({ result }: { result: QuizResult }) {
-  const isUrgent = result.answers.dringlichkeit === "sofort";
-  const hasNegExp = result.answers.erfahrung === "negativ";
+/* ── Zustand C: alle uebrigen Formulare (14 von 41 Wegen) ────────────────── */
+const AllgemeinerDank = () => (
+  <AnimatedSection className="mt-10" delay={60}>
+    <p className="text-[16px] text-slate-600 text-center max-w-[520px] mx-auto leading-relaxed mb-8">
+      Wir melden uns telefonisch, per WhatsApp oder per E-Mail — du entscheidest, was dir
+      lieber ist.
+    </p>
+    <h3 className="font-heading font-bold text-[20px] md:text-[24px] text-slate-900 text-center mb-6">
+      Deine nächsten Schritte
+    </h3>
+    <Schritte schritte={SCHRITTE_B2C} />
+    <Aktionen href="/pflegekraefte" label="Jobs ansehen" />
+    <Vertrauenszeile />
+  </AnimatedSection>
+);
 
-  return (
-    <div style={S.page}>
-      <Noise />
-      <div style={{ position: "absolute", top: "-20%", right: "-10%", width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle,rgba(249,115,22,0.09) 0%,transparent 70%)", pointerEvents: "none" }} />
-      <div style={S.inner}>
-        <motion.p {...fade(0)} style={S.logo}>PERSOS · BERLIN</motion.p>
-
-        <motion.div {...fade(0.2)} style={{ textAlign: "center", marginBottom: 32 }}>
-          <div style={{ position: "relative", width: 88, height: 88, margin: "0 auto 20px" }}>
-            <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: isUrgent ? "rgba(249,115,22,0.18)" : "rgba(37,99,235,0.18)" }} />
-            <div style={{ position: "absolute", inset: 4, borderRadius: "50%", background: "#0a0d14", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34 }}>{isUrgent ? "⚡" : "✅"}</div>
-          </div>
-          <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.3)", marginBottom: 14 }}>
-            {result.vorname} {result.nachname} · Ihre Anfrage
-          </p>
-          <motion.h1 {...fade(0.4, 18)} style={S.h1}>
-            {isUrgent ? <><span style={S.grad}>Björn meldet sich</span><br />in 2 Stunden</> : <><span style={S.grad}>Anfrage erfolgreich</span><br />übermittelt</>}
-          </motion.h1>
-        </motion.div>
-
-        <motion.p {...fade(0.6)} style={{ textAlign: "center" as const, fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 15, lineHeight: 1.65, color: "rgba(255,255,255,0.48)", marginBottom: 32 }}>
-          {isUrgent ? "Ihr Bedarf ist dringend – Björn prüft sofort verfügbare Fachkräfte und meldet sich persönlich bei Ihnen." : "Björn erstellt Ihnen ein individuelles Angebot mit vorqualifizierten Kandidatenprofilen."}
-        </motion.p>
-
-        {hasNegExp && (
-          <motion.div {...fade(0.75)} style={{ ...S.cardOrange, marginBottom: 16 }}>
-            <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 700, fontSize: 13, color: "rgba(249,163,22,0.9)", marginBottom: 6 }}>⚠️ Wir haben Ihre Erfahrung gelesen</p>
-            <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, color: "rgba(255,255,255,0.58)", lineHeight: 1.6 }}>Schlechte Erfahrungen entstehen meist durch fehlende Qualitätskontrolle. Bei Persos wird jede Fachkraft persönlich geprüft.</p>
-          </motion.div>
-        )}
-
-        <motion.div {...fade(0.9)} style={{ ...S.card, marginBottom: 14 }}>
-          <p style={S.label}>Was als nächstes passiert</p>
-          {[
-            { icon: "📞", text: isUrgent ? "Björn ruft innerhalb von 2h an" : "Björn meldet sich innerhalb von 24h", hi: true },
-            { icon: "📋", text: "Bedarfsanalyse & Kandidatenprofile", hi: false },
-            { icon: "⚡", text: "Einsatzstart i.d.R. innerhalb 48h", hi: false },
-          ].map(({ icon, text, hi }, i) => (
-            <motion.div key={text} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 1.1 + i * 0.1 }}
-              style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: i < 2 ? 14 : 0 }}>
-              <span style={{ fontSize: 20, width: 32, textAlign: "center" as const, flexShrink: 0 }}>{icon}</span>
-              <span style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 14, fontWeight: 700, color: hi ? "rgba(147,197,253,0.88)" : "rgba(255,255,255,0.55)" }}>{text}</span>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <motion.div {...fade(1.2)} style={{ ...S.cardBlue, display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
-          <div style={{ width: 44, height: 44, borderRadius: "50%", background: "linear-gradient(135deg,#2563eb,#38bdf8)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 22 }}>👨‍💼</div>
-          <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, lineHeight: 1.55, color: "rgba(255,255,255,0.62)", margin: 0 }}>
-            <strong style={{ color: "#fff" }}>Björn</strong> – Ihr persönlicher Ansprechpartner für Personallösungen in Berlin.
-          </p>
-        </motion.div>
-
-        <motion.div {...fade(1.35)} style={{ display: "flex", flexDirection: "column" as const, gap: 10 }}>
-          <a href="/einrichtungen#anfrage" style={S.ctaMain}>Weitere Anfrage stellen <ArrowRight size={16} /></a>
-          <a href="/einrichtungen" style={S.ctaGhost}>Alle Leistungen ansehen</a>
-        </motion.div>
-      </div>
-    </div>
-  );
-}
-
-function GenericDanke() {
-  return (
-    <div style={{ ...S.page, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <Noise />
-      <div style={{ position: "absolute", top: "30%", left: "50%", transform: "translateX(-50%)", width: 600, height: 600, borderRadius: "50%", background: "radial-gradient(circle,rgba(249,115,22,0.08) 0%,transparent 70%)", pointerEvents: "none" }} />
-      <div style={{ maxWidth: 480, margin: "0 auto", padding: "48px 20px", textAlign: "center", position: "relative" as const, zIndex: 1 }}>
-        <motion.p {...fade(0)} style={S.logo}>PERSOS · BERLIN</motion.p>
-
-        <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.2 }}
-          style={{ width: 96, height: 96, borderRadius: "50%", background: "linear-gradient(135deg,#f97316,#ea580c)", boxShadow: "0 0 60px rgba(249,115,22,0.4)", margin: "0 auto 32px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <motion.svg width="44" height="44" viewBox="0 0 44 44" fill="none">
-            <motion.path d="M10 22l9 9 16-16" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.5 }} />
-          </motion.svg>
-        </motion.div>
-
-        <motion.h1 {...fade(0.35, 18)} style={{ ...S.h1, marginBottom: 16 }}>Vielen Dank! 🎉</motion.h1>
-
-        <motion.p {...fade(0.5)} style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 16, lineHeight: 1.65, color: "rgba(255,255,255,0.5)", marginBottom: 36 }}>
-          Deine Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von{" "}
-          <span style={{ color: "rgba(249,163,22,0.9)", fontWeight: 700 }}>24 Stunden</span> persönlich bei dir.
-        </motion.p>
-
-        <motion.div {...fade(0.65)} style={{ ...S.card, marginBottom: 28, textAlign: "left" as const }}>
-          <p style={S.label}>Deine nächsten Schritte</p>
-          {["Wir melden uns innerhalb von 24 Stunden persönlich.", "Per Telefon, WhatsApp oder E-Mail – du entscheidest.", "Viele Einsätze starten kurzfristig – oft schon in 48h."].map((step, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: i < 2 ? 12 : 0 }}>
-              <div style={{ width: 22, height: 22, borderRadius: "50%", background: "linear-gradient(135deg,#2563eb,#38bdf8)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontWeight: 800, fontSize: 11, color: "#fff", marginTop: 1 }}>{i + 1}</div>
-              <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 13, lineHeight: 1.55, color: "rgba(255,255,255,0.58)" }}>{step}</p>
-            </div>
-          ))}
-        </motion.div>
-
-        <motion.div {...fade(0.8)} style={{ display: "flex", gap: 10 }}>
-          <a href="/pflegekraefte" style={{ ...S.ctaMain, flex: 1 }}>Jobs ansehen <ArrowRight size={15} /></a>
-          <a href="tel:+4930208475040" style={{ ...S.ctaGhost, flex: 1 }}><Phone size={14} /> Anrufen</a>
-        </motion.div>
-
-        <motion.p {...fade(1.0, 0)} style={{ marginTop: 24, fontSize: 11, color: "rgba(255,255,255,0.17)", fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)" }}>
-          Keine Weitergabe · Kostenlos · Berlin
-        </motion.p>
-      </div>
-    </div>
-  );
-}
-
-const DankePage = () => {
-  const [result, setResult] = useState<QuizResult | null>(null);
-  const [ready, setReady] = useState(false);
+export default function DankePage() {
+  const [ergebnis, setErgebnis] = useState<QuizErgebnis | null>(null);
+  const [gelesen, setGelesen] = useState(false);
 
   useEffect(() => {
+    // Das Quiz legt sein Ergebnis hier ab. Einmalig: nach dem Lesen geloescht,
+    // ein Reload zeigt deshalb bewusst den allgemeinen Dank.
     try {
-      const raw = sessionStorage.getItem("persosQuizResult");
-      if (raw) { setResult(JSON.parse(raw) as QuizResult); sessionStorage.removeItem("persosQuizResult"); }
-    } catch (_) {}
-    setReady(true);
+      const roh = sessionStorage.getItem("persosQuizResult");
+      if (roh) {
+        setErgebnis(JSON.parse(roh) as QuizErgebnis);
+        sessionStorage.removeItem("persosQuizResult");
+      }
+    } catch (_) {
+      // Privates Fenster o. ae. — der allgemeine Dank ist dann richtig.
+    }
+    setGelesen(true);
   }, []);
 
-  if (!ready) return null;
-  if (result?.quiz === "pflegekraft") return <PflegekraftErgebnis result={result} />;
-  if (result?.quiz === "einrichtung") return <EinrichtungErgebnis result={result} />;
-  return <GenericDanke />;
-};
-
-export default DankePage;
+  return (
+    <section className="relative py-14 md:py-20 overflow-x-clip">
+      {/* Heller Verlauf statt Vollbild-Schwarz — dieselbe Flaeche wie auf den
+          uebrigen Seiten (vgl. TrustBadges.tsx). */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% 0%, hsl(213,70%,97%) 0%, hsl(210,40%,99%) 60%)",
+        }}
+      />
+      <div className="relative container mx-auto px-4">
+        <div className="max-w-[680px] mx-auto">
+          <Kopf vorname={ergebnis?.vorname} />
+          {!gelesen ? null : ergebnis?.quiz === "pflegekraft" ? (
+            <ErgebnisPflegekraft ergebnis={ergebnis} />
+          ) : ergebnis?.quiz === "einrichtung" ? (
+            <ErgebnisEinrichtung ergebnis={ergebnis} />
+          ) : (
+            <AllgemeinerDank />
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
