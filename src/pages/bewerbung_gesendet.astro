@@ -6,6 +6,7 @@ import { getImageVariants } from '@/lib/imageVariants';
 import logoPersos from '@/assets/persos-logo.webp';
 import fotoQuer from '@/assets/danke/danke-team-quer.webp';
 import fotoHoch from '@/assets/danke/danke-team-hoch.webp';
+import welle from '@/assets/danke/danke-welle.webp';
 
 // Die Varianten entstehen beim Build (astro:assets). React kann getImage()
 // nicht aufrufen, deshalb kommen sie als Prop in das Island — dasselbe Muster
@@ -70,5 +71,6 @@ const imageVariants = await getImageVariants();
     logo={logoPersos.src}
     fotoQuer={fotoQuer.src}
     fotoHoch={fotoHoch.src}
+    welle={welle.src}
   />
 </BaseLayout>
