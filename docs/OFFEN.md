@@ -42,6 +42,7 @@ Vollständige Unterlage: **[ADS_HANDOFF.md](ADS_HANDOFF.md)** — die gibst du k
 | **Einen `ZZTEST`-Kontakt in HubSpot ansehen** | Dass HubSpot annimmt, ist jetzt **echt** belegt: 42 vollständig ausgefüllte Sendungen über jeden Weg der Website, alle `HTTP 200` (`research/healthcheck/data/echt-lauf.json`). Offen bleibt nur, was im Kontakt **steht** — Berufsgruppe als sauberer Auswahlwert, Quiz-Antworten im Nachrichtenfeld. Das sieht man nur im Portal. |
 | **`hs_google_click_id` in allen vier Formularen ergänzen** | Der Code sendet es korrekt, aber **kein** Formular kennt das Feld — HubSpot verwirft es still und antwortet 200. Solange das so ist, erfährt Google Ads nie, welche Anzeige eine Bewerbung gebracht hat. Marketing → Formulare → bearbeiten → Feld hinzufügen → als **verstecktes Feld**. Für alle vier. |
 | **Testkontakte löschen** | Filter: Vorname ist `ZZTEST`. Darunter die älteren Prüfläufe, **42 aus dem Echt-Lauf** (`research/healthcheck/data/echt-lauf.json`) und **3 aus dem Pflichtfeld-Beweis** (`Pflichtfeld-leer`, `-slug`, `-gueltig`). Dazu vier ältere mit `PROBE` in jedem Feld. |
+| **Herkunft von 7 Bildern bestätigen** | `op-chirurgie`, `intensivpflege`, `intensiv-pflege-frau`, `personaldisposition-office`, `kinderkrankenpflege-hero`, `team-pflegekraefte`, `berlin-skyline` stehen in `src/data/bildherkunft.ts` auf **`unklar`**. Sie wirken wie echte Fotografie, aber in den Dateien steht keine Herkunft — kein C2PA, kein EXIF. Sie tragen deshalb kein KI-Kennzeichen und werden auf `/bildnachweis` offen als „Herkunft in Klärung" geführt. Was davon KI ist, weiß nur, wer es erstellt hat. |
 | **Search-Console-Export** (Queries + Pages + Länder, 12 Monate) | Für „welche Suchbegriffe bringen wirklich Bewerbungen". Ohne die Daten wird nicht geraten. |
 | **apex-Redirect 307 → 308** | Vercel → Domain-Einstellungen, **nicht** `vercel.json`. Für eine Domain-Kanonisierung gehört dort ein permanenter Redirect. |
 
@@ -54,7 +55,6 @@ Vollständige Unterlage: **[ADS_HANDOFF.md](ADS_HANDOFF.md)** — die gibst du k
 - **`unsplashImage` in `jobsData.ts`** ist ein toter Fallback (alle 33 Jobs haben lokale Bilder), ~3 KB pro Job-Seite.
 - **UTM-Parameter gehen nicht als eigene HubSpot-Felder mit** — nur die GCLID. Für den Offline-Import reicht das; für Auswertung direkt in HubSpot wären eigene Felder nötig.
 - **Kein Hostname-Guard am GTM-Loader.** Würde Preview-/Localhost-Pings verhindern, fasst aber die sensibelste Zeile im Projekt an.
-- **Hero-Bilder kommen von `images.unsplash.com`.** Beim Prüflauf gemessen: mehrere Seiten laden Bilder von einem Fremd-Host. Das kostet Tempo und überträgt die IP-Adresse der Besucher an einen Dritten — für eine Seite mit Consent-Banner ein eigenes Thema. Lokale Kopien wären der Weg.
 
 ---
 
@@ -74,6 +74,10 @@ Damit niemand doppelt arbeitet:
 - ~~Ein Pflichtfeld kann leer rausgehen, ohne dass es auffällt~~ — `npm run gate:hubspot` liest `required` aus der HubSpot-API und wird rot
 - ~~Der Prüfstand deckt Sende-Stellen nur nach Anzahl ab~~ — jeder Weg benennt jetzt die Komponente, die er befährt
 - ~~Der Intro-Loader verdeckt den Einstieg auf bezahlten Klicks~~ — auf den fünf LPs abgeschaltet, gemessen mit `npm run sicht:ads`
+- ~~KI-Bilder sind nicht gekennzeichnet~~ — 27 fotorealistische KI-Bilder tragen „KI-generiert", alle 93 Bilder stehen mit Herkunft auf `/bildnachweis`, ein Gate hält die Liste dicht
+- ~~Hero-Bilder kommen von images.unsplash.com~~ — alle 12 sichtbaren lokal, dazu 34 tote `unsplashImage`-Felder entfernt
+- ~~Die Danke-Seite ist ein schwarzer Fremdkörper~~ — hell und markenkonform, alle drei Zustände gerendert und im Repo belegt
+- ~~Jeder Fachpfleger sieht dasselbe falsche Profil~~ — die Profiltabelle stand doppelt und lief auseinander; jetzt einmal in `src/lib/quizProfil.ts`
 - ~~Berufsgruppe und Quiz-Antworten kommen im Kontakt an~~ — Berufsgruppe wird in einen gültigen Wert der HubSpot-Auswahlliste übersetzt, alle Antworten zusätzlich im Klartext im Nachrichtenfeld
 
 ---
