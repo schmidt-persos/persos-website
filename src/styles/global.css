@@ -223,6 +223,49 @@
            font-heading font-semibold bg-sky-50 text-sky-700 border border-sky-200;
   }
 
+  /* Hinweis auf ein KI-erzeugtes Bild.
+     Sitzt unten rechts IM Bild und haengt sich an den naechsten positionierten
+     Vorfahren — der Aufrufer zieht dafuer keine eigene Huelle ein (siehe
+     ImageVariants.tsx). Klein und ruhig: Es soll lesbar sein, ohne das Motiv zu
+     erschlagen oder einen CTA zu stoeren. Welche Bilder ihn bekommen, steht in
+     src/data/bildherkunft.ts; scripts/gate-bildherkunft.mjs haelt das dicht. */
+  /* Das Haekchen auf der Danke-Seite. Bewusst CSS statt framer-motion: auf der
+     Seite, auf der die Ads-Conversion feuert, waere ein eigener JS-Chunk der
+     teuerste Ort im Projekt. Die globale Reduced-Motion-Regel in BaseLayout
+     klemmt die Dauer auf 0.01ms — der Haken steht dann sofort fertig da, was
+     genau richtig ist. */
+  .danke-haken {
+    @apply inline-flex items-center justify-center w-[72px] h-[72px] rounded-full;
+    color: #fff;
+    background: var(--gradient-brand-sky);
+    box-shadow: 0 8px 28px -6px rgba(27, 95, 173, 0.45);
+    animation: danke-haken-auf 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .danke-haken svg path {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: danke-haken-strich 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+  }
+  @keyframes danke-haken-auf {
+    from { opacity: 0; transform: scale(0.82); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes danke-haken-strich {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .ki-hinweis {
+    @apply absolute bottom-2 right-2 z-10 pointer-events-none select-none
+           inline-flex items-center rounded-full px-2 py-[2px]
+           font-heading font-semibold text-[11px] leading-[1.4] tracking-[0.01em];
+    color: rgba(255, 255, 255, 0.92);
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    /* Auf hellen Motiven braucht es eine Kante, sonst verschwindet der Hinweis. */
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
   .badge-on-navy {
     @apply inline-flex items-center px-3 py-1 rounded-full text-[12px] font-heading font-semibold;
     background: rgba(255,255,255,0.10);

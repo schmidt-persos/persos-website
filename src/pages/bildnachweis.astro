@@ -1,0 +1,110 @@
+---
+// Bildnachweis — die vollstaendige Herkunft aller Bilder dieser Website.
+//
+// Die Seite wird AUS src/data/bildherkunft.ts erzeugt, nicht von Hand gepflegt.
+// Eine zweite, handgefuehrte Liste liefe binnen Wochen auseinander — genau das
+// ist in diesem Projekt schon einmal passiert (die Berufsgruppen-Werte standen
+// doppelt und unterschieden sich in Satzzeichen).
+//
+// scripts/gate-bildherkunft.mjs haelt die Liste und src/assets/ deckungsgleich:
+// ein Bild ohne Eintrag macht den Vorflug rot.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BILDHERKUNFT, KI_HINWEIS, type Herkunft } from '../data/bildherkunft';
+
+const GRUPPEN: { art: Herkunft; titel: string; text: string }[] = [
+  {
+    art: 'ki-foto',
+    titel: 'Mit KI erzeugte Bilder',
+    text: `Diese Bilder wurden mit generativer KI erstellt. Sie zeigen keine realen Personen und keine realen Situationen. Auf der Website tragen sie den sichtbaren Hinweis „${KI_HINWEIS}".`,
+  },
+  {
+    art: 'ki-illustration',
+    titel: 'Mit KI erzeugte Illustrationen',
+    text: 'Grafiken und Symbolbilder ohne fotografischen Anspruch — sie stellen keine Personen oder Orte dar. Sie tragen deshalb keinen Hinweis am Bild, werden hier aber vollständig aufgeführt.',
+  },
+  {
+    art: 'gekauft',
+    titel: 'Lizenzierte Fotografien',
+    text: 'Echte Fotografien, über eine Bildagentur lizenziert oder unter der Unsplash-Lizenz genutzt.',
+  },
+  {
+    art: 'eigenes-foto',
+    titel: 'Eigene Aufnahmen',
+    text: 'Fotos unserer Mitarbeiterinnen und Mitarbeiter, selbst aufgenommen und mit deren Einverständnis veröffentlicht.',
+  },
+  {
+    art: 'logo',
+    titel: 'Wort- und Bildmarken',
+    text: 'Logos. Fremde Marken bleiben Eigentum der jeweiligen Rechteinhaber.',
+  },
+  {
+    art: 'unklar',
+    titel: 'Herkunft in Klärung',
+    text: 'Für diese Bilder ist die Herkunft noch nicht abschließend bestätigt. Wir führen sie hier offen auf, statt eine Angabe zu machen, die wir nicht belegen können.',
+  },
+];
+
+const eintraege = Object.entries(BILDHERKUNFT).sort(([a], [b]) => a.localeCompare(b, 'de'));
+const jeGruppe = GRUPPEN.map((g) => ({
+  ...g,
+  bilder: eintraege.filter(([, e]) => e.herkunft === g.art),
+})).filter((g) => g.bilder.length > 0);
+
+const gesamt = eintraege.length;
+const kiAnzahl = eintraege.filter(([, e]) => e.herkunft.startsWith('ki-')).length;
+---
+
+<BaseLayout
+  title="Bildnachweis – Persos Personal Services"
+  description="Woher die Bilder auf dieser Website stammen: mit KI erzeugte Motive, lizenzierte Fotografien und eigene Aufnahmen — vollständig aufgeführt."
+>
+  <section class="relative py-14 md:py-20">
+    <div class="container mx-auto px-4">
+      <div class="max-w-[760px] mx-auto">
+
+        <h1 class="font-heading font-extrabold text-[30px] md:text-[42px] leading-[1.12] tracking-[-0.02em] text-slate-900">
+          Bildnachweis
+        </h1>
+        <p class="mt-4 text-[16px] md:text-[17px] text-slate-500 leading-relaxed">
+          Ein Teil der Motive auf dieser Website wurde mit generativer KI erstellt. Wir halten
+          das für angabepflichtig und führen deshalb <strong class="text-slate-700 font-heading font-semibold">alle {gesamt} Bilder</strong>
+          dieser Website mit ihrer Herkunft auf — {kiAnzahl} davon sind mit KI entstanden.
+        </p>
+        <p class="mt-3 text-[15px] text-slate-500 leading-relaxed">
+          Fotorealistische KI-Bilder tragen zusätzlich direkt am Bild den Hinweis
+          <span class="inline-flex items-center rounded-full px-2 py-[2px] font-heading font-semibold text-[11px] text-white align-middle" style="background: rgba(15,23,42,0.72);">{KI_HINWEIS}</span>.
+          Sie zeigen keine realen Personen. Wo eine Person auf dieser Website wirklich bei Persos
+          arbeitet, ist das Foto eine eigene Aufnahme.
+        </p>
+
+        {jeGruppe.map((g) => (
+          <div class="mt-12">
+            <h2 class="font-heading font-bold text-[22px] md:text-[26px] tracking-[-0.02em] text-slate-900">
+              {g.titel}
+              <span class="ml-2 align-middle badge-sky">{g.bilder.length}</span>
+            </h2>
+            <p class="mt-2 text-[15px] text-slate-500 leading-relaxed max-w-[640px]">{g.text}</p>
+            <ul class="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              {g.bilder.map(([name, e]) => (
+                <li class="text-[14px] text-slate-600 leading-relaxed border-b border-slate-100 py-1.5">
+                  <span class="font-heading font-semibold text-slate-800">{name}</span>
+                  {e.hinweis && <span class="block text-[13px] text-slate-500">{e.hinweis}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div class="mt-14 persos-card p-6">
+          <h2 class="font-heading font-bold text-[17px] text-slate-900">Etwas stimmt nicht?</h2>
+          <p class="mt-2 text-[15px] text-slate-600 leading-relaxed">
+            Wenn Sie meinen, ein Bild sei falsch zugeordnet oder verletze Rechte, schreiben Sie uns:
+            <a href="mailto:kontakt@persos-personal.de" class="link-underline font-heading font-semibold text-sky-700">kontakt@persos-personal.de</a>.
+            Wir prüfen das und korrigieren es.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>
