@@ -24,6 +24,7 @@ const SOURCES = {
   ...import.meta.glob<{ default: ImageMetadata }>('/src/assets/jobs/*.webp', { eager: true }),
   ...import.meta.glob<{ default: ImageMetadata }>('/src/assets/team/*.webp', { eager: true }),
   ...import.meta.glob<{ default: ImageMetadata }>('/src/assets/process-step-*.webp', { eager: true }),
+  ...import.meta.glob<{ default: ImageMetadata }>('/src/assets/trust/*.webp', { eager: true }),
 };
 
 let cache: ImageVariantMap | null = null;
