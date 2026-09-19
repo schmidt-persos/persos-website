@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Freigabe: Vertrauens-Sektionen · 20.09.2026</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg:#f5f8fc; --fg:#0f1b2d; --mut:#5d6f88; --li:#dfe8f4; --ka:#fff;
+    --blau:#2172ca; --orange:#f28c4a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#0d1521; --fg:#e8edf5; --mut:#93a3b8; --li:#22304a; --ka:#131e2f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+  header, main, footer { max-width:1180px; margin:0 auto; padding:0 20px; }
+  header { padding-top:44px; padding-bottom:8px; }
+  .label { color:var(--blau); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { font-size:clamp(28px,4.4vw,44px); line-height:1.1; letter-spacing:-.03em; margin:12px 0 10px; }
+  .lead { color:var(--mut); max-width:70ch; margin:0 0 8px; }
+  .warn { margin:22px 0 0; padding:14px 18px; background:#fff4e9; color:#6b4b2e; border-left:3px solid var(--orange);
+          border-radius:0 10px 10px 0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { background:#2a1f14; color:#f0d9c0; } }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:46px 0 4px; }
+  h2 + p { color:var(--mut); margin:0 0 18px; }
+  .paar { display:grid; gap:22px; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); align-items:start; }
+  @media (max-width:880px) { .paar { grid-template-columns:1fr; } }
+  figure { margin:0; background:var(--ka); border:1px solid var(--li); border-radius:16px; padding:12px; }
+  figure img { display:block; width:100%; height:auto; border-radius:9px; }
+  figcaption { color:var(--mut); font-size:13px; padding:9px 3px 2px; }
+  .handy figure { max-width:330px; }
+  .handy img { border:1px solid var(--li); }
+  ul.punkte { padding-left:0; list-style:none; }
+  ul.punkte li { background:var(--ka); border:1px solid var(--li); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  ul.punkte b { display:block; margin-bottom:2px; }
+  ul.punkte span { color:var(--mut); font-size:14px; }
+  .frage { border-left:3px solid var(--blau); }
+  code { background:rgba(33,114,202,.1); border-radius:5px; padding:1px 5px; font-size:13px; }
+  footer { padding:40px 20px 70px; color:var(--mut); font-size:14px; }
+</style>
+
+<header>
+  <p class="label">Persos · Startseite · zur Freigabe</p>
+  <h1>Zahlen und Benefits, nach deinem Mockup gebaut</h1>
+  <p class="lead">Beide Sektionen sind fertig und gemessen — auf dem Branch
+    <code>feat/trust-sektionen</code>, lokal. Die Startseite ist unverändert.</p>
+  <p class="warn"><b>Nichts davon ist online.</b> Kein Push, kein Deploy. Die Vorschau-Seite
+    existiert nur im lokalen Bauordner; im Repo liegt keine Route dafür. Eingebaut wird erst,
+    wenn du es sagst — dann sind es zwei Zeilen in <code>index.astro</code>.</p>
+</header>
+
+<main>
+  <h2>Zahlen, die für sich sprechen</h2>
+  <p>Große Foto-Karte links, Partner-Karte breit, darunter Besetzungszeit und Hotline.</p>
+  <div class="paar">
+    <figure>
+      <img src="screenshots/trust-zahlen-desktop.jpg" alt="Zahlen-Sektion am Computer">
+      <figcaption>Computer, 1440 px</figcaption>
+    </figure>
+    <div class="handy">
+      <figure>
+        <img src="screenshots/trust-zahlen-mobil.jpg" alt="Zahlen-Sektion auf dem Handy">
+        <figcaption>Handy, 390 px — hier läuft das Hochformat-Foto (A02)</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h2>Was dich bei uns erwartet</h2>
+  <p>Vier Karten, jede mit eigenem Motiv, darunter ein Weg statt vier gleichlautender Links.</p>
+  <div class="paar">
+    <figure>
+      <img src="screenshots/trust-benefits-desktop.jpg" alt="Benefits-Sektion am Computer">
+      <figcaption>Computer, 1440 px</figcaption>
+    </figure>
+    <div class="handy">
+      <figure>
+        <img src="screenshots/trust-benefits-mobil.jpg" alt="Benefits-Sektion auf dem Handy">
+        <figcaption>Handy, 390 px</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h2>Die Bausteine einzeln</h2>
+  <p>Aus der Lieferung übernommen (U01–U05) und die Handschrift, die ich ersetzt habe.</p>
+  <figure>
+    <img src="screenshots/trust-bausteine-desktop.jpg" alt="Die einzelnen UI-Bausteine">
+    <figcaption>Schichtübersicht, Besetzungsablauf, Zuschlags-Chips, Dienstwahl, Sonderzahlungen, Handschrift</figcaption>
+  </figure>
+
+  <h2>Wo ich vom Mockup abgewichen bin</h2>
+  <p>Jeder Punkt ist nachgemessen, nicht vermutet.</p>
+  <ul class="punkte">
+    <li><b>„bis zu 60 % über Tarif" statt „60 % über Tarif"</b>
+      <span>Dein eigener Standard lässt nur die eingeschränkte Form zu, und der Hero sagt sie bereits.
+      Ohne „bis zu" wäre es eine irreführende Werbeangabe. Das Sternchen öffnet dein vorhandenes
+      Vergütungs-Fenster.</span></li>
+    <li><b>Kein „Mehr erfahren" an jeder Karte</b>
+      <span>Acht gleichlautende Links helfen niemandem, und die Ziele gibt es gemessen gar nicht:
+      auf /pflegekraefte existiert nur die Sprungmarke „bewerbung". Stattdessen drei sprechende
+      Links in den Zahlen und ein Weg unter den Benefits.</span></li>
+    <li><b>Die Handschrift ist echter Text, nicht die gelieferte Grafik</b>
+      <span>Die gelieferte Datei „Mehr als ein Job. Dein nächster Schritt." ist eine nachgezeichnete
+      Rastergrafik und liest sich gerendert „Deir röchster Schrit!". Jetzt echter Schriftzug in
+      Caveat — der Font war im Projekt schon geladen.</span></li>
+    <li><b>Ohne „Dienst erfolgreich besetzt" und ohne die drei Avatar-Gesichter</b>
+      <span>Beides behauptet Daten: einen Live-Status und drei Personen, die es nicht gibt.
+      An ihrer Stelle: die schematische Schichtübersicht und die echten Netzwerk-Kategorien.</span></li>
+    <li><b>Die Zahlen stehen sofort da</b>
+      <span>Bisher zählte die Sektion von 0 hoch — ohne JavaScript und für Google stand dort
+      „0 Schichten besetzt". Jetzt steht die Zahl im Seitentext, die Zählung ist nur noch Zugabe.</span></li>
+    <li><b>Drei Motive sind neu gezeichnet</b>
+      <span>Die Illustrationen für Einrichtungen, Telefon und Abrechnung lagen nicht in der Lieferung
+      (nur ihre Vorschaubilder). Ich habe sie als Vektor nachgebaut: scharf auf jedem Display und
+      ein Zwanzigstel der Dateigröße.</span></li>
+  </ul>
+
+  <h2>Was ich von dir brauche</h2>
+  <p>Vier Entscheidungen — keine blockiert etwas, aber jede ändert eine Zahl oder einen Platz.</p>
+  <ul class="punkte">
+    <li class="frage"><b>100+ oder 200+ Kooperationspartner?</b>
+      <span>Die Startseite sagt 100+, dein Standard-Dokument und die FAQ sagen „über 200".
+      Gebaut ist der vorsichtigere Wert.</span></li>
+    <li class="frage"><b>Woher kommen die 120.000 Schichten?</b>
+      <span>Seit Gründung? Pro Jahr? Aktuell steht die Zahl ohne Zeitbezug — mit Zeitbezug ist sie
+      stärker und belastbarer.</span></li>
+    <li class="frage"><b>Reihenfolge auf der Startseite</b>
+      <span>Dein Mockup zeigt erst die Zahlen, dann die Benefits. Heute ist es umgekehrt, mit zwei
+      Sektionen dazwischen. Tauschen?</span></li>
+    <li class="frage"><b>Bleiben meine gezeichneten Motive?</b>
+      <span>Falls das Originalpaket mit den drei Illustrationen doch noch auftaucht, tausche ich sie.</span></li>
+  </ul>
+</main>
+
+<footer>
+  Gebaut am 20.09.2026 · Branch <code>feat/trust-sektionen</code> · Einzelheiten in
+  <code>docs/KONZEPT-2026-09-20-trust-sektionen.md</code><br>
+  Ansehen: <code>node scripts/vorschau-trust.mjs &amp;&amp; node scripts/sicht-trust.mjs --bilder</code>
+</footer>
