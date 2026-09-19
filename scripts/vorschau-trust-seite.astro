@@ -1,0 +1,61 @@
+---
+// VORLAGE — keine Route. scripts/vorschau-trust.mjs kopiert diese Datei fuer
+// die Dauer eines Builds nach src/pages/vorschau-trust.astro und entfernt sie
+// danach wieder. So entsteht die Seite nur in dist/ und kann nicht versehentlich
+// mit deployt werden: im Repo liegt unter src/pages/ nie eine Datei dafuer.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getImageVariants } from '@/lib/imageVariants';
+import StatsSectionV2 from '@/components/sections/home/StatsSectionV2.tsx';
+import TrustBadgesV2 from '@/components/sections/home/TrustBadgesV2.tsx';
+import ShiftIllustration from '@/components/trust/ShiftIllustration.tsx';
+import PlacementProcess from '@/components/trust/PlacementProcess.tsx';
+import PremiumChips from '@/components/trust/PremiumChips.tsx';
+import WishRosterPreview from '@/components/trust/WishRosterPreview.tsx';
+import SeasonalFrames from '@/components/trust/SeasonalFrames.tsx';
+import Handwriting from '@/components/trust/Handwriting.tsx';
+
+const imageVariants = await getImageVariants();
+---
+
+<BaseLayout title="Vorschau: Vertrauens-Sektionen" description="Interne Vorschau" noIndex={true}>
+  <div id="bausteine" class="container mx-auto px-4 pt-28 pb-10">
+    <p class="text-[11px] font-heading font-semibold uppercase tracking-[0.14em] text-slate-500">
+      Nur Vorschau &middot; nicht veroeffentlicht
+    </p>
+    <h1 class="font-heading font-bold text-[26px] text-slate-900 mt-2">Bausteine einzeln</h1>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 items-start">
+      <div class="rounded-2xl border border-sky-100 bg-white p-5">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-slate-500 mb-3">U01 Schichten</p>
+        <ShiftIllustration client:load />
+      </div>
+      <div class="rounded-2xl border border-sky-100 bg-white p-5">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-slate-500 mb-3">U02 Besetzung</p>
+        <PlacementProcess client:load />
+      </div>
+      <div class="rounded-2xl border border-sky-100 bg-white p-5">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-slate-500 mb-3">U04 Zuschlaege</p>
+        <PremiumChips client:load />
+      </div>
+      <div class="rounded-2xl border border-sky-100 bg-white p-5">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-slate-500 mb-3">U03 Dienstwahl</p>
+        <WishRosterPreview client:load />
+      </div>
+      <div class="rounded-2xl border border-sky-100 bg-white p-5">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-slate-500 mb-3">U05 Sonderzahlungen</p>
+        <SeasonalFrames client:load />
+      </div>
+      <div class="rounded-2xl border border-sky-100 bg-white p-5">
+        <p class="text-[11px] uppercase tracking-[0.12em] text-slate-500 mb-3">Handschrift statt U06/U07</p>
+        <Handwriting client:load lines={['Pflege bewegt', 'Menschen.']} swoosh={true} className="text-[24px]" />
+      </div>
+    </div>
+  </div>
+
+  <div id="zahlen">
+    <StatsSectionV2 imageVariants={imageVariants} client:load />
+  </div>
+
+  <div id="benefits">
+    <TrustBadgesV2 imageVariants={imageVariants} client:load />
+  </div>
+</BaseLayout>
