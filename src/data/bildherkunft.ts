@@ -153,6 +153,17 @@ export const BILDHERKUNFT: Record<string, Bildeintrag> = {
   "marina": { herkunft: "eigenes-foto" },
   "prop-ed-med-team": { herkunft: "eigenes-foto" },
 
+  // ── Vertrauens-Sektionen: Asset-Lieferung vom 19.09.2026 ─────────────────
+  // Fuenf Motive, erzeugt nach den Einzelbriefs A01/A02/A06/A07/A08. Die
+  // Herkunft steht hier nicht wegen sichtbarer Artefakte, sondern weil die
+  // Lieferung selbst sie als erzeugt ausweist (asset_manifest.json) — das ist
+  // die Auskunft des Owners, nicht eine Vermutung am Bild.
+  "persos-trust-team-desktop": ki("KI-erzeugt nach Brief A01, Pflegeteam im Flur"),
+  "persos-trust-team-mobile": ki("KI-erzeugt nach Brief A02, Hochformat derselben Szene"),
+  "persos-benefit-night-shift": ki("KI-erzeugt nach Brief A06, Nachtdienst am Stuetzpunkt"),
+  "persos-benefit-summer": ki("KI-erzeugt nach Brief A07, Strand als Urlaubsmotiv"),
+  "persos-benefit-winter": ki("KI-erzeugt nach Brief A08, Weihnachtsbaum am Fenster"),
+
   // ── Marken ───────────────────────────────────────────────────────────────
   "logo-persos": { herkunft: "logo", hinweis: "eigene Wortbildmarke" },
   "logo-persos-opt": { herkunft: "logo", hinweis: "eigene Wortbildmarke" },
