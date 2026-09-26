@@ -760,3 +760,221 @@ Nach jedem Schritt: `npx astro build`, ohne Pipe, damit der Exit-Code sichtbar b
 **Abweichung vom Konzept (beim Ansehen entschieden):** Vor Takt 3 zeigt die Bühne nicht „bis zu 0 %" (liest sich wie eine Nullaussage), sondern groß den Namen des Bausteins, der gerade wächst. Die Zahl erscheint erst in Takt 3 und zählt dann hoch. Auf dem Handy liegen die Chips in Takt 4 über der ganzen Bühnenbreite, die Säule tritt zurück (in der schmalen Spalte wären sie höher als die Bühne gewesen, gemessen 219 px bei 210 px Bühne).
 
 **Offen:** WebKit meldet nach Neuladen mitten in der Bühne auf dem Handy Takt 5 statt 2 (Desktop korrekt). Der Treiber rechnet aus der tatsächlichen Lage; vermutlich stellt WebKit die Scrollposition vor dem Umbau der Höhen wieder her. Auf einem echten iPhone prüfen. Echte Geräte generell ungeprüft (nur WebKit-Emulation).
+
+---
+
+## Runde 4 (26.09.2026, Owner: „Extras kein Banger", „KI-Foto plus echte Bewertung, wir sind keine Betrüger") · gebaut, nicht live
+
+Worktree `~/dev/persos-pflegefachkraft`, Branch `feat/pflegefachkraft-berlin`. **Nichts geht live**, die Seite bleibt noindex.
+Runde 3 (Säule, Zahl 0 → 60) bleibt unverändert. Neu gebaut werden nur **Takt 4** („Und dazu") und **Takt 5** (Finale).
+
+---
+
+### 1 · Warum
+
+| Owner sagt | Befund | Folge |
+|---|---|---|
+| Die vorletzte Bühne mit „Jede Minute bezahlt, Urlaubs- und Weihnachtsgeld …" ist kein Banger | Heute: 5 graue Pillen, alle gleichzeitig. Kein Moment, kein Bild, kein Grund zum Weiterscrollen | Jedes Extra bekommt **seinen eigenen Moment** auf der Bühne |
+| KI-Foto plus echte Bewertung: „wir sind keine Betrüger" | Im Finale steht das Zitat von **Zeinab E.** (echt, Google) auf einem **KI-Foto**. Das liest sich, als wäre sie die Frau im Bild. Gemessen: Das ist die **einzige** Stelle der Seite mit dieser Paarung. Die Sternezeile im Hero ist eine Gesamtbewertung ohne Person und bleibt | **Foto und Zitat fliegen aus der Bühne.** Echte Bewertungen stehen weiter nur in der Bewertungs-Sektion, dort ohne Fotos |
+| Danach soll „Dein nächster Schritt: Bewirb dich jetzt" kommen, „richtig geil" | Heute ist das ein Absatz mit Knopf im Text | Das Finale wird selbst die **Bewerbung**: Das Paket wird zur Bewerbungskarte, und der Knopf steht auf der Bühne |
+
+**Die Geschichte der Bühne danach:** Erst entsteht dein Gehalt (Säule, 60 %). Dann packst du Extra für Extra dein Paket. Dann schließt sich das Paket zu deiner Bewerbung. Am Ende jedes Bogens steht **eine** Handlung.
+
+---
+
+### 2 · Scroll-Zeitachse (neu ab Takt 4)
+
+```
+ Takt  Punkt  Bühne (klebt)                                         Text (scrollt)
+ ────  ─────  ────────────────────────────────────────────────────  ────────────────────────────
+  0–3    –    wie Runde 3: Säule baut sich auf, Zahl zählt auf 60   Fundament … Zusammen
+  4      0    Säule tritt zurück; Karte 1 „Jede Minute bezahlt"     UND DAZU · Liste, Zeile 1 hell
+              fährt von unten in die Mitte, Uhr-Zeiger dreht einmal
+  4      1    Karte 1 rutscht nach hinten; Karte 2 „Urlaubs- und    Zeile 2 hell
+              Weihnachtsgeld" nach vorn, Sonne + Stern funkeln
+  4      2    Karte 3 „BVG-Abo": Ticket wird abgestempelt           Zeile 3 hell
+  4      3    Karte 4 „Altersvorsorge": Pflanze wächst aus dem Topf  Zeile 4 hell
+  4      4    Karte 5 „Kita-Zuschuss": Bauklötze fallen aufeinander  Zeile 5 hell
+              Zähler „5 von 5", der Stapel steht als Fächer
+  5      –    FINALE: Die 5 Karten ziehen sich zusammen und werden   DEIN NÄCHSTER SCHRITT
+              zur Bewerbungskarte. 3 Häkchen setzen sich, der        „Bewirb dich jetzt."
+              Fortschritt läuft auf 100 %, orange Glut, Knopf        + Knopf + Mikrozeile
+              [Jetzt bewerben →] auf der Bühne
+```
+Der Treiber bleibt `leselinie()`. Takt 4 nutzt seine **Punkte** (`data-punkt`): Jede Listenzeile im Text ist ein Punkt, und die Zeile an der Leselinie bestimmt die vordere Karte. Scrollweg in Takt 4: 5 × 34svh auf dem Desktop, 5 × 28svh auf dem Handy.
+
+---
+
+### 3 · Wortlaut am Platz (belegt, ohne „fair", ohne Gedankenstriche)
+
+**Takt 4, Text**
+- Kicker: **Und dazu**
+- Satz: **Mehr als Gehalt. Fünf Extras, die mit dir unterschreiben.**
+- Liste (= die 5 Punkte, jede Zeile mit kleinem Icon):
+
+| # | Karte / Zeile | Unterzeile auf der Karte | Beleg |
+|---|---|---|---|
+| 1 | Jede Minute bezahlt | Minutengenau nach TV GVP. Auch die Übergabe. | `BENTO.navy` („ab der ersten Minute, nach TV GVP. Auch die Übergabe"), PERSOS_STANDARD.md:335 |
+| 2 | Urlaubs- und Weihnachtsgeld | Zusätzlich zum Monatsgehalt. | jobsData.ts expandableBenefits (GKP) |
+| 3 | BVG-Abo bei Vollzeit | Bus und Bahn in Berlin, bei Vollzeit komplett übernommen. | recruitingData.ts:104 |
+| 4 | Betriebliche Altersvorsorge | Vorsorge fürs Alter, direkt über deinen Arbeitgeber. | jobsData.ts expandableBenefits |
+| 5 | Kita-Zuschuss möglich | Für Eltern: Zuschuss zu den Betreuungskosten möglich. | jobsData.ts expandableBenefits |
+
+Die Karten nennen **keine Beträge**.
+
+**Takt 5, Text**
+- Kicker: **Dein nächster Schritt**
+- Groß: **Bewirb dich jetzt.**
+- Absatz: Alles, was du hier gesehen hast, beginnt mit einer Bewerbung von 2 Minuten. Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation.
+- Knopf **[Jetzt bewerben →]** führt zu `#bewerbung`, darunter: Ohne Lebenslauf · Ohne Anschreiben · Antwort in 24 Stunden
+
+**Takt 5, Bewerbungskarte auf der Bühne**
+- Kopf „Deine Bewerbung", Marke „ca. 2 Minuten"
+- Zeilen mit Häkchen:
+  - Kontaktdaten
+  - Qualifikation: Pflegefachkraft
+  - Wunschdienste
+- Fortschrittsbalken bis 100 %, darunter der Knopf **[Jetzt bewerben →]**
+- **Keine Namen, keine Beispieldaten**, nur Feldnamen. Die Karte zeigt, was man ausfüllt, und behauptet nichts über andere.
+
+---
+
+### 4 · Wireframes
+
+**Desktop 1440, Takt 4 · Punkt 2 (Karte 3 vorn)**
+```
+┌ Text (scrollt) ─────────────────┐  ┌──────────── Bühne (klebt, navy) ─────────────────────┐
+│ 05 UND DAZU                     │  │  DEIN PAKET                         Extra 3 von 5    │
+│ Mehr als Gehalt. Fünf Extras,   │  │                                      ● ● ● ○ ○       │
+│ die mit dir unterschreiben.     │  │          ┌───────────────────────┐ ← Karte 2 (hinten)│
+│                                 │  │        ┌─┴─────────────────────┐ │ ← Karte 1          │
+│ ◷ Jede Minute bezahlt   (matt)  │  │      ┌─┴───────────────────────┴─┴┐                   │
+│ ☀ Urlaubs- und Weihn.   (matt)  │  │      │  [Ticket-Icon 72px]         │  ▌ Säule matt     │
+│ ▣ BVG-Abo bei Vollzeit  ◄ hell  │  │      │  BVG-Abo bei Vollzeit       │  ▌ (25 %) rechts  │
+│ ♣ Altersvorsorge        (matt)  │  │      │  Bus und Bahn in Berlin,    │  ▌                │
+│ ▦ Kita-Zuschuss         (matt)  │  │      │  bei Vollzeit komplett …    │                   │
+└─────────────────────────────────┘  │      └─────────────────────────────┘                   │
+                                     └──────────────────────────────────────────────────────┘
+```
+**Desktop, Takt 5 (Finale)**
+```
+┌ Text ───────────────────────────┐  ┌──────────── Bühne ───────────────────────────────────┐
+│ 06 DEIN NÄCHSTER SCHRITT        │  │                ░░ orange Glut ░░                     │
+│ Bewirb dich jetzt.     (44 px)  │  │        ┌─────────────────────────────────┐           │
+│ Alles, was du hier gesehen …    │  │        │ Deine Bewerbung     ca. 2 Minuten│           │
+│ [ Jetzt bewerben → ]            │  │        │ ✓ Kontaktdaten                   │           │
+│ Ohne Lebenslauf · Ohne          │  │        │ ✓ Qualifikation: Pflegefachkraft │           │
+│ Anschreiben · Antwort in 24 h   │  │        │ ✓ Wunschdienste                  │           │
+└─────────────────────────────────┘  │        │ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ 100 %     │           │
+                                     │        │ [      Jetzt bewerben  →      ]  │ ← echter  │
+                                     │        └─────────────────────────────────┘   Link    │
+                                     └──────────────────────────────────────────────────────┘
+```
+**Handy 390×664, Takt 4 · Punkt 1**
+```
+┌──────────── 390 ────────────┐
+│ Kopf (fest)                 │
+├─ Bühne klebt (≈42svh) ──────┤
+│ DEIN PAKET     Extra 2 von 5│
+│   ┌─────────────────────┐   │  Säule ausgeblendet,
+│  ┌┴────────────────────┐│   │  die Karte nimmt die
+│  │ ☀ 56px               │   │  ganze Bühnenbreite
+│  │ Urlaubs- und         │   │
+│  │ Weihnachtsgeld       │   │
+│  └─────────────────────┘    │
+├─────────────────────────────┤
+│ ◷ Jede Minute bezahlt (matt)│
+│ ☀ Urlaubs- und Weihnachts-  │ ◄ Leselinie, hell
+│   geld                      │
+│ ▣ BVG-Abo …          (matt) │
+└─────────────────────────────┘
+```
+**Handy, Takt 5:** Die Bewerbungskarte füllt die Bühne und zeigt die 3 Häkchen und den Balken. Der Knopf steht **im Text** in voller Breite, auf der kleinen Bühne wäre er doppelt. Bei 375×553 fallen die Marke „ca. 2 Minuten" und der Balken weg.
+
+---
+
+### 5 · Zustandstabelle (Takt 4 und 5)
+
+| Element | T3 | T4 · Punkt j | T5 |
+|---|---|---|---|
+| Säule + Zahl | voll | Desktop: Säule matt (25 %) rechts, Zahl aus · Handy: beides aus | aus |
+| Karte k < j | – | liegt hinten: `translateY(-14px·(j−k)) scale(1−0,05·(j−k))`, abgedunkelt | zieht zur Mitte, schrumpft, blendet aus |
+| Karte k = j | – | vorn, volle Größe, Icon spielt seine Mikro-Animation | wie oben |
+| Karte k > j | – | wartet unten: `translateY(48px)`, unsichtbar | aus |
+| Zähler „Extra j+1 von 5" + 5 Punkte | – | läuft mit | aus |
+| Textzeile j | – | hell, die anderen matt | – |
+| Bewerbungskarte | aus | aus | steigt aus 0,92 auf, dann 3 Häkchen nacheinander (180 ms), Balken 0 → 100 % in 1,2 s |
+| Glut hinter der Karte | aus | aus | blendet ein, **einzige Dauerbewegung**: langsames Atmen, entfällt bei reduzierter Bewegung |
+
+**Die Icons** (eigene Duoton-SVGs wie `PfkOrtIcon`, viewBox 64): Uhr (Zeiger dreht einmal um 360°), Sonne + Stern (Strahlen ziehen, der Stern funkelt), Ticket (Stempel fällt mit „✓"), Topf mit Pflanze (der Stiel zeichnet sich, zwei Blätter öffnen sich), drei Bauklötze (fallen nacheinander aufeinander).
+
+**Kartenfarben:** weiß mit farbigem Icon-Feld (sky, orange, sky, orange, sky). Auf der Navy-Bühne wirken helle Karten wie echte Karten in der Hand.
+
+---
+
+### 6 · Technik
+
+- **Markup:** `PfkVerguetung.astro`
+  - Das Finale-Foto, beide Zitate (`.pfk-vb__zitat`, `.pfk-vb__zitat-text`) und die Chips entfallen.
+  - Neu kommen `.pfk-vb__paket` (Deck mit 5 `.pfk-vb__karte[data-karte=k]`, Zähler, Punkte), `.pfk-vb__bewerbung` (Karte mit Knopf) und in Takt 4 im Text `ol.pfk-vb__extras > li.pfk-vb__extra[data-punkt=k]`.
+- **Icons:** neu `PfkExtraIcon.astro` nach dem Muster von `PfkOrtIcon.astro`; den Typ `ExtraIconName` in `pfk-icon-namen.ts`.
+- **Daten:** In `VERGUETUNG` fallen `zitat` und `bildAlt` weg. `liste` wird zu `extras[] {icon, titel, text}`. Neu sind `finale {kicker, gross, text, karte {kopf, dauer, zeilen[]}, mikro}`.
+  - Das JobPosting (`jobBenefits`) liest danach `extras.map(e => e.titel)`.
+- **Treiber:** in `pflegefachkraft-seite.ts` bei `leselinie()` `punkt: '.pfk-vb__extra'` setzen, statt eines Platzhalters.
+  - Das CSS schaltet Karten über `[data-takt="4"][data-punkt="j"]`. Die Stapellage kommt aus `--k` und `--j` per `calc()`.
+  - Dafür setzt `wechsel(takt, punkt)` die Variable `--j` auf der Sektion (Punkt oder 4 in Takt 5).
+- **CSS:** in `pfk-verguetung.css`
+  - Chip-, Zitat- und Finale-Foto-Regeln raus, Paket- und Bewerbungs-Regeln rein.
+  - Die Bewerbungskarte ist ein eigener Kasten.
+  - Die Häkchen zeichnen per `stroke-dashoffset` mit `pathLength=1`.
+  - Der Balken läuft per `transform: scaleX()`.
+  - Nur `transform` und `opacity`, kein `animation-timeline`.
+- **Knopf auf der Bühne:** ein echter `<a href="#bewerbung">`, `pointer-events` nur in Takt 5 an. Mobil ausgeblendet, dort gilt der Knopf im Text.
+- **Ohne JS:** Die Liste der 5 Extras steht als Text, dazu Absatz und Knopf von Takt 5. Auf der Bühne steht die volle Säule mit 60 %. Deck und Bewerbungskarte sind ausgeblendet.
+- **Aufräumen:** Das Foto `pfk-verguetung.webp` wird auf der Seite nicht mehr benutzt.
+  - Import raus. Die Datei und ihr Eintrag in `bildherkunft.ts` bleiben (Herkunftsnachweis).
+  - Hinweis im Konzept: Owner-Entscheidung O2 (Zitat auf dem Foto) ist damit erledigt, das Zitat entfällt.
+
+---
+
+### 7 · Bau-Reihenfolge (atomare Commits mit `git commit -- <pfade>`)
+
+1. Daten und Icons (`PfkExtraIcon.astro`, `pfk-icon-namen.ts`, `VERGUETUNG`).
+2. Takt 4 „Dein Paket": Markup, CSS, Punkt-Treiber.
+3. Takt 5 „Bewirb dich jetzt": Bewerbungskarte, Foto und Zitat raus.
+4. Prüfskript `aufnehmen-verguetung-takte.cjs` erweitern: Takt 4 fährt jeden Punkt 0–4 an und prüft `data-punkt`. Takt 5 prüft, dass der Bühnenknopf nach `#bewerbung` zeigt und auf dem Desktop klickbar ist. Neue Aufnahmen `pfk-r4-*`.
+5. Konzept-Abschnitt „Runde 4" in `docs/KONZEPT-2026-09-26-pflegefachkraft-berlin.md`, Nachtrag im Handoff.
+
+### 8 · Prüfung
+
+- **Maschine prüfen**, danach `npx astro build` ohne Pipe, Exit 0.
+- **`aufnehmen-verguetung-takte.cjs` muss grün sein:** alle Takte und alle 5 Punkte, in Chrome 1440×900 und in WebKit 390×664 und 375×553. Dazu ohne JS, reduzierte Bewegung und 1280×720 / 1920×1080.
+- **`pruefen-mobil-und-links.cjs`:** 0 Links führen weg. Der Link-Zähler steigt um genau 1 (Bühnenknopf).
+- **`pruefen-querwischen.cjs`:** 0 seitlich scrollbare Behälter. Der Fächer darf nicht über den Rand stehen.
+- **Gegenprobe gegen den Owner-Einwand:** `grep` auf `zitat` in Bühne und Daten ergibt 0 Treffer, und die Bühne enthält kein `<picture>`.
+- **Ansehen:** Jeden Punkt und das Finale sehe ich mir selbst an, Desktop und Handy. Danach öffne ich die Seite im Browser.
+
+### 9 · Nicht Teil dieser Runde
+
+- Kein Push, kein Merge, kein Deploy.
+- Die Säule mit der 60 % (Takte 0–3) bleibt, wie sie ist.
+- Die Bewertungs-Sektion weiter unten bleibt, dort stehen echte Bewertungen ohne Fotos.
+
+### Ergebnis Runde 4 (gemessen, 26.09.2026)
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| Takt 4 „Dein Paket" | 5 Karten, je Listenzeile eine; Stapel dahinter; Ablage „Im Paket" leuchtet mit | `aufnehmen-verguetung-takte.cjs`: Punkt 0–4 je `data-punkt` = vordere Karte, Chrome 1440×900, WebKit 390×664 und 375×553 |
+| Takt 5 „Bewirb dich jetzt" | Bewerbungskarte mit 3 Häkchen, Balken, echtem Knopf (Desktop), Knopf im Text (alle) | Bühnenknopf: href `#bewerbung`, Desktop sichtbar und klickbar (`elementFromPoint`), Handy ausgeblendet |
+| KI-Foto + echte Bewertung | aus der Bühne entfernt | Gegenprobe im Skript: 0 Bilder, kein „Zeinab"/„Google-Bewertung" in der Bühne; `grep` auf `zitat` in Bühne und Daten: 0 |
+| Links | 18 (vorher 17, +1 Bühnenknopf), 0 führen weg | `pruefen-mobil-und-links.cjs` |
+| Querwischen | 0 seitlich scrollbare Behälter | `pruefen-querwischen.cjs` |
+
+**Beim Ansehen nachgebessert:** Die erste Fassung von Takt 4 setzte die Karte klein an den unteren Rand, darüber blieb die Bühne leer, und die abgeblendete Säule stand angeschnitten rechts. Deshalb:
+- Die Karte steht jetzt groß in der Mitte, dahinter ein Lichthof.
+- Die Säule ist ganz ausgeblendet.
+- Neu ist die Ablage „Im Paket" mit 5 Plätzen.
+
+**Aufnahmen:** `docs/screenshots/pfk-r4-verg-*`. Die `pfk-r3-verg-*-takt5` zeigen die verworfene Fassung mit Foto und Zitat und bleiben nur als Verlauf.
+
+**Owner-Entscheidung O2** (Zitat auf dem Vergütungsfoto) ist damit erledigt, das Zitat entfällt.
