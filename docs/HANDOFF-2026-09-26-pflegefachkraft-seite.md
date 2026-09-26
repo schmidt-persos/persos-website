@@ -4,6 +4,11 @@
 **Stand:** gebaut in zwei Runden, 9 Commits, **nicht gepusht, nicht deployt, nicht gemergt**. Seite steht auf `noindex` und außerhalb der Sitemap.
 **Route:** `/pflegekraefte/pflegefachkraft/berlin`
 
+> **Nachtrag Runde 3 (26.09.2026, abends):** Seitensprünge raus (17 Links, 0 führen weg), Kontakt-Sektion raus,
+> Hero mobil entrümpelt, Einsatzorte-Leiste mit eigenen animierten Icons, Vergütungs-Bühne als Scrollytelling
+> (Takte 0–5, Zahl zählt auf 60). Konzept + Ergebnis: Abschnitt „Runde 3" im KONZEPT-Dokument. Prüfskripte neu:
+> `aufnehmen-verguetung-takte.cjs` (Exit 0/2), `aufnehmen-einsatzorte.cjs`. `npm run vorflug` weiterhin NICHT gelaufen.
+
 ## Boot-Manifest (in dieser Reihenfolge lesen)
 
 1. `docs/HANDOFF-2026-09-26-pflegefachkraft-seite.md` (diese Datei)
