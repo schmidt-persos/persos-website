@@ -190,7 +190,8 @@ export const VERGUETUNG = {
     { kicker: 'Steuerfrei', text: 'Für Nacht-, Sonn- und Feiertagsdienste gibt es Zuschläge, im gesetzlichen Rahmen steuerfrei nach § 3b EStG.' },
     { kicker: 'Zusammen', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
     { kicker: 'Und dazu', text: 'Mehr als Gehalt. Fünf Extras, die mit dir unterschreiben.' },
-    { kicker: 'Dein nächster Schritt', text: 'Alles, was du hier gesehen hast, beginnt mit einer Bewerbung von 2 Minuten. Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation.' },
+    /** Runde 5: der Text von Takt 5 wiederholt die Karte nicht, er ergaenzt sie. */
+    { kicker: 'Deine Bewerbung', text: 'In 2 Minuten erledigt. Ohne Lebenslauf, ohne Anschreiben.' },
   ],
   /**
    * Takt 4 "Dein Paket" (Runde 4): jedes Extra eine Karte, eine nach der anderen.
@@ -211,9 +212,15 @@ export const VERGUETUNG = {
    * Die Karte zeigt nur Feldnamen, keine Beispieldaten.
    */
   finale: {
+    /** Karte in Takt 5: genau die drei Schritte des echten Formulars
+     *  (KarriereBewerbung.tsx:48-50 "Basis", "Beruf", "Wünsche"). */
+    karte: { kopf: 'Deine Bewerbung', dauer: 'ca. 2 Minuten', zeilen: ['Basis: Name und Kontakt', 'Beruf: Pflegefachkraft', 'Deine Wünsche'] },
+    /** Finale-Block nach der Buehne (Runde 5): zentriert, mit Wortmarke. */
+    logoAlt: 'Persos Personal',
+    kicker: 'Dein nächster Schritt',
     gross: 'Bewirb dich jetzt.',
-    karte: { kopf: 'Deine Bewerbung', dauer: 'ca. 2 Minuten', zeilen: ['Kontaktdaten', 'Qualifikation: Pflegefachkraft', 'Wunschdienste'] },
-    mikro: 'Ohne Lebenslauf · Ohne Anschreiben · Antwort in 24 Stunden',
+    text: 'Alles, was du hier gesehen hast, beginnt mit einer Bewerbung von 2 Minuten. Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation.',
+    mikro: ['Ohne Lebenslauf', 'Ohne Anschreiben', 'Antwort in 24 Stunden'],
   },
   cta: { text: 'Jetzt bewerben', href: '#bewerbung' },
 } as const;
