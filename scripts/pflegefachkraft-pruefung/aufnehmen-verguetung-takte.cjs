@@ -1,4 +1,6 @@
-// Runde 3: Verguetungs-Buehne Takt fuer Takt. Druckt je Aufnahme data-takt und die Zahl.
+// Verguetungs-Buehne Takt fuer Takt (Runde 3), Takt 4 Punkt fuer Punkt und Takt 5 mit
+// Buehnenknopf (Runde 4). Druckt je Aufnahme data-takt, data-punkt und die Zahl.
+// Gegenprobe Runde 4: in der Buehne kein <picture> und kein Zitat.
 // Faelle: Desktop 1440x900 (Chrome), Handy 390x664 und 375x553 (WebKit); dazu Neuladen
 // mitten in der Sektion, ohne JS, reduzierte Bewegung.
 // Aufruf: node scripts/pflegefachkraft-pruefung/aufnehmen-verguetung-takte.cjs [zielordner]
@@ -17,7 +19,7 @@ async function seite(b, vp, extra = {}) {
 }
 const zustand = (p) => p.evaluate(() => {
   const s = document.querySelector('[data-pfk-verg]');
-  return { takt: s.dataset.takt, zahl: s.querySelector('[data-pfk-ziffer]').textContent, linie: +s.dataset.linie };
+  return { takt: s.dataset.takt, punkt: s.dataset.punkt, zahl: s.querySelector('[data-pfk-ziffer]').textContent, linie: +s.dataset.linie, vorn: [...s.querySelectorAll('.pfk-vb__karte.ist-vorn')].map((k) => k.dataset.karte).join(',') };
 });
 
 (async () => {
@@ -29,13 +31,16 @@ const zustand = (p) => p.evaluate(() => {
   for (const f of faelle) {
     const b = await f.engine.launch(f.opt);
     const p = await seite(b, f.vp);
+    const gegen = await p.evaluate(() => { const s = document.querySelector('[data-pfk-verg]'); return { bilder: s.querySelectorAll('picture, img').length, zitat: /Zeinab|Google-Bewertung/.test(s.textContent) }; });
+    console.log(f.name, 'Gegenprobe KI-Foto/Zitat', JSON.stringify(gegen), gegen.bilder || gegen.zitat ? 'ROT' : 'ok');
+    if (gegen.bilder || gegen.zitat) fehler++;
     // Anlauf: Sektion knapp vor Takt 0
     const tops = await p.evaluate(() => [...document.querySelectorAll('.pfk-vb__schritt')].map((el) => el.getBoundingClientRect().top + scrollY));
     const start = await p.evaluate(() => document.querySelector('.pfk-vb__rahmen').getBoundingClientRect().top + scrollY - 70);
     await p.evaluate((y) => scrollTo(0, y), start); await p.waitForTimeout(900);
     let z = await zustand(p);
     console.log(f.name, 'Anlauf', JSON.stringify(z));
-    await p.screenshot({ path: `${D}/pfk-r3-verg-${f.name}-anlauf.jpg`, type: 'jpeg', quality: 72 });
+    await p.screenshot({ path: `${D}/pfk-r4-verg-${f.name}-anlauf.jpg`, type: 'jpeg', quality: 72 });
     for (let i = 0; i < tops.length; i++) {
       const linie = (await zustand(p)).linie;
       await p.evaluate((y) => scrollTo(0, y), tops[i] - linie + 40);
@@ -44,7 +49,33 @@ const zustand = (p) => p.evaluate(() => {
       const ok = z.takt === String(i) && z.zahl === (i >= 3 ? '60' : '0');
       if (!ok) fehler++;
       console.log(f.name, 'Takt', i, ok ? 'OK ' : 'FALSCH', JSON.stringify(z));
-      await p.screenshot({ path: `${D}/pfk-r3-verg-${f.name}-takt${i}.jpg`, type: 'jpeg', quality: 72 });
+      await p.screenshot({ path: `${D}/pfk-r4-verg-${f.name}-takt${i}.jpg`, type: 'jpeg', quality: 72 });
+      if (i === 4) {
+        // jeden Punkt (Listenzeile) an die Leselinie fahren
+        const pt = await p.evaluate(() => [...document.querySelectorAll('.pfk-vb__extra')].map((el) => el.getBoundingClientRect().top + scrollY));
+        for (let j = 0; j < pt.length; j++) {
+          await p.evaluate((y) => scrollTo(0, y), pt[j] - linie + 20);
+          await p.waitForTimeout(1300);
+          const zp = await zustand(p);
+          const okp = zp.takt === '4' && zp.punkt === String(j) && zp.vorn === String(j);
+          if (!okp) fehler++;
+          console.log(f.name, '  Punkt', j, okp ? 'OK ' : 'FALSCH', JSON.stringify(zp));
+          await p.screenshot({ path: `${D}/pfk-r4-verg-${f.name}-takt4-punkt${j}.jpg`, type: 'jpeg', quality: 72 });
+        }
+      }
+      if (i === 5) {
+        const knopf = await p.evaluate(() => {
+          const a = document.querySelector('.pfk-vb__bknopf');
+          const r = a.getBoundingClientRect();
+          const sichtbar = getComputedStyle(a).display !== 'none' && r.width > 0;
+          const oben = sichtbar ? document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) : null;
+          return { href: a.getAttribute('href'), sichtbar, klickbar: !!oben && a.contains(oben) };
+        });
+        const soll = f.name === 'desktop';
+        const okk = knopf.href === '#bewerbung' && knopf.sichtbar === soll && knopf.klickbar === soll;
+        if (!okk) fehler++;
+        console.log(f.name, '  Buehnenknopf', okk ? 'OK ' : 'FALSCH', JSON.stringify(knopf));
+      }
     }
     const breit = await p.evaluate(() => document.documentElement.scrollWidth);
     console.log(f.name, 'scrollWidth', breit, breit > f.vp.width ? 'UEBERSTAND' : 'ok');
@@ -60,14 +91,14 @@ const zustand = (p) => p.evaluate(() => {
   // Ohne JS und reduzierte Bewegung (Handy 390)
   const b = await pw.webkit.launch();
   const ohne = await seite(b, { width: 390, height: 664 }, { javaScriptEnabled: false });
-  await ohne.locator('#verguetung').screenshot({ path: `${D}/pfk-r3-verg-ohne-js.jpg`, type: 'jpeg', quality: 72 });
+  await ohne.locator('#verguetung').screenshot({ path: `${D}/pfk-r4-verg-ohne-js.jpg`, type: 'jpeg', quality: 72 });
   console.log('ohne JS: aufgenommen');
   const ruhig = await seite(b, { width: 390, height: 664 }, { reducedMotion: 'reduce' });
   const tops = await ruhig.evaluate(() => [...document.querySelectorAll('.pfk-vb__schritt')].map((el) => el.getBoundingClientRect().top + scrollY));
   const linie = (await zustand(ruhig)).linie;
   await ruhig.evaluate((y) => scrollTo(0, y), tops[3] - linie + 40); await ruhig.waitForTimeout(400);
   console.log('reduzierte Bewegung Takt 3', JSON.stringify(await zustand(ruhig)));
-  await ruhig.screenshot({ path: `${D}/pfk-r3-verg-ruhig-takt3.jpg`, type: 'jpeg', quality: 72 });
+  await ruhig.screenshot({ path: `${D}/pfk-r4-verg-ruhig-takt3.jpg`, type: 'jpeg', quality: 72 });
   await b.close();
   console.log(fehler ? `ROT: ${fehler} Abweichung(en)` : 'GRUEN: alle Takte wie erwartet');
   process.exit(fehler ? 2 : 0);

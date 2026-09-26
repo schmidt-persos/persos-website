@@ -8,3 +8,6 @@ export type PfkIconName =
 
 /** Die fuenf Einsatzort-Icons in PfkOrtIcon.astro (Runde 3). */
 export type OrtIconName = 'krankenhaus' | 'pflegeheim' | 'ambulant' | 'intensiv' | 'reha';
+
+/** Die fuenf Extra-Icons der Verguetungs-Buehne, Takt 4 (PfkExtraIcon.astro, Runde 4). */
+export type ExtraIconName = 'minute' | 'urlaub' | 'ticket' | 'vorsorge' | 'kita';

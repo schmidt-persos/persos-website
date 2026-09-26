@@ -20,7 +20,7 @@
  *
  * Belege der Fakten (Datei:Zeile) stehen am jeweiligen Eintrag.
  */
-import type { OrtIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
+import type { OrtIconName, ExtraIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
 
 export const SEITE = {
   pfad: '/pflegekraefte/pflegefachkraft/berlin',
@@ -188,25 +188,33 @@ export const VERGUETUNG = {
     { kicker: 'Obendrauf', text: 'Als examinierte Pflegefachkraft bekommst du außertarifliche Bestandteile zusätzlich zum Tariflohn.' },
     { kicker: 'Steuerfrei', text: 'Für Nacht-, Sonn- und Feiertagsdienste gibt es Zuschläge, im gesetzlichen Rahmen steuerfrei nach § 3b EStG.' },
     { kicker: 'Zusammen', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
-    { kicker: 'Und dazu', text: 'Jede gearbeitete Minute wird bezahlt. Dazu kommen Leistungen, die über das Gehalt hinausgehen.' },
-    { kicker: 'Dein nächster Schritt', text: 'Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation.' },
+    { kicker: 'Und dazu', text: 'Mehr als Gehalt. Fünf Extras, die mit dir unterschreiben.' },
+    { kicker: 'Dein nächster Schritt', text: 'Alles, was du hier gesehen hast, beginnt mit einer Bewerbung von 2 Minuten. Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation.' },
   ],
-  /** jobsData.ts expandableBenefits (GKP), recruitingData.ts:104 (BVG-Abo). */
-  liste: [
-    'Jede Minute bezahlt',
-    'Urlaubs- und Weihnachtsgeld',
-    'BVG-Abo bei Vollzeit übernommen',
-    'Betriebliche Altersvorsorge',
-    'Kita-Zuschuss möglich',
-  ],
-  cta: { text: 'Jetzt bewerben', href: '#bewerbung', zusatz: 'Dauert 2 Minuten. Ohne Lebenslauf.' },
-  /** Woertlich aus src/data/reviews.json (Zeinab E., 5 Sterne, 31.07.2026). Owner-Entscheid O2. */
-  zitat: {
-    text: 'Ein tolles Team und eine sehr gute Betreuung.',
-    name: 'Zeinab E.',
-    quelle: 'Google-Bewertung · Juli 2026',
+  /**
+   * Takt 4 "Dein Paket" (Runde 4): jedes Extra eine Karte, eine nach der anderen.
+   * Keine Betraege. Belege: jobsData.ts expandableBenefits (GKP), recruitingData.ts:104
+   * (BVG-Abo), BENTO.navy + PERSOS_STANDARD.md:335 (jede Minute, TV GVP).
+   */
+  paketLabel: 'Dein Paket',
+  extras: [
+    { icon: 'minute', titel: 'Jede Minute bezahlt', text: 'Minutengenau nach TV\u00a0GVP. Auch die Übergabe.' },
+    { icon: 'urlaub', titel: 'Urlaubs- und Weihnachtsgeld', text: 'Zusätzlich zum Monatsgehalt.' },
+    { icon: 'ticket', titel: 'BVG-Abo bei Vollzeit', text: 'Bus und Bahn in Berlin, bei Vollzeit komplett übernommen.' },
+    { icon: 'vorsorge', titel: 'Betriebliche Altersvorsorge', text: 'Vorsorge fürs Alter, direkt über deinen Arbeitgeber.' },
+    { icon: 'kita', titel: 'Kita-Zuschuss möglich', text: 'Für Eltern: Zuschuss zu den Betreuungskosten möglich.' },
+  ] as { icon: ExtraIconName; titel: string; text: string }[],
+  /**
+   * Takt 5 "Bewirb dich jetzt" (Runde 4). Ersetzt das KI-Foto mit der echten
+   * Google-Bewertung (Owner 26.09.2026: KI-Foto + echte Person passt nicht zusammen).
+   * Die Karte zeigt nur Feldnamen, keine Beispieldaten.
+   */
+  finale: {
+    gross: 'Bewirb dich jetzt.',
+    karte: { kopf: 'Deine Bewerbung', dauer: 'ca. 2 Minuten', zeilen: ['Kontaktdaten', 'Qualifikation: Pflegefachkraft', 'Wunschdienste'] },
+    mikro: 'Ohne Lebenslauf · Ohne Anschreiben · Antwort in 24 Stunden',
   },
-  bildAlt: 'Junge Pflegefachkraft in blauer Dienstkleidung lächelt auf einer hellen Station',
+  cta: { text: 'Jetzt bewerben', href: '#bewerbung' },
 } as const;
 
 export const AUFGABEN = {
@@ -380,7 +388,7 @@ export function strukturierteDaten() {
     '</ul><h3>Das bringst du mit</h3><ul>',
     ...VORAUSSETZUNGEN.liste.map((l) => `<li>${l}</li>`),
     '</ul><h3>Das bieten wir</h3><ul>',
-    ...VERGUETUNG.liste.map((l) => `<li>${l}</li>`),
+    ...VERGUETUNG.extras.map((e) => `<li>${e.titel}</li>`),
     '<li>Wunschdienstplan: kein Einspringen ohne deine Zustimmung</li>',
     '</ul>',
   ].join('');

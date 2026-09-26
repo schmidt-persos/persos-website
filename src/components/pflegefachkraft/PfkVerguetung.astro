@@ -12,10 +12,17 @@
  *   Takt  1  Block 2 aussertariflich setzt auf
  *   Takt  2  Block 3 Zuschlaege (orange, Mond/Sonne) setzt auf
  *   Takt  3  Marke leuchtet, Zahl zaehlt 0 -> 60
- *   Takt  4  Chips mit den Extras
- *   Takt  5  Finale: Foto + echte Bewertung, CTA im Text
+ *   Takt  4  "Dein Paket" (Runde 4): fuenf Extra-Karten, je Listenzeile im Text eine;
+ *            die Zeile an der Leselinie (data-punkt) legt ihre Karte nach vorn
+ *   Takt  5  "Bewirb dich jetzt" (Runde 4): das Paket wird zur Bewerbungskarte mit
+ *            drei Haekchen, Balken und echtem Knopf nach #bewerbung
  *
- * Ohne JS steht die volle Saeule mit 60 % und Chips, die Absaetze stehen dicht
+ * Runde 4: KEIN Foto und KEIN Zitat mehr in der Buehne. Ein KI-Foto neben der echten
+ * Bewertung einer echten Person las sich, als waere sie die Frau im Bild (Owner
+ * 26.09.2026: "wir sind keine Betrueger"). Echte Bewertungen stehen nur in der
+ * Bewertungs-Sektion, ohne Fotos.
+ *
+ * Ohne JS steht die volle Saeule mit 60 %, die Extras als Liste, die Absaetze dicht
  * untereinander, nichts klebt. Die Ziffer ist aria-hidden; der ganze Satz steht
  * zusaetzlich als Text fuer Screenreader (.sr-only).
  *
@@ -27,11 +34,12 @@ import { VERGUETUNG as V } from '@/data/pflegefachkraft-berlin';
 import PfkIcon from './PfkIcon.astro';
 import PfkText from './PfkText.astro';
 import PfkLabel from './PfkLabel.astro';
-import PfkBild from './PfkBild.astro';
-import foto from '@/assets/pflegefachkraft/pfk-verguetung.webp';
+import PfkExtraIcon from './PfkExtraIcon.astro';
 const [b1, b2, b3] = V.bausteine;
 const k = V.karte;
 const letzter = V.takte.length - 1;
+const PAKET = 4;
+const f = V.finale;
 ---
 <section id="verguetung" class="pfk-vb" data-pfk-verg aria-labelledby="pfk-verg-h2">
   <div class="container mx-auto px-4">
@@ -61,11 +69,6 @@ const letzter = V.takte.length - 1;
                   <li data-baustein={i}><span>{i + 1}</span>{b.lang}</li>
                 ))}
               </ol>
-              <ul class="pfk-vb__chips" aria-label="Und dazu">
-                {V.liste.map((l, i) => (
-                  <li style={`--i:${i}`}><span aria-hidden="true">+</span>{l}</li>
-                ))}
-              </ul>
             </div>
 
             <figure class="pfk-vb__saeule" aria-label={`Aufbau der Vergütung: ${b1.lang}, ${b2.lang}, ${b3.lang}`}>
@@ -83,12 +86,46 @@ const letzter = V.takte.length - 1;
             </figure>
           </div>
 
-          <div class="pfk-vb__finale" aria-hidden="true">
-            <PfkBild src={foto} alt="" sizes="(min-width: 1100px) 56vw, 100vw" class="pfk-cover" hinweisKlasse="pfk-ki-oben" />
-            <div class="pfk-vb__zitat">
-              <PfkIcon name="quote" size={20} class="pfk-zitat__glyph" />
-              <p>„{V.zitat.text}“</p>
-              <span><strong>{V.zitat.name}</strong> · {V.zitat.quelle}</span>
+          <div class="pfk-vb__paket" aria-hidden="true">
+            <div class="pfk-vb__paket-kopf">
+              <span>{V.paketLabel}</span>
+              <span class="pfk-vb__zaehler">
+                Extra <b data-pfk-extra-nr>1</b> von {V.extras.length}
+                <i>{V.extras.map((_, x) => <em style={`--k:${x}`}></em>)}</i>
+              </span>
+            </div>
+            <div class="pfk-vb__deck">
+              {V.extras.map((e, x) => (
+                <div class="pfk-vb__karte" data-karte={x} style={`--k:${x}`}>
+                  <span class="pfk-vb__karte-icon"><PfkExtraIcon name={e.icon} /></span>
+                  <p class="pfk-vb__karte-titel">{e.titel}</p>
+                  <p class="pfk-vb__karte-text">{e.text}</p>
+                </div>
+              ))}
+            </div>
+            <div class="pfk-vb__ablage">
+              <span>Im Paket</span>
+              <ol>{V.extras.map((e, x) => <li style={`--k:${x}`}><PfkExtraIcon name={e.icon} /></li>)}</ol>
+            </div>
+          </div>
+
+          <div class="pfk-vb__bewerbung">
+            <div class="pfk-vb__glut" aria-hidden="true"></div>
+            <div class="pfk-vb__bkarte">
+              <div class="pfk-vb__bkopf">
+                <strong>{f.karte.kopf}</strong>
+                <span>{f.karte.dauer}</span>
+              </div>
+              <ul class="pfk-vb__bzeilen" aria-hidden="true">
+                {f.karte.zeilen.map((z, x) => (
+                  <li style={`--k:${x}`}>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" class="pfk-vb__bring" /><path d="m7.5 12.5 3 3 6-6.5" pathLength="1" class="pfk-vb__bhaken" /></svg>
+                    {z}
+                  </li>
+                ))}
+              </ul>
+              <div class="pfk-vb__balken" aria-hidden="true"><span></span></div>
+              <a href={V.cta.href} class="pfk-btn pfk-btn--orange pfk-vb__bknopf" tabindex="-1">{V.cta.text}<PfkIcon name="arrow" size={16} /></a>
             </div>
           </div>
         </div>
@@ -97,20 +134,25 @@ const letzter = V.takte.length - 1;
       <div class="pfk-vb__text">
         <div class="pfk-vb__vorspann" aria-hidden="true"></div>
         {V.takte.map((t, i) => (
-          <article class:list={['pfk-vb__schritt', { 'pfk-vb__schritt--hoch': i === 3, 'pfk-vb__schritt--ende': i === letzter }]} data-schritt={i}>
+          <article class:list={['pfk-vb__schritt', { 'pfk-vb__schritt--hoch': i === 3, 'pfk-vb__schritt--paket': i === PAKET, 'pfk-vb__schritt--ende': i === letzter }]} data-schritt={i}>
             <p class="pfk-vb__kicker"><span>{String(i + 1).padStart(2, '0')}</span>{t.kicker}</p>
+            {i === letzter && <h3 class="pfk-vb__finale-gross">{f.gross}</h3>}
             <p class="pfk-vb__absatz"><PfkText text={t.text} hell /></p>
+            {i === PAKET && (
+              <ol class="pfk-vb__extras">
+                {V.extras.map((e, x) => (
+                  <li class="pfk-vb__extra" data-punkt={x}>
+                    <span class="pfk-vb__extra-icon"><PfkExtraIcon name={e.icon} /></span>
+                    <span><strong>{e.titel}</strong><small>{e.text}</small></span>
+                  </li>
+                ))}
+              </ol>
+            )}
             {i === letzter && (
-              <>
-                <blockquote class="pfk-vb__zitat-text">
-                  <p>„{V.zitat.text}“</p>
-                  <footer><strong>{V.zitat.name}</strong> · {V.zitat.quelle}</footer>
-                </blockquote>
-                <div class="pfk-vb__cta">
-                  <a href={V.cta.href} class="pfk-btn pfk-btn--orange">{V.cta.text}<PfkIcon name="arrow" size={16} /></a>
-                  <p>{V.cta.zusatz}</p>
-                </div>
-              </>
+              <div class="pfk-vb__cta">
+                <a href={V.cta.href} class="pfk-btn pfk-btn--orange">{V.cta.text}<PfkIcon name="arrow" size={16} /></a>
+                <p>{f.mikro}</p>
+              </div>
             )}
           </article>
         ))}
