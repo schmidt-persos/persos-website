@@ -1,5 +1,8 @@
 ---
-/** S4 Vier Startkarten, jede ist ein Sprung zu der Stelle, die das Thema vertieft. */
+/**
+ * S4 Vier Startkarten. Ruhige Karten ohne Link: auf dieser Funnel-Seite fuehrt
+ * jeder Knopf zur Bewerbung, nichts springt quer durch die Seite (Runde 3).
+ */
 import { START } from '@/data/pflegefachkraft-berlin';
 import PfkIcon from './PfkIcon.astro';
 import PfkText from './PfkText.astro';
@@ -17,9 +20,7 @@ import PfkLabel from './PfkLabel.astro';
         <li class="persos-gradient-border" data-pfk-reveal style={`--pfk-delay:${i * 80}ms`}>
           <div class="persos-gradient-border-inner pfk-start__karte">
             <span class="pfk-icon-kachel"><PfkIcon name={k.icon} size={26} /></span>
-            <h3 class="pfk-start__titel">
-              <a href={k.href} class="pfk-flaechenlink">{k.titel}</a>
-            </h3>
+            <h3 class="pfk-start__titel">{k.titel}</h3>
             <p class="pfk-start__text"><PfkText text={k.text} /></p>
           </div>
         </li>
