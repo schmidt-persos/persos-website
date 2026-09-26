@@ -12,6 +12,23 @@
 import { featuredReviews, reviewStats, isPlaceholder } from '@/data/reviewStats';
 import { initials, formatDeMonth, formatDeDate, AVATAR_TINTS } from '@/lib/reviews';
 
+interface Props {
+  /**
+   * "landing" (Funnel-Seite /pflegekraefte/pflegefachkraft/berlin, 26.09.2026):
+   * - mobil gestapelt statt Wisch-Karussell (der Owner konnte die Seite seitlich schieben)
+   * - 3 Karten sichtbar, die uebrigen stehen im DOM und klappen per Schalter auf. Es wird
+   *   nichts ausgewaehlt, nur eingeklappt, Reihenfolge wie geliefert: die Zusage im Fuss
+   *   ("wir zeigen jede Bewertung mit Text") bleibt wahr (§ 5b Abs. 3 UWG).
+   * - ohne "Bewertung schreiben" und ohne "Alle Bewertungen bei Google ansehen": beide
+   *   fuehren aus dem Funnel. Pflicht ist die Transparenzangabe, nicht der Link.
+   * Standard ist unveraendert.
+   */
+  variante?: 'standard' | 'landing';
+}
+const { variante = 'standard' } = Astro.props;
+const landing = variante === 'landing';
+const SICHTBAR_LANDING = 3;
+
 const MIN_VISIBLE = 3;
 const CLAMP_AT = 220;
 
@@ -21,7 +38,7 @@ const updatedLabel = formatDeDate(reviewStats.updated);
 ---
 
 {visible && (
-  <section class="rv-section" aria-labelledby="rv-heading">
+  <section class:list={['rv-section', { 'rv-section--landing': landing }]} aria-labelledby="rv-heading">
     <div class="rv-scrim" aria-hidden="true"></div>
     <div class="rv-glow-1" aria-hidden="true"></div>
     <div class="rv-glow-2" aria-hidden="true"></div>
@@ -57,15 +74,20 @@ const updatedLabel = formatDeDate(reviewStats.updated);
         </span>
         <span class="rv-summary-sep" aria-hidden="true"></span>
         <span class="rv-summary-count">{reviewStats.count} Bewertungen</span>
-        <a class="rv-btn" href={reviewStats.writeUrl} target="_blank" rel="noopener">
-          Bewertung schreiben
-        </a>
+        {!landing && (
+          <a class="rv-btn" href={reviewStats.writeUrl} target="_blank" rel="noopener">
+            Bewertung schreiben
+          </a>
+        )}
       </div>
 
       {/* Karten: mobil Scroll-Snap, ab 768px Masonry-Spalten */}
-      <div class="rv-track" role="region" aria-label="Bewertungen von Google" tabindex="0">
+      {landing && reviews.length > SICHTBAR_LANDING && (
+        <input type="checkbox" id="rv-alle" class="rv-alle-schalter sr-only" />
+      )}
+      <div class:list={['rv-track', { 'rv-track--stapel': landing }]} role="region" aria-label="Bewertungen von Google" tabindex={landing ? undefined : '0'}>
         {reviews.map((r, i) => (
-          <article class="rv-card" id={`bewertung-${r.id}`}>
+          <article class:list={['rv-card', { 'rv-card--weitere': landing && i >= SICHTBAR_LANDING }]} id={`bewertung-${r.id}`}>
             <div class="rv-card-top">
               <span class="rv-avatar" aria-hidden="true" style={`background:${AVATAR_TINTS[i % AVATAR_TINTS.length]}`}>
                 {initials(r.author)}
@@ -104,6 +126,14 @@ const updatedLabel = formatDeDate(reviewStats.updated);
         ))}
       </div>
 
+      {landing && reviews.length > SICHTBAR_LANDING && (
+        <div class="rv-alle-zeile">
+          <label for="rv-alle" class="rv-alle-knopf">
+            <span class="rv-alle-zu">Weitere {reviews.length - SICHTBAR_LANDING} Bewertungen anzeigen</span>
+            <span class="rv-alle-auf">Weniger anzeigen</span>
+          </label>
+        </div>
+      )}
       {/* Transparenzangabe nach § 5b Abs. 3 UWG — Pflicht, nicht Deko. */}
       <div class="rv-foot">
         <p class="rv-foot-text">
@@ -114,9 +144,9 @@ const updatedLabel = formatDeDate(reviewStats.updated);
           Kommentar. Nachnamen kürzen wir aus Datenschutzgründen ab.
           {updatedLabel && <> Zuletzt aktualisiert am {updatedLabel}.</>}
         </p>
-        <a class="rv-foot-link" href={reviewStats.profileUrl} target="_blank" rel="noopener">
+        {!landing && <a class="rv-foot-link" href={reviewStats.profileUrl} target="_blank" rel="noopener">
           Alle Bewertungen bei Google ansehen <span aria-hidden="true">→</span>
-        </a>
+        </a>}
       </div>
     </div>
   </section>
@@ -252,6 +282,25 @@ const updatedLabel = formatDeDate(reviewStats.updated);
   @media (min-width: 1024px) {
     .rv-track { columns: 3; }
   }
+
+  /* ── Variante "landing": gestapelt, 3 sichtbar, Rest per Schalter ───────── */
+  @media (max-width: 767px) {
+    .rv-track--stapel { display: grid; gap: 12px; overflow: visible; scroll-snap-type: none; padding: 0; }
+    .rv-track--stapel > .rv-card { flex: none; }
+    .rv-track--stapel .rv-text { -webkit-line-clamp: unset; overflow: visible; display: block; }
+    .rv-track--stapel .rv-more { display: none; }
+  }
+  .rv-alle-schalter:not(:checked) ~ .rv-track .rv-card--weitere { display: none; }
+  .rv-alle-zeile { display: flex; justify-content: center; margin-top: 12px; }
+  .rv-alle-knopf {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 16px; cursor: pointer;
+    font-family: var(--font-heading, sans-serif); font-weight: 700; font-size: 14px;
+    color: hsl(213, 72%, 30%); background: #fff; box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.5);
+  }
+  .rv-alle-schalter:focus-visible ~ .rv-alle-zeile .rv-alle-knopf { outline: 3px solid #fff; outline-offset: 3px; }
+  .rv-alle-auf { display: none; }
+  .rv-alle-schalter:checked ~ .rv-alle-zeile .rv-alle-zu { display: none; }
+  .rv-alle-schalter:checked ~ .rv-alle-zeile .rv-alle-auf { display: inline; }
 
   .rv-card {
     display: flex; flex-direction: column; gap: 12px;
