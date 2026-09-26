@@ -4,7 +4,8 @@
  * 1. Einblenden: [data-pfk-reveal] bekommt .is-sichtbar, sobald es ins Bild
  *    kommt. Die Klasse .pfk-js auf <html> schaltet das Verstecken erst ein,
  *    wenn dieses Skript laeuft; ohne JS ist alles sofort sichtbar.
- * 2. Dienstplan-Widget: die Schalter kippen beim Einblenden (.is-an).
+ * 2. Dienstplan-Widget und Einsatzorte-Leiste: bekommen beim Einblenden .is-an und
+ *    spielen ihre Animation auch dann ab, wenn sie beim Laden schon im Bild stehen.
  * 3. "So einfach geht's": prozessTreiber() unten (Desktop einmaliger Ablauf,
  *    Handy Zustand aus der Scroll-Lage).
  * 4. Sternchen: jeder [data-pfk-stern]-Knopf oeffnet das globale Modal
@@ -18,6 +19,7 @@ const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!ruhig && 'IntersectionObserver' in window) {
   wurzel.classList.add('pfk-js');
+  const ANIMIERT = '[data-pfk-plan], [data-pfk-orte]';
 
   const beobachter = new IntersectionObserver(
     (eintraege) => {
@@ -25,7 +27,7 @@ if (!ruhig && 'IntersectionObserver' in window) {
         if (!e.isIntersecting) continue;
         const el = e.target as HTMLElement;
         el.classList.add('is-sichtbar');
-        if (el.hasAttribute('data-pfk-plan')) el.classList.add('is-an');
+        if (el.matches(ANIMIERT)) el.classList.add('is-an');
         beobachter.unobserve(el);
       }
     },
@@ -33,14 +35,14 @@ if (!ruhig && 'IntersectionObserver' in window) {
   );
 
   document
-    .querySelectorAll('[data-pfk-reveal], [data-pfk-plan]')
+    .querySelectorAll(`[data-pfk-reveal], ${ANIMIERT}`)
     .forEach((el) => {
       // Was beim Laden schon im Bild ist, erscheint ohne Animation.
       const r = el.getBoundingClientRect();
       if (r.top < window.innerHeight * 0.9) {
         el.classList.add('is-sichtbar');
         // Das Widget darf trotzdem animieren: es ist der Effekt.
-        if (el.hasAttribute('data-pfk-plan')) {
+        if (el.matches(ANIMIERT)) {
           requestAnimationFrame(() => requestAnimationFrame(() => beobachter.observe(el)));
         }
         return;
