@@ -44,7 +44,6 @@ export const KONTAKT = {
   ort: '10719 Berlin',
   zeiten: 'Mo – Fr, 9 – 17 Uhr',
   lage: "Wilmersdorf, direkt am Ku'damm",
-  mapsHref: 'https://www.google.com/maps/search/?api=1&query=Joachimsthaler+Str.+17,+10719+Berlin',
 } as const;
 
 export const HERO = {
@@ -55,9 +54,12 @@ export const HERO = {
   ],
   eyebrow: 'Für examinierte Pflegekräfte in Berlin',
   h1: ['Pflegefachmann &', 'Pflegefachfrau:', 'Jobs in Berlin.'],
-  lead:
-    'Du bist Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in? Bei Persos arbeitest du in Berliner Krankenhäusern, Pflegeheimen und ambulanten Diensten. Mit Wunschdienstplan, bis zu 60 % über Tariflohn* inklusive steuerfreier Zuschläge, und jede Minute wird bezahlt.',
-  ctaPrimaer: { text: 'Jetzt bewerben', href: '#bewerbung' },
+  /** Kurz wie im Seitenstil (FachkraefteHero.tsx: eine Zeile). Der ausfuehrliche
+   *  Antwort-Absatz fuer Suchmaschinen steht als Unterzeile in START. */
+  lead: 'Wunschdienstplan, bis zu 60 % über Tariflohn* und jede Minute wird bezahlt.',
+  ctaPrimaer: { text: 'Jetzt in 2 Minuten bewerben', href: '#bewerbung' },
+  /** Wortgleich mit dem Seitenstil unter dem Hero-CTA. */
+  mikro: 'Unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.',
   ctaSekundaer: { text: 'Vergütung ansehen', href: '#verguetung' },
   /** "Antwort in 24 Stunden": adsFaqs, pflege-jobs-berlin.astro:27. */
   haekchen: ['Ohne Anschreiben', 'Ohne Lebenslauf', 'In 2 Minuten', 'Antwort in 24 Stunden'],
@@ -81,7 +83,9 @@ export const NETZWERK = {
 export const START = {
   eyebrow: 'Das Wichtigste zuerst',
   h2: 'Alles, was vor deinem Start wichtig ist.',
-  unterzeile: 'Transparent. Persönlich. Auf den Punkt.',
+  /** Antwort in den ersten ~120 Woertern (AEO), vorher der Hero-Lead. */
+  unterzeile:
+    'Du bist Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in? Bei Persos arbeitest du in Berliner Krankenhäusern, Pflegeheimen und ambulanten Diensten. Mit Wunschdienstplan, bis zu 60 % über Tariflohn* inklusive steuerfreier Zuschläge, und jede Minute wird bezahlt.',
   karten: [
     { icon: 'coins', titel: 'Vergütung', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.', href: '#verguetung' },
     { icon: 'calendar', titel: 'Dienstplanung', text: 'Du sagst, wann du arbeitest. Wir planen danach.', href: '#dienstplan' },
@@ -144,6 +148,7 @@ export const BENTO = {
     text: 'Bezahlt wird ab der ersten Minute, nach TV GVP. Auch die Übergabe.',
     handschrift: ['Weil du so viel mehr', 'als ein Dienstplan bist.'],
   },
+  cta: { text: 'Jetzt bewerben', href: '#bewerbung', zusatz: 'Dauert 2 Minuten. Ohne Lebenslauf.' },
 } as const;
 
 export const VERGUETUNG = {
@@ -187,9 +192,6 @@ export const AUFGABEN = {
     { icon: 'doc-check', titel: 'Durchführen und dokumentieren', text: 'Grund- und Behandlungspflege, lückenlos dokumentiert.' },
     { icon: 'seal', titel: 'Qualität sichern', text: 'Du evaluierst die Pflege und entwickelst sie weiter.' },
   ],
-  /** § 4 Abs. 2 PflBG: vorbehaltene Taetigkeiten. */
-  fussnote:
-    'Einschätzen, Steuern und Qualität sichern sind nach § 4 Pflegeberufegesetz Pflegefachkräften vorbehalten.',
 } as const;
 
 export const EINSATZ = {
@@ -225,14 +227,16 @@ export const STIMMEN = {
 export const SCHRITTE = {
   eyebrow: 'Dein Weg zu Persos',
   h2: "So einfach geht's.",
-  unterzeile: 'In vier Schritten zu deinem neuen Einsatz.',
-  /** Zeitangaben: adsFaqs, pflege-jobs-berlin.astro:27. */
+  unterzeile: 'Vier Schritte bis zu deinem ersten Dienst. Du entscheidest bei jedem davon.',
+  /** Zeitangaben: adsFaqs, pflege-jobs-berlin.astro:27. "2 Minuten": 4 Textfelder mit
+   *  zusammen ~40 Zeichen, Berufsgruppe und Arbeitsmodell vorbelegt, eine Checkbox. */
   eintraege: [
-    { titel: 'Bewerbung', text: 'In 2 Minuten online, ohne Anschreiben.' },
-    { titel: 'Persönliches Gespräch', text: 'Wir melden uns innerhalb von 24 Stunden.' },
-    { titel: 'Passender Einsatz', text: 'Gemeinsam finden wir Einrichtung und Dienste, die zu dir passen.' },
-    { titel: 'Start', text: 'Viele starten innerhalb von 48 Stunden.' },
+    { icon: 'bewerbung', badge: '2 Minuten', titel: 'Bewerbung', text: 'In 2 Minuten online, ohne Anschreiben und ohne Lebenslauf.' },
+    { icon: 'gespraech', badge: 'in 24 Stunden', titel: 'Persönliches Gespräch', text: 'Wir rufen dich an und klären deine Wünsche: Dienste, Bezirk, Stunden.' },
+    { icon: 'einsatz', badge: 'gemeinsam', titel: 'Passender Einsatz', text: 'Du bekommst Einsätze, die zu deinem Wunschdienstplan passen. Du entscheidest.' },
+    { icon: 'start', badge: 'oft in 48 Stunden', titel: 'Dein Start', text: 'Viele starten innerhalb von 48 Stunden nach dem Gespräch.' },
   ],
+  cta: { text: 'Schritt 1 starten: jetzt bewerben', href: '#bewerbung' },
 } as const;
 
 export const VORAUSSETZUNGEN = {
