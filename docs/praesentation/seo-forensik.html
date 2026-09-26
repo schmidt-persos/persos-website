@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PERSOS · Plan zur Rückgewinnung des Google-Traffics</title>
+<!-- Druckvorlage. Quelle der Inhalte: docs/SEO-FORENSIK-2026-09-20.md.
+     Drucken: node docs/praesentation/drucken.mjs seo-forensik.html docs/PERSOS-SEO-Forensik-Plan-2026-09-20.pdf "…" -->
+<style>
+/*SCHRIFTEN*/
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root{
+  --blau:#1b5fad; --blau-hell:#2e86d6; --blau-blass:#eaf2fb;
+  --orange:#fa6e10; --orange-blass:#fff2e8;
+  --tinte:#0d1826; --tinte-weich:#3f5570; --tinte-blass:#6b819b;
+  --papier:#ffffff; --karte:#f7f9fc; --linie:#d7e3f0;
+  --rot:#b3261e; --rot-blass:#fdecea;
+  --gelb:#8a5a00; --gelb-blass:#fff6dc;
+  --gruen:#0f7a4d; --gruen-blass:#eaf7f0;
+}
+html,body{ margin:0; background:var(--papier); color:var(--tinte);
+  font-family:"DM Sans","Helvetica Neue",Arial,sans-serif; font-size:10pt; line-height:1.5;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+h1,h2,h3,h4{ font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif; margin:0; line-height:1.2; }
+h2{ font-size:17pt; font-weight:800; margin:0 0 1.5mm; break-after:avoid; }
+h2 .nr{ color:var(--blau); }
+h3{ font-size:11.5pt; font-weight:800; margin:5mm 0 1.5mm; break-after:avoid; }
+p{ margin:0 0 2.5mm; }
+strong{ font-weight:700; }
+.seite{ break-before:page; }
+.h2sub{ font-size:9.5pt; color:var(--tinte-blass); margin-bottom:5mm; }
+.lead{ font-size:11pt; color:var(--tinte-weich); }
+
+/* Titel */
+.titel{ height:255mm; display:flex; flex-direction:column; justify-content:space-between; }
+.marke{ color:var(--blau); font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; letter-spacing:.14em; font-size:10pt; }
+.titel h1{ font-size:32pt; font-weight:800; line-height:1.1; margin:10mm 0 6mm; }
+.titel h1 span{ color:var(--blau); }
+.titel .unter{ font-size:13pt; color:var(--tinte-weich); max-width:150mm; }
+.statusband{ display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
+.statusband div{ border:1px solid var(--linie); border-top:4px solid var(--blau); border-radius:0 0 4px 4px; padding:4mm 5mm; background:var(--karte); }
+.statusband div.warn{ border-top-color:var(--orange); }
+.statusband b{ display:block; font-family:"Plus Jakarta Sans",sans-serif; font-size:12pt; margin-bottom:1mm; }
+.statusband span{ font-size:9pt; color:var(--tinte-weich); }
+.quelle{ font-size:8.5pt; color:var(--tinte-blass); }
+
+/* Kennzahlen */
+.zahlen{ display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin:4mm 0 5mm; }
+.zahl{ border:1px solid var(--linie); border-radius:4px; padding:3.5mm 4mm; background:var(--karte); break-inside:avoid; }
+.zahl b{ display:block; font-family:"Plus Jakarta Sans",sans-serif; font-size:19pt; font-weight:800; color:var(--blau); line-height:1.1; }
+.zahl.rot b{ color:var(--rot); } .zahl.gruen b{ color:var(--gruen); }
+.zahl span{ font-size:8.5pt; color:var(--tinte-weich); }
+
+/* Kästen */
+.kasten{ break-inside:avoid; border:1px solid var(--linie); border-left:4px solid var(--blau); background:var(--karte);
+  border-radius:0 4px 4px 0; padding:4mm 5.5mm; margin-bottom:3.5mm; }
+.kasten.rot{ border-left-color:var(--rot); } .kasten.gruen{ border-left-color:var(--gruen); background:var(--gruen-blass); }
+.kasten.gelb{ border-left-color:var(--orange); background:var(--orange-blass); }
+.kasten .kt{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:11pt; margin-bottom:1.5mm; }
+.kasten .kt .id{ color:var(--tinte-blass); font-size:9pt; margin-right:2mm; }
+.kasten p:last-child{ margin-bottom:0; }
+.zeile{ display:grid; grid-template-columns:30mm 1fr; gap:1mm 3mm; font-size:9.5pt; }
+.zeile dt{ color:var(--tinte-blass); } .zeile dd{ margin:0; }
+.marker{ display:inline-block; font-size:7.5pt; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+  padding:.5mm 2mm; border-radius:2mm; vertical-align:middle; margin-left:2mm; }
+.m-bewiesen{ background:var(--rot-blass); color:var(--rot); }
+.m-korr{ background:var(--gelb-blass); color:var(--gelb); }
+.m-ok{ background:var(--gruen-blass); color:var(--gruen); }
+.m-owner{ background:var(--orange-blass); color:#b04a00; }
+
+/* Tabellen */
+table{ width:100%; border-collapse:collapse; font-size:9pt; margin:2mm 0 4mm; }
+th{ text-align:left; font-family:"Plus Jakarta Sans",sans-serif; font-weight:700; font-size:8.5pt; color:var(--tinte-weich);
+  border-bottom:2px solid var(--blau); padding:1.8mm 2mm; }
+td{ border-bottom:1px solid var(--linie); padding:1.8mm 2mm; vertical-align:top; }
+tr{ break-inside:avoid; }
+td.n{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.risk{ font-weight:700; white-space:nowrap; }
+.r-n{ color:var(--gruen); } .r-m{ color:var(--gelb); } .r-o{ color:#b04a00; }
+
+/* Phasen */
+.phase{ break-inside:avoid; border:1px solid var(--linie); border-radius:4px; margin-bottom:3.5mm; overflow:hidden; }
+.phase .pk{ display:flex; justify-content:space-between; align-items:baseline; background:var(--blau-blass); padding:2.5mm 5mm; }
+.phase .pk h3{ margin:0; font-size:11pt; }
+.phase .pk h3 .nr{ color:var(--blau); margin-right:2mm; }
+.phase .pk .meta{ font-size:8.5pt; color:var(--tinte-weich); white-space:nowrap; }
+.phase .pb{ padding:3mm 5mm; font-size:9.5pt; }
+.phase ul{ margin:0 0 2mm; padding-left:5mm; } .phase li{ margin-bottom:.8mm; }
+.phase .erfolg{ font-size:9pt; color:var(--gruen); border-top:1px dashed var(--linie); padding-top:2mm; margin-top:2mm; }
+.phase .erfolg b{ color:var(--gruen); }
+
+ul.liste{ padding-left:5mm; margin:0 0 3mm; } ul.liste li{ margin-bottom:1.2mm; }
+.nein li::marker{ content:"✕  "; color:var(--rot); }
+.fluss{ display:flex; gap:2mm; align-items:stretch; margin:4mm 0; }
+.fluss div{ flex:1; background:var(--blau-blass); border-radius:4px; padding:3mm; font-size:8.5pt; text-align:center; }
+.fluss div b{ display:block; font-family:"Plus Jakarta Sans",sans-serif; font-size:9.5pt; color:var(--blau); }
+.fluss .pf{ flex:0 0 auto; background:none; padding:3mm 0; color:var(--tinte-blass); font-size:12pt; }
+code{ font-family:"SF Mono",Menlo,monospace; font-size:8pt; background:var(--karte); padding:0 1mm; border-radius:1mm; }
+pre{ font-family:"SF Mono",Menlo,monospace; font-size:7.5pt; background:var(--karte); border:1px solid var(--linie);
+  border-radius:4px; padding:3mm 4mm; white-space:pre-wrap; break-inside:avoid; margin:0 0 3mm; }
+.anhang td,.anhang th{ padding:1.2mm 2mm; }
+.anhang table{ margin:1mm 0 3mm; }
+.anhang h3{ margin-top:3.5mm; }
+.grafik{ break-inside:avoid; border:1px solid var(--linie); border-radius:4px; padding:4mm 5mm 2mm; margin:3mm 0 4mm; }
+.grafik .gt{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:10pt; margin-bottom:1mm; }
+.grafik .gs{ font-size:8.5pt; color:var(--tinte-blass); margin-bottom:2mm; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ TITEL ═══════════ -->
+<section class="titel">
+  <div>
+    <div class="marke">PERSOS PERSONAL SERVICES · SEO-FORENSIK</div>
+    <h1>Plan zur Rückgewinnung<br>des <span>Google-Traffics</span></h1>
+    <p class="unter">Was seit August bei Google passiert ist, was wirklich kaputt ist, was nur so aussieht –
+      und in welchen zehn kleinen Schritten wir den organischen Traffic zurückholen.</p>
+  </div>
+  <div>
+    <div class="statusband">
+      <div><b>Analyse fertig</b><span>Jeder Defekt selbst gemessen und jederzeit wiederholbar</span></div>
+      <div class="warn"><b>Nichts gebaut</b><span>Umsetzung nicht begonnen, Website unverändert</span></div>
+      <div class="warn"><b>Wartet auf Sie</b><span>Phase 0: drei Auskünfte aus der Search Console</span></div>
+    </div>
+    <p class="quelle" style="margin-top:6mm">Analyse vom 20.09.2026 · als Übersicht aufbereitet am 26.09.2026 ·
+      Datenbasis: Search-Console-Exporte 18.03.–17.09.2026 und eigene Messungen an www.persos-personal.de ·
+      vollständiger technischer Bericht im Repo: <code>docs/SEO-FORENSIK-2026-09-20.md</code></p>
+  </div>
+</section>
+
+<!-- ═══════════ 1 AUF EINER SEITE ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">1</span> Auf einer Seite</h2>
+  <p class="h2sub">Das Wichtigste für jemanden, der nur diese Seite liest.</p>
+
+  <p class="lead">Im Juni hatte persos-personal.de über Google gut <strong>8 Klicks am Tag</strong>.
+    Seit dem 22. August sind es <strong>unter 1</strong>. Der Einbruch fällt direkt auf ein Google-Update
+    (Spam Update, 18.–21.08.2026). Die eigentliche Ursache ist aber vor allem der
+    <strong>Umzug von der alten WordPress-Seite</strong>: Google kennt noch die alten Adressen, und
+    viele davon führen heute ins Leere.</p>
+
+  <div class="zahlen">
+    <div class="zahl"><b>8,3</b><span>Klicks pro Tag im Juni (Höhepunkt)</span></div>
+    <div class="zahl rot"><b>0,5</b><span>Klicks pro Tag im September</span></div>
+    <div class="zahl gruen"><b>50 / 52</b><span>Seiten der neuen Website technisch sauber</span></div>
+    <div class="zahl rot"><b>18 / 23</b><span>alte Adressen enden in „Seite nicht gefunden"</span></div>
+    <div class="zahl rot"><b>13 / 33</b><span>Stellenseiten ohne einen einzigen internen Link</span></div>
+    <div class="zahl"><b>31 %</b><span>der Sichtbarkeit kam aus der Google-Job-Box</span></div>
+    <div class="zahl rot"><b>164 Tage</b><span>alt ist das Datum aller 33 Stellenanzeigen</span></div>
+    <div class="zahl"><b>4.163</b><span>Einblendungen bei Firmenkunden, aber nur 16 Klicks</span></div>
+  </div>
+
+  <div class="kasten gruen">
+    <div class="kt">Die gute Nachricht</div>
+    <p>Die <strong>neue Website ist technisch in Ordnung</strong>: Alle 52 Seiten der Sitemap antworten
+      korrekt und nennen die richtige Hauptadresse. Kaputt ist fast nur der <strong>Übergang von der alten
+      Seite</strong>. Deshalb sind die meisten Reparaturen <strong>reine Ergänzungen</strong>. Was nicht
+      angefasst wird, kann auch nicht kaputtgehen.</p>
+  </div>
+
+  <div class="kasten gelb">
+    <div class="kt">Noch unklar: Wie groß ist der Schaden wirklich?</div>
+    <p>Alle Exporte zeigen Adressen <strong>ohne „www"</strong>, die Seite läuft aber <strong>mit „www"</strong>.
+      Wenn Sie in der Search Console nur die Ansicht ohne www sehen, ist ein Teil des Einbruchs
+      <strong>nur ein Messeffekt</strong>: Google hat die Zahlen im August auf die www-Adresse umgebucht.
+      Das klären wir in Phase 0 mit einem Blick in Ihr Konto. <strong>Bis dahin sprechen wir nicht von
+      „95 % Einbruch".</strong></p>
+  </div>
+
+  <h3>Die Idee in einem Satz</h3>
+  <p>Erst messen, was wirklich verloren ist. Dann die Wege von den alten Adressen reparieren und die
+    Stellenanzeigen auffrischen. Danach die Seiten besser verlinken, die Seite für Firmenkunden ausbauen
+    und am Ende einen Prüfer einbauen, der so etwas künftig sofort meldet.</p>
+  <div class="fluss">
+    <div><b>Messen</b>Phase 0</div><div class="pf">→</div>
+    <div><b>Wege reparieren</b>Phasen 1–3</div><div class="pf">→</div>
+    <div><b>Jobs stärken</b>Phasen 4–6</div><div class="pf">→</div>
+    <div><b>Aufräumen</b>Phase 7</div><div class="pf">→</div>
+    <div><b>Firmenkunden</b>Phase 8</div><div class="pf">→</div>
+    <div><b>Wächter</b>Phase 9</div>
+  </div>
+</section>
+
+<!-- ═══════════ 2 VERLAUF ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">2</span> Was passiert ist</h2>
+  <p class="h2sub">Klicks und Einblendungen aus der Google-Suche pro Tag, gemittelt je Monat. März ab dem 18., September bis zum 17.</p>
+
+  <div class="grafik">
+    <div class="gt">Klicks pro Tag</div>
+    <div class="gs">So oft pro Tag hat jemand in der Google-Suche auf persos-personal.de geklickt</div>
+    <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="Klicks pro Tag nach Monat">
+      <g font-family="DM Sans, Helvetica, Arial" font-size="11" fill="#3f5570">
+        <line x1="40" y1="160" x2="630" y2="160" stroke="#d7e3f0"/>
+        <!-- Skala: 9 Klicks = 140 px -->
+        <rect x="60"  y="134.9" width="56" height="25.1" fill="#9dbfe6"/><text x="88"  y="129" text-anchor="middle" font-weight="700">2,9</text><text x="88"  y="177" text-anchor="middle">März</text>
+        <rect x="140" y="91.6"  width="56" height="68.4" fill="#9dbfe6"/><text x="168" y="86"  text-anchor="middle" font-weight="700">4,4</text><text x="168" y="177" text-anchor="middle">April</text>
+        <rect x="220" y="41.8"  width="56" height="118.2" fill="#2e86d6"/><text x="248" y="36" text-anchor="middle" font-weight="700">7,6</text><text x="248" y="177" text-anchor="middle">Mai</text>
+        <rect x="300" y="30.9"  width="56" height="129.1" fill="#1b5fad"/><text x="328" y="25" text-anchor="middle" font-weight="700">8,3</text><text x="328" y="177" text-anchor="middle">Juni</text>
+        <rect x="380" y="65.1"  width="56" height="94.9" fill="#2e86d6"/><text x="408" y="59" text-anchor="middle" font-weight="700">6,1</text><text x="408" y="177" text-anchor="middle">Juli</text>
+        <rect x="460" y="128.9" width="56" height="31.1" fill="#b3261e"/><text x="488" y="123" text-anchor="middle" font-weight="700" fill="#b3261e">2,0</text><text x="488" y="177" text-anchor="middle">August</text>
+        <rect x="540" y="152.2" width="56" height="7.8" fill="#b3261e"/><text x="568" y="146" text-anchor="middle" font-weight="700" fill="#b3261e">0,5</text><text x="568" y="177" text-anchor="middle">September</text>
+        <line x1="530" y1="10" x2="530" y2="160" stroke="#fa6e10" stroke-dasharray="4 3" stroke-width="1.5"/>
+        <text x="524" y="16" text-anchor="end" fill="#b04a00" font-size="10">Google Spam Update 18.–21.08.</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="grafik">
+    <div class="gt">Einblendungen pro Tag</div>
+    <div class="gs">So oft pro Tag tauchte persos-personal.de überhaupt in den Suchergebnissen auf</div>
+    <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="Einblendungen pro Tag nach Monat">
+      <g font-family="DM Sans, Helvetica, Arial" font-size="11" fill="#3f5570">
+        <line x1="40" y1="160" x2="630" y2="160" stroke="#d7e3f0"/>
+        <!-- Skala: 260 = 140 px -->
+        <rect x="60"  y="112.9" width="56" height="47.1" fill="#9dbfe6"/><text x="88"  y="107" text-anchor="middle" font-weight="700">87</text><text x="88"  y="177" text-anchor="middle">März</text>
+        <rect x="140" y="107.7" width="56" height="52.3" fill="#9dbfe6"/><text x="168" y="102" text-anchor="middle" font-weight="700">97</text><text x="168" y="177" text-anchor="middle">April</text>
+        <rect x="220" y="26.8"  width="56" height="133.2" fill="#1b5fad"/><text x="248" y="21" text-anchor="middle" font-weight="700">247</text><text x="248" y="177" text-anchor="middle">Mai</text>
+        <rect x="300" y="30.7"  width="56" height="129.3" fill="#2e86d6"/><text x="328" y="25" text-anchor="middle" font-weight="700">240</text><text x="328" y="177" text-anchor="middle">Juni</text>
+        <rect x="380" y="77.5"  width="56" height="82.5" fill="#2e86d6"/><text x="408" y="72" text-anchor="middle" font-weight="700">153</text><text x="408" y="177" text-anchor="middle">Juli</text>
+        <rect x="460" y="126.6" width="56" height="33.4" fill="#b3261e"/><text x="488" y="121" text-anchor="middle" font-weight="700" fill="#b3261e">62</text><text x="488" y="177" text-anchor="middle">August</text>
+        <rect x="540" y="153.3" width="56" height="6.7" fill="#b3261e"/><text x="568" y="147" text-anchor="middle" font-weight="700" fill="#b3261e">13</text><text x="568" y="177" text-anchor="middle">September</text>
+        <line x1="530" y1="10" x2="530" y2="160" stroke="#fa6e10" stroke-dasharray="4 3" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <h3>Was die Zahlen sagen</h3>
+  <ul class="liste">
+    <li><strong>Der Rückgang beginnt schon im Juli</strong>, schleichend. Die durchschnittliche Position
+      verschlechtert sich von 9,1 (Anfang Juni) auf 16,2 (Mitte August).</li>
+    <li><strong>Am 22. August bricht es ab</strong>, einen Tag nach dem Ende des Google Spam Updates. In der
+      Woche danach fällt die Position auf 29,4, also auf Seite 3.</li>
+    <li>Das Update ist ein <strong>zeitlicher Zusammenhang, kein Beweis</strong>. Eine manuelle Strafe oder
+      ein Sicherheitsproblem liegen laut Ihrer Search Console <strong>nicht</strong> vor.</li>
+    <li>Die Klickrate bleibt die ganze Zeit bei 3–4,5 %. Wer die Seite sieht, klickt so oft wie vorher.
+      <strong>Die Seite wird nur kaum noch gezeigt.</strong></li>
+  </ul>
+</section>
+
+<!-- ═══════════ 3 BEFUNDE ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">3</span> Was wirklich kaputt ist</h2>
+  <p class="h2sub">Getrennt nach Sicherheit: <span class="marker m-bewiesen">bewiesen</span> = selbst gemessen und jederzeit wiederholbar ·
+    <span class="marker m-korr">Zusammenhang</span> = zeitlich passend, nicht bewiesen · <span class="marker m-ok">widerlegt</span> = geprüft und verworfen</p>
+
+  <div class="kasten rot"><div class="kt"><span class="id">B1</span>Die Weiterleitung ohne „www" sagt Google „nur vorübergehend"<span class="marker m-bewiesen">bewiesen</span></div>
+    <dl class="zeile"><dt>Was</dt><dd>Wer <code>persos-personal.de</code> aufruft, wird mit Code 307 (vorübergehend) auf www geschickt statt mit 308 (dauerhaft).</dd>
+    <dt>Folge</dt><dd>Google behält die alte Adresse als Hauptadresse und überträgt Vertrauen nur zögerlich.</dd>
+    <dt>Wo</dt><dd>Eine Einstellung im Vercel-Dashboard, nicht im Code. In 5 Minuten behoben.</dd></dl></div>
+
+  <div class="kasten rot"><div class="kt"><span class="id">B2</span>18 von 23 alten Adressen enden in „Seite nicht gefunden"<span class="marker m-bewiesen">bewiesen</span></div>
+    <dl class="zeile"><dt>Was</dt><dd>Die alte WordPress-Seite hat jede Adresse mit Schrägstrich am Ende geschrieben (<code>/jobs/</code>).
+      Die Weiterleitungen der neuen Seite gibt es nur ohne Schrägstrich (<code>/jobs</code>). Genau die Schreibweise, die Google kennt, landet auf 404.</dd>
+    <dt>Folge</dt><dd>Allein <code>/jobs/</code> hatte 799 Einblendungen auf Position 3,66. Dazu kommen <code>/jobs/bewerbung/</code> (375, Pos. 2,86),
+      <code>/entleiher-kunden/</code> (148) und <code>/coachings/</code> (103). Dieses Vertrauen ist verloren.</dd></dl></div>
+
+  <div class="kasten rot"><div class="kt"><span class="id">B3</span>13 Stellenseiten hängen an nichts, und es gibt keine Job-Übersicht<span class="marker m-bewiesen">bewiesen</span></div>
+    <dl class="zeile"><dt>Was</dt><dd>13 der 33 Stellenseiten werden von keiner anderen Seite verlinkt. Die Seite „Pflegekräfte" verlinkt nur 4 der 33 Stellen.
+      Eine Seite <code>/jobs/</code> mit allen Stellen existiert nicht.</dd>
+    <dt>Folge</dt><dd>Darunter ist „Sozialassistent/in" mit 81 Klicks, eine der drei stärksten Seiten überhaupt. Google hält unverlinkte Seiten für unwichtig.</dd></dl></div>
+
+  <div class="kasten rot"><div class="kt"><span class="id">B4</span>Impressum und Datenschutz widersprechen sich selbst<span class="marker m-bewiesen">bewiesen</span></div>
+    <dl class="zeile"><dt>Was</dt><dd>Beide stehen in der Sitemap („bitte aufnehmen") und tragen gleichzeitig ein noindex („bitte nicht aufnehmen").</dd>
+    <dt>Folge</dt><dd>Das Impressum hatte 1.044 Einblendungen auf Position 2,66. Dazu kommt: Das Quiz ist gleichzeitig „indexieren" und „gesperrt", und damit wirkungslos.</dd></dl></div>
+
+  <div class="kasten rot"><div class="kt"><span class="id">B5</span>Alle 33 Stellenanzeigen sehen für Google veraltet aus<span class="marker m-bewiesen">bewiesen</span></div>
+    <dl class="zeile"><dt>Was</dt><dd>Alle tragen dasselbe Datum (06.04.2026, heute 164 Tage alt), kein Ablaufdatum und alle dasselbe Gehalt (2.800–6.200 €).</dd>
+    <dt>Folge</dt><dd>Die Google-Job-Box brachte <strong>31 % aller Einblendungen</strong>. Veraltete Anzeigen sinken dort ab.
+      Formal ist das Markup korrekt, das Problem ist die Aktualität.</dd></dl></div>
+
+  <div class="kasten"><div class="kt"><span class="id">B6</span>Jede Seite gibt es doppelt, mit und ohne Schrägstrich<span class="marker m-bewiesen">bewiesen</span></div>
+    <p>Die Hauptadresse (Canonical) ist korrekt gesetzt, das fängt es auf. Nur die internen Links zeigen auf die andere Schreibweise.
+      Behoben wird das, indem wir die Links angleichen, nicht mit einer großen Umstellung.</p></div>
+
+  <div class="kasten gelb"><div class="kt"><span class="id">K1</span>Der Einbruch fällt auf das Google Spam Update<span class="marker m-korr">Zusammenhang</span></div>
+    <p>Das Update lief vom 18. bis 21.08.2026, der Absturz begann am 22.08. Im August gab es kein Core Update. Der Rückgang begann aber schon im Juli,
+      deshalb ist das Update wohl der Auslöser, nicht die Ursache.</p></div>
+
+  <div class="kasten gruen"><div class="kt"><span class="id">W1</span>„Die Stellenseiten sind zu dünn oder doppelt"<span class="marker m-ok">widerlegt</span></div>
+    <p>Gemessen an allen 33 Seiten: Im Mittel stimmen zwei Seiten zu 26,9 % überein, das ist normal für gleiche Kopf- und Fußzeilen.
+      Ein einziges Paar liegt bei 85 %. Diese Vermutung ist vom Tisch.</p></div>
+</section>
+
+<!-- ═══════════ 4 PHASENPLAN TABELLE ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">4</span> Was wir bauen wollen: der Phasenplan</h2>
+  <p class="h2sub">Zehn kleine Schritte. Jeder ist eine abgeschlossene Änderung mit Vorher-Nachher-Beleg und eigener Rückabwicklung.
+    Keiner startet ohne Ihre Freigabe.</p>
+
+  <table>
+    <thead><tr><th>Phase</th><th>Was passiert</th><th>Risiko</th><th>Aufwand</th><th>Wer</th><th>Wartet auf</th></tr></thead>
+    <tbody>
+      <tr><td><b>0</b></td><td>Messgrundlage: Wie groß ist der Schaden wirklich?</td><td class="risk r-n">keins</td><td>~15 Min</td><td>Sie</td><td>–</td></tr>
+      <tr><td><b>1</b></td><td>Weiterleitung ohne www auf „dauerhaft" (308)</td><td class="risk r-n">niedrig</td><td>5 Min</td><td>Sie oder Claude im Dashboard</td><td>Freigabe</td></tr>
+      <tr><td><b>2</b></td><td>Fehlende Weiterleitungen für alle alten Adressen</td><td class="risk r-n">sehr niedrig</td><td>~1 Std</td><td>Claude</td><td>Freigabe</td></tr>
+      <tr><td><b>3</b></td><td>Impressum und Datenschutz widerspruchsfrei</td><td class="risk r-n">niedrig</td><td>15 Min</td><td>Claude</td><td>Freigabe</td></tr>
+      <tr><td><b>4</b></td><td>Echte Job-Übersicht unter <code>/jobs/</code></td><td class="risk r-m">mittel</td><td>½ Tag</td><td>Claude</td><td>Freigabe</td></tr>
+      <tr><td><b>5</b></td><td>Jede Stelle verlinken, verwandte Stellen anzeigen</td><td class="risk r-n">niedrig</td><td>½ Tag</td><td>Claude</td><td>Phase 4</td></tr>
+      <tr><td><b>6</b></td><td>Stellenanzeigen auffrischen: Datum, Ablauf, Gehalt</td><td class="risk r-n">niedrig</td><td>½ Tag</td><td>Claude + Sie</td><td>Ihre Gehaltsspannen</td></tr>
+      <tr><td><b>7</b></td><td>Quiz: klare Entscheidung „ranken oder nicht"</td><td class="risk r-n">niedrig</td><td>30 Min</td><td>Claude</td><td>Ihre Entscheidung</td></tr>
+      <tr><td><b>8</b></td><td>Seiten für Firmenkunden ausbauen (Personalleasing)</td><td class="risk r-n">niedrig</td><td>mehrere Tage</td><td>Claude + Sie</td><td>eigenes Arbeitspaket</td></tr>
+      <tr><td><b>9</b></td><td>SEO-Wächter, damit das nie wieder unbemerkt bleibt</td><td class="risk r-n">keins</td><td>1 Tag</td><td>Claude</td><td>– (kann sofort vorbereitet werden)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="kasten gelb">
+    <div class="kt">Wichtig: Es ist noch nichts live, und es geht nichts live ohne Sie</div>
+    <p>Für die Website gilt eine stehende Anweisung: <strong>kein Push, kein Deploy</strong>, bis Sie es ausdrücklich sagen.
+      Dazu kommt: Auf dem Hauptzweig liegen bereits drei fertige, aber nie veröffentlichte Änderungen (Danke-Seite, Quiz-Konzept).
+      Ein Veröffentlichen der SEO-Reparaturen würde sie mitnehmen. Das wird vor jedem Schritt geprüft und mit Ihnen abgestimmt.</p>
+  </div>
+
+  <h3>Warum das nichts kaputt macht</h3>
+  <ul class="liste">
+    <li>50 von 52 Seiten sind heute sauber. Fast alles in diesem Plan <strong>kommt hinzu</strong>, statt Bestehendes zu ändern.</li>
+    <li>Vor jedem Schritt laufen die zehn vorhandenen Prüfer des Projekts. Einer davon wacht genau über die Danke-Seite, an der Ihre Ads-Conversion hängt.</li>
+    <li>Jeder Schritt lässt sich einzeln zurücknehmen. Das Verfahren steht in <code>docs/ROLLBACK.md</code> (vier Ebenen, vom Klick im Vercel-Dashboard bis zum Rückgängig-Commit).</li>
+  </ul>
+</section>
+
+<!-- ═══════════ 5 PHASEN EINZELN ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">5</span> Die Phasen im Einzelnen</h2>
+  <p class="h2sub">Was genau passiert, woran man den Erfolg erkennt, was zurückgeholt wird.</p>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">0</span>Messgrundlage</h3><span class="meta">Sie · ~15 Min · vor allem anderen</span></div>
+    <div class="pb"><ul>
+      <li>In der Search Console oben links das <strong>Property-Menü</strong> öffnen und einen Screenshot schicken.</li>
+      <li>Aus der www- bzw. Domain-Ansicht: <strong>Leistung → letzte 6 Monate → Exportieren</strong>.</li>
+      <li><strong>Indexierung → Seiten → Exportieren</strong>.</li>
+      <li>Bei Google „Sitzwache Jobs Berlin" suchen: Erscheint PERSOS noch im Kasten mit Stellenanzeigen?</li>
+      <li>Empfehlung: eine <strong>Domain-Property</strong> anlegen. Sie fasst mit und ohne www zusammen, dann kann diese Verwirrung nicht mehr entstehen.</li>
+    </ul><div class="erfolg"><b>Erfolg:</b> Wir wissen, ob der Traffic wirklich weg ist oder nur umgebucht wurde. Ohne diese Auskunft reparieren wir blind.</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">1</span>Weiterleitung auf „dauerhaft"</h3><span class="meta">niedrig · 5 Min · nur Dashboard, kein Code</span></div>
+    <div class="pb"><ul><li>Vercel → Projekt persos-1 → Domains: die Weiterleitung von <code>persos-personal.de</code> auf www von 307 auf <strong>308</strong> umstellen.</li></ul>
+    <div class="erfolg"><b>Erfolg:</b> Die Messung zeigt 308 statt 307. Google überträgt das Vertrauen der alten Adresse vollständig auf www.</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">2</span>Fehlende Weiterleitungen ergänzen</h3><span class="meta">sehr niedrig · rein additiv</span></div>
+    <div class="pb"><ul>
+      <li>Die 8 vorhandenen Weiterleitungen zusätzlich <strong>mit</strong> Schrägstrich anlegen.</li>
+      <li>Neue Wege für alte Adressen, z. B. <code>/jobs/bewerbung/</code> → Kontakt, <code>/datenschutzerklaerung/</code> → Datenschutz,
+        <code>/jobs/vermittlung-pflegekraft/</code> → Personalvermittlung.</li>
+      <li>Alte WordPress-Reste (Autorenseite, „Hello World", Kategorien) bekommen „<strong>410 – endgültig entfernt</strong>" statt 404.</li>
+    </ul><div class="erfolg"><b>Erfolg:</b> Von den 23 alten Adressen endet keine mehr in 404 (heute 18).</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">3</span>Impressum und Datenschutz</h3><span class="meta">niedrig · 15 Min</span></div>
+    <div class="pb"><ul><li>Impressum wieder für Google freigeben: Es rankte auf Position 2,66 mit 1.044 Einblendungen.</li>
+      <li>Datenschutz: entweder freigeben oder aus der Sitemap nehmen, aber nicht beides gleichzeitig.</li></ul>
+    <div class="erfolg"><b>Erfolg:</b> Keine Seite steht mehr mit „nicht aufnehmen" in der Sitemap.</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">4</span>Echte Job-Übersicht <code>/jobs/</code></h3><span class="meta">mittel · ½ Tag · Reihenfolge wichtig</span></div>
+    <div class="pb"><ul><li>Neue Seite mit allen 33 Stellen, nach Fachbereich gruppiert. Die Gruppierung gibt es in den Daten schon.</li>
+      <li>Die heutige Weiterleitung <code>/jobs</code> → Pflegekräfte fällt gleichzeitig weg, sonst würde sie die neue Seite verdecken.</li></ul>
+    <div class="erfolg"><b>Erfolg:</b> <code>/jobs/</code> antwortet wieder. Vorher hatte diese Adresse 799 Einblendungen auf Position 3,66.</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">5</span>Interne Verlinkung</h3><span class="meta">niedrig · ½ Tag · rein additiv</span></div>
+    <div class="pb"><ul><li>Job-Übersicht und „Pflegekräfte" verlinken alle 33 Stellen statt 4.</li>
+      <li>Jede Stellenseite zeigt 4–6 verwandte Stellen.</li>
+      <li>Alle internen Links verwenden die Hauptadresse mit Schrägstrich.</li></ul>
+    <div class="erfolg"><b>Erfolg:</b> Keine Stellenseite ist mehr unverlinkt (heute 13).</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">6</span>Stellenanzeigen auffrischen: der 31-%-Hebel</h3><span class="meta">niedrig · ½ Tag · braucht Ihre Gehaltsspannen</span></div>
+    <div class="pb"><ul><li>Jede Stelle bekommt ein eigenes, aktuelles Datum und ein <strong>Ablaufdatum</strong> (90 Tage).</li>
+      <li><strong>Echte Gehaltsspannen je Qualifikation</strong> statt 33-mal 2.800–6.200 €. Diese Zahlen brauchen wir von Ihnen.</li>
+      <li>Die zwei fast identischen Stellen (Pflegehelfer / Pflegefachassistent) trennen oder zusammenlegen.</li>
+      <li>Die Aussage zum unbefristeten Vertrag bleibt, wie Sie es am 19.09. entschieden haben.</li></ul>
+    <div class="erfolg"><b>Erfolg:</b> Googles Test für Stellenanzeigen zeigt ein Ablaufdatum in der Zukunft. PERSOS erscheint wieder in der Job-Box.</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">7</span>Quiz eindeutig machen</h3><span class="meta">niedrig · 30 Min · Ihre Entscheidung</span></div>
+    <div class="pb"><ul><li>Heute sagt das Quiz „bitte aufnehmen" und ist gleichzeitig für Google gesperrt. Das wirkt in keine Richtung.</li>
+      <li><strong>Empfehlung: Quiz ranken lassen.</strong> Es ist Ihr zweiter Einstieg in den Bewerbungs-Funnel und wird von 13 Buttons angesteuert.</li>
+      <li>Die gesperrte Seite „Prop-Ed-Med" nicht mehr aus Menü und Fußzeile verlinken. Das ist risikofrei, sie hat kein Formular.</li></ul>
+    <div class="erfolg"><b>Erfolg:</b> Das Tracking bleibt unberührt, die Ads-Prüfer bleiben grün.</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">8</span>Firmenkunden erreichen: das größte Umsatzpotenzial</h3><span class="meta">niedrig · mehrere Tage · eigenes Arbeitspaket</span></div>
+    <div class="pb"><ul><li>Die Seite zur Arbeitnehmerüberlassung zur starken Seite für „Personalleasing Pflege Berlin" ausbauen.</li>
+      <li>Eigene Seite „Personalvermittlung Pflege Berlin", dazu die OP-/OTA-Seite stärken.</li>
+      <li>Klären, warum der Markenname „persos" nur auf Position 4 steht.</li></ul>
+    <div class="erfolg"><b>Erfolg:</b> Firmenkunden-Suchen rücken von Position ~20 (Seite 2–3) auf Seite 1. Details im Anhang.</div></div></div>
+
+  <div class="phase"><div class="pk"><h3><span class="nr">9</span>Der SEO-Wächter</h3><span class="meta">keins · 1 Tag · kann sofort vorbereitet werden</span></div>
+    <div class="pb"><ul><li>Warum das ein halbes Jahr unbemerkt blieb: Das Projekt hat 19 Prüfskripte, <strong>aber keines prüft SEO</strong>.</li>
+      <li>Ein neuer Prüfer prüft bei jeder Änderung und täglich: alle Seiten erreichbar · keine alte Adresse auf 404 · Weiterleitung dauerhaft ·
+        keine gesperrte Seite in der Sitemap · jede Stellenanzeige mit gültigem Ablaufdatum.</li>
+      <li>Er muss <strong>zuerst auf dem heutigen Stand rot werden</strong>, sonst misst er das Falsche.</li>
+      <li>Dazu eine lebende Statusseite (<code>docs/STATUS.html</code>) und nach dem Livegang: Sitemap neu einreichen, reparierte Seiten zur Indexierung anmelden.</li></ul>
+    <div class="erfolg"><b>Erfolg:</b> Ein Fehler wie dieser fällt am nächsten Morgen auf, nicht erst nach sechs Monaten.</div></div></div>
+</section>
+
+<!-- ═══════════ 6 ENTSCHEIDUNGEN ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">6</span> Was wir von Ihnen brauchen</h2>
+  <p class="h2sub">Fünf Punkte. Zu jedem eine Empfehlung, die Sie nur absegnen müssen.</p>
+
+  <table>
+    <thead><tr><th style="width:6mm">#</th><th>Was</th><th>Warum</th><th>Unsere Empfehlung</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td><span class="marker m-owner" style="margin:0">blockiert</span><br>Welche Search-Console-Ansicht nutzen Sie? Screenshot des Menüs + Export der www-/Domain-Ansicht</td>
+        <td>Entscheidet, ob der Traffic wirklich weg ist oder nur umgebucht wurde</td><td>Domain-Property anlegen und die nächsten Exporte von dort ziehen</td></tr>
+      <tr><td><b>2</b></td><td><span class="marker m-owner" style="margin:0">blockiert</span><br>Erscheint PERSOS noch in der Google-Job-Box?</td>
+        <td>31 % der Sichtbarkeit kamen von dort, der größte Einzelhebel</td><td>Bei Google „Sitzwache Jobs Berlin" suchen, Screenshot schicken</td></tr>
+      <tr><td><b>3</b></td><td><span class="marker m-owner" style="margin:0">blockiert</span><br>Bericht „Seitenindexierung" exportieren</td>
+        <td>Zeigt, wie viele Seiten Google aufgenommen hat und warum nicht</td><td>Indexierung → Seiten → Exportieren</td></tr>
+      <tr><td><b>4</b></td><td>Echte Gehaltsspannen je Qualifikation</td>
+        <td>33-mal dasselbe Gehalt ist für Google wertlos und für Bewerber unglaubwürdig</td><td>Eine kurze Liste: Qualifikation → von–bis € brutto/Monat</td></tr>
+      <tr><td><b>5</b></td><td>Soll das Quiz bei Google gefunden werden?</td>
+        <td>Der heutige Zustand wirkt in keine Richtung</td><td><strong>Ja, ranken lassen</strong>, weil es der zweite Einstieg in den Funnel ist</td></tr>
+    </tbody>
+  </table>
+  <p class="quelle">Bereits beantwortet: keine manuellen Maßnahmen, keine Sicherheitsprobleme. Vorgehen: erst Plan, dann entscheiden.</p>
+
+  <h2 style="margin-top:9mm"><span class="nr">7</span> Was wir bewusst NICHT machen</h2>
+  <p class="h2sub">Naheliegende Ideen, die geprüft und verworfen wurden, und Bereiche, die tabu sind.</p>
+  <ul class="liste nein">
+    <li><strong>Keine globale „Schrägstrich-Umstellung".</strong> In der Astro-Konfiguration wirkt sie nur im Entwicklungsserver, also gar nicht.
+      In der Vercel-Konfiguration würde sie einen zusätzlichen Umweg in <strong>9 Weiterleitungen nach dem Absenden eines Formulars</strong> einbauen,
+      genau im teuersten Moment des Funnels.</li>
+    <li><strong>Keine Massen-Umschreibung der Stellenseiten.</strong> „Zu dünn / doppelt" ist gemessen und widerlegt.</li>
+    <li><strong>Die Danke-Seite nach der Bewerbung bleibt unangetastet.</strong> An ihr hängt die Ads-Conversion.</li>
+    <li><strong>Der Widerspruch zum unbefristeten Vertrag wird nicht „aufgeräumt".</strong> Das ist Ihre Entscheidung vom 19.09.</li>
+    <li><strong>Kein Veröffentlichen ohne Ihr ausdrückliches Wort</strong>, auch nicht „nur zum Testen".</li>
+    <li><strong>Alten Projektnotizen wird nicht geglaubt:</strong> Zwei Dokumente behaupten, das Quiz sei gesperrt und es gebe eine
+      handgepflegte Sitemap. Beides stimmt nicht.</li>
+  </ul>
+</section>
+
+<!-- ═══════════ ANHANG ═══════════ -->
+<section class="seite anhang">
+  <h2><span class="nr">A</span> Anhang: Wer sucht nach PERSOS?</h2>
+  <p class="h2sub">Alle 1.000 Suchbegriffe aus der Search Console nach Absicht gruppiert, 18.03.–17.09.2026.</p>
+  <table>
+    <thead><tr><th>Gruppe</th><th class="n">Begriffe</th><th class="n">Einblendungen</th><th class="n">Klicks</th><th class="n">Klickrate</th><th class="n">Ø-Position</th></tr></thead>
+    <tbody>
+      <tr><td><b>Firmenkunden: Leasing / Vermittlung</b></td><td class="n">170</td><td class="n"><b>4.163</b></td><td class="n" style="color:var(--rot)"><b>16</b></td><td class="n" style="color:var(--rot)"><b>0,38 %</b></td><td class="n"><b>20,2</b></td></tr>
+      <tr><td>Bewerber: Job-Suche Pflege</td><td class="n">430</td><td class="n">5.353</td><td class="n">169</td><td class="n">3,16 %</td><td class="n">8,9</td></tr>
+      <tr><td>Marke (persos / persus)</td><td class="n">20</td><td class="n">3.200</td><td class="n">294</td><td class="n">9,19 %</td><td class="n">4,6</td></tr>
+      <tr><td>Sonstige</td><td class="n">374</td><td class="n">3.093</td><td class="n">36</td><td class="n">1,16 %</td><td class="n">17,2</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Die Bewerberseite funktioniert. Die zahlende Kundenseite existiert für Google praktisch nicht.</strong>
+    Die größten ungenutzten Firmenkunden-Suchen (Seite 2–4, fast keine Klicks):</p>
+  <table>
+    <thead><tr><th>Suchbegriff</th><th class="n">Einblendungen</th><th class="n">Position</th><th>Suchbegriff</th><th class="n">Einblendungen</th><th class="n">Position</th></tr></thead>
+    <tbody>
+      <tr><td>op schwester</td><td class="n">216</td><td class="n">19,2</td><td>personalleasing berlin</td><td class="n">115</td><td class="n">29,7</td></tr>
+      <tr><td>pflege leasing berlin</td><td class="n">194</td><td class="n">21,8</td><td>leasingfirmen pflege berlin</td><td class="n">96</td><td class="n">23,9</td></tr>
+      <tr><td>personal leasing</td><td class="n">193</td><td class="n">22,3</td><td>zeitarbeit pflege berlin</td><td class="n">92</td><td class="n">26,8</td></tr>
+      <tr><td>personal leasing firma</td><td class="n">130</td><td class="n">18,1</td><td>personalvermittlung pflege berlin</td><td class="n">91</td><td class="n">37,0</td></tr>
+      <tr><td>leasingfirma pflege berlin</td><td class="n">125</td><td class="n">18,5</td><td>leasing firma pflege berlin</td><td class="n">89</td><td class="n">14,3</td></tr>
+      <tr><td>op schwester stelle</td><td class="n">121</td><td class="n">20,1</td><td>personalmarketing altenpflege</td><td class="n">88</td><td class="n">15,8</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Alte Adressen, die heute ins Leere laufen (Auszug)</h3>
+  <table>
+    <thead><tr><th>Alte Adresse</th><th class="n">Einblendungen</th><th class="n">Klicks</th><th class="n">Position damals</th><th>Geplant (Phase 2/4)</th></tr></thead>
+    <tbody>
+      <tr><td><code>/jobs/</code></td><td class="n">799</td><td class="n">12</td><td class="n">3,66</td><td>neue Job-Übersicht</td></tr>
+      <tr><td><code>/jobs/bewerbung/</code></td><td class="n">375</td><td class="n">0</td><td class="n">2,86</td><td>→ Kontakt</td></tr>
+      <tr><td><code>/entleiher-kunden/</code></td><td class="n">148</td><td class="n">0</td><td class="n">3,66</td><td>→ Einrichtungen</td></tr>
+      <tr><td><code>/coachings/</code></td><td class="n">103</td><td class="n">0</td><td class="n">2,76</td><td>→ Team-Coaching</td></tr>
+      <tr><td><code>/author/benjamin-haas/</code></td><td class="n">90</td><td class="n">0</td><td class="n">9,42</td><td>410 endgültig entfernt</td></tr>
+      <tr><td><code>/datenschutzerklaerung/</code></td><td class="n">33</td><td class="n">0</td><td class="n">4,58</td><td>→ Datenschutz</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Nachprüfbar: So wurde gemessen</h3>
+  <pre># Weiterleitung ohne www (heute 307, Ziel 308)
+curl -sS -o /dev/null -w '%{http_code}\n' https://persos-personal.de/
+
+# Schrägstrich-Gegenprobe (ohne = 308, mit = 404)
+curl -sS -o /dev/null -w '%{http_code}\n' https://www.persos-personal.de/jobs
+curl -sS -o /dev/null -w '%{http_code}\n' https://www.persos-personal.de/jobs/</pre>
+  <p class="quelle">Alle Messbefehle stehen vollständig in <code>docs/SEO-FORENSIK-2026-09-20.md</code>, Abschnitt 8.
+    Zwischen zwei Messläufen gegen die Live-Seite liegen mindestens 45 Sekunden, sonst sperrt Vercel für etwa 10 Minuten.</p>
+</section>
+
+</body>
+</html>
