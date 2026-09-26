@@ -164,6 +164,22 @@ export const BILDHERKUNFT: Record<string, Bildeintrag> = {
   "persos-benefit-summer": ki("KI-erzeugt nach Brief A07, Strand als Urlaubsmotiv"),
   "persos-benefit-winter": ki("KI-erzeugt nach Brief A08, Weihnachtsbaum am Fenster"),
 
+  // ── Seite Pflegefachkraft Berlin: erzeugt am 26.09.2026 ─────────────────
+  // Higgsfield, Modell gpt_image_2_5, nach den Briefs A1-A6 im Konzept
+  // docs/KONZEPT-2026-09-26-pflegefachkraft-berlin.md. Herkunft steht fest,
+  // weil wir sie selbst erzeugt haben, nicht wegen sichtbarer Artefakte.
+  "pfk-hero-quer": ki("KI-erzeugt nach Brief A1, Pflegerin im Stationsflur"),
+  "pfk-hero-hoch": ki("KI-erzeugt nach Brief A1, Hochformat-Ausschnitt"),
+  "pfk-pfleger": ki("KI-erzeugt nach Brief A2, Pfleger mit verschraenkten Armen"),
+  "pfk-bewerbung": ki("KI-erzeugt nach Brief A3, Portraet vor hellblauem Grund"),
+  "pfk-verguetung": ki("KI-erzeugt nach Brief A4, Pflegerin auf Station"),
+  "pfk-skyline-quer": ki("KI-erzeugt nach Brief A5, Berlin zur blauen Stunde"),
+  "pfk-skyline-mobil": ki("KI-erzeugt nach Brief A5, Ausschnitt mit Fernsehturm"),
+  "pfk-einsatz-krankenhaus": ki("KI-erzeugt nach Brief A6, Klinikgebaeude"),
+  "pfk-einsatz-pflegeheim": ki("KI-erzeugt nach Brief A6, Pflegeheim"),
+  "pfk-einsatz-ambulant": ki("KI-erzeugt nach Brief A6, ambulante Pflege"),
+  "pfk-einsatz-intensiv": ki("KI-erzeugt nach Brief A6, Intensivstation"),
+
   // ── Marken ───────────────────────────────────────────────────────────────
   "logo-persos": { herkunft: "logo", hinweis: "eigene Wortbildmarke" },
   "logo-persos-opt": { herkunft: "logo", hinweis: "eigene Wortbildmarke" },
