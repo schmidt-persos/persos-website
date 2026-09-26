@@ -1,0 +1,178 @@
+{
+  "id": "d071da07-8431-47a8-a70a-176478604cd4",
+  "name": "Form C - Fachkraft Bewerbung",
+  "createdAt": "2026-04-22T13:58:13.269Z",
+  "updatedAt": "2026-06-10T09:27:54.513Z",
+  "archived": false,
+  "fieldGroups": [
+    {
+      "groupType": "default_group",
+      "richTextType": "text",
+      "fields": [
+        {
+          "objectTypeId": "0-1",
+          "name": "firstname",
+          "label": "Vorname",
+          "required": true,
+          "hidden": false,
+          "fieldType": "single_line_text"
+        },
+        {
+          "objectTypeId": "0-1",
+          "name": "lastname",
+          "label": "Nachname",
+          "required": true,
+          "hidden": false,
+          "fieldType": "single_line_text"
+        },
+        {
+          "objectTypeId": "0-1",
+          "name": "phone",
+          "label": "Telefonnummer",
+          "required": true,
+          "hidden": false,
+          "useCountryCodeSelect": false,
+          "validation": {
+            "minAllowedDigits": 7,
+            "maxAllowedDigits": 20
+          },
+          "fieldType": "phone"
+        },
+        {
+          "objectTypeId": "0-1",
+          "name": "email",
+          "label": "E-Mail",
+          "required": true,
+          "hidden": false,
+          "validation": {
+            "blockedEmailDomains": [],
+            "useDefaultBlockList": false
+          },
+          "fieldType": "email"
+        },
+        {
+          "objectTypeId": "0-1",
+          "name": "berufsgruppe",
+          "label": "Berufsgruppe",
+          "required": true,
+          "hidden": false,
+          "options": [
+            {
+              "label": "Pflegefachkraft (3-jährig)",
+              "value": "Pflegefachkraft (3-jährig)",
+              "description": "",
+              "displayOrder": -1
+            },
+            {
+              "label": "Altenpflegefachkraft (Altenpfleger/in, AP)",
+              "value": "Altenpflegefachkraft (Altenpfleger/in, AP)",
+              "description": "",
+              "displayOrder": -1
+            },
+            {
+              "label": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)",
+              "value": "Fachpflegekraft (ITS, Beatmung, OP, Onkologie u. a.)",
+              "description": "",
+              "displayOrder": -1
+            },
+            {
+              "label": "Funktionsfachkraft (ATA / OTA)",
+              "value": "Funktionsfachkraft (ATA / OTA)",
+              "description": "",
+              "displayOrder": -1
+            },
+            {
+              "label": "Qualifizierte Pflegehilfskraft (APH, KPH, PFA u. a.)",
+              "value": "Qualifizierte Pflegehilfskraft (APH, KPH, PFA u. a.)",
+              "description": "",
+              "displayOrder": -1
+            },
+            {
+              "label": "Pflegehilfskraft mit Basiskurs",
+              "value": "Pflegehilfskraft mit Basiskurs",
+              "description": "",
+              "displayOrder": -1
+            },
+            {
+              "label": "Pflegehilfskraft ohne Erfahrung (Quereinstieg willkommen)",
+              "value": "Pflegehilfskraft ohne Erfahrung (Quereinstieg willkommen)",
+              "description": "",
+              "displayOrder": -1
+            },
+            {
+              "label": "Interne Karriere bei Persos (Disposition, Buchhaltung, Sachbearbeitung)",
+              "value": "Interne Karriere bei Persos (Disposition, Buchhaltung, Sachbearbeitung)",
+              "description": "",
+              "displayOrder": -1
+            }
+          ],
+          "fieldType": "radio"
+        },
+        {
+          "objectTypeId": "0-1",
+          "name": "message",
+          "label": "Nachricht",
+          "required": false,
+          "hidden": false,
+          "fieldType": "multi_line_text"
+        }
+      ]
+    }
+  ],
+  "configuration": {
+    "language": "de",
+    "cloneable": true,
+    "postSubmitAction": {
+      "type": "thank_you",
+      "value": ""
+    },
+    "editable": true,
+    "archivable": true,
+    "recaptchaEnabled": false,
+    "notifyContactOwner": false,
+    "notifyRecipients": [
+      "49591550",
+      "27986452"
+    ],
+    "createNewContactForNewEmail": false,
+    "prePopulateKnownValues": true,
+    "allowLinkToResetKnownValues": false,
+    "embedType": "V4"
+  },
+  "displayOptions": {
+    "renderRawHtml": false,
+    "theme": "default_style",
+    "submitButtonText": "",
+    "style": {
+      "fontFamily": "arial, helvetica, sans-serif",
+      "backgroundWidth": "100%",
+      "labelTextColor": "#33475b",
+      "labelTextSize": "11px",
+      "helpTextColor": "#7C98B6",
+      "helpTextSize": "11px",
+      "legalConsentTextColor": "#33475b",
+      "legalConsentTextSize": "14px",
+      "submitColor": "#ff7a59",
+      "submitAlignment": "left",
+      "submitFontColor": "#ffffff",
+      "submitSize": "12px"
+    },
+    "cssClass": null
+  },
+  "legalConsentOptions": {
+    "communicationConsentText": "Persos Personal Services GmbH verpflichtet sich, Ihre Privatsphäre zu schützen und zu respektieren. Wir nutzen Ihre personenbezogenen Daten nur zur Verwaltung Ihres Kontos und zur Bereitstellung der von Ihnen angeforderten Produkte und Dienstleistungen. Von Zeit zu Zeit möchten wir Sie über unsere Produkte und Dienstleistungen sowie andere Inhalte, die für Sie von Interesse sein könnten, informieren. Wenn Sie damit einverstanden sind, dass wir Sie zu diesem Zweck kontaktieren, geben Sie bitte unten an, wie Sie von uns kontaktiert werden möchten:",
+    "communicationsCheckboxes": [
+      {
+        "required": true,
+        "subscriptionTypeId": 169831845,
+        "label": "Ich stimme zu, andere Benachrichtigungen von Persos Personal Services GmbH zu erhalten."
+      }
+    ],
+    "consentToProcessText": "Um Ihnen die gewünschten Inhalte bereitzustellen, müssen wir Ihre personenbezogenen Daten speichern und verarbeiten. Wenn Sie damit einverstanden sind, dass wir Ihre personenbezogenen Daten für diesen Zweck speichern, aktivieren Sie bitte das folgende Kontrollkästchen.",
+    "consentToProcessCheckboxLabel": "Ich stimme der Speicherung und Verarbeitung meiner personenbezogenen Daten durch Persos Personal Services GmbH zu.",
+    "consentToProcessFooterText": null,
+    "privacyText": "Sie können diese Benachrichtigungen jederzeit abbestellen. Weitere Informationen zum Abbestellen, zu unseren Datenschutzverfahren und dazu, wie wir Ihre Privatsphäre schützen und respektieren, finden Sie in unserer Datenschutzrichtlinie.",
+    "type": "explicit_consent_to_process"
+  },
+  "formType": "hubspot"
+}
