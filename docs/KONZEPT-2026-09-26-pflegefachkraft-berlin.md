@@ -978,3 +978,165 @@ Die Karten nennen **keine Beträge**.
 **Aufnahmen:** `docs/screenshots/pfk-r4-verg-*`. Die `pfk-r3-verg-*-takt5` zeigen die verworfene Fassung mit Foto und Zitat und bleiben nur als Verlauf.
 
 **Owner-Entscheidung O2** (Zitat auf dem Vergütungsfoto) ist damit erledigt, das Zitat entfällt.
+
+---
+
+## Runde 5 (26.09.2026, Owner: „keine Doppelung Karte + Liste", „Bühne weg, Logo, Knopf zentriert") · gebaut, nicht live
+
+Worktree `~/dev/persos-pflegefachkraft`, Branch `feat/pflegefachkraft-berlin`. **Nichts geht live**, die Seite bleibt noindex.
+Takte 0–3 (Säule, 60 %) bleiben. Neu: wie Takt 4 und 5 im **Text** laufen, dazu ein eigenes **Finale** nach der Bühne.
+
+---
+
+### 1 · Was der Owner beanstandet, und warum er recht hat
+
+| Beanstandung | Befund | Regel daraus |
+|---|---|---|
+| „BVG-Abo bei Vollzeit" steht auf der Karte **und** darunter noch mal | Takt 4 zeigt jedes Extra zweimal: groß auf der Bühne, dazu die Liste im Text, die man zum Scrollen braucht | **Die Bühne erzählt, der Text wiederholt nicht.** In Takt 4 bleibt nur der Satz „05 Und dazu · Mehr als Gehalt …" stehen (klebt), und nur die Karten bewegen sich |
+| Nach „Deine Bewerbung" kommt darunter noch mal „Dein nächster Schritt" | Finale-Text und Bewerbungskarte stehen nebeneinander, die Bühne bleibt dabei stehen | **Die Bühne verabschiedet sich.** Nach der Bewerbungskarte blendet sie aus, danach steht ein eigenes, zentriertes Finale |
+| Oben das ausgeschriebene Persos-Logo, der Knopf zentriert | Das Finale steht heute links im Text, ohne Marke | Finale = **Logo → Kicker → „Bewirb dich jetzt." → Satz → Knopf in der Mitte** |
+
+Nebenbefund: Die Bewerbungskarte zeigt „Wunschdienste". Das echte Formular (`KarriereBewerbung.tsx:48-50`) hat drei Schritte: **Basis · Beruf · Wünsche**. Die Karte übernimmt genau diese drei, damit sie nichts verspricht, was das Formular nicht abfragt.
+
+---
+
+### 2 · Scroll-Zeitachse neu
+
+```
+ Takt  Bühne (klebt)                              Text (scrollt bzw. klebt)
+ ────  ─────────────────────────────────────────  ─────────────────────────────────────────
+ 0–3   unverändert: Säule, 60 %                    01 Fundament … 04 Zusammen
+  4    Punkt 0–4: Karte für Karte nach vorn,       05 UND DAZU
+       Ablage „Im Paket" leuchtet mit              „Mehr als Gehalt. Fünf Extras, …"
+                                                   ► KLEBT, bis Karte 5 durch ist.
+                                                     Darunter nur unsichtbarer Scrollweg
+                                                     (5 × 30svh), keine Liste
+  5    Bewerbungskarte: Basis ✓ Beruf ✓ Wünsche ✓  06 DEINE BEWERBUNG
+       Balken läuft voll (KEIN Knopf mehr hier)    „In 2 Minuten erledigt. Ohne Lebens-
+                                                   lauf, ohne Anschreiben."
+  6    Ausklang: die ganze Bühne blendet aus       (leerer Scrollweg 40svh)
+       (Handy: der klebende Rahmen samt Verlauf)
+ ────  ─────────────────────────────────────────  ─────────────────────────────────────────
+       FINALE (eigener Block, volle Breite, zentriert, KEINE Bühne mehr daneben)
+         [ Persos Personal – Wortmarke, weiß ]
+         DEIN NÄCHSTER SCHRITT
+         Bewirb dich jetzt.
+         Alles, was du hier gesehen hast, beginnt mit einer Bewerbung von 2 Minuten.
+         Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation.
+                 [  Jetzt bewerben  →  ]        ← zentriert, groß
+         ✓ Ohne Lebenslauf  ✓ Ohne Anschreiben  ✓ Antwort in 24 Stunden
+```
+
+---
+
+### 3 · Wireframes
+
+**Handy 390, Takt 4 (Punkt 2).** Der Satz klebt unter der Bühne, keine zweite Liste:
+```
+┌──────────── 390 ────────────┐
+│ Kopf (fest)                 │
+├─ Bühne klebt ───────────────┤
+│ DEIN PAKET     Extra 3 von 5│
+│  ┌ BVG-Abo bei Vollzeit ─┐  │
+│  └───────────────────────┘  │
+│   ◷ ☀ ▣ ♣ ▦  (Ablage)       │
+├─ Satz klebt ────────────────┤
+│ 05 UND DAZU                 │
+│ Mehr als Gehalt. Fünf       │
+│ Extras, die mit dir         │
+│ unterschreiben.             │
+│                             │  ← darunter nur Scrollweg
+└─────────────────────────────┘
+```
+**Finale Desktop 1440 und Handy 390.** Beide zentriert:
+```
+┌─────────────────────────── navy, volle Breite ────────────────────────────┐
+│                        ░░░ orange Glut ░░░                                │
+│                   ⚕ Persos Personal   (Wortmarke weiß, 280 px)            │
+│                        DEIN NÄCHSTER SCHRITT                              │
+│                        Bewirb dich jetzt.        (64 px / Handy 40 px)    │
+│         Alles, was du hier gesehen hast, beginnt mit einer Bewerbung …    │
+│                     [      Jetzt bewerben   →      ]   (Handy: volle Breite)│
+│           ✓ Ohne Lebenslauf   ✓ Ohne Anschreiben   ✓ Antwort in 24 Stunden │
+└───────────────────────────────────────────────────────────────────────────┘
+```
+**Bewegung Finale** (einmal beim Hereinscrollen, am bestehenden Reveal-Beobachter `[data-pfk-reveal]`):
+1. Die Glut blendet auf.
+2. Das Logo steigt 16 px auf und wird scharf, per `opacity` und `transform`.
+3. Kicker, Titel, Satz und Knopf folgen gestaffelt im Abstand von 90 ms.
+4. Der Knopf bekommt **einmal** einen weichen Lichtimpuls, keine Dauerbewegung.
+
+---
+
+### 4 · Logo
+
+- Vorhanden sind:
+  - `src/assets/persos-logo.webp` (Wortmarke mit Emblem, **300 × 125 px**, freigestellt)
+  - `logo-persos.png` (nur das Emblem, 1500 px, 3D)
+- Eine Vektorfassung der Wortmarke gibt es **nicht** (gesucht in beiden Checkouts und im Repo).
+- **Bau jetzt:** Die Wortmarke steht **weiß** auf navy (`filter: brightness(0) invert(1)`), 260 px breit auf dem Desktop und 220 px auf dem Handy. Auf Retina-Bildschirmen ist das leicht weich. Größer wird sie nicht, sonst verschwimmt sie.
+- **Material angefordert:** Die Wortmarke als SVG, oder als PNG mit mindestens 1200 px Breite. Kommt sie, wird nur die Bilddatei getauscht.
+- Das Logo ist **kein Link**, genau wie im Landing-Kopf, damit es nicht aus dem Funnel führt.
+
+---
+
+### 5 · Technik
+
+- **Takt 4 im Text:** `PfkVerguetung.astro`
+  - Kicker und Satz liegen in `.pfk-vb__klebt`, mit `position: sticky`.
+    - Handy: `top` = Kopf + Rahmenhöhe (`calc(var(--kopf) + 42svh + 24px)`).
+    - Desktop: `top: 40svh`.
+  - Darunter folgen 5 `div.pfk-vb__extra[data-punkt]` mit `aria-hidden`, als reiner Scrollweg (Punkte der Leselinie), ohne Inhalt.
+  - Die 5 Extras stehen als `ol.sr-only` für Screenreader und SEO. **Ohne JS** ist diese Liste sichtbar, weil dann nichts klebt.
+- **Takt 5:** Den Knopf auf der Bühne (`.pfk-vb__bknopf`) entferne ich. Die Zeilen der Karte werden `Basis: Name und Kontakt`, `Beruf: Pflegefachkraft` und `Deine Wünsche`. Der Text von Takt 5 wird kurz: Kicker „Deine Bewerbung" plus „In 2 Minuten erledigt. Ohne Lebenslauf, ohne Anschreiben."
+- **Takt 6:** ein leerer Schritt `article.pfk-vb__schritt--aus` (40svh) mit `aria-hidden`. Das CSS blendet bei `[data-takt="6"]` den `.pfk-vb__rahmen` samt Hintergrund aus (`opacity 0`, `scale .96`).
+- **Finale:** neuer Block `.pfk-vb__finale` **nach** `.pfk-vb__raster`, noch in derselben Navy-Sektion, zentriert, `max-width 760px`.
+  - Die Daten stehen in `VERGUETUNG.finale` (plus `logoAlt`).
+  - Der Titel wird eine `h3`, der Knopf ist der bestehende `pfk-btn pfk-btn--orange`, groß (`min-height 60px`, Innenabstand 40).
+  - Mikrozeile mit drei Häkchen.
+- **Daten:** In `VERGUETUNG.takte` werden Takt 5 zu „Deine Bewerbung" und Takt 6 zum leeren Ausklang. `finale.karte.zeilen` werden an die Formularschritte angepasst.
+- **Links:** Mit dem entfernten Bühnenknopf sinkt der Zähler wieder auf 17. Der Knopf im Finale ersetzt den Knopf aus Takt 5, 0 Links führen weg.
+
+### 6 · Bau-Reihenfolge (atomare Commits mit `git commit -- <pfade>`)
+
+1. Takt 4: Satz klebt, Liste raus, Scrollweg und Screenreader-Liste rein.
+2. Takt 5 und 6: Bühnenknopf raus, Kartenzeilen nach Formular, Ausklang.
+3. Finale mit Logo, zentriertem Knopf und Bewegung.
+4. Prüfskript anpassen:
+   - Takt 6 muss erreicht werden, und die Bühne hat dort Deckkraft 0.
+   - Das Finale ist zentriert: Knopfmitte gleich Seitenmitte, auf ±2 px genau.
+   - In Takt 4 sind die Extra-Titel **nicht** sichtbar im Text. Gegenprobe: `innerText` des Textschritts enthält „BVG" nicht.
+5. Konzept „Runde 5", Aufnahmen `pfk-r5-*`, Nachtrag im Handoff.
+
+### 7 · Prüfung
+
+- **Build:** Maschine prüfen, dann `npx astro build` ohne Pipe, Exit 0.
+- **Prüfskript:** `aufnehmen-verguetung-takte.cjs` muss grün sein: alle Takte 0–6 und alle Punkte, in Chrome 1440×900 und WebKit 390×664 und 375×553, dazu ohne JS und mit reduzierter Bewegung.
+- **Telefonhöhen und Links:** `pruefen-mobil-und-links.cjs` muss grün sein, mit 0 Links, die wegführen.
+- **Querwischen:** `pruefen-querwischen.cjs` muss 0 Treffer liefern.
+- **Ansehen:**
+  - Takt 4 auf dem Handy: Satz klebt, keine zweite Liste.
+  - Takt 5: Karte ohne Knopf.
+  - Takt 6: Bühne weg.
+  - Finale: Logo scharf genug, Knopf mittig, bei 1440 / 1280 / 390 / 375.
+  - Danach die Seite im Browser öffnen.
+
+### 8 · Nicht Teil dieser Runde
+
+- Kein Push, kein Merge, kein Deploy.
+- Takte 0–3 bleiben unverändert.
+- Ein Nachbau der Wortmarke in einer Schrift ist ausgeschlossen, das wäre eine gefälschte Marke.
+
+### Ergebnis Runde 5 (gemessen, 26.09.2026)
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| Takt 4 ohne Doppelung | Nur „05 Und dazu" klebt; die Liste ist mit JS nur für Screenreader da (1×1 px) | Skript: Liste im Text 1×1 in allen drei Größen |
+| Takt 5 | Karte ohne Knopf, Zeilen Basis · Beruf · Wünsche (= Formularschritte) | Aufnahmen `pfk-r5-verg-*-takt5` |
+| Takt 6 | Bühne blendet aus | Skript: Deckkraft des Rahmens 0,00 |
+| Finale | Wortmarke weiß, „Bewirb dich jetzt.", Knopf mittig | Skript: Knopf- und Logomitte = Fenstermitte (720/195/188) |
+| Links | 17, 0 führen weg | `pruefen-mobil-und-links.cjs` |
+| Querwischen | 0 | `pruefen-querwischen.cjs` |
+
+**Prüfer nachgeschärft:** Die Gegenprobe „keine Bilder in der Bühne" wurde durch die Wortmarke rot. Die Wortmarke ist kein Foto. Die Gegenprobe zählt jetzt `picture, img:not(.pfk-vb__logo)`.
+**Material offen:** Die Wortmarke als SVG oder als PNG mit mindestens 1200 px Breite. Die Quelle ist heute 300 px breit und auf Retina leicht weich.
