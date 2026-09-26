@@ -65,6 +65,11 @@
   ],
   "redirects": [
     {
+      "source": "/pflegekraefte/pflegefachkraft",
+      "destination": "/pflegekraefte/pflegefachkraft/berlin",
+      "permanent": true
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true

@@ -1,0 +1,33 @@
+---
+/**
+ * S12 Voraussetzungen. Nennt das Pflegeberufegesetz, die Altabschluesse und
+ * die Anerkennung beim LAGeSo: genau die Entitaeten, die laut SEO-Befund in
+ * keinem Wettbewerber-Text vorkommen.
+ */
+import { VORAUSSETZUNGEN } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkLabel from './PfkLabel.astro';
+import PfkHandschrift from './PfkHandschrift.astro';
+import PfkBild from './PfkBild.astro';
+import foto from '@/assets/pflegefachkraft/pfk-pfleger.webp';
+---
+<section class="pfk-sektion" aria-labelledby="pfk-vor-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-vor" data-pfk-reveal>
+      <div class="pfk-vor__text">
+        <PfkLabel>{VORAUSSETZUNGEN.eyebrow}</PfkLabel>
+        <h2 id="pfk-vor-h2" class="pfk-h2">{VORAUSSETZUNGEN.h2}</h2>
+        <p class="pfk-unterzeile">{VORAUSSETZUNGEN.unterzeile}</p>
+        <ul class="pfk-checkliste">
+          {VORAUSSETZUNGEN.liste.map((l) => (
+            <li><span class="pfk-haken pfk-haken--gross"><PfkIcon name="check" size={14} /></span>{l}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="pfk-vor__bild">
+        <PfkBild src={foto} alt={VORAUSSETZUNGEN.bildAlt} sizes="(min-width: 1024px) 34vw, 100vw" class="pfk-cover pfk-cover--oben" hinweisKlasse="pfk-ki-oben" />
+        <PfkHandschrift zeilen={VORAUSSETZUNGEN.handschrift} neigung={-6} class="pfk-vor__notiz" />
+      </div>
+    </div>
+  </div>
+</section>

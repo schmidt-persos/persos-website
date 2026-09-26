@@ -1,0 +1,29 @@
+---
+/** S4 Vier Startkarten, jede ist ein Sprung zu der Stelle, die das Thema vertieft. */
+import { START } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkText from './PfkText.astro';
+import PfkLabel from './PfkLabel.astro';
+---
+<section class="pfk-sektion" aria-labelledby="pfk-start-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-kopf" data-pfk-reveal>
+      <PfkLabel>{START.eyebrow}</PfkLabel>
+      <h2 id="pfk-start-h2" class="pfk-h2">{START.h2}</h2>
+      <p class="pfk-unterzeile">{START.unterzeile}</p>
+    </div>
+    <ul class="pfk-start">
+      {START.karten.map((k, i) => (
+        <li class="persos-gradient-border" data-pfk-reveal style={`--pfk-delay:${i * 80}ms`}>
+          <div class="persos-gradient-border-inner pfk-start__karte">
+            <span class="pfk-icon-kachel"><PfkIcon name={k.icon} size={26} /></span>
+            <h3 class="pfk-start__titel">
+              <a href={k.href} class="pfk-flaechenlink">{k.titel}</a>
+            </h3>
+            <p class="pfk-start__text"><PfkText text={k.text} /></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
