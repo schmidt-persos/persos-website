@@ -147,27 +147,59 @@ export const BENTO = {
   cta: { text: 'Jetzt bewerben', href: '#bewerbung', zusatz: 'Dauert 2 Minuten. Ohne Lebenslauf.' },
 } as const;
 
+/**
+ * S6 Verguetungs-Buehne (Runde 3, Owner 26.09.2026: "muss ein Banger werden").
+ * Scrollytelling nach Immo Homies /denkmal: die Buehne klebt, der Text scrollt, der
+ * Absatz an der Leselinie schaltet den Takt. Die Saeule baut sich Stein fuer Stein
+ * bis zur Marke "bis zu +60 %" auf; dann zaehlt die Zahl, dann kommen die Extras,
+ * am Ende zeigt die Buehne den Menschen und die echte Bewertung.
+ *
+ * Belege: "bis zu 60 % ueber Tariflohn*" PERSOS_STANDARD.md:326 (nur mit Sternchen,
+ * "inkl. steuerfreier Zuschlaege" immer dabei); "aussertariflich nur Fachkraefte"
+ * PERSOS_STANDARD.md 6.1; § 3b EStG ist die Norm fuer steuerfreie Zuschlaege fuer
+ * Sonntags-, Feiertags- und Nachtarbeit (NICHT § 3 Nr. 31, das steht falsch in
+ * PERSOS_STANDARD.md:337, Owner-Entscheid O7). Die Saeule ist schematisch: keine
+ * Eurobetraege, keine Anteile; nur Basis 100 und Marke +60.
+ */
 export const VERGUETUNG = {
   eyebrow: 'Dein Einkommen',
-  h2: 'Außertarifliche Vergütung: transparent und planbar.',
+  h2: 'Dein Gehalt. Baustein für Baustein.',
   unterzeile:
-    'Dein Gehalt setzt sich aus drei Bausteinen zusammen. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
+    'Dein Gehalt setzt sich aus drei Bausteinen zusammen. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab.',
   karte: {
     klein: 'Vergütung Pflegefachkraft (m/w/d)',
-    gross: 'bis zu 60 %',
+    vor: 'bis zu',
+    ziffer: 60,
     mittel: 'über Tariflohn*',
     zusatz: 'inklusive steuerfreier Zuschläge',
   },
-  /** Reihenfolge von unten nach oben in der Saeule. Ohne Zahlen, schematisch. */
-  bausteine: ['Grundlohn nach TV GVP', 'Außertarifliche Bestandteile', 'Steuerfreie Zuschläge (§ 3b EStG)'],
+  /** Von unten nach oben in der Saeule. */
+  bausteine: [
+    { kurz: 'Grundlohn', lang: 'Grundlohn nach TV\u00a0GVP' },
+    { kurz: 'Außertariflich', lang: 'Außertarifliche Bestandteile' },
+    { kurz: 'Zuschläge', lang: 'Steuerfreie Zuschläge (§ 3b EStG)' },
+  ],
+  marke: 'bis zu +60 %',
+  basis: 'Tariflohn',
+  schema: 'Schematische Darstellung',
+  /** Ein Absatz je Takt; Takt 3 ist der Hoehepunkt, Takt 5 das Finale mit CTA. */
+  takte: [
+    { kicker: 'Das Fundament', text: 'Du startest auf dem Grundlohn nach TV GVP. Die Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab.' },
+    { kicker: 'Obendrauf', text: 'Als examinierte Pflegefachkraft bekommst du außertarifliche Bestandteile zusätzlich zum Tariflohn.' },
+    { kicker: 'Steuerfrei', text: 'Für Nacht-, Sonn- und Feiertagsdienste gibt es Zuschläge, im gesetzlichen Rahmen steuerfrei nach § 3b EStG.' },
+    { kicker: 'Zusammen', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
+    { kicker: 'Und dazu', text: 'Jede gearbeitete Minute wird bezahlt. Dazu kommen Leistungen, die über das Gehalt hinausgehen.' },
+    { kicker: 'Dein nächster Schritt', text: 'Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation.' },
+  ],
   /** jobsData.ts expandableBenefits (GKP), recruitingData.ts:104 (BVG-Abo). */
   liste: [
-    'Jede gearbeitete Minute wird bezahlt',
+    'Jede Minute bezahlt',
     'Urlaubs- und Weihnachtsgeld',
-    'BVG-Abo bei Vollzeit komplett übernommen',
+    'BVG-Abo bei Vollzeit übernommen',
     'Betriebliche Altersvorsorge',
     'Kita-Zuschuss möglich',
   ],
+  cta: { text: 'Jetzt bewerben', href: '#bewerbung', zusatz: 'Dauert 2 Minuten. Ohne Lebenslauf.' },
   /** Woertlich aus src/data/reviews.json (Zeinab E., 5 Sterne, 31.07.2026). Owner-Entscheid O2. */
   zitat: {
     text: 'Ein tolles Team und eine sehr gute Betreuung.',

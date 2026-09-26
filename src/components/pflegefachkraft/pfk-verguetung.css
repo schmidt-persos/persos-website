@@ -1,0 +1,268 @@
+/*
+ * S6 Verguetungs-Buehne (Runde 3). Markup: PfkVerguetung.astro.
+ *
+ * Grundzustand OHNE .ist-js = Endzustand ohne Kleben: volle Saeule, 60 %, Chips,
+ * Absaetze dicht untereinander, Zitat als Text. Mit .ist-js schaltet data-takt
+ * (leselinie.ts) die Zustaende KUMULATIV ueber :is([data-takt="n"], ...).
+ * Bewegt wird nur transform und opacity, jede Ebene ist ein eigener HTML-Kasten.
+ * Kein animation-timeline (Safari/Firefox). Layout wie LESELINIE.md:
+ * Desktop ab 1100 px zwei Spalten, Buehne klebt rechts; darunter klebt der ganze
+ * Rahmen oben unter dem Landing-Kopf (64 px), der Text scrollt darunter durch.
+ */
+
+.pfk-vb {
+  --kopf: 64px;
+  --navy-1: hsl(217 50% 13%);
+  --navy-2: hsl(213 72% 30%);
+  position: relative; color: #fff; padding: 64px 0 40px;
+  background:
+    radial-gradient(70% 50% at 100% 0%, hsl(213 72% 38% / .55) 0%, transparent 70%),
+    linear-gradient(180deg, hsl(217 52% 15%) 0%, var(--navy-1) 100%);
+}
+@media (min-width: 768px) { .pfk-vb { padding: 96px 0 56px; } }
+
+.pfk-vb__kopf { max-width: 720px; }
+.pfk-vb__h2 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.12; letter-spacing: -0.03em; }
+@media (min-width: 768px) { .pfk-vb__h2 { font-size: 44px; } }
+.pfk-vb__unterzeile { margin-top: 14px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.72); }
+
+.pfk-vb__raster { margin-top: 36px; display: grid; gap: 24px; }
+
+/* ── Buehne ─────────────────────────────────────────────────────────────── */
+.pfk-vb__buehne {
+  position: relative; overflow: hidden; height: 100%;
+  border-radius: 28px;
+  background:
+    radial-gradient(80% 60% at 0% 0%, hsl(213 72% 44% / .7) 0%, transparent 60%),
+    linear-gradient(160deg, hsl(213 72% 32%) 0%, hsl(217 50% 16%) 100%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -30px rgba(0,0,0,.6);
+}
+.pfk-vb__welt {
+  position: relative; height: 100%; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); align-items: end; gap: 16px;
+  padding: 20px 18px 16px;
+}
+.pfk-vb__links { position: relative; align-self: stretch; display: grid; grid-template-rows: minmax(0, 1fr); }
+.pfk-vb__zahl, .pfk-vb__chips, .pfk-vb__legende { grid-area: 1 / 1; align-self: end; }
+
+/* Takt 0-2: der Name des Bausteins, der gerade waechst */
+.pfk-vb__legende li {
+  grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em;
+}
+.pfk-vb__legende { display: grid; }
+.pfk-vb__legende span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; font-size: 13px; background: rgba(255,255,255,.14); }
+.pfk-vb__legende li[data-baustein="1"] span { background: hsl(213 80% 56%); }
+.pfk-vb__legende li[data-baustein="2"] span { background: hsl(25 95% 53%); color: hsl(217 50% 14%); }
+.pfk-vb:not(.ist-js) .pfk-vb__legende { display: none; }
+
+.pfk-vb__klein { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 13px; color: rgba(255,255,255,.8); }
+.pfk-vb__gross {
+  margin-top: 6px; display: flex; flex-direction: column; align-items: flex-start;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; line-height: .95; letter-spacing: -0.04em;
+}
+.pfk-vb__vor { font-size: 20px; letter-spacing: -0.01em; color: hsl(33 100% 72%); }
+.pfk-vb__gross > .pfk-vb__ziffer, .pfk-vb__prozent {
+  font-size: 64px; font-variant-numeric: tabular-nums;
+  background: linear-gradient(90deg, hsl(33 100% 70%), hsl(25 95% 56%)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pfk-vb__gross { flex-flow: row wrap; align-items: baseline; }
+.pfk-vb__vor { flex-basis: 100%; }
+.pfk-vb__mittel { margin-top: 6px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 18px; }
+.pfk-vb__zusatz { margin-top: 2px; font-size: 13px; color: rgba(255,255,255,.7); }
+
+.pfk-vb__chips { display: flex; flex-wrap: wrap; gap: 6px; align-content: end; }
+.pfk-vb__chips li {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+  font-size: 12px; line-height: 1.25; font-weight: 500; color: #fff;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px);
+}
+.pfk-vb__chips li span { color: hsl(var(--orange-400)); font-weight: 700; }
+
+/* Saeule: Basis 100 bei 100/170 der Hoehe, Marke +60 bei 160/170 */
+.pfk-vb__saeule { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; }
+.pfk-vb__achse { position: relative; flex: 1; width: 92px; min-height: 0; margin-top: 20px; }
+.pfk-vb__block {
+  position: absolute; left: 0; right: 0;
+  display: grid; place-items: center; gap: 2px; border-radius: 12px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 11.5px; font-weight: 700; text-align: center; line-height: 1.1;
+  transform-origin: 50% 100%;
+}
+.pfk-vb__block b { padding: 0 4px; }
+.pfk-vb__block--1 { bottom: 0; height: calc(100% * 100 / 170); background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.pfk-vb__block--2 { bottom: calc(100% * 100 / 170 + 3px); height: calc(100% * 30 / 170 - 3px); background: hsl(213 80% 56%); }
+.pfk-vb__block--3 {
+  bottom: calc(100% * 130 / 170 + 3px); height: calc(100% * 30 / 170 - 3px);
+  background: linear-gradient(180deg, hsl(33 100% 66%), hsl(25 95% 53%)); color: hsl(217 50% 14%);
+  grid-auto-flow: column; gap: 5px;
+}
+.pfk-vb__nacht { width: 13px; height: 13px; }
+.pfk-vb__marke, .pfk-vb__basis { position: absolute; left: -10px; right: -10px; height: 0; border-top: 2px dashed rgba(255,255,255,.35); }
+.pfk-vb__marke { bottom: calc(100% * 160 / 170); border-color: hsl(33 100% 66%); }
+.pfk-vb__basis { bottom: calc(100% * 100 / 170); border-top-width: 1px; }
+.pfk-vb__marke em, .pfk-vb__basis em {
+  position: absolute; right: calc(100% + 6px); top: -9px; white-space: nowrap;
+  font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+}
+.pfk-vb__marke em { color: hsl(33 100% 72%); }
+/* Handy: Marke steht ueber der Saeule statt links (links ist kein Platz), die
+   Basislinie bleibt ohne Wort (der Block heisst schon "Grundlohn"). */
+@media (max-width: 1099.98px) {
+  .pfk-vb__marke em { right: 10px; top: -19px; }
+  .pfk-vb__basis em { display: none; }
+  .pfk-vb__klein { display: none; }
+  .pfk-vb__zusatz { max-width: 18ch; }
+  .pfk-vb .pfk-vb__saeule figcaption { white-space: normal; max-width: 96px; text-align: center; line-height: 1.25; }
+  /* Takt 4: die Chips liegen ueber der ganzen Buehnenbreite (in der schmalen linken
+     Spalte waeren sie hoeher als die Buehne), die Saeule tritt dahinter zurueck. */
+  .pfk-vb.ist-js .pfk-vb__links { position: static; }
+  .pfk-vb.ist-js .pfk-vb__chips { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; }
+  .pfk-vb.ist-js .pfk-vb__saeule { transition: opacity .5s ease; }
+  .pfk-vb.ist-js[data-takt="4"] .pfk-vb__saeule { opacity: .14; }
+}
+.pfk-vb__basis em { color: rgba(255,255,255,.55); font-weight: 600; }
+.pfk-vb__saeule figcaption { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.45); white-space: nowrap; }
+
+/* Finale: Foto + Zitat als deckende Ebene ueber der Welt */
+.pfk-vb__finale { position: absolute; inset: 0; pointer-events: none; }
+.pfk-vb__finale picture { position: absolute; inset: 0; }
+.pfk-vb__zitat {
+  position: absolute; left: 14px; right: 14px; bottom: 14px;
+  padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.95);
+  box-shadow: 0 20px 40px -18px rgba(15,23,42,.5); color: hsl(var(--slate-900));
+}
+.pfk-vb__zitat p { margin-top: 4px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.35; }
+.pfk-vb__zitat span { display: block; margin-top: 6px; font-size: 12.5px; color: hsl(var(--slate-500)); }
+.pfk-vb__zitat strong { color: hsl(var(--slate-800)); }
+
+/* ── Text ───────────────────────────────────────────────────────────────── */
+.pfk-vb__kicker { display: flex; align-items: center; gap: 10px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: hsl(33 100% 72%); }
+.pfk-vb__kicker span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; font-size: 11px; letter-spacing: 0; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+.pfk-vb__absatz { margin-top: 12px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.88); max-width: 34ch; }
+.pfk-vb__schritt--hoch .pfk-vb__absatz { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.3; color: #fff; }
+.pfk-vb__zitat-text { margin-top: 18px; padding-left: 14px; border-left: 3px solid hsl(var(--sky-300)); }
+.pfk-vb__zitat-text p { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 17px; }
+.pfk-vb__zitat-text footer { margin-top: 6px; font-size: 13px; color: rgba(255,255,255,.6); }
+.pfk-vb__cta { margin-top: 24px; display: grid; gap: 10px; justify-items: start; }
+.pfk-vb__cta p { font-size: 13px; color: rgba(255,255,255,.6); }
+.pfk-vb__schritt + .pfk-vb__schritt { margin-top: 28px; }
+
+/* Ohne Treiber: kein Finale (die Welt zeigt den Endzustand), Buehne mit fester Hoehe */
+.pfk-vb:not(.ist-js) .pfk-vb__finale { display: none; }
+.pfk-vb:not(.ist-js) .pfk-vb__buehne { min-height: 360px; }
+.pfk-vb:not(.ist-js) .pfk-vb__zahl { grid-area: auto; }
+.pfk-vb:not(.ist-js) .pfk-vb__chips { grid-area: auto; margin-top: 18px; }
+
+/* ── Mit Treiber: Scrollytelling ────────────────────────────────────────── */
+.pfk-vb.ist-js .pfk-vb__schritt + .pfk-vb__schritt { margin-top: 0; }
+.pfk-vb.ist-js .pfk-vb__zitat-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Handy / Tablet: der Rahmen klebt oben, der Text laeuft darunter */
+@media (max-width: 1099.98px) {
+  .pfk-vb.ist-js .pfk-vb__raster { display: block; }
+  .pfk-vb.ist-js .pfk-vb__rahmen {
+    position: sticky; top: var(--kopf); z-index: 2;
+    height: calc(42svh + 24px); padding: 8px 0 16px; margin: 0 -4px;
+    background: linear-gradient(180deg, var(--navy-1) 0%, var(--navy-1) 86%, transparent 100%);
+  }
+  .pfk-vb.ist-js .pfk-vb__buehne { height: 42svh; }
+  .pfk-vb.ist-js .pfk-vb__vorspann { height: 30svh; }
+  .pfk-vb.ist-js .pfk-vb__schritt { min-height: calc(58svh - var(--kopf)); padding-top: 8px; }
+  .pfk-vb.ist-js .pfk-vb__schritt--ende { min-height: calc(70svh - var(--kopf)); }
+}
+@media (max-width: 1099.98px) and (max-height: 600px) {
+  .pfk-vb.ist-js .pfk-vb__rahmen { height: calc(38svh + 20px); }
+  .pfk-vb.ist-js .pfk-vb__buehne { height: 38svh; }
+  .pfk-vb__gross > .pfk-vb__ziffer, .pfk-vb__prozent { font-size: 52px; }
+  .pfk-vb__klein, .pfk-vb__zusatz { display: none; }
+}
+@media (max-width: 1099.98px) and (orientation: landscape) and (max-height: 480px) {
+  .pfk-vb.ist-js .pfk-vb__rahmen { position: relative; top: auto; height: auto; }
+  .pfk-vb.ist-js .pfk-vb__buehne { height: 300px; }
+}
+
+/* Desktop: zwei Spalten, Buehne klebt rechts */
+@media (min-width: 1100px) {
+  .pfk-vb__raster { grid-template-columns: 440fr 680fr; gap: 56px; align-items: start; }
+  .pfk-vb__text { grid-column: 1; grid-row: 1; }
+  .pfk-vb__rahmen { grid-column: 2; grid-row: 1; }
+  .pfk-vb.ist-js .pfk-vb__rahmen { position: sticky; top: calc(var(--kopf) + 32px); height: calc(100svh - var(--kopf) - 64px); max-height: 720px; }
+  .pfk-vb.ist-js .pfk-vb__buehne { height: 100%; }
+  .pfk-vb.ist-js .pfk-vb__vorspann { height: 40svh; }
+  .pfk-vb.ist-js .pfk-vb__schritt { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; }
+  .pfk-vb.ist-js .pfk-vb__schritt--ende { min-height: 100svh; }
+  .pfk-vb__welt { padding: 44px 48px 36px; gap: 40px; }
+  .pfk-vb__klein { font-size: 15px; }
+  .pfk-vb__vor { font-size: 30px; }
+  .pfk-vb__gross > .pfk-vb__ziffer, .pfk-vb__prozent { font-size: 128px; }
+  .pfk-vb__mittel { font-size: 26px; }
+  .pfk-vb__zusatz { font-size: 15px; }
+  .pfk-vb__achse { width: 150px; }
+  .pfk-vb__block { font-size: 13px; }
+  .pfk-vb__nacht { width: 16px; height: 16px; }
+  .pfk-vb__marke em, .pfk-vb__basis em { font-size: 13px; }
+  .pfk-vb__chips { gap: 8px; }
+  .pfk-vb__chips li { font-size: 14px; padding: 9px 14px; gap: 6px; }
+  .pfk-vb__legende li { font-size: 34px; max-width: 14ch; }
+  .pfk-vb__legende span { width: 38px; height: 38px; font-size: 15px; }
+  .pfk-vb__legende { align-self: start; }
+  .pfk-vb__zitat { left: 28px; right: auto; bottom: 28px; max-width: 420px; padding: 20px 22px; }
+  .pfk-vb__zitat p { font-size: 18px; }
+  .pfk-vb__absatz { font-size: 20px; }
+  .pfk-vb__schritt--hoch .pfk-vb__absatz { font-size: 30px; }
+}
+@media (min-width: 1100px) and (max-height: 780px) {
+  .pfk-vb__gross > .pfk-vb__ziffer, .pfk-vb__prozent { font-size: 96px; }
+}
+
+/* Uebergaenge */
+.pfk-vb.ist-js .pfk-vb__block,
+.pfk-vb.ist-js .pfk-vb__marke,
+.pfk-vb.ist-js .pfk-vb__zahl,
+.pfk-vb.ist-js .pfk-vb__chips li,
+.pfk-vb.ist-js .pfk-vb__finale,
+.pfk-vb.ist-js .pfk-vb__zitat,
+.pfk-vb.ist-js .pfk-vb__schritt {
+  transition: transform .8s var(--ease-out-expo), opacity .5s ease, box-shadow .6s ease, border-color .6s ease;
+}
+.pfk-vb.ist-js .pfk-vb__schritt { opacity: .35; }
+.pfk-vb.ist-js .pfk-vb__schritt.ist-an { opacity: 1; }
+
+/* Takt -1: leere Achse. Bloecke wachsen, sobald ihr Takt erreicht ist (kumulativ). */
+.pfk-vb.ist-js .pfk-vb__block { transform: scaleY(0); opacity: 0; }
+.pfk-vb.ist-js:is([data-takt="0"],[data-takt="1"],[data-takt="2"],[data-takt="3"],[data-takt="4"],[data-takt="5"]) .pfk-vb__block--1,
+.pfk-vb.ist-js:is([data-takt="1"],[data-takt="2"],[data-takt="3"],[data-takt="4"],[data-takt="5"]) .pfk-vb__block--2,
+.pfk-vb.ist-js:is([data-takt="2"],[data-takt="3"],[data-takt="4"],[data-takt="5"]) .pfk-vb__block--3 { transform: none; opacity: 1; }
+
+/* Takt 3: Marke leuchtet, Zuschlagsblock glueht (einzige Dauerbewegung) */
+.pfk-vb.ist-js:is([data-takt="3"],[data-takt="4"],[data-takt="5"]) .pfk-vb__marke { border-top-style: solid; box-shadow: 0 0 18px 2px hsl(33 100% 60% / .55); }
+.pfk-vb.ist-js:is([data-takt="3"],[data-takt="4"]) .pfk-vb__block--3 { animation: pfk-vb-gluehen 2.4s ease-in-out infinite; }
+@keyframes pfk-vb-gluehen { 0%, 100% { box-shadow: 0 0 0 0 hsl(33 100% 60% / 0); } 50% { box-shadow: 0 0 26px 4px hsl(33 100% 60% / .55); } }
+
+/* Zahl erst ab Takt 3 (vorher stuende "bis zu 0 %"); Takt 0-2 zeigt die Legende,
+   Takt 4 macht auf dem Handy Platz fuer die Chips */
+.pfk-vb.ist-js .pfk-vb__zahl { opacity: 0; transform: translateY(16px); }
+.pfk-vb.ist-js:is([data-takt="3"],[data-takt="4"],[data-takt="5"]) .pfk-vb__zahl { opacity: 1; transform: none; }
+.pfk-vb.ist-js .pfk-vb__legende li { opacity: 0; transform: translateY(-10px); transition: transform .3s ease, opacity .2s ease; }
+.pfk-vb.ist-js:is([data-takt="3"],[data-takt="4"],[data-takt="5"]) .pfk-vb__zahl { transition-delay: .15s; }
+.pfk-vb.ist-js[data-takt="0"] .pfk-vb__legende li[data-baustein="0"],
+.pfk-vb.ist-js[data-takt="1"] .pfk-vb__legende li[data-baustein="1"],
+.pfk-vb.ist-js[data-takt="2"] .pfk-vb__legende li[data-baustein="2"] { opacity: 1; transform: none; transition: transform .7s var(--ease-out-expo), opacity .45s ease; transition-delay: .2s; }
+.pfk-vb.ist-js .pfk-vb__chips li { opacity: 0; transform: translateY(14px) scale(.96); transition-delay: calc(var(--i) * 90ms); }
+.pfk-vb.ist-js:is([data-takt="4"]) .pfk-vb__chips li { opacity: 1; transform: none; }
+.pfk-vb.ist-js[data-takt="4"] .pfk-vb__zahl { opacity: 0; transform: translateY(-16px); }
+@media (min-width: 1100px) {
+  /* Auf dem Desktop ist Platz: Zahl oben, Chips unten, beide sichtbar */
+  .pfk-vb__zahl { align-self: start; }
+  .pfk-vb.ist-js[data-takt="4"] .pfk-vb__zahl { opacity: 1; transform: none; }
+}
+
+/* Takt 5: Finale. Welt tritt zurueck, Foto + Zitat blenden ein (zwei deckende Ebenen) */
+.pfk-vb.ist-js .pfk-vb__finale { opacity: 0; }
+.pfk-vb.ist-js .pfk-vb__zitat { opacity: 0; transform: translateY(18px); }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__finale { opacity: 1; transition-duration: .8s, .7s; }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__zitat { opacity: 1; transform: none; transition-delay: .35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pfk-vb *, .pfk-vb { transition: none !important; animation: none !important; }
+}

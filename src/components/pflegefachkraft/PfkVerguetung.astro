@@ -1,71 +1,119 @@
 ---
 /**
- * S6 Verguetung. Links die Navy-Karte mit der einzigen erlaubten Formulierung
- * ("bis zu 60 % ueber Tariflohn*", PERSOS_STANDARD.md:326) und der Saeule der
- * drei Gehaltsbausteine, rechts ein Foto mit einer echten Google-Bewertung.
+ * S6 Verguetungs-Buehne "bis zu 60 % ueber Tariflohn" (Runde 3).
  *
- * Abweichungen vom Mockup:
- * - "ab 26,00 EUR / Stunde" ist nicht belegt; Owner-Entscheid 26.09.2026.
- * - "fair" in der Ueberschrift ist ein verbotenes Wort.
- * - Das Zitat "Sarah K." war erfunden; hier steht Zeinab E. woertlich aus
- *   reviews.json.
- * Die Saeule hat bewusst KEINE Zahlen und traegt den Vermerk "schematisch":
- * sie erklaert den Aufbau, nicht die Hoehe.
+ * Bauart wie Immo Homies /denkmal (Skill stacking-scroll, LESELINIE.md): die Buehne
+ * klebt, der Text scrollt, der Absatz an der Leselinie schaltet den Takt. Treiber:
+ * leselinie() (leselinie.ts), Zaehler im Callback wechsel() in pflegefachkraft-seite.ts.
+ *
+ *   Takt -1  leere Achse, Linie "Tariflohn", gestrichelte Marke
+ *   Takt 0-2 links steht gross der Name des Bausteins, der gerade waechst
+ *   Takt  0  Block 1 Grundlohn waechst
+ *   Takt  1  Block 2 aussertariflich setzt auf
+ *   Takt  2  Block 3 Zuschlaege (orange, Mond/Sonne) setzt auf
+ *   Takt  3  Marke leuchtet, Zahl zaehlt 0 -> 60
+ *   Takt  4  Chips mit den Extras
+ *   Takt  5  Finale: Foto + echte Bewertung, CTA im Text
+ *
+ * Ohne JS steht die volle Saeule mit 60 % und Chips, die Absaetze stehen dicht
+ * untereinander, nichts klebt. Die Ziffer ist aria-hidden; der ganze Satz steht
+ * zusaetzlich als Text fuer Screenreader (.sr-only).
+ *
+ * Die Saeule ist schematisch: Basis 100 (Tariflohn), Marke bei +60. Die Aufteilung
+ * der 60 auf Block 2 und 3 ist KEINE Angabe (Vermerk "Schematische Darstellung").
+ * Stile: pfk-verguetung.css.
  */
-import { VERGUETUNG } from '@/data/pflegefachkraft-berlin';
+import { VERGUETUNG as V } from '@/data/pflegefachkraft-berlin';
 import PfkIcon from './PfkIcon.astro';
 import PfkText from './PfkText.astro';
 import PfkLabel from './PfkLabel.astro';
 import PfkBild from './PfkBild.astro';
 import foto from '@/assets/pflegefachkraft/pfk-verguetung.webp';
-const k = VERGUETUNG.karte;
-const [b1, b2, b3] = VERGUETUNG.bausteine;
+const [b1, b2, b3] = V.bausteine;
+const k = V.karte;
+const letzter = V.takte.length - 1;
 ---
-<section id="verguetung" class="pfk-sektion" aria-labelledby="pfk-verg-h2">
+<section id="verguetung" class="pfk-vb" data-pfk-verg aria-labelledby="pfk-verg-h2">
   <div class="container mx-auto px-4">
-    <div class="pfk-kopf" data-pfk-reveal>
-      <PfkLabel>{VERGUETUNG.eyebrow}</PfkLabel>
-      <h2 id="pfk-verg-h2" class="pfk-h2">{VERGUETUNG.h2}</h2>
-      <p class="pfk-unterzeile">{VERGUETUNG.unterzeile}</p>
+    <div class="pfk-vb__kopf">
+      <PfkLabel navy>{V.eyebrow}</PfkLabel>
+      <h2 id="pfk-verg-h2" class="pfk-vb__h2">{V.h2}</h2>
+      <p class="pfk-vb__unterzeile">{V.unterzeile}</p>
     </div>
 
-    <div class="pfk-verg">
-      <div class="pfk-verg__karte" data-pfk-reveal>
-        <div class="pfk-verg__oben">
-          <div>
-            <p class="pfk-verg__klein">{k.klein}</p>
-            <p class="pfk-verg__gross">{k.gross}</p>
-            <p class="pfk-verg__mittel"><PfkText text={k.mittel} hell /></p>
-            <p class="pfk-verg__zusatz">{k.zusatz}</p>
+    <div class="pfk-vb__raster">
+      <div class="pfk-vb__rahmen">
+        <div class="pfk-vb__buehne">
+          <div class="pfk-vb__welt">
+            <div class="pfk-vb__links">
+              <div class="pfk-vb__zahl">
+                <p class="pfk-vb__klein">{k.klein}</p>
+                <p class="pfk-vb__gross" aria-hidden="true">
+                  <span class="pfk-vb__vor">{k.vor}</span>
+                  <span class="pfk-vb__ziffer" data-pfk-ziffer data-ziel={k.ziffer}>{k.ziffer}</span><span class="pfk-vb__prozent">&nbsp;%</span>
+                </p>
+                <p class="sr-only">{k.vor} {k.ziffer} % {k.mittel.replace('*', '')} {k.zusatz}</p>
+                <p class="pfk-vb__mittel"><PfkText text={k.mittel} hell /></p>
+                <p class="pfk-vb__zusatz">{k.zusatz}</p>
+              </div>
+              <ol class="pfk-vb__legende" aria-hidden="true">
+                {V.bausteine.map((b, i) => (
+                  <li data-baustein={i}><span>{i + 1}</span>{b.lang}</li>
+                ))}
+              </ol>
+              <ul class="pfk-vb__chips" aria-label="Und dazu">
+                {V.liste.map((l, i) => (
+                  <li style={`--i:${i}`}><span aria-hidden="true">+</span>{l}</li>
+                ))}
+              </ul>
+            </div>
+
+            <figure class="pfk-vb__saeule" aria-label={`Aufbau der Vergütung: ${b1.lang}, ${b2.lang}, ${b3.lang}`}>
+              <div class="pfk-vb__achse" aria-hidden="true">
+                <span class="pfk-vb__marke"><em>{V.marke}</em></span>
+                <span class="pfk-vb__basis"><em>{V.basis}</em></span>
+                <span class="pfk-vb__block pfk-vb__block--1"><b>{b1.kurz}</b></span>
+                <span class="pfk-vb__block pfk-vb__block--2"><b>{b2.kurz}</b></span>
+                <span class="pfk-vb__block pfk-vb__block--3">
+                  <b>{b3.kurz}</b>
+                  <svg class="pfk-vb__nacht" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+                </span>
+              </div>
+              <figcaption>{V.schema}</figcaption>
+            </figure>
           </div>
 
-          <figure class="pfk-saeule" aria-label={`Gehaltsbausteine: ${b1}, ${b2}, ${b3}`}>
-            <div class="pfk-saeule__stapel" aria-hidden="true">
-              <span class="pfk-saeule__teil pfk-saeule__teil--3"><b>3</b></span>
-              <span class="pfk-saeule__teil pfk-saeule__teil--2"><b>2</b></span>
-              <span class="pfk-saeule__teil pfk-saeule__teil--1"><b>1</b></span>
+          <div class="pfk-vb__finale" aria-hidden="true">
+            <PfkBild src={foto} alt="" sizes="(min-width: 1100px) 56vw, 100vw" class="pfk-cover" hinweisKlasse="pfk-ki-oben" />
+            <div class="pfk-vb__zitat">
+              <PfkIcon name="quote" size={20} class="pfk-zitat__glyph" />
+              <p>„{V.zitat.text}“</p>
+              <span><strong>{V.zitat.name}</strong> · {V.zitat.quelle}</span>
             </div>
-            <ol class="pfk-saeule__legende">
-              <li><b>3</b>{b3}</li>
-              <li><b>2</b>{b2}</li>
-              <li><b>1</b>{b1}</li>
-            </ol>
-            <figcaption>schematisch</figcaption>
-          </figure>
+          </div>
         </div>
-
-        <ul class="pfk-verg__liste">
-          {VERGUETUNG.liste.map((l) => <li><span aria-hidden="true">+</span>{l}</li>)}
-        </ul>
       </div>
 
-      <div class="pfk-verg__foto" data-pfk-reveal style="--pfk-delay:80ms">
-        <PfkBild src={foto} alt={VERGUETUNG.bildAlt} sizes="(min-width: 1024px) 38vw, 100vw" class="pfk-cover" hinweisKlasse="pfk-ki-oben" />
-        <blockquote class="pfk-zitat">
-          <PfkIcon name="quote" size={22} class="pfk-zitat__glyph" />
-          <p>„{VERGUETUNG.zitat.text}“</p>
-          <footer><strong>{VERGUETUNG.zitat.name}</strong> · {VERGUETUNG.zitat.quelle}</footer>
-        </blockquote>
+      <div class="pfk-vb__text">
+        <div class="pfk-vb__vorspann" aria-hidden="true"></div>
+        {V.takte.map((t, i) => (
+          <article class:list={['pfk-vb__schritt', { 'pfk-vb__schritt--hoch': i === 3, 'pfk-vb__schritt--ende': i === letzter }]} data-schritt={i}>
+            <p class="pfk-vb__kicker"><span>{String(i + 1).padStart(2, '0')}</span>{t.kicker}</p>
+            <p class="pfk-vb__absatz"><PfkText text={t.text} hell /></p>
+            {i === letzter && (
+              <>
+                <blockquote class="pfk-vb__zitat-text">
+                  <p>„{V.zitat.text}“</p>
+                  <footer><strong>{V.zitat.name}</strong> · {V.zitat.quelle}</footer>
+                </blockquote>
+                <div class="pfk-vb__cta">
+                  <a href={V.cta.href} class="pfk-btn pfk-btn--orange">{V.cta.text}<PfkIcon name="arrow" size={16} /></a>
+                  <p>{V.cta.zusatz}</p>
+                </div>
+              </>
+            )}
+          </article>
+        ))}
       </div>
     </div>
   </div>

@@ -10,10 +10,13 @@
  *    Handy Zustand aus der Scroll-Lage).
  * 4. Sternchen: jeder [data-pfk-stern]-Knopf oeffnet das globale Modal
  *    "Hinweis zur Gesamtverguetung" ueber dasselbe Event wie <PayAsterisk>.
+ * 5. Verguetungs-Buehne: verguetungsBuehne() unten (leselinie.ts + Zaehler).
  *
  * IntersectionObserver statt CSS-Scroll-Zeitachse: laeuft heute in Safari und
  * Firefox (CLAUDE.md "Reichweite vor Eleganz").
  */
+import { leselinie } from './leselinie';
+
 const wurzel = document.documentElement;
 const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -153,3 +156,41 @@ function prozessTreiber(buehne: HTMLElement) {
 if (!ruhig && 'IntersectionObserver' in window) {
   document.querySelectorAll<HTMLElement>('[data-pfk-prozess]').forEach(prozessTreiber);
 }
+
+/**
+ * Verguetungs-Buehne (Runde 3): leselinie() setzt data-takt, der Zaehler laeuft im
+ * Callback. Ziel 0 bis Takt 2, ab Takt 3 die 60; rAF mit ease-out, auch rueckwaerts.
+ * Laeuft auch bei reduzierter Bewegung (die Zustaende wechseln, nur ohne Uebergang,
+ * die Zahl springt). Ohne JS: Endzustand aus dem Markup (60, volle Saeule).
+ */
+function verguetungsBuehne(s: HTMLElement) {
+  const ziffer = s.querySelector<HTMLElement>('[data-pfk-ziffer]');
+  const ziel = Number(ziffer?.dataset.ziel ?? 60);
+  let jetzt = 0;
+  let lauf = 0;
+  const zeige = (n: number) => { if (ziffer) ziffer.textContent = String(Math.round(n)); };
+  const zaehle = (bis: number) => {
+    cancelAnimationFrame(lauf);
+    if (ruhig) { jetzt = bis; zeige(bis); return; }
+    const von = jetzt;
+    const start = performance.now();
+    const dauer = 900;
+    const schritt = (t: number) => {
+      const p = Math.min(1, (t - start) / dauer);
+      jetzt = von + (bis - von) * (1 - Math.pow(1 - p, 3));
+      zeige(jetzt);
+      if (p < 1) lauf = requestAnimationFrame(schritt);
+    };
+    lauf = requestAnimationFrame(schritt);
+  };
+  zeige(0);
+  leselinie(s, {
+    schritt: '.pfk-vb__schritt',
+    punkt: '.pfk-vb-kein-punkt',
+    rahmen: '.pfk-vb__rahmen',
+    handy: '(max-width: 1099.98px)',
+    wechsel: (takt) => zaehle(takt >= 3 ? ziel : 0),
+  });
+}
+
+document.querySelectorAll<HTMLElement>('[data-pfk-verg]').forEach(verguetungsBuehne);
