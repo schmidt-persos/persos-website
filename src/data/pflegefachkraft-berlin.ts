@@ -151,8 +151,9 @@ export const BENTO = {
  * S6 Verguetungs-Buehne (Runde 3, Owner 26.09.2026: "muss ein Banger werden").
  * Scrollytelling nach Immo Homies /denkmal: die Buehne klebt, der Text scrollt, der
  * Absatz an der Leselinie schaltet den Takt. Die Saeule baut sich Stein fuer Stein
- * bis zur Marke "bis zu +60 %" auf; dann zaehlt die Zahl, dann kommen die Extras,
- * am Ende zeigt die Buehne den Menschen und die echte Bewertung.
+ * bis zur Marke "bis zu +60 %" auf; dann zaehlt die Zahl, dann packt "Dein Paket"
+ * Extra fuer Extra, am Ende wird das Paket zur Bewerbungskarte (Runde 4). Kein
+ * Foto, kein Zitat in der Buehne.
  *
  * Belege: "bis zu 60 % ueber Tariflohn*" PERSOS_STANDARD.md:326 (nur mit Sternchen,
  * "inkl. steuerfreier Zuschlaege" immer dabei); "aussertariflich nur Fachkraefte"
