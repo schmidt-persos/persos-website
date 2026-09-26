@@ -79,19 +79,25 @@ const OHNE_LOADER = [
   '/pflegeleasing-berlin',
   '/krankenschwester-berlin',
   '/krankenpfleger-berlin',
+  // Funnel-Seite Pflegefachkraft Berlin (26.09.2026): Hero und CTA sofort bedienbar.
+  '/pflegekraefte/pflegefachkraft/berlin',
 ];
 const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 
 // Der schwebende "Jetzt bewerben"-Knopf ist auf der Danke-Seite eine Sackgasse:
 // Der Besucher HAT gerade beworben. Dieselbe Pfad-Mechanik wie beim Loader.
-const OHNE_FLOATING_CTA = ['/bewerbung_gesendet'];
+// Funnel-Seite Pflegefachkraft Berlin: der sticky Landing-Kopf traegt den CTA, der
+// schwebende Knopf wuerde doppeln und Inhalt verdecken (Owner 26.09.2026).
+const OHNE_FLOATING_CTA = ['/bewerbung_gesendet', '/pflegekraefte/pflegefachkraft/berlin'];
 const showFloatingCTA = !OHNE_FLOATING_CTA.some((p) => Astro.url.pathname.startsWith(p));
 
 // Die Danke-Seite bringt Kopf und Fussleiste selbst mit — reduziert, ohne
 // Navigation. Wer gerade beworben hat, braucht kein Menue und schon gar keinen
 // zweiten "Jetzt bewerben"-Knopf. Nebeneffekt: das Header-Island (client:load)
 // faellt auf der Conversion-Seite ganz weg.
-const OHNE_SEITENRAHMEN = ['/bewerbung_gesendet'];
+// Ebenso die Funnel-Seite /pflegekraefte/pflegefachkraft/berlin: Landing-Kopf und
+// -Fuss ohne Wege aus dem Funnel (PfkKopf.astro, PfkFuss.astro).
+const OHNE_SEITENRAHMEN = ['/bewerbung_gesendet', '/pflegekraefte/pflegefachkraft/berlin'];
 const zeigeSeitenrahmen = !OHNE_SEITENRAHMEN.some((p) => Astro.url.pathname.startsWith(p));
 
 // Social-Plattformen folgen relativen Pfaden nicht — og:image/twitter:image
