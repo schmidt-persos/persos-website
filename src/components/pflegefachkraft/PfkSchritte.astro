@@ -1,25 +1,52 @@
 ---
-/** S11 Vier Schritte mit Verbindungslinie, die sich beim Einblenden zeichnet (CSS, ausgeloest von data-pfk-sichtbar). */
+/**
+ * S11 "So einfach geht's". Vier Schritte mit eigenen Icons und Zeit-Badges.
+ *
+ * Bewegung (pflegefachkraft-seite.ts, schritteTreiber):
+ * - Desktop: eine Verlaufslinie ueber den Karten fuellt sich von links; wo sie einen
+ *   Schritt erreicht, wird er aktiv (.ist-an): Ring leuchtet, das Icon spielt seine
+ *   kleine Animation. Einmal, beim Hineinscrollen.
+ * - Handy: senkrechte Zeitleiste. Die Linie fuellt sich MIT dem Scrollen, ein Schritt
+ *   wird aktiv, sobald seine Oberkante die Leselinie (60 % der Fensterhoehe) kreuzt.
+ *   Zustand aus der LAGE, nicht aus dem Ueberqueren (LESELINIE.md): IO weckt, ein
+ *   passiver, rAF-gedrosselter Scroll-Hoerer rechnet.
+ * Ohne JS und bei reduzierter Bewegung: alle Schritte aktiv, Linie voll
+ * (data-fortschritt fehlt -> CSS-Standard 1).
+ */
 import { SCHRITTE } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
 import PfkLabel from './PfkLabel.astro';
+import PfkProzessIcon from './PfkProzessIcon.astro';
 ---
-<section class="pfk-sektion" aria-labelledby="pfk-schr-h2">
+<section class="pfk-sektion pfk-prozess" aria-labelledby="pfk-schr-h2">
   <div class="container mx-auto px-4">
-    <div class="pfk-kopf" data-pfk-reveal>
-      <PfkLabel>{SCHRITTE.eyebrow}</PfkLabel>
+    <div class="pfk-kopf pfk-kopf--mitte" data-pfk-reveal>
+      <PfkLabel class="justify-center">{SCHRITTE.eyebrow}</PfkLabel>
       <h2 id="pfk-schr-h2" class="pfk-h2">{SCHRITTE.h2}</h2>
       <p class="pfk-unterzeile">{SCHRITTE.unterzeile}</p>
     </div>
-    <ol class="pfk-schritte" data-pfk-linie>
-      {SCHRITTE.eintraege.map((s, i) => (
-        <li data-pfk-reveal style={`--pfk-delay:${i * 120}ms`}>
-          <span class="pfk-schritte__nr" aria-hidden="true">{i + 1}</span>
-          <div class="pfk-schritte__karte">
-            <h3>{s.titel}</h3>
-            <p>{s.text}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+
+    <div class="pfk-prozess__buehne" data-pfk-prozess>
+      <div class="pfk-prozess__schiene" aria-hidden="true"><span class="pfk-prozess__fuellung"></span></div>
+      <ol class="pfk-prozess__liste">
+        {SCHRITTE.eintraege.map((s, i) => (
+          <li class="pfk-prozess__schritt" data-schritt={i}>
+            <div class="pfk-prozess__knoten">
+              <span class="pfk-prozess__ring"><PfkProzessIcon name={s.icon} /></span>
+              <span class="pfk-prozess__nr" aria-hidden="true">{i + 1}</span>
+            </div>
+            <div class="pfk-prozess__karte">
+              <span class="pfk-prozess__badge"><PfkIcon name="clock" size={13} />{s.badge}</span>
+              <h3><span class="sr-only">Schritt {i + 1}: </span>{s.titel}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="pfk-prozess__cta" data-pfk-reveal>
+      <a href={SCHRITTE.cta.href} class="pfk-btn pfk-btn--orange">{SCHRITTE.cta.text}<PfkIcon name="arrow" size={16} /></a>
+    </div>
   </div>
 </section>
