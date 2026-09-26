@@ -183,13 +183,27 @@ function verguetungsBuehne(s: HTMLElement) {
     };
     lauf = requestAnimationFrame(schritt);
   };
+  // Runde 4, Takt 4 "Dein Paket": der Punkt (Listenzeile an der Leselinie) legt
+  // seine Karte nach vorn. --j steuert im CSS die Stapellage aller Karten;
+  // in Takt 5 liegen alle hinten (--j = 4), vor Takt 4 warten alle (--j = -1).
+  const karten = [...s.querySelectorAll<HTMLElement>('.pfk-vb__karte')];
+  const nr = s.querySelector<HTMLElement>('[data-pfk-extra-nr]');
+  const paket = (takt: number, punkt: number | '') => {
+    const j = takt === 4 ? (punkt === '' ? 0 : punkt) : takt > 4 ? karten.length - 1 : -1;
+    s.style.setProperty('--j', String(j));
+    karten.forEach((k, i) => k.classList.toggle('ist-vorn', takt === 4 && i === j));
+    if (nr && j >= 0) nr.textContent = String(j + 1);
+  };
   zeige(0);
   leselinie(s, {
     schritt: '.pfk-vb__schritt',
-    punkt: '.pfk-vb-kein-punkt',
+    punkt: '.pfk-vb__extra',
     rahmen: '.pfk-vb__rahmen',
     handy: '(max-width: 1099.98px)',
-    wechsel: (takt) => zaehle(takt >= 3 ? ziel : 0),
+    wechsel: (takt, punkt) => {
+      zaehle(takt >= 3 ? ziel : 0);
+      paket(takt, punkt);
+    },
   });
 }
 
