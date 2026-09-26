@@ -20,6 +20,7 @@
  *
  * Belege der Fakten (Datei:Zeile) stehen am jeweiligen Eintrag.
  */
+import type { OrtIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
 
 export const SEITE = {
   pfad: '/pflegekraefte/pflegefachkraft/berlin',
@@ -60,8 +61,9 @@ export const HERO = {
   ctaPrimaer: { text: 'Jetzt in 2 Minuten bewerben', href: '#bewerbung' },
   /** Wortgleich mit dem Seitenstil unter dem Hero-CTA. */
   mikro: 'Unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.',
-  ctaSekundaer: { text: 'Vergütung ansehen', href: '#verguetung' },
-  /** "Antwort in 24 Stunden": adsFaqs, pflege-jobs-berlin.astro:27. */
+  /** "Antwort in 24 Stunden": adsFaqs, pflege-jobs-berlin.astro:27.
+   *  Nur Desktop (Mockup-Zeile). Mobil stehen die Aussagen schon im CTA, in der
+   *  Mikrozeile und im Badge von Schritt 2 (Runde 3: unter dem Foto entruempelt). */
   haekchen: ['Ohne Anschreiben', 'Ohne Lebenslauf', 'In 2 Minuten', 'Antwort in 24 Stunden'],
   handschrift: ['Pflege bewegt.', 'Wir auch.'],
   handschriftZusatz: 'Gemeinsam für eine starke Pflege in Berlin.',
@@ -72,12 +74,12 @@ export const HERO = {
 export const NETZWERK = {
   label: 'Hier kannst du arbeiten',
   eintraege: [
-    { icon: 'hospital', text: 'Krankenhäuser' },
-    { icon: 'care-home', text: 'Pflegeheime' },
-    { icon: 'home-visit', text: 'Ambulante Dienste' },
-    { icon: 'ecg', text: 'Intensivpflege' },
-    { icon: 'rehab', text: 'Reha-Kliniken' },
-  ],
+    { icon: 'krankenhaus', text: 'Krankenhäuser' },
+    { icon: 'pflegeheim', text: 'Pflegeheime' },
+    { icon: 'ambulant', text: 'Ambulante Dienste' },
+    { icon: 'intensiv', text: 'Intensivpflege' },
+    { icon: 'reha', text: 'Reha-Kliniken' },
+  ] as { icon: OrtIconName; text: string }[],
 } as const;
 
 export const START = {
@@ -87,11 +89,11 @@ export const START = {
   unterzeile:
     'Du bist Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in? Bei Persos arbeitest du in Berliner Krankenhäusern, Pflegeheimen und ambulanten Diensten. Mit Wunschdienstplan, bis zu 60 % über Tariflohn* inklusive steuerfreier Zuschläge, und jede Minute wird bezahlt.',
   karten: [
-    { icon: 'coins', titel: 'Vergütung', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.', href: '#verguetung' },
-    { icon: 'calendar', titel: 'Dienstplanung', text: 'Du sagst, wann du arbeitest. Wir planen danach.', href: '#dienstplan' },
-    { icon: 'map-pin', titel: 'Einsatzbereiche', text: 'Krankenhaus, Pflegeheim, ambulant oder Intensiv.', href: '#einsatzbereiche' },
+    { icon: 'coins', titel: 'Vergütung', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
+    { icon: 'calendar', titel: 'Dienstplanung', text: 'Du sagst, wann du arbeitest. Wir planen danach.' },
+    { icon: 'map-pin', titel: 'Einsatzbereiche', text: 'Krankenhaus, Pflegeheim, ambulant oder Intensiv.' },
     /** "rund um die Uhr": trust.ts:80 (Disposition 24/7). */
-    { icon: 'people', titel: 'Persönliche Betreuung', text: 'Eine feste Ansprechperson, rund um die Uhr erreichbar.', href: '#kontakt' },
+    { icon: 'people', titel: 'Persönliche Betreuung', text: 'Eine feste Ansprechperson, rund um die Uhr erreichbar.' },
   ],
 } as const;
 
@@ -111,7 +113,6 @@ export const BENTO = {
     hinweis: 'Beispiel, keine Dienstbuchung.',
     /** DreiWahrheiten.tsx:19, BerlinFAQ.tsx (Wunschdienstplan). */
     text: 'Früh, Spät oder Nacht, Wochentage oder Wochenende, Vollzeit oder Teilzeit. Was nicht in deinem Wunschdienstplan steht, wird nicht von dir erwartet.',
-    link: { text: 'So funktioniert der Wunschdienstplan', href: '#faq-wunschdienstplan' },
   },
   karten: [
     {
@@ -119,16 +120,12 @@ export const BENTO = {
       icon: 'coins',
       titel: 'Außertarifliche Vergütung',
       text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste.',
-      link: { text: 'Vergütung im Detail', href: '#verguetung' },
-      /** Motiv: die drei Gehaltsbausteine als Kette (Aufbau, keine Hoehe). */
-      motiv: ['Grundlohn TV GVP', 'außertariflich', 'steuerfreie Zuschläge'],
     },
     {
       id: 'einsatz',
       icon: 'hospital',
       titel: 'Vielfältige Einsatzbereiche',
       text: 'Krankenhaus, Pflegeheim, ambulante Pflege oder Intensivpflege. Wohnortnahe Einsätze haben Vorrang.',
-      link: { text: 'Einsatzbereiche entdecken', href: '#einsatzbereiche' },
       motiv: ['Krankenhaus', 'Pflegeheim', 'Ambulant', 'Intensiv'],
     },
     {
@@ -137,7 +134,6 @@ export const BENTO = {
       titel: 'Persönliche Betreuung',
       /** BerlinFAQ.tsx (Krankmeldung bei Persos, nicht bei der Einrichtung). */
       text: 'Eine feste Ansprechperson für alles, von der Einsatzplanung bis zur Krankmeldung. Du meldest dich bei uns, nicht bei der Einrichtung.',
-      link: { text: 'Kontakt aufnehmen', href: '#kontakt' },
       /** trust.ts:80: Disposition rund um die Uhr erreichbar. */
       motiv: ['Disposition 24/7 erreichbar', 'auch am Wochenende und an Feiertagen'],
     },
@@ -257,7 +253,7 @@ export const VORAUSSETZUNGEN = {
 export interface FaqEintrag {
   frage: string;
   antwort: string;
-  /** Sprungziel, auf das andere Stellen der Seite verlinken. */
+  /** Sprungziel fuer Links von aussen (Kampagnen); auf der Seite selbst verlinkt nichts hierher. */
   id?: string;
 }
 
@@ -329,11 +325,6 @@ export const BEWERBUNG = {
   /** Muss exakt einem Wert aus src/lib/berufsgruppen.ts entsprechen, sonst verwirft HubSpot ihn. */
   berufsgruppe: 'Pflegefachkraft (3-jährig)',
   bildAlt: 'Freundliche Pflegefachkraft mit Stethoskop vor hellblauem Hintergrund',
-} as const;
-
-export const KONTAKT_SEKTION = {
-  eyebrow: 'Direkt erreichbar',
-  h2: 'Noch Fragen? Wir sind für dich da.',
 } as const;
 
 export const SCHLUSS = {

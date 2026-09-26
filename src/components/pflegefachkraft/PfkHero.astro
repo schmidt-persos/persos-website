@@ -20,6 +20,10 @@
  *
  * Die Brotkrumen stehen nicht mehr sichtbar auf der Seite (sie fuehrten weg); das
  * BreadcrumbList-Schema bleibt.
+ *
+ * RUNDE 3 (Owner 26.09.2026, "mobil geklatscht und ueberladen"): ein Ziel, ein Knopf.
+ * Der Zweitknopf "Vergütung ansehen" ist weg. Unter dem Foto steht mobil nur noch die
+ * Bewertungszeile; Haekchen und Handschrift bleiben dem Desktop (Mockup-Zeile).
  */
 import { HERO } from '@/data/pflegefachkraft-berlin';
 import { reviewStats } from '@/data/reviewStats';
@@ -77,7 +81,6 @@ const [z1, z2, z3] = HERO.h1;
             <a href={HERO.ctaPrimaer.href} class="pfk-btn pfk-btn--orange pfk-hero__cta">
               {HERO.ctaPrimaer.text}<PfkIcon name="arrow" size={16} />
             </a>
-            <a href={HERO.ctaSekundaer.href} class="pfk-btn pfk-btn--rand pfk-hero__cta2">{HERO.ctaSekundaer.text}</a>
           </div>
           <p class="pfk-hero__mikro">{HERO.mikro}</p>
         </div>

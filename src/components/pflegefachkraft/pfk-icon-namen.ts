@@ -5,3 +5,6 @@ export type PfkIconName =
   | 'clipboard' | 'route' | 'doc-check' | 'seal' | 'hospital' | 'care-home'
   | 'home-visit' | 'ecg' | 'rehab' | 'phone' | 'mail' | 'lock' | 'check'
   | 'arrow' | 'star' | 'quote' | 'plus' | 'whatsapp';
+
+/** Die fuenf Einsatzort-Icons in PfkOrtIcon.astro (Runde 3). */
+export type OrtIconName = 'krankenhaus' | 'pflegeheim' | 'ambulant' | 'intensiv' | 'reha';
