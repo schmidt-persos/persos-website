@@ -14,8 +14,13 @@
  *   Takt  3  Marke leuchtet, Zahl zaehlt 0 -> 60
  *   Takt  4  "Dein Paket" (Runde 4): fuenf Extra-Karten, je Listenzeile im Text eine;
  *            die Zeile an der Leselinie (data-punkt) legt ihre Karte nach vorn
- *   Takt  5  "Bewirb dich jetzt" (Runde 4): das Paket wird zur Bewerbungskarte mit
- *            drei Haekchen, Balken und echtem Knopf nach #bewerbung
+ *            Runde 5: im Text KLEBT nur der Satz "Und dazu"; darunter liegt
+ *            unsichtbarer Scrollweg (die Punkte), keine zweite Liste
+ *   Takt  5  "Deine Bewerbung": das Paket wird zur Bewerbungskarte mit den drei
+ *            Schritten des echten Formulars (Basis, Beruf, Wuensche), ohne Knopf
+ *   Takt  6  Ausklang: die ganze Buehne blendet aus
+ *   Danach   Finale (eigener Block, zentriert): Wortmarke, "Bewirb dich jetzt.",
+ *            Knopf nach #bewerbung in der Mitte
  *
  * Runde 4: KEIN Foto und KEIN Zitat mehr in der Buehne. Ein KI-Foto neben der echten
  * Bewertung einer echten Person las sich, als waere sie die Frau im Bild (Owner
@@ -35,6 +40,7 @@ import PfkIcon from './PfkIcon.astro';
 import PfkText from './PfkText.astro';
 import PfkLabel from './PfkLabel.astro';
 import PfkExtraIcon from './PfkExtraIcon.astro';
+import logo from '@/assets/persos-logo.webp';
 const [b1, b2, b3] = V.bausteine;
 const k = V.karte;
 const letzter = V.takte.length - 1;
@@ -125,7 +131,6 @@ const f = V.finale;
                 ))}
               </ul>
               <div class="pfk-vb__balken" aria-hidden="true"><span></span></div>
-              <a href={V.cta.href} class="pfk-btn pfk-btn--orange pfk-vb__bknopf" tabindex="-1">{V.cta.text}<PfkIcon name="arrow" size={16} /></a>
             </div>
           </div>
         </div>
@@ -135,28 +140,41 @@ const f = V.finale;
         <div class="pfk-vb__vorspann" aria-hidden="true"></div>
         {V.takte.map((t, i) => (
           <article class:list={['pfk-vb__schritt', { 'pfk-vb__schritt--hoch': i === 3, 'pfk-vb__schritt--paket': i === PAKET, 'pfk-vb__schritt--ende': i === letzter }]} data-schritt={i}>
-            <p class="pfk-vb__kicker"><span>{String(i + 1).padStart(2, '0')}</span>{t.kicker}</p>
-            {i === letzter && <h3 class="pfk-vb__finale-gross">{f.gross}</h3>}
-            <p class="pfk-vb__absatz"><PfkText text={t.text} hell /></p>
+            <div class="pfk-vb__klebt">
+              <p class="pfk-vb__kicker"><span>{String(i + 1).padStart(2, '0')}</span>{t.kicker}</p>
+              <p class="pfk-vb__absatz"><PfkText text={t.text} hell /></p>
+            </div>
             {i === PAKET && (
-              <ol class="pfk-vb__extras">
-                {V.extras.map((e, x) => (
-                  <li class="pfk-vb__extra" data-punkt={x}>
-                    <span class="pfk-vb__extra-icon"><PfkExtraIcon name={e.icon} /></span>
-                    <span><strong>{e.titel}</strong><small>{e.text}</small></span>
-                  </li>
-                ))}
-              </ol>
-            )}
-            {i === letzter && (
-              <div class="pfk-vb__cta">
-                <a href={V.cta.href} class="pfk-btn pfk-btn--orange">{V.cta.text}<PfkIcon name="arrow" size={16} /></a>
-                <p>{f.mikro}</p>
-              </div>
+              <>
+                <ol class="pfk-vb__extras">
+                  {V.extras.map((e) => (
+                    <li>
+                      <span class="pfk-vb__extra-icon" aria-hidden="true"><PfkExtraIcon name={e.icon} /></span>
+                      <span><strong>{e.titel}</strong><small>{e.text}</small></span>
+                    </li>
+                  ))}
+                </ol>
+                {V.extras.map((_, x) => <div class="pfk-vb__extra" data-punkt={x} aria-hidden="true"></div>)}
+              </>
             )}
           </article>
         ))}
+        <div class="pfk-vb__schritt pfk-vb__schritt--aus" data-schritt={V.takte.length} aria-hidden="true"></div>
       </div>
+    </div>
+
+    <div class="pfk-vb__finale">
+      <div class="pfk-vb__finale-glut" aria-hidden="true"></div>
+      <img src={logo.src} width="300" height="125" alt={f.logoAlt} class="pfk-vb__logo" data-pfk-reveal loading="lazy" decoding="async" />
+      <p class="pfk-vb__finale-kicker" data-pfk-reveal style="--pfk-delay:90ms">{f.kicker}</p>
+      <h3 class="pfk-vb__finale-gross" data-pfk-reveal style="--pfk-delay:180ms">{f.gross}</h3>
+      <p class="pfk-vb__finale-text" data-pfk-reveal style="--pfk-delay:270ms">{f.text}</p>
+      <div class="pfk-vb__finale-cta" data-pfk-reveal style="--pfk-delay:360ms">
+        <a href={V.cta.href} class="pfk-btn pfk-btn--orange pfk-vb__finale-knopf">{V.cta.text}<PfkIcon name="arrow" size={18} /></a>
+      </div>
+      <ul class="pfk-vb__finale-mikro" data-pfk-reveal style="--pfk-delay:450ms">
+        {f.mikro.map((m) => <li><PfkIcon name="check" size={14} />{m}</li>)}
+      </ul>
     </div>
   </div>
 </section>
