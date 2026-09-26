@@ -348,56 +348,8 @@
 .pfk-navy-kachel__text { margin-top: 10px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 40ch; }
 .pfk-navy-kachel__notiz { margin-top: 18px; font-size: 26px; }
 
-/* ── S6 Verguetung ────────────────────────────────────────────────────── */
-.pfk-verg { display: grid; gap: 20px; }
-@media (min-width: 1024px) { .pfk-verg { grid-template-columns: 7fr 5fr; } }
-.pfk-verg__karte {
-  position: relative; overflow: hidden;
-  padding: 26px 22px; border-radius: 24px; color: #fff;
-  background: radial-gradient(90% 70% at 0% 0%, hsl(213 72% 44%) 0%, transparent 60%), linear-gradient(160deg, hsl(213 72% 34%) 0%, hsl(217 50% 14%) 100%);
-}
-@media (min-width: 768px) { .pfk-verg__karte { padding: 40px; } }
-.pfk-verg__oben { display: grid; gap: 28px; }
-@media (min-width: 768px) { .pfk-verg__oben { grid-template-columns: 1fr auto; align-items: end; } }
-.pfk-verg__klein { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 15px; color: rgba(255,255,255,.85); }
-.pfk-verg__gross {
-  margin-top: 18px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800;
-  font-size: 50px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap;
-  background: linear-gradient(90deg, hsl(33 100% 70%), hsl(25 95% 56%)); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-@media (min-width: 768px) { .pfk-verg__gross { font-size: 64px; } }
-@media (min-width: 1280px) { .pfk-verg__gross { font-size: 72px; } }
-.pfk-verg__mittel { margin-top: 6px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 22px; }
-.pfk-verg__zusatz { margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.7); }
-
-.pfk-saeule { display: flex; align-items: flex-end; gap: 16px; }
-.pfk-saeule__stapel { display: flex; flex-direction: column; width: 64px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
-.pfk-saeule__teil { display: grid; place-items: center; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px; font-weight: 700; }
-.pfk-saeule__teil--1 { height: 84px; background: rgba(255,255,255,.16); }
-.pfk-saeule__teil--2 { height: 46px; background: hsl(213 72% 55%); }
-.pfk-saeule__teil--3 { height: 34px; background: linear-gradient(180deg, hsl(33 100% 66%), hsl(25 95% 53%)); color: hsl(217 50% 14%); }
-.pfk-saeule__legende { display: grid; gap: 10px; font-size: 13.5px; color: rgba(255,255,255,.88); }
-.pfk-saeule__legende li { display: flex; align-items: center; gap: 10px; }
-.pfk-saeule__legende b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; font-size: 11px; background: rgba(255,255,255,.14); flex-shrink: 0; }
-.pfk-saeule { position: relative; }
-.pfk-saeule figcaption { position: absolute; left: 0; top: -22px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45); }
-
-.pfk-verg__liste { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); display: grid; gap: 10px; font-size: 15px; color: rgba(255,255,255,.9); }
-@media (min-width: 768px) { .pfk-verg__liste { grid-template-columns: 1fr 1fr; gap: 10px 24px; } }
-.pfk-verg__liste li { display: flex; gap: 10px; }
-.pfk-verg__liste li span { color: hsl(var(--orange-400)); font-weight: 700; }
-
-.pfk-verg__foto { position: relative; overflow: hidden; border-radius: 24px; min-height: 420px; }
-.pfk-verg__foto picture { position: absolute; inset: 0; }
-.pfk-zitat {
-  position: absolute; left: 16px; right: 16px; bottom: 16px;
-  padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.95);
-  box-shadow: 0 20px 40px -18px rgba(15,23,42,.4); backdrop-filter: blur(6px);
-}
+/* ── S6 Verguetung: eigene Datei pfk-verguetung.css (Scroll-Buehne, Runde 3) ── */
 .pfk-zitat__glyph { color: hsl(var(--sky-300)); }
-.pfk-zitat p { margin-top: 6px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.4; color: hsl(var(--slate-900)); }
-.pfk-zitat footer { margin-top: 8px; font-size: 13px; color: hsl(var(--slate-500)); }
-.pfk-zitat footer strong { color: hsl(var(--slate-800)); }
 
 /* ── S7 Aufgaben ──────────────────────────────────────────────────────── */
 .pfk-aufg { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
