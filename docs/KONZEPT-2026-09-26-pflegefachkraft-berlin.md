@@ -468,3 +468,295 @@ Wiederverwendet ohne Änderung: `BaseLayout.astro`, `Header.tsx`, `Footer.astro`
 **Nebenbefund:** Klassenname `.pfk-kopf` doppelt belegt (Sektionskopf und Landing-Kopf) → Landing-Kopf heißt `pfk-lkopf`.
 
 **Prüfskripte:** `scripts/pflegefachkraft-pruefung/` (Playwright aus dem Skill `playwright-skill`, gegen den Vorschau-Server auf Port 4461).
+
+---
+
+## Runde 3 (26.09.2026, Owner-Auftrag „ein Funnel, Banger-Vergütung") · gebaut, nicht live
+
+Worktree `~/dev/persos-pflegefachkraft`, Branch `feat/pflegefachkraft-berlin`. **Nichts geht live.** Seite bleibt noindex.
+Beim Bau wandert dieses Konzept als Abschnitt „Runde 3" in `docs/KONZEPT-2026-09-26-pflegefachkraft-berlin.md`.
+
+---
+
+### 0 · Sofort: Bento-Grid öffnen (vor dem Bau)
+
+Mit dem „Bento-Grid aus einer früheren Sitzung" ist gemessen **StatsSectionV2** gemeint: die Zahlen-Kacheln mit großer Foto-Karte vom 20.09., Commit `61a1dc2`, in `src/components/sections/home/`. Sie ist noch nicht eingebaut. Sie läuft auf einem **eigenen Server**, damit die Vorschau auf 4461 unberührt bleibt:
+
+1. `node scripts/vorschau-trust.mjs --nur-kopieren` hängt die Vorschauseite ein.
+2. `npx astro build --outDir <scratchpad>/dist-trust` baut sie. Kennt `astro build` den Schalter `--outDir` nicht, dann erst normal bauen und `dist` kopieren.
+3. `rm src/pages/vorschau-trust.astro` nimmt die Vorschauseite wieder heraus. Danach sieht `git status` wieder sauber aus.
+4. `python3 -m http.server 4462 -d <scratchpad>/dist-trust` startet den Server im Hintergrund. PID notieren und den Port aus der Ausgabe lesen.
+5. Geöffnet werden `http://localhost:4462/vorschau-trust/#zahlen` (Bento) und zum Vergleich `http://localhost:4461/pflegekraefte/pflegefachkraft/berlin#dienstplan` (das Bento dieser Seite). Dazu kommt `docs/FREIGABE-2026-09-20-trust-sektionen.html`.
+
+---
+
+### 1 · Warum (Befund)
+
+| Owner sagt | Gemessen | Folge |
+|---|---|---|
+| Unter dem Titel mobil „geklatscht und überladen" (Screenshot 18:00) | Unter dem Hero-Foto stehen 4 Blöcke hintereinander: Sterne, 4 Häkchen (2×2), Handschrift mit Zusatz und „Hier kannst du arbeiten" mit 5 kleinen Icons (26 px, blass sky-400/.85). Die Häkchen wiederholen, was schon auf dem Foto steht: CTA „in 2 Minuten" und die Mikrozeile „Ohne Lebenslauf. Ohne Anschreiben." | Aufräumen und die Einsatzorte zur eigenen, animierten Leiste machen |
+| Bento-CTAs „klauen Conversion" | 4 Textlinks: „So funktioniert der Wunschdienstplan" → FAQ, „Vergütung im Detail" → #verguetung, „Einsatzbereiche entdecken" → #einsatzbereiche, „Kontakt aufnehmen" → #kontakt. Dasselbe Muster haben die 4 Start-Karten („Alles, was vor deinem Start wichtig ist") und der Zweitknopf im Desktop-Hero „Konditionen ansehen" | Auf einem Direkt-Funnel gilt **eine Handlung**. Jeder Seitensprung ist ein Abzweig vom Weg zum Formular |
+| „Bis zu 60 %" muss ein Banger werden | Heute: eine statische Navy-Karte mit schematischer Säule und daneben ein Foto | Scroll-Bühne nach der Bauart von Immo Homies `/denkmal` (Leselinie) |
+| „Noch Fragen? Wir sind für dich da" mit Standort muss weg | `PfkKontakt` zeigt Telefon, E-Mail und die Adresse Joachimsthaler Str. | Sektion raus. Telefon und WhatsApp bleiben im festen Kopf und in der Schluss-Sektion |
+
+**Leitlinie für die ganze Seite:** Die Seite hat **ein** Ziel, die Bewerbung. Jede Sektion endet entweder ohne Link oder mit dem Knopf zu `#bewerbung`. Anrufen und WhatsApp bleiben als zweiter Weg, weil auch sie Bewerbungen bringen. Es gibt keinen Anker mehr, der innerhalb der Seite zurück- oder vorspringt.
+
+---
+
+### 2 · Seitenfluss neu
+
+```
+ Kopf (fest: Logo · Tel · WhatsApp · [Jetzt bewerben])
+ 1  Hero (Foto trägt Titel, 1 CTA)
+ 2  ★ 4,9 · 47 Google-Bewertungen      ← nur noch diese eine Zeile unter dem Foto (mobil)
+ 3  EINSATZORTE-LEISTE  (neu, animiert, große Icons)
+ 4  Alles, was vor deinem Start wichtig ist (Karten OHNE Links)
+ 5  Bento „Mehr als nur ein Job" (OHNE 4 Textlinks, 1 CTA bleibt)
+ 6  VERGÜTUNGS-BÜHNE „bis zu 60 %" (neu, Scrollytelling, endet mit CTA)
+ 7  Aufgaben · 8 Einsatzbereiche · 9 Berlin-Banner · 10 Bewertungen
+ 11 So einfach geht's · 12 Voraussetzungen · 13 FAQ · 14 Bewerbung
+ ✗  Kontakt „Noch Fragen?"   → entfällt
+ 15 Schluss (Tel-Zeile bleibt) · Fuß (nur Pflichtangaben)
+```
+
+---
+
+### 3 · Hero mobil: unter dem Foto entrümpeln
+
+**Vorher (Screenshot):** Sterne · 4 Häkchen · Handschrift · Einsatzorte = 4 Blöcke, 330 px Text.
+**Nachher:**
+
+```
+ ┌──────────────── 390 ────────────────┐
+ │  [FOTO, trägt Titel + CTA]          │
+ │   Jetzt in 2 Minuten bewerben →     │
+ │   Unverbindlich. Ohne Lebenslauf.   │
+ │   Ohne Anschreiben.                 │
+ ├─────────────────────────────────────┤
+ │  ★★★★★ 4,9 von 5 · 47 Google-Bew.   │   ← eine Zeile, zentriert
+ ├─────────────────────────────────────┤
+ │  → Einsatzorte-Leiste (Abschnitt 4) │
+```
+
+- Die **4 Häkchen** entfallen mobil. „2 Minuten" steht im CTA, „Ohne Lebenslauf/Anschreiben" in der Mikrozeile, „Antwort in 24 Stunden" im Badge von Schritt 2 bei „So einfach geht's". Vor dem Bau wird geprüft, dass die Mikrozeile im Foto diesen Wortlaut wirklich trägt. Fehlt er, rückt er dorthin.
+- Die **Handschrift „Pflege bewegt. Wir auch."** entfällt mobil unter dem Hero. Sie steht schon in der Schluss-Sektion, doppelt wirkt sie verbraucht.
+- Der **Desktop-Hero bleibt** wie im Mockup, mit Häkchenzeile und Handschrift. Einzige Änderung: Der Zweitknopf „Konditionen ansehen" entfällt nach der Ein-Ziel-Regel.
+
+Umsetzung: `PfkHero.astro` blendet `.pfk-hero__extra` Häkchen und Handschrift unter 1024 px aus (per CSS, das Markup bleibt für Desktop). Der sekundäre Knopf fliegt aus `HERO` und dem Markup.
+
+---
+
+### 4 · Einsatzorte-Leiste (neu): „Hier kannst du arbeiten"
+
+**Idee:** Fünf Orte, fünf eigene Duoton-Icons in der Bildsprache der Prozess-Icons von „So einfach geht's". Die Icons sind groß (56 px in 76-px-Kacheln), jedes mit einer eigenen Mikro-Animation, einmal beim Hereinscrollen. Die Leiste wirkt wie ein Beweisband und nicht mehr wie eine Fußnote.
+
+**Handy (390):**
+```
+            HIER KANNST DU ARBEITEN
+ ┌─────────┐ ┌─────────┐ ┌─────────┐
+ │ ╔═╗ +   │ │  ⌂ ♥    │ │  ⌂ 🚗   │
+ │ Kranken-│ │ Pflege- │ │Ambulante│
+ │ häuser  │ │ heime   │ │ Dienste │
+ └─────────┘ └─────────┘ └─────────┘
+       ┌─────────┐ ┌─────────┐
+       │ ─╮╭─╮── │ │  🚶 ↗   │
+       │ Intensiv│ │  Reha-  │
+       │ pflege  │ │ Kliniken│
+       └─────────┘ └─────────┘
+```
+- Raster 3 + 2, die zweite Reihe zentriert. **Kein Querwischen**, alles steht im Bild. Kacheln weiß mit feinem Rand (sky-100) und Radius 20, Icon oben, Wort darunter in 14/600 slate-700 und höchstens 2 Zeilen.
+- Ab 768 px stehen alle 5 in einer Reihe, Icon 64 px, Wort 16 px.
+
+**Bewegung (IntersectionObserver, einmalig, gestaffelt um 110 ms):**
+
+| Ort | Icon (eigenes SVG, viewBox 64) | Mikro-Animation |
+|---|---|---|
+| Krankenhäuser | Klinikbau mit Kreuz | Kontur zeichnet sich, dann leuchtet das Kreuz orange auf |
+| Pflegeheime | Haus mit Herz | Haus zeichnet sich, das Herz schlägt zweimal |
+| Ambulante Dienste | Auto vor Haus | Das Auto fährt von links an die Tür |
+| Intensivpflege | Monitor mit EKG | Die EKG-Linie läuft einmal durch (`stroke-dashoffset`, `pathLength=1`) |
+| Reha-Kliniken | Figur mit Pfeil nach oben | Die Figur richtet sich auf, der Pfeil steigt |
+
+- Die Kachel hebt sich um 12 px und blendet ein (nur `transform` und `opacity`). Danach steht alles still, es gibt keine Dauerbewegung.
+- Bei `prefers-reduced-motion` und ohne JS ist alles sofort im Endzustand.
+
+**Umsetzung:**
+- Neu `src/components/pflegefachkraft/PfkOrtIcon.astro`, gebaut nach dem Muster von `PfkProzessIcon.astro` (Duoton: Linie sky-500, Fläche sky-50, Akzent orange).
+- `PfkNetzwerk.astro` wird neu geschrieben, die Daten `NETZWERK` bekommen die neuen Icon-Namen.
+- Das Einblenden hängt am bestehenden Reveal-Beobachter `[data-pfk-reveal]` in `pflegefachkraft-seite.ts`, dazu kommen CSS-Zustände unter `.is-sichtbar`.
+
+---
+
+### 5 · Ein Ziel: Seitensprünge entfernen
+
+| Stelle | Heute | Neu |
+|---|---|---|
+| Bento, Dienstplan-Kachel | „So funktioniert der Wunschdienstplan →" | weg |
+| Bento, Vergütungs-Kachel | „Vergütung im Detail →", dazu die Kette 1-2-3 | beides weg (die Kette lebt jetzt in der Bühne), bleibt: „Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge …" |
+| Bento, Einsatz-Kachel | „Einsatzbereiche entdecken →" | weg |
+| Bento, Betreuung | „Kontakt aufnehmen →" | weg, die Box „Disposition 24/7 erreichbar" bleibt als Aussage |
+| Bento, unten | „Jetzt bewerben" | **bleibt** (einziger Knopf) |
+| Start-Karten (4) | Links auf #verguetung, #dienstplan, #einsatzbereiche, #kontakt | ruhige Karten ohne Link und ohne Pfeil |
+| Desktop-Hero | Zweitknopf „Konditionen ansehen" | weg |
+
+Dadurch wird die Bento-Sektion mobil etwa 200 px kürzer.
+Umsetzung: `link`-Felder in `BENTO` und `START` sowie das Markup in `PfkBento.astro` und `PfkStart.astro` entfernen. `id="dienstplan"` und `id="verguetung"` bleiben als Sprungziele für die Kampagnen.
+
+---
+
+### 6 · Vergütungs-Bühne (neu): „bis zu 60 % über Tariflohn"
+
+**Die Geschichte in einem Satz:** Die Zahl wird nicht behauptet, man sieht sie **entstehen**. Stein für Stein baut sich eine Säule auf, bis die Marke „bis zu +60 %" erreicht ist. Dann dreht sich die Bühne und zeigt den Menschen dahinter.
+
+Bauart wie Immo Homies `/denkmal` (Kaufpreis-Stab, Prozess-Höhe, Jahr13-Finale): Die Bühne klebt, der Text scrollt, und der Absatz an der Leselinie schaltet den Zustand.
+
+### 6.1 Scroll-Zeitachse
+
+```
+ Scroll ▼   Takt  Bühne (klebt)                                    Text (scrollt)
+ ────────   ────  ───────────────────────────────────────────────  ─────────────────────
+  30svh     -1    leere Achse, gestrichelte Marke „Tariflohn"       (Anlauf)
+  80svh      0    Block 1 wächst von unten: GRUNDLOHN TV GVP       „Das Fundament"
+  80svh      1    Block 2 setzt auf: AUSSERTARIFLICH               „Obendrauf"
+  80svh      2    Block 3 orange, Mond/Sonne: ZUSCHLÄGE § 3b       „Steuerfrei"
+  90svh      3    Säule erreicht die Marke; ZAHL zählt 0 → 60 %    „Zusammen"
+                  Marke leuchtet, Glühen um die Säule
+  80svh      4    5 Chips fliegen um die Säule („Obendrauf")        „Und dazu"
+  90svh      5    FINALE: Überblendung zu Foto + Zitat + CTA        CTA-Absatz
+ ≈ 560svh Desktop · ≈ 430svh Handy (Schritte 62svh)
+```
+
+### 6.2 Wortlaut am Platz (alles belegt, ohne „fair" und ohne Gedankenstriche)
+
+- **Eyebrow:** Dein Einkommen
+- **H2:** Dein Gehalt. Baustein für Baustein.
+- **Takt 0, Das Fundament:** Du startest auf dem Grundlohn nach TV GVP. Qualifikation, Einsatzbereich und Berufserfahrung bestimmen die Stufe.
+- **Takt 1, Obendrauf:** Als examinierte Pflegefachkraft bekommst du außertarifliche Bestandteile zusätzlich zum Tariflohn. *(Beleg: PERSOS_STANDARD.md 6.1, „außertariflich nur Fachkräfte")*
+- **Takt 2, Steuerfrei:** Für Nacht-, Sonn- und Feiertagsdienste gibt es Zuschläge, im gesetzlichen Rahmen steuerfrei nach § 3b EStG.
+- **Takt 3, Zusammen:** **bis zu 60 %** über Tariflohn\*, inklusive steuerfreier Zuschläge. *(Das Sternchen öffnet wie bisher den Hinweis zur Gesamtvergütung.)*
+- **Takt 4, Und dazu:** Jede gearbeitete Minute wird bezahlt. Chips: Urlaubs- und Weihnachtsgeld · BVG-Abo bei Vollzeit übernommen · Betriebliche Altersvorsorge · Kita-Zuschuss möglich · Jede Minute bezahlt.
+- **Takt 5, Finale:** Foto `pfk-verguetung` mit Zitatkarte „Ein tolles Team und eine sehr gute Betreuung." (Zeinab E. · Google-Bewertung · Juli 2026). Darunter: „Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation." und der Knopf **[Jetzt bewerben →]**, der nach #bewerbung führt.
+- **Hinweis unter der Säule, immer sichtbar:** „Schematische Darstellung". Die Blöcke tragen keine Eurobeträge und keine Anteile.
+
+### 6.3 Wireframes
+
+**Desktop 1440, Takt 3 (Höhepunkt):**
+```
+┌──────────────────────────── Navy-Bühne (sticky, 100svh − Kopf) ─────────────────────────────┐
+│  DEIN EINKOMMEN                                                                              │
+│  Dein Gehalt. Baustein für Baustein.            ┌──────────── Bühne 680fr ───────────────┐  │
+│                                                 │   bis zu                   ┊ +60 % ◄── │  │
+│  ┌ Text 500fr (scrollt) ─────────┐              │   ██ 60 %                  ┊▓▓▓▓▓▓▓▓▓  │  │
+│  │ ZUSAMMEN                      │  ◄ Leselinie │   über Tariflohn*        ┌─┤ 3 Zuschl.│  │
+│  │ bis zu 60 % über Tariflohn*,  │              │   inkl. steuerfreier     │ ├───────── │  │
+│  │ inklusive steuerfreier        │              │   Zuschläge              │ │ 2 außert.│  │
+│  │ Zuschläge.                    │              │                          │ ├───────── │  │
+│  └───────────────────────────────┘              │                          │ │ 1 Grund- │  │
+│                                                 │  Schematische Darstellung│ │  lohn    │  │
+│                                                 └──────────────────────────┴─┴──────────┘  │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+**Desktop, Takt 5 (Finale):** Die Säule blendet aus, das Foto blendet über die ganze Bühne ein (zwei deckende Ebenen, kein Skalieren). Die Zitatkarte steigt unten links auf, links im Text stehen der CTA-Absatz und der orange Knopf.
+
+**Handy 390×664, Takt 2:**
+```
+┌──────────── 390 ────────────┐
+│ Kopf (fest)                 │
+├─ Bühne klebt (≈42svh) ──────┤
+│  bis zu  ┊ +60 %            │
+│  ░░ %    ┊ ▓ 3 Zuschläge ☾  │
+│          │ ▓ 2 außertarifl. │
+│          │ ▓ 1 Grundlohn    │
+├─ Verlauf navy → navy ───────┤
+│ STEUERFREI                  │  ◄ Leselinie (Mitte des freien Felds)
+│ Für Nacht-, Sonn- und       │
+│ Feiertagsdienste gibt es    │
+│ Zuschläge, … § 3b EStG.     │
+└─────────────────────────────┘
+```
+- Mobil liegt die Zahl links, die Säule rechts, beide klein in der Bühne. Titel und Absatz stehen darunter.
+- Im Finale wird die Bühne zum Foto mit Zitat. Der Knopf steht im Text, volle Breite.
+- Bei 375×553 wird die Bühne 36svh hoch.
+- Im Querformat unter 480 px Höhe klebt nichts.
+
+### 6.4 Zustandstabelle
+
+| Element | -1 | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|---|
+| Block 1 Grundlohn | 0 | wächst (scaleY) | ● | ● | ● | ● | aus |
+| Block 2 außertariflich | 0 | 0 | wächst | ● | ● | ● | aus |
+| Block 3 Zuschläge (orange, ☾☀) | 0 | 0 | 0 | wächst | ● glüht | ● | aus |
+| Marke „+60 %" | gestrichelt | · | · | · | leuchtet | ● | aus |
+| Zahl | „bis zu" + 0 % | 0 | 0 | 0 | zählt 0→60 (900 ms) | 60 | 60 (bleibt im Text) |
+| Chips (5) | aus | | | | | nacheinander, 90 ms | aus |
+| Foto + Zitat | aus | | | | | | blendet ein |
+
+Einzige Dauerbewegung: ein weiches Glühen um Block 3 ab Takt 3. Bei reduzierter Bewegung entfällt es.
+
+### 6.5 Technik
+
+- **Treiber:** `leselinie()` wird aus Immo Homies `src/components/neubau/leselinie.ts` übernommen, als `src/components/pflegefachkraft/leselinie.ts` mit Herkunftskommentar. Er setzt `data-takt` und `.ist-an`. Das CSS schaltet kumulativ über `.ist-js:is([data-takt="2"],…)`.
+- **Zähler:** Im Callback `wechsel(takt)` in `pflegefachkraft-seite.ts` zählt ein rAF die Zahl mit ease-out von der aktuellen auf den Zielwert (Takt < 3 → 0, sonst 60) und auch wieder zurück. Die Ziffer ist `aria-hidden`. Der ganze Satz „bis zu 60 % über Tariflohn" steht statisch im DOM, für Screenreader und für SEO.
+- **Ohne JS oder bei reduzierter Bewegung:** Der Server rendert das Finale (Säule voll, 60 %, Chips sichtbar) und die Absätze dicht untereinander, ohne Kleben.
+- **Nur `transform` und `opacity`**, jede Ebene ein eigener HTML-Kasten. Kein `animation-timeline`, damit Safari und Firefox mitkommen. `overflow-x: clip` sitzt schon auf `.pfk-seite` (nicht `hidden`, weil das sticky bricht).
+- **Dateien:**
+  - `PfkVerguetung.astro` wird neu geschrieben, `VERGUETUNG` in der Datendatei bekommt `takte[]`, `chips[]` und `finale`.
+  - Die Stile kommen in eine eigene Datei `pfk-verguetung.css`, damit `pflegefachkraft.css` übersichtlich bleibt.
+  - Die Icons Mond und Sonne kommen als Inline-SVG dazu.
+- **Nachbarschaft:** Die Bühne ist Navy, direkt davor endet das Bento mit hellem Rahmen. Das Berlin-Banner, die nächste dunkle Fläche, kommt erst 2 Sektionen später. Damit stehen nicht zwei dunkle Bühnen hintereinander.
+
+---
+
+### 7 · Kontakt-Sektion entfernen
+
+- `<PfkKontakt />` aus `berlin.astro` entfernen, `PfkKontakt.astro` löschen, `KONTAKT_SEKTION` und die zugehörigen CSS-Blöcke entfernen.
+- `KONTAKT` (Telefon/WhatsApp) **bleibt** für Kopf und Schluss. Die Adresse bleibt nur im JobPosting-Schema (`jobLocation` ist dort Pflicht) und im Impressum.
+- Vorher mit `grep '#kontakt'` prüfen, dass kein Anker mehr ins Leere zeigt.
+
+---
+
+### 8 · Reihenfolge des Baus (atomare Commits, jeweils `git commit -- <pfade>`)
+
+1. Abschnitt 0: Bento öffnen (kein Commit).
+2. Seitensprünge entfernen und Kontakt-Sektion raus (§ 5 + § 7): Daten, Bento, Start, Hero-Zweitknopf, berlin.astro.
+3. Hero mobil entrümpeln (§ 3).
+4. Einsatzorte-Leiste mit Icons und Animation (§ 4).
+5. Vergütungs-Bühne (§ 6), dazu `leselinie.ts`.
+6. Konzept-Abschnitt „Runde 3", Screenshots, neues Aufnahmeskript `scripts/pflegefachkraft-pruefung/aufnehmen-verguetung-takte.cjs`.
+
+Nach jedem Schritt: `npx astro build`, ohne Pipe, damit der Exit-Code sichtbar bleibt. Der Vorschau-Server 4461 liefert danach den neuen Stand.
+
+---
+
+### 9 · Prüfung (schlank, aber sichtbar)
+
+- **Maschine prüfen**, bevor gemessen wird: `uptime`, CPU-Idle, Swap.
+- **`pruefen-mobil-und-links.cjs`:** CTA im ersten Bildschirm bei 4 Telefonhöhen. Die Link-Inventur muss zeigen, dass außer `#bewerbung`, tel, WhatsApp und den Pflichtangaben **kein** Link mehr übrig ist. Der Zähler muss gegenüber heute (28) fallen.
+- **`pruefen-querwischen.cjs`:** Die Seite hat 0 seitlich scrollbare Behälter, auch mit der neuen Leiste und der Bühne.
+- **Neues `aufnehmen-verguetung-takte.cjs`:**
+  - fährt jeden Takt an und druckt `takt` und die Zahl
+  - 1440×900, 390×664 und 375×553, jeweils WebKit und Chrome
+  - dazu: Neuladen mitten in der Sektion, eine Aufnahme ohne JS, eine mit reduzierter Bewegung
+- **Einsatzorte:** Einzelbilder vor, während und nach der Animation, Handy und Desktop.
+- **Ansehen:** Alle Bilder sehe ich selbst an und lege sie unter `docs/screenshots/pfk-r3-*` ab. Danach öffne ich die Seite auf 4461 im Browser.
+- **Aufräumen:** Den Server auf 4462 beende ich am Ende. 4461 läuft auf Owner-Wunsch weiter.
+
+### 10 · Was bewusst NICHT passiert
+
+- Kein Push, kein Merge, kein Deploy, noindex bleibt.
+- Kein Eurobetrag, keine erfundene Zahl, kein „brutto = netto". PERSOS_STANDARD.md:337 nennt dafür die falsche Norm (§ 3 Nr. 31); das kommt zu Owner-Entscheidung O7.
+- Die fremden Änderungen im Haupt-Checkout `~/dev/persos` fasse ich nicht an.
+
+### Ergebnis Runde 3 (gemessen, 26.09.2026)
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| Seitensprünge | Bento ohne 4 Textlinks, Start-Karten ohne Links, Hero ohne Zweitknopf, Kontakt-Sektion entfernt | `pruefen-mobil-und-links.cjs`: **17 Links (vorher 28), 0 führen weg, 0 Anker ohne Ziel** |
+| Hero mobil | unter dem Foto nur die Bewertungszeile; CTA im 1. Bildschirm bei 360×640, 375×553, 390×664, 430×740 (WebKit + Chrome) | `pfk-r3-orte-handy-3200ms.jpg` |
+| Einsatzorte-Leiste | 5 eigene Icons (`PfkOrtIcon.astro`), Einmal-Animation, 3 + 2 mobil | In-Page-Messung WebKit/Chrome: Kacheln blenden bei ~0,5–0,8 s ein, EKG zeichnet über 1,4 s; `pfk-r3-orte-*` |
+| Vergütungs-Bühne | 6 Takte + Anlauf, Zahl zählt ab Takt 3 auf 60, Finale mit Foto + Zeinab E. | `aufnehmen-verguetung-takte.cjs` **GRÜN**: alle Takte in Chrome 1440×900, WebKit 390×664 und 375×553; ohne JS und reduzierte Bewegung aufgenommen; `pfk-r3-verg-*` |
+| Querwischen | 0 seitlich scrollbare Behälter | `pruefen-querwischen.cjs` |
+
+**Abweichung vom Konzept (beim Ansehen entschieden):** Vor Takt 3 zeigt die Bühne nicht „bis zu 0 %" (liest sich wie eine Nullaussage), sondern groß den Namen des Bausteins, der gerade wächst. Die Zahl erscheint erst in Takt 3 und zählt dann hoch. Auf dem Handy liegen die Chips in Takt 4 über der ganzen Bühnenbreite, die Säule tritt zurück (in der schmalen Spalte wären sie höher als die Bühne gewesen, gemessen 219 px bei 210 px Bühne).
+
+**Offen:** WebKit meldet nach Neuladen mitten in der Bühne auf dem Handy Takt 5 statt 2 (Desktop korrekt). Der Treiber rechnet aus der tatsächlichen Lage; vermutlich stellt WebKit die Scrollposition vor dem Umbau der Höhen wieder her. Auf einem echten iPhone prüfen. Echte Geräte generell ungeprüft (nur WebKit-Emulation).
