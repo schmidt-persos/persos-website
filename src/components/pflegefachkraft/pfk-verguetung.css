@@ -43,7 +43,7 @@
   padding: 20px 18px 16px;
 }
 .pfk-vb__links { position: relative; align-self: stretch; display: grid; grid-template-rows: minmax(0, 1fr); }
-.pfk-vb__zahl, .pfk-vb__chips, .pfk-vb__legende { grid-area: 1 / 1; align-self: end; }
+.pfk-vb__zahl, .pfk-vb__legende { grid-area: 1 / 1; align-self: end; }
 
 /* Takt 0-2: der Name des Bausteins, der gerade waechst */
 .pfk-vb__legende li {
@@ -71,13 +71,6 @@
 .pfk-vb__mittel { margin-top: 6px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 18px; }
 .pfk-vb__zusatz { margin-top: 2px; font-size: 13px; color: rgba(255,255,255,.7); }
 
-.pfk-vb__chips { display: flex; flex-wrap: wrap; gap: 6px; align-content: end; }
-.pfk-vb__chips li {
-  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
-  font-size: 12px; line-height: 1.25; font-weight: 500; color: #fff;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px);
-}
-.pfk-vb__chips li span { color: hsl(var(--orange-400)); font-weight: 700; }
 
 /* Saeule: Basis 100 bei 100/170 der Hoehe, Marke +60 bei 160/170 */
 .pfk-vb__saeule { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; }
@@ -113,49 +106,27 @@
   .pfk-vb__klein { display: none; }
   .pfk-vb__zusatz { max-width: 18ch; }
   .pfk-vb .pfk-vb__saeule figcaption { white-space: normal; max-width: 96px; text-align: center; line-height: 1.25; }
-  /* Takt 4: die Chips liegen ueber der ganzen Buehnenbreite (in der schmalen linken
-     Spalte waeren sie hoeher als die Buehne), die Saeule tritt dahinter zurueck. */
-  .pfk-vb.ist-js .pfk-vb__links { position: static; }
-  .pfk-vb.ist-js .pfk-vb__chips { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; }
-  .pfk-vb.ist-js .pfk-vb__saeule { transition: opacity .5s ease; }
-  .pfk-vb.ist-js[data-takt="4"] .pfk-vb__saeule { opacity: .14; }
 }
 .pfk-vb__basis em { color: rgba(255,255,255,.55); font-weight: 600; }
 .pfk-vb__saeule figcaption { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.45); white-space: nowrap; }
 
 /* Finale: Foto + Zitat als deckende Ebene ueber der Welt */
-.pfk-vb__finale { position: absolute; inset: 0; pointer-events: none; }
-.pfk-vb__finale picture { position: absolute; inset: 0; }
-.pfk-vb__zitat {
-  position: absolute; left: 14px; right: 14px; bottom: 14px;
-  padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.95);
-  box-shadow: 0 20px 40px -18px rgba(15,23,42,.5); color: hsl(var(--slate-900));
-}
-.pfk-vb__zitat p { margin-top: 4px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.35; }
-.pfk-vb__zitat span { display: block; margin-top: 6px; font-size: 12.5px; color: hsl(var(--slate-500)); }
-.pfk-vb__zitat strong { color: hsl(var(--slate-800)); }
 
 /* ── Text ───────────────────────────────────────────────────────────────── */
 .pfk-vb__kicker { display: flex; align-items: center; gap: 10px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: hsl(33 100% 72%); }
 .pfk-vb__kicker span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; font-size: 11px; letter-spacing: 0; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
 .pfk-vb__absatz { margin-top: 12px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.88); max-width: 34ch; }
 .pfk-vb__schritt--hoch .pfk-vb__absatz { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.3; color: #fff; }
-.pfk-vb__zitat-text { margin-top: 18px; padding-left: 14px; border-left: 3px solid hsl(var(--sky-300)); }
-.pfk-vb__zitat-text p { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 17px; }
-.pfk-vb__zitat-text footer { margin-top: 6px; font-size: 13px; color: rgba(255,255,255,.6); }
 .pfk-vb__cta { margin-top: 24px; display: grid; gap: 10px; justify-items: start; }
 .pfk-vb__cta p { font-size: 13px; color: rgba(255,255,255,.6); }
 .pfk-vb__schritt + .pfk-vb__schritt { margin-top: 28px; }
 
 /* Ohne Treiber: kein Finale (die Welt zeigt den Endzustand), Buehne mit fester Hoehe */
-.pfk-vb:not(.ist-js) .pfk-vb__finale { display: none; }
 .pfk-vb:not(.ist-js) .pfk-vb__buehne { min-height: 360px; }
 .pfk-vb:not(.ist-js) .pfk-vb__zahl { grid-area: auto; }
-.pfk-vb:not(.ist-js) .pfk-vb__chips { grid-area: auto; margin-top: 18px; }
 
 /* ── Mit Treiber: Scrollytelling ────────────────────────────────────────── */
 .pfk-vb.ist-js .pfk-vb__schritt + .pfk-vb__schritt { margin-top: 0; }
-.pfk-vb.ist-js .pfk-vb__zitat-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Handy / Tablet: der Rahmen klebt oben, der Text laeuft darunter */
 @media (max-width: 1099.98px) {
@@ -201,13 +172,9 @@
   .pfk-vb__block { font-size: 13px; }
   .pfk-vb__nacht { width: 16px; height: 16px; }
   .pfk-vb__marke em, .pfk-vb__basis em { font-size: 13px; }
-  .pfk-vb__chips { gap: 8px; }
-  .pfk-vb__chips li { font-size: 14px; padding: 9px 14px; gap: 6px; }
   .pfk-vb__legende li { font-size: 34px; max-width: 14ch; }
   .pfk-vb__legende span { width: 38px; height: 38px; font-size: 15px; }
   .pfk-vb__legende { align-self: start; }
-  .pfk-vb__zitat { left: 28px; right: auto; bottom: 28px; max-width: 420px; padding: 20px 22px; }
-  .pfk-vb__zitat p { font-size: 18px; }
   .pfk-vb__absatz { font-size: 20px; }
   .pfk-vb__schritt--hoch .pfk-vb__absatz { font-size: 30px; }
 }
@@ -219,9 +186,6 @@
 .pfk-vb.ist-js .pfk-vb__block,
 .pfk-vb.ist-js .pfk-vb__marke,
 .pfk-vb.ist-js .pfk-vb__zahl,
-.pfk-vb.ist-js .pfk-vb__chips li,
-.pfk-vb.ist-js .pfk-vb__finale,
-.pfk-vb.ist-js .pfk-vb__zitat,
 .pfk-vb.ist-js .pfk-vb__schritt {
   transition: transform .8s var(--ease-out-expo), opacity .5s ease, box-shadow .6s ease, border-color .6s ease;
 }
@@ -239,8 +203,7 @@
 .pfk-vb.ist-js:is([data-takt="3"],[data-takt="4"]) .pfk-vb__block--3 { animation: pfk-vb-gluehen 2.4s ease-in-out infinite; }
 @keyframes pfk-vb-gluehen { 0%, 100% { box-shadow: 0 0 0 0 hsl(33 100% 60% / 0); } 50% { box-shadow: 0 0 26px 4px hsl(33 100% 60% / .55); } }
 
-/* Zahl erst ab Takt 3 (vorher stuende "bis zu 0 %"); Takt 0-2 zeigt die Legende,
-   Takt 4 macht auf dem Handy Platz fuer die Chips */
+/* Zahl erst ab Takt 3 (vorher stuende "bis zu 0 %"); Takt 0-2 zeigt die Legende */
 .pfk-vb.ist-js .pfk-vb__zahl { opacity: 0; transform: translateY(16px); }
 .pfk-vb.ist-js:is([data-takt="3"],[data-takt="4"],[data-takt="5"]) .pfk-vb__zahl { opacity: 1; transform: none; }
 .pfk-vb.ist-js .pfk-vb__legende li { opacity: 0; transform: translateY(-10px); transition: transform .3s ease, opacity .2s ease; }
@@ -248,20 +211,216 @@
 .pfk-vb.ist-js[data-takt="0"] .pfk-vb__legende li[data-baustein="0"],
 .pfk-vb.ist-js[data-takt="1"] .pfk-vb__legende li[data-baustein="1"],
 .pfk-vb.ist-js[data-takt="2"] .pfk-vb__legende li[data-baustein="2"] { opacity: 1; transform: none; transition: transform .7s var(--ease-out-expo), opacity .45s ease; transition-delay: .2s; }
-.pfk-vb.ist-js .pfk-vb__chips li { opacity: 0; transform: translateY(14px) scale(.96); transition-delay: calc(var(--i) * 90ms); }
-.pfk-vb.ist-js:is([data-takt="4"]) .pfk-vb__chips li { opacity: 1; transform: none; }
+@media (min-width: 1100px) { .pfk-vb__zahl { align-self: start; } }
+
+
+
+
+/* ══ Runde 4 ═══════════════════════════════════════════════════════════════
+   Takt 4 "Dein Paket": fuenf Karten, die Zeile an der Leselinie (data-punkt,
+   gespiegelt als --j) legt ihre Karte nach vorn. Takt 5 "Bewirb dich jetzt":
+   das Paket wird zur Bewerbungskarte. Kein Foto, kein Zitat. */
+
+/* Welt tritt in Takt 4 zurueck (Desktop matt, Handy aus), in Takt 5 ganz aus */
+.pfk-vb.ist-js .pfk-vb__welt { transition: opacity .6s ease, transform .8s var(--ease-out-expo); }
 .pfk-vb.ist-js[data-takt="4"] .pfk-vb__zahl { opacity: 0; transform: translateY(-16px); }
-@media (min-width: 1100px) {
-  /* Auf dem Desktop ist Platz: Zahl oben, Chips unten, beide sichtbar */
-  .pfk-vb__zahl { align-self: start; }
-  .pfk-vb.ist-js[data-takt="4"] .pfk-vb__zahl { opacity: 1; transform: none; }
+.pfk-vb.ist-js[data-takt="4"] .pfk-vb__welt { opacity: 0; transform: scale(.94); }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__welt { opacity: 0; transform: scale(.94); }
+@media (max-width: 1099.98px) {
+  .pfk-vb.ist-js[data-takt="4"] .pfk-vb__welt { opacity: 0; transform: scale(.94); }
 }
 
-/* Takt 5: Finale. Welt tritt zurueck, Foto + Zitat blenden ein (zwei deckende Ebenen) */
-.pfk-vb.ist-js .pfk-vb__finale { opacity: 0; }
-.pfk-vb.ist-js .pfk-vb__zitat { opacity: 0; transform: translateY(18px); }
-.pfk-vb.ist-js[data-takt="5"] .pfk-vb__finale { opacity: 1; transition-duration: .8s, .7s; }
-.pfk-vb.ist-js[data-takt="5"] .pfk-vb__zitat { opacity: 1; transform: none; transition-delay: .35s; }
+/* Paket */
+.pfk-vb__paket, .pfk-vb__bewerbung { position: absolute; inset: 0; pointer-events: none; }
+.pfk-vb:not(.ist-js) .pfk-vb__paket, .pfk-vb:not(.ist-js) .pfk-vb__bewerbung { display: none; }
+.pfk-vb__paket { display: flex; flex-direction: column; padding: 16px 16px 14px; }
+.pfk-vb__paket-kopf {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: hsl(33 100% 72%);
+}
+.pfk-vb__zaehler { display: flex; align-items: center; gap: 10px; letter-spacing: .04em; text-transform: none; font-weight: 600; color: rgba(255,255,255,.75); }
+.pfk-vb__zaehler b { color: #fff; font-variant-numeric: tabular-nums; }
+.pfk-vb__zaehler i { display: flex; gap: 5px; }
+.pfk-vb__zaehler em { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,.22); transition: background .3s, transform .3s; }
+.pfk-vb__zaehler em { background: rgb(255 255 255 / calc(.22 + .78 * clamp(0, (var(--j, 0) - var(--k) + 1), 1))); }
+
+.pfk-vb__deck { position: relative; flex: 1; margin-top: 8px; }
+.pfk-vb__deck::before {
+  content: ""; position: absolute; left: 50%; top: 55%; width: 90%; aspect-ratio: 1.6; translate: -50% -50%;
+  background: radial-gradient(closest-side, hsl(205 90% 60% / .35), transparent 70%); pointer-events: none;
+}
+/* Ablage: jedes eingesammelte Extra leuchtet auf */
+.pfk-vb__ablage { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 10px; }
+.pfk-vb__ablage > span { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.pfk-vb__ablage ol { display: flex; gap: 8px; }
+.pfk-vb__ablage li {
+  --an: clamp(0, calc(var(--j, -1) - var(--k) + 1), 1);
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  color: #fff; background: rgb(255 255 255 / calc(.06 + .12 * var(--an))); border: 1px solid rgb(255 255 255 / calc(.1 + .35 * var(--an)));
+  opacity: calc(.35 + .65 * var(--an)); transform: scale(calc(.9 + .1 * var(--an)));
+  transition: opacity .4s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1), background .4s, border-color .4s;
+}
+.pfk-vb__ablage li .pfk-xi { width: 22px; height: 22px; }
+.pfk-vb__ablage .pfk-pi-flaeche, .pfk-vb__ablage .pfk-pi-akzentflaeche, .pfk-vb__ablage .pfk-xi-sternflaeche, .pfk-vb__ablage .pfk-xi-blattflaeche { fill: none; stroke: currentColor; }
+.pfk-vb__ablage .pfk-xi *, .pfk-vb__ablage .pfk-xi-akzent, .pfk-vb__ablage .pfk-xi-haken, .pfk-vb__ablage .pfk-xi-stiel { stroke: currentColor; }
+.pfk-vb__karte {
+  --d: calc(var(--j, 0) - var(--k));          /* > 0: liegt hinten, 0: vorn, < 0: wartet */
+  --hinten: clamp(0, var(--d), 4);
+  --wartet: clamp(0, calc(var(--d) * -1), 1);
+  position: absolute; left: 50%; top: 50%; width: min(100%, 320px);
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: center;
+  padding: 16px 16px 15px; border-radius: 20px; background: #fff; color: hsl(var(--slate-900));
+  box-shadow: 0 24px 44px -20px rgba(3, 10, 30, .75), 0 0 0 1px rgba(255,255,255,.6);
+  transform-origin: 50% 0;
+  transform: translate(-50%, -50%) translateY(calc(var(--hinten) * -14px + var(--wartet) * 60px)) scale(calc(1 - var(--hinten) * .05));
+  opacity: calc(1 - var(--wartet));
+  z-index: calc(10 - var(--hinten));
+  transition: transform .75s var(--ease-out-expo), opacity .45s ease, filter .45s ease;
+  filter: brightness(calc(1 - var(--hinten) * .05));
+}
+.pfk-vb__karte-icon {
+  grid-row: 1 / 3; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px;
+  color: hsl(var(--sky-500)); background: hsl(var(--sky-50));
+}
+.pfk-vb__karte:nth-child(even) .pfk-vb__karte-icon { color: hsl(var(--orange-500)); background: hsl(var(--orange-50)); }
+.pfk-vb__karte-icon .pfk-xi { width: 44px; height: 44px; overflow: visible; }
+.pfk-vb__karte-titel { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 16px; line-height: 1.2; letter-spacing: -0.01em; }
+.pfk-vb__karte-text { margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: hsl(var(--slate-500)); }
+
+/* Takt 4 an, sonst Paket aus */
+.pfk-vb.ist-js .pfk-vb__paket { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .8s var(--ease-out-expo); }
+.pfk-vb.ist-js[data-takt="4"] .pfk-vb__paket { opacity: 1; transform: none; }
+/* Takt 5: die Karten ziehen sich zusammen und verschwinden in der Bewerbungskarte */
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__paket { opacity: 0; transform: scale(.7); transition-duration: .5s, .6s; }
+
+/* Icon-Mikroanimationen, sobald die Karte vorn liegt (.ist-vorn setzt der Treiber) */
+.pfk-xi-akzent { stroke: hsl(var(--orange-500)); }
+.pfk-xi-zeiger { transform-origin: 32px 34px; }
+.pfk-xi-sternflaeche { fill: hsl(var(--orange-400)); stroke: hsl(var(--orange-500)); }
+.pfk-xi-stern { transform-origin: 50px 16px; }
+.pfk-xi-strahl, .pfk-xi-haken, .pfk-xi-stiel { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pfk-xi-haken { stroke: hsl(var(--orange-500)); stroke-width: 2.6; }
+.pfk-xi-stempel { transform-origin: 48px 32px; }
+.pfk-xi-stiel { stroke: hsl(142 45% 38%); }
+.pfk-xi-blattflaeche { fill: hsl(142 55% 88%); stroke: hsl(142 45% 38%); }
+.pfk-xi-blatt--l { transform-origin: 32px 32px; } .pfk-xi-blatt--r { transform-origin: 32px 25px; }
+.pfk-xi-klotz { transform-box: fill-box; transform-origin: 50% 100%; }
+.pfk-vb__karte .pfk-xi * { transition: transform .7s cubic-bezier(.34, 1.56, .64, 1), stroke-dashoffset .8s var(--ease-out-expo), opacity .4s ease; }
+.pfk-vb.ist-js .pfk-vb__karte:not(.ist-vorn) .pfk-xi-zeiger { transform: rotate(-360deg); }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-zeiger { transition-duration: 1.4s; transition-timing-function: cubic-bezier(.3, .7, .2, 1); }
+.pfk-vb.ist-js .pfk-vb__karte:not(.ist-vorn) .pfk-xi-strahl { stroke-dashoffset: 1; }
+.pfk-vb.ist-js .pfk-vb__karte:not(.ist-vorn) .pfk-xi-stern { transform: scale(0) rotate(-60deg); }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-stern { transition-delay: .35s; }
+.pfk-vb.ist-js .pfk-vb__karte:not(.ist-vorn) .pfk-xi-stempel { transform: translate(6px, -14px) scale(1.4); opacity: 0; }
+.pfk-vb.ist-js .pfk-vb__karte:not(.ist-vorn) .pfk-xi-haken { stroke-dashoffset: 1; }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-stempel { transition-delay: .2s; transition-timing-function: cubic-bezier(.5, 0, .75, 0), ease, ease; transition-duration: .35s; }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-haken { transition-delay: .55s; }
+.pfk-vb.ist-js .pfk-vb__karte:not(.ist-vorn) .pfk-xi-stiel { stroke-dashoffset: 1; }
+.pfk-vb.ist-js .pfk-vb__karte:not(.ist-vorn) .pfk-xi-blatt { transform: scale(0); }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-blatt--l { transition-delay: .45s; }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-blatt--r { transition-delay: .65s; }
+.pfk-vb.ist-js .pfk-vb__karte:not(.ist-vorn) .pfk-xi-klotz { transform: translateY(-26px); opacity: 0; }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-klotz--2 { transition-delay: .15s; }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-klotz--3 { transition-delay: .3s; }
+.pfk-vb.ist-js .pfk-vb__karte.ist-vorn .pfk-xi-klotz--4 { transition-delay: .45s; }
+
+/* Liste im Text (= die Punkte der Leselinie) */
+.pfk-vb__extras { margin-top: 18px; display: grid; }
+.pfk-vb__extra { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.1); }
+.pfk-vb__extra-icon { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: hsl(var(--sky-300)); background: rgba(255,255,255,.08); }
+.pfk-vb__extra-icon .pfk-xi { width: 30px; height: 30px; }
+.pfk-vb__extra-icon .pfk-pi-flaeche, .pfk-vb__extra-icon .pfk-pi-akzentflaeche { fill: rgba(255,255,255,.08); }
+.pfk-vb__extra strong { display: block; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 17px; font-weight: 700; color: #fff; }
+.pfk-vb__extra small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.65); }
+.pfk-vb.ist-js .pfk-vb__extra { opacity: .38; transition: opacity .35s ease; }
+.pfk-vb.ist-js .pfk-vb__extra.ist-an { opacity: 1; }
+/* Mit Treiber braucht jede Zeile Scrollweg, damit jede Karte ihren Moment hat */
+.pfk-vb.ist-js .pfk-vb__extra { min-height: 28svh; }
+.pfk-vb.ist-js .pfk-vb__extra:last-child { min-height: 20svh; }
+@media (min-width: 1100px) {
+  .pfk-vb.ist-js .pfk-vb__schritt--paket { justify-content: flex-start; padding-top: 30svh; }
+  .pfk-vb.ist-js .pfk-vb__extra { min-height: 34svh; }
+}
+
+/* Bewerbungskarte (Takt 5) */
+.pfk-vb__bewerbung { display: grid; place-items: center; padding: 16px; }
+.pfk-vb__glut {
+  position: absolute; left: 50%; top: 55%; width: 120%; aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(closest-side, hsl(28 100% 58% / .55), hsl(28 100% 58% / .18) 45%, transparent 70%);
+}
+.pfk-vb__bkarte {
+  position: relative; width: min(100%, 380px); padding: 18px 18px 16px; border-radius: 22px;
+  background: #fff; color: hsl(var(--slate-900));
+  box-shadow: 0 30px 60px -24px rgba(3, 10, 30, .8), 0 0 0 1px rgba(255,255,255,.7);
+}
+.pfk-vb__bkopf { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pfk-vb__bkopf strong { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 17px; }
+.pfk-vb__bkopf span { padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; color: hsl(var(--orange-600, 21 90% 45%)); background: hsl(var(--orange-50)); }
+.pfk-vb__bzeilen { margin-top: 12px; display: grid; gap: 8px; }
+.pfk-vb__bzeilen li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; background: hsl(var(--slate-50)); border: 1px solid hsl(var(--slate-200)); }
+.pfk-vb__bzeilen svg { flex-shrink: 0; color: hsl(142 60% 38%); }
+.pfk-vb__bring { fill: hsl(142 60% 94%); stroke: hsl(142 50% 70%); stroke-width: 1.5; }
+.pfk-vb__bhaken { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pfk-vb__balken { margin-top: 14px; height: 6px; border-radius: 99px; background: hsl(var(--slate-100)); overflow: hidden; }
+.pfk-vb__balken span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, hsl(33 100% 62%), hsl(25 95% 53%)); transform-origin: 0 50%; }
+.pfk-vb__bknopf { margin-top: 14px; width: 100%; justify-content: center; }
+
+.pfk-vb.ist-js .pfk-vb__bewerbung { opacity: 0; transition: opacity .5s ease; }
+.pfk-vb.ist-js .pfk-vb__bkarte { transform: translateY(26px) scale(.92); transition: transform .9s var(--ease-out-expo); }
+.pfk-vb.ist-js .pfk-vb__bhaken { stroke-dashoffset: 1; transition: stroke-dashoffset .5s var(--ease-out-expo); }
+.pfk-vb.ist-js .pfk-vb__bzeilen li { opacity: .5; transition: opacity .35s ease; }
+.pfk-vb.ist-js .pfk-vb__balken span { transform: scaleX(0); transition: transform 1.2s cubic-bezier(.3, .7, .2, 1); }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__bewerbung { opacity: 1; pointer-events: auto; transition-delay: .2s; }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__bkarte { transform: none; transition-delay: .2s; }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__bhaken { stroke-dashoffset: 0; transition-delay: calc(.7s + var(--k) * .18s); }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__bzeilen li { opacity: 1; transition-delay: calc(.6s + var(--k) * .18s); }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__balken span { transform: none; transition-delay: .6s; }
+.pfk-vb.ist-js[data-takt="5"] .pfk-vb__glut { animation: pfk-vb-atmen 3.6s ease-in-out 1.2s infinite; }
+@keyframes pfk-vb-atmen { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .7; scale: 1.08; } }
+
+/* Text Takt 5 */
+.pfk-vb__finale-gross { margin-top: 12px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
+.pfk-vb__schritt--ende .pfk-vb__absatz { margin-top: 12px; }
+
+/* Handy: kleinere Karten, Knopf nur im Text */
+@media (max-width: 1099.98px) {
+  .pfk-vb__paket { padding: 12px 14px 10px; }
+  .pfk-vb__karte { padding: 13px 14px; }
+  .pfk-vb__ablage { gap: 8px; padding-top: 6px; }
+  .pfk-vb__ablage > span { display: none; }
+  .pfk-vb__ablage li { width: 28px; height: 28px; border-radius: 8px; }
+  .pfk-vb__ablage li .pfk-xi { width: 18px; height: 18px; }
+  .pfk-vb__karte-icon { width: 50px; height: 50px; border-radius: 14px; }
+  .pfk-vb__karte-icon .pfk-xi { width: 36px; height: 36px; }
+  .pfk-vb__karte-titel { font-size: 15px; }
+  .pfk-vb__bknopf { display: none; }
+  .pfk-vb__bkarte { padding: 14px 14px 14px; }
+  .pfk-vb__bzeilen { gap: 6px; margin-top: 10px; }
+  .pfk-vb__bzeilen li { padding: 7px 10px; font-size: 13px; }
+}
+@media (max-width: 1099.98px) and (max-height: 600px) {
+  .pfk-vb__karte-text { display: none; }
+  .pfk-vb__ablage { display: none; }
+  .pfk-vb__bkopf span, .pfk-vb__balken { display: none; }
+  .pfk-vb__bzeilen li { padding: 5px 10px; }
+}
+
+/* Desktop: groessere Karten und Bewerbungskarte */
+@media (min-width: 1100px) {
+  .pfk-vb__paket { padding: 40px 44px 44px; }
+  .pfk-vb__paket-kopf { font-size: 13px; }
+  .pfk-vb__karte { width: 460px; padding: 28px; column-gap: 22px; border-radius: 26px; }
+  .pfk-vb__ablage li { width: 46px; height: 46px; border-radius: 13px; }
+  .pfk-vb__ablage li .pfk-xi { width: 28px; height: 28px; }
+  .pfk-vb__karte-icon { width: 96px; height: 96px; border-radius: 24px; }
+  .pfk-vb__karte-icon .pfk-xi { width: 68px; height: 68px; }
+  .pfk-vb__karte-titel { font-size: 24px; }
+  .pfk-vb__karte-text { font-size: 15px; }
+  .pfk-vb__bkarte { width: 440px; padding: 26px 26px 22px; border-radius: 26px; }
+  .pfk-vb__bkopf strong { font-size: 20px; }
+  .pfk-vb__bzeilen li { font-size: 15px; padding: 12px 14px; }
+  .pfk-vb__finale-gross { font-size: 48px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .pfk-vb *, .pfk-vb { transition: none !important; animation: none !important; }
