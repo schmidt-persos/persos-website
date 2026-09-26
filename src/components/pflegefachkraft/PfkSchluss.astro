@@ -1,0 +1,24 @@
+---
+/** S16 Schlussbanner, Muster FinalCTA.tsx: Navy, Skyline, ein Knopf. */
+import { SCHLUSS, KONTAKT } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkHandschrift from './PfkHandschrift.astro';
+import PfkBild from './PfkBild.astro';
+import quer from '@/assets/pflegefachkraft/pfk-skyline-quer.webp';
+import mobil from '@/assets/pflegefachkraft/pfk-skyline-mobil.webp';
+---
+<section class="pfk-sektion pfk-sektion--eng" aria-labelledby="pfk-schluss-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-schluss" data-pfk-reveal>
+      <div class="pfk-schluss__bild">
+        <PfkBild src={quer} mobil={mobil} alt="" sizes="(min-width: 1024px) 1200px, 100vw" breiten={[640, 1024, 1600, 2000]} class="pfk-cover pfk-cover--rechts" hinweisKlasse="pfk-ki-oben" />
+      </div>
+      <div class="pfk-schluss__inhalt">
+        <h2 id="pfk-schluss-h2" class="pfk-h2 pfk-h2--hell">{SCHLUSS.h2.map((z) => <span class="block">{z}</span>)}</h2>
+        <a href={SCHLUSS.cta.href} class="pfk-btn pfk-btn--orange">{SCHLUSS.cta.text}<PfkIcon name="arrow" size={18} /></a>
+        <p class="pfk-schluss__anruf">{SCHLUSS.anruf} <a href={KONTAKT.telefonHref}>{KONTAKT.telefon}</a></p>
+      </div>
+      <PfkHandschrift zeilen={SCHLUSS.handschrift} neigung={-6} ton="orange" class="pfk-schluss__notiz" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,72 @@
+---
+/**
+ * S6 Verguetung. Links die Navy-Karte mit der einzigen erlaubten Formulierung
+ * ("bis zu 60 % ueber Tariflohn*", PERSOS_STANDARD.md:326) und der Saeule der
+ * drei Gehaltsbausteine, rechts ein Foto mit einer echten Google-Bewertung.
+ *
+ * Abweichungen vom Mockup:
+ * - "ab 26,00 EUR / Stunde" ist nicht belegt; Owner-Entscheid 26.09.2026.
+ * - "fair" in der Ueberschrift ist ein verbotenes Wort.
+ * - Das Zitat "Sarah K." war erfunden; hier steht Zeinab E. woertlich aus
+ *   reviews.json.
+ * Die Saeule hat bewusst KEINE Zahlen und traegt den Vermerk "schematisch":
+ * sie erklaert den Aufbau, nicht die Hoehe.
+ */
+import { VERGUETUNG } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkText from './PfkText.astro';
+import PfkLabel from './PfkLabel.astro';
+import PfkBild from './PfkBild.astro';
+import foto from '@/assets/pflegefachkraft/pfk-verguetung.webp';
+const k = VERGUETUNG.karte;
+const [b1, b2, b3] = VERGUETUNG.bausteine;
+---
+<section id="verguetung" class="pfk-sektion" aria-labelledby="pfk-verg-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-kopf" data-pfk-reveal>
+      <PfkLabel>{VERGUETUNG.eyebrow}</PfkLabel>
+      <h2 id="pfk-verg-h2" class="pfk-h2">{VERGUETUNG.h2}</h2>
+      <p class="pfk-unterzeile">{VERGUETUNG.unterzeile}</p>
+    </div>
+
+    <div class="pfk-verg">
+      <div class="pfk-verg__karte" data-pfk-reveal>
+        <div class="pfk-verg__oben">
+          <div>
+            <p class="pfk-verg__klein">{k.klein}</p>
+            <p class="pfk-verg__gross">{k.gross}</p>
+            <p class="pfk-verg__mittel"><PfkText text={k.mittel} hell /></p>
+            <p class="pfk-verg__zusatz">{k.zusatz}</p>
+          </div>
+
+          <figure class="pfk-saeule" aria-label={`Gehaltsbausteine: ${b1}, ${b2}, ${b3}`}>
+            <div class="pfk-saeule__stapel" aria-hidden="true">
+              <span class="pfk-saeule__teil pfk-saeule__teil--3"><b>3</b></span>
+              <span class="pfk-saeule__teil pfk-saeule__teil--2"><b>2</b></span>
+              <span class="pfk-saeule__teil pfk-saeule__teil--1"><b>1</b></span>
+            </div>
+            <ol class="pfk-saeule__legende">
+              <li><b>3</b>{b3}</li>
+              <li><b>2</b>{b2}</li>
+              <li><b>1</b>{b1}</li>
+            </ol>
+            <figcaption>schematisch</figcaption>
+          </figure>
+        </div>
+
+        <ul class="pfk-verg__liste">
+          {VERGUETUNG.liste.map((l) => <li><span aria-hidden="true">+</span>{l}</li>)}
+        </ul>
+      </div>
+
+      <div class="pfk-verg__foto" data-pfk-reveal style="--pfk-delay:80ms">
+        <PfkBild src={foto} alt={VERGUETUNG.bildAlt} sizes="(min-width: 1024px) 38vw, 100vw" class="pfk-cover" hinweisKlasse="pfk-ki-oben" />
+        <blockquote class="pfk-zitat">
+          <PfkIcon name="quote" size={22} class="pfk-zitat__glyph" />
+          <p>„{VERGUETUNG.zitat.text}“</p>
+          <footer><strong>{VERGUETUNG.zitat.name}</strong> · {VERGUETUNG.zitat.quelle}</footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>

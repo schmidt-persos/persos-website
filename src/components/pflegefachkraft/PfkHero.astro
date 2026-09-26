@@ -1,0 +1,88 @@
+---
+/**
+ * S2 Hero. Statisch, ohne Island: das Foto ist das LCP-Element und steht im
+ * HTML (fetchpriority=high). Aufbau nach Owner-Mockup: Text links, Foto rechts
+ * im gerundeten Kasten, Handschrift unten links, Bewertungs-Badge auf dem Foto.
+ *
+ * Abweichung vom Mockup: Das Badge "Ueber 2.000 Pflegekraefte" mit drei
+ * Gesichtern behauptet eine Zahl und Personen, die es nicht gibt. Hier steht
+ * die echte Google-Note aus reviewStats.ts, nie getippt.
+ */
+import { HERO } from '@/data/pflegefachkraft-berlin';
+import { reviewStats } from '@/data/reviewStats';
+import PfkIcon from './PfkIcon.astro';
+import PfkText from './PfkText.astro';
+import PfkLabel from './PfkLabel.astro';
+import PfkHandschrift from './PfkHandschrift.astro';
+import PfkBild from './PfkBild.astro';
+import quer from '@/assets/pflegefachkraft/pfk-hero-quer.webp';
+import hoch from '@/assets/pflegefachkraft/pfk-hero-hoch.webp';
+---
+<section class="pfk-hero" aria-labelledby="pfk-h1">
+  <div class="container mx-auto px-4">
+    <nav aria-label="Brotkrumen" class="pfk-krumen">
+      <ol>
+        {HERO.brotkrumen.map((k, i) => (
+          <li>
+            {k.href ? <a href={k.href}>{k.text}</a> : <span aria-current="page">{k.text}</span>}
+            {i < HERO.brotkrumen.length - 1 && <span aria-hidden="true" class="pfk-krumen__trenner">›</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="pfk-hero__kasten">
+      <div class="pfk-hero__text">
+        <PfkLabel>{HERO.eyebrow}</PfkLabel>
+        <h1 id="pfk-h1" class="pfk-hero__h1">
+          {HERO.h1.map((z) => <span class="block">{z}</span>)}
+        </h1>
+        <p class="pfk-hero__lead"><PfkText text={HERO.lead} /></p>
+
+        <div class="pfk-hero__ctas">
+          <a href={HERO.ctaPrimaer.href} class="pfk-btn pfk-btn--orange">
+            {HERO.ctaPrimaer.text}<PfkIcon name="arrow" size={18} />
+          </a>
+          <a href={HERO.ctaSekundaer.href} class="pfk-btn pfk-btn--rand">{HERO.ctaSekundaer.text}</a>
+        </div>
+
+        <ul class="pfk-hero__haken">
+          {HERO.haekchen.map((h) => (
+            <li><span class="pfk-haken"><PfkIcon name="check" size={12} /></span>{h}</li>
+          ))}
+        </ul>
+
+        <div class="pfk-hero__notiz">
+          <PfkHandschrift zeilen={HERO.handschrift} neigung={-6} class="text-[30px] md:text-[34px]" />
+          <p>{HERO.handschriftZusatz}</p>
+        </div>
+      </div>
+
+      <div class="pfk-hero__bild">
+        <PfkBild
+          src={quer}
+          mobil={hoch}
+          alt={HERO.bildAlt}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          breiten={[640, 960, 1280, 1600]}
+          class="pfk-hero__img"
+          prioritaet
+          hinweisKlasse="pfk-ki-links"
+        />
+        <div class="pfk-hero__chip">
+          <PfkIcon name="clock" size={18} />
+          <span>{HERO.chip}</span>
+        </div>
+        <div class="pfk-hero__badge">
+          <span class="pfk-sterne" role="img" aria-label={`${reviewStats.ratingLabel} von 5 Sternen`}>
+            {[1, 2, 3, 4, 5].map(() => <PfkIcon name="star" size={15} />)}
+          </span>
+          <span class="pfk-hero__badge-text">
+            <strong>{reviewStats.ratingLabel} von 5</strong>
+            <span>{reviewStats.count} Google-Bewertungen</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

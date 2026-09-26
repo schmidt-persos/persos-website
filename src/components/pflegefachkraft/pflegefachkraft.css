@@ -1,0 +1,483 @@
+/*
+ * Seite Pflegefachkraft Berlin. Alle Klassen mit Praefix pfk-, damit nichts in
+ * andere Seiten ausstrahlt. Farben, Radien und Schatten kommen aus den Tokens
+ * in global.css; hier stehen nur Komposition und die neuen Bausteine.
+ * Konzept: docs/KONZEPT-2026-09-26-pflegefachkraft-berlin.md
+ */
+
+/* ── Grundgeruest ─────────────────────────────────────────────────────── */
+.pfk-seite { background: #fff; color: hsl(var(--slate-900)); }
+.pfk-sektion { padding: 56px 0; }
+.pfk-sektion--eng { padding: 28px 0; }
+@media (min-width: 768px) {
+  .pfk-sektion { padding: 88px 0; }
+  .pfk-sektion--eng { padding: 40px 0; }
+}
+.pfk-kopf { max-width: 720px; margin-bottom: 32px; }
+@media (min-width: 768px) { .pfk-kopf { margin-bottom: 44px; } }
+.pfk-h2 {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: hsl(var(--slate-900));
+  text-wrap: balance;
+}
+@media (min-width: 768px) { .pfk-h2 { font-size: 38px; } }
+.pfk-h2--hell { color: #fff; }
+.pfk-unterzeile { margin-top: 12px; font-size: 15px; line-height: 1.6; color: hsl(var(--slate-500)); max-width: 62ch; }
+@media (min-width: 768px) { .pfk-unterzeile { font-size: 17px; } }
+.pfk-fussnote { margin-top: 24px; font-size: 13px; color: hsl(var(--slate-500)); }
+
+/* Hellblaue Rahmenflaeche wie im Mockup (Bento, Formular, Kontakt). */
+.pfk-rahmen {
+  background: linear-gradient(180deg, hsl(213 70% 96%) 0%, hsl(213 70% 98%) 100%);
+  border: 1px solid hsl(213 65% 92%);
+  border-radius: 28px;
+  padding: 28px 16px;
+}
+@media (min-width: 768px) { .pfk-rahmen { padding: 48px 40px; } }
+.pfk-rahmen--flach { padding-bottom: 28px; }
+@media (min-width: 768px) { .pfk-rahmen--flach { padding-bottom: 40px; } }
+
+/* ── Einblenden (nur mit JS; ohne JS ist alles sofort da) ─────────────── */
+.pfk-js [data-pfk-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s var(--ease-out-expo) var(--pfk-delay, 0ms), transform .5s var(--ease-out-expo) var(--pfk-delay, 0ms);
+}
+.pfk-js [data-pfk-reveal].is-sichtbar { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pfk-js [data-pfk-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── Kleine Bausteine ─────────────────────────────────────────────────── */
+.pfk-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 52px; padding: 0 26px; border-radius: 14px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 16px;
+  transition: transform .2s var(--ease-out-expo), box-shadow .2s var(--ease-out-expo), background-color .2s;
+  white-space: nowrap;
+}
+.pfk-btn:focus-visible { outline: 3px solid hsl(var(--sky-300)); outline-offset: 3px; }
+.pfk-btn--orange { color: #fff; background: var(--gradient-brand-orange); box-shadow: 0 10px 24px -10px hsl(25 95% 53% / .6); }
+.pfk-btn--rand { color: hsl(var(--sky-500)); background: #fff; border: 1.5px solid hsl(var(--sky-200)); }
+.pfk-btn--weiss { color: hsl(var(--sky-500)); background: #fff; }
+@media (hover: hover) {
+  .pfk-btn:hover { transform: translateY(-2px); }
+  .pfk-btn--orange:hover { box-shadow: 0 16px 30px -12px hsl(25 95% 53% / .7); }
+  .pfk-btn--rand:hover { border-color: hsl(var(--sky-400)); }
+}
+
+.pfk-haken {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 18px; height: 18px; border-radius: 999px;
+  color: hsl(var(--sky-500)); background: hsl(var(--sky-50)); border: 1px solid hsl(var(--sky-100));
+}
+.pfk-haken--gross { width: 24px; height: 24px; color: #fff; background: hsl(var(--sky-400)); border: 0; }
+
+.pfk-icon-kachel {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 16px;
+  color: hsl(var(--primary)); background: hsl(var(--sky-50));
+}
+.pfk-icon-kachel--gross { width: 56px; height: 56px; border-radius: 18px; }
+
+.pfk-stern {
+  position: relative; z-index: 10;
+  display: inline; margin: 0 0 0 1px; padding: 0 1px; border: 0; background: none;
+  font-size: .72em; font-weight: 600; line-height: 1; vertical-align: super;
+  color: hsl(var(--slate-500)); cursor: pointer;
+}
+.pfk-stern:hover { color: hsl(var(--slate-800)); }
+.pfk-stern--hell { color: rgba(255,255,255,.75); }
+.pfk-stern--hell:hover { color: #fff; }
+.pfk-stern:focus-visible { outline: 2px solid hsl(var(--sky-300)); border-radius: 3px; }
+
+/* Ganze Karte klickbar, ohne verschachtelte Links: der Titel-Link spannt sich auf. */
+.pfk-flaechenlink { color: inherit; }
+.pfk-flaechenlink::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.pfk-flaechenlink:focus-visible { outline: none; }
+.pfk-flaechenlink:focus-visible::after { outline: 3px solid hsl(var(--sky-300)); outline-offset: 2px; }
+
+.pfk-pfeillink {
+  margin-top: auto; padding-top: 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 14px;
+  color: hsl(var(--primary));
+}
+.pfk-pfeillink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pfk-pfeillink__kreis {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+  border: 1px solid hsl(var(--sky-100)); background: #fff; transition: transform .2s;
+}
+.pfk-pfeillink:hover .pfk-pfeillink__kreis { transform: translateX(2px); }
+
+.pfk-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pfk-cover--oben { object-position: 50% 18%; }
+.pfk-cover--rechts { object-position: 85% 50%; }
+
+/* KI-Hinweis dort, wo unten rechts schon etwas liegt. */
+.pfk-ki-links { left: .75rem; right: auto; bottom: .75rem; }
+.pfk-ki-oben { top: .75rem; bottom: auto; right: .75rem; }
+
+.pfk-sterne { display: inline-flex; gap: 1px; color: hsl(var(--orange-400)); }
+
+/* ── S2 Hero ──────────────────────────────────────────────────────────── */
+.pfk-hero { padding: 16px 0 0; }
+.pfk-krumen ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: hsl(var(--slate-500)); margin-bottom: 14px; }
+.pfk-krumen li { display: inline-flex; gap: 6px; }
+.pfk-krumen a:hover { color: hsl(var(--primary)); text-decoration: underline; }
+.pfk-krumen__trenner { color: hsl(var(--slate-400)); }
+
+.pfk-hero__kasten {
+  position: relative; overflow: hidden;
+  display: grid; gap: 28px;
+  border-radius: 28px;
+  background: linear-gradient(115deg, hsl(213 70% 97%) 0%, #fff 46%, hsl(213 70% 96%) 100%);
+  border: 1px solid hsl(213 65% 93%);
+}
+.pfk-hero__text { padding: 28px 20px 0; }
+.pfk-hero__h1 {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800;
+  font-size: 34px; line-height: 1.06; letter-spacing: -0.035em; color: hsl(var(--slate-900));
+}
+@media (min-width: 400px) { .pfk-hero__h1 { font-size: 36px; } }
+@media (min-width: 640px) { .pfk-hero__h1 { font-size: 44px; } }
+.pfk-hero__lead { margin-top: 18px; font-size: 16px; line-height: 1.6; color: hsl(var(--slate-700)); max-width: 54ch; }
+.pfk-hero__ctas { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.pfk-hero__haken { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; font-size: 13.5px; color: hsl(var(--slate-700)); }
+.pfk-hero__haken li { display: flex; align-items: center; gap: 8px; }
+.pfk-hero__notiz { margin-top: 26px; display: flex; align-items: center; gap: 18px; }
+.pfk-hero__notiz p { font-size: 13px; line-height: 1.45; color: hsl(var(--slate-500)); max-width: 20ch; }
+
+.pfk-hero__bild { position: relative; min-height: 420px; }
+.pfk-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; }
+.pfk-hero__chip {
+  position: absolute; top: 16px; right: 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: 14px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 13px; color: hsl(var(--sky-500));
+  background: rgba(255,255,255,.92); border: 1px solid hsl(var(--sky-100));
+  box-shadow: 0 10px 30px -12px rgba(27,95,173,.35); backdrop-filter: blur(6px);
+}
+.pfk-hero__badge {
+  position: absolute; right: 16px; bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-radius: 16px;
+  background: #fff; box-shadow: 0 18px 40px -16px rgba(15,23,42,.35);
+}
+.pfk-hero__badge-text { display: flex; flex-direction: column; line-height: 1.25; }
+.pfk-hero__badge-text strong { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 15px; color: hsl(var(--slate-900)); }
+.pfk-hero__badge-text span { font-size: 12.5px; color: hsl(var(--slate-500)); }
+
+@media (min-width: 640px) {
+  .pfk-hero__ctas { flex-direction: row; flex-wrap: wrap; }
+  .pfk-hero__haken { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+}
+@media (min-width: 1024px) {
+  .pfk-hero__kasten { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 0; min-height: 600px; }
+  .pfk-hero__text { padding: 56px 24px 44px 56px; display: flex; flex-direction: column; justify-content: center; }
+  .pfk-hero__h1 { font-size: 56px; }
+  .pfk-hero__lead { font-size: 17px; }
+  .pfk-hero__bild { min-height: 100%; }
+  .pfk-hero__bild::before {
+    /* weicher Uebergang vom Textfeld ins Foto */
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 22%; z-index: 1;
+    background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,0) 100%);
+  }
+  .pfk-hero__chip { top: 28px; right: 28px; }
+  .pfk-hero__badge { right: 28px; bottom: 28px; }
+}
+@media (min-width: 1280px) { .pfk-hero__h1 { font-size: 62px; } }
+
+/* ── S3 Netzwerk-Leiste ───────────────────────────────────────────────── */
+.pfk-netz { padding: 22px 4px 8px; }
+.pfk-netz__label { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: hsl(var(--slate-500)); text-align: center; margin-bottom: 14px; }
+.pfk-netz__liste { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.pfk-netz__liste li { display: flex; align-items: center; gap: 10px; color: hsl(var(--slate-500)); font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 14px; }
+.pfk-netz__liste li svg { color: hsl(var(--sky-400)); opacity: .85; }
+@media (min-width: 768px) {
+  .pfk-netz__liste { display: flex; justify-content: space-between; }
+  .pfk-netz__liste li { font-size: 16px; }
+}
+
+/* ── S4 Startkarten ───────────────────────────────────────────────────── */
+.pfk-start { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (min-width: 1024px) { .pfk-start { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.pfk-start__karte { display: flex; flex-direction: column; gap: 12px; padding: 18px !important; }
+@media (min-width: 768px) { .pfk-start__karte { padding: 24px !important; } }
+.pfk-start__titel { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 15px; color: hsl(var(--slate-900)); }
+.pfk-start__text { font-size: 13px; line-height: 1.5; color: hsl(var(--slate-500)); }
+@media (min-width: 768px) { .pfk-start__titel { font-size: 17px; } .pfk-start__text { font-size: 14px; } }
+
+/* ── S5 Bento ─────────────────────────────────────────────────────────── */
+.pfk-bento { display: grid; gap: 16px; }
+@media (min-width: 640px) { .pfk-bento { grid-template-columns: repeat(2, 1fr); } .pfk-bento__plan, .pfk-bento__breit { grid-column: span 2; } }
+@media (min-width: 1024px) {
+  .pfk-bento { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .pfk-bento__plan { grid-column: span 2; grid-row: span 2; }
+  .pfk-bento__breit { grid-column: span 2; }
+}
+.pfk-kachel { display: flex; flex-direction: column; padding: 22px !important; }
+@media (min-width: 768px) { .pfk-kachel { padding: 28px !important; } }
+.pfk-kachel--quer { flex-direction: row; gap: 18px; align-items: flex-start; }
+.pfk-kachel--quer > div { display: flex; flex-direction: column; height: 100%; }
+.pfk-kachel__kopf { display: flex; align-items: center; gap: 12px; }
+.pfk-kachel__label { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--slate-500)); }
+.pfk-kachel__titel { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 19px; color: hsl(var(--slate-900)); }
+.pfk-kachel__titel--gross { margin-top: 18px; font-size: 24px; }
+.pfk-kachel__text { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: hsl(var(--slate-500)); }
+
+/* Motive in den schmalen Bento-Kacheln */
+.pfk-kette { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pfk-kette li {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 6px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; color: hsl(var(--slate-700)); background: hsl(var(--slate-50)); border: 1px solid hsl(var(--slate-200));
+}
+.pfk-kette li + li::before { content: "+"; margin: 0 4px 0 -2px; color: hsl(var(--slate-400)); font-weight: 700; order: -1; }
+.pfk-kette li:last-child { background: hsl(var(--orange-50)); border-color: hsl(33 100% 88%); }
+.pfk-kette__nr { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; background: hsl(var(--sky-400)); }
+.pfk-kette li:last-child .pfk-kette__nr { background: hsl(var(--orange-500)); }
+.pfk-chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pfk-chips li { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: hsl(var(--sky-500)); background: hsl(var(--sky-50)); border: 1px solid hsl(var(--sky-100)); }
+.pfk-live { margin-top: 16px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: hsl(var(--slate-50)); border: 1px solid hsl(var(--slate-200)); }
+.pfk-live span:last-child { display: flex; flex-direction: column; line-height: 1.3; }
+.pfk-live strong { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 14px; color: hsl(var(--slate-900)); }
+.pfk-live small { font-size: 12.5px; color: hsl(var(--slate-500)); }
+.pfk-live__punkt { position: relative; width: 10px; height: 10px; border-radius: 999px; background: hsl(142 70% 42%); flex-shrink: 0; }
+.pfk-live__punkt::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 2px solid hsl(142 70% 42% / .35); }
+
+/* Dienstplan-Widget */
+.pfk-plan { margin-top: 18px; padding: 16px; border-radius: 18px; background: hsl(var(--slate-50)); border: 1px solid hsl(var(--slate-200)); }
+.pfk-plan__tage { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.pfk-plan__tag {
+  display: grid; place-items: center; height: 36px; border-radius: 10px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 12.5px;
+  color: hsl(var(--slate-500)); background: #fff; border: 1px solid hsl(var(--slate-200));
+}
+.pfk-plan__tag.is-aktiv { color: #fff; background: hsl(var(--sky-500)); border-color: hsl(var(--sky-500)); box-shadow: 0 8px 18px -8px hsl(213 72% 39% / .7); }
+.pfk-plan__schichten { margin-top: 12px; display: grid; gap: 8px; }
+.pfk-plan__zeile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid hsl(var(--slate-200)); }
+.pfk-plan__punkt { width: 14px; height: 14px; border-radius: 999px; border: 2px solid hsl(var(--slate-400)); flex-shrink: 0; }
+.pfk-plan__punkt.is-an { border-color: hsl(var(--sky-400)); box-shadow: inset 0 0 0 3px #fff; background: hsl(var(--sky-400)); }
+.pfk-plan__name { flex: 1; display: flex; flex-direction: column; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 14px; color: hsl(var(--slate-800)); }
+.pfk-plan__name small { font-family: "DM Sans", system-ui, sans-serif; font-weight: 400; font-size: 12.5px; color: hsl(var(--slate-500)); }
+.pfk-schalter { position: relative; width: 44px; height: 26px; border-radius: 999px; background: hsl(var(--slate-200)); transition: background .35s var(--ease-out-expo) calc(var(--pfk-schritt) * 250ms); }
+.pfk-schalter > span { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,.25); transition: transform .35s var(--ease-out-expo) calc(var(--pfk-schritt) * 250ms); }
+/* Endzustand ohne JS; mit JS startet alles "aus" und kippt beim Einblenden. */
+.pfk-schalter[data-ziel="an"] { background: hsl(var(--sky-400)); }
+.pfk-schalter[data-ziel="an"] > span { transform: translateX(18px); }
+.pfk-js [data-pfk-plan]:not(.is-an) .pfk-schalter { background: hsl(var(--slate-200)); }
+.pfk-js [data-pfk-plan]:not(.is-an) .pfk-schalter > span { transform: none; }
+@media (prefers-reduced-motion: reduce) { .pfk-schalter, .pfk-schalter > span { transition: none; } }
+.pfk-plan__hinweis { margin-top: 8px; font-size: 12px; color: hsl(var(--slate-400)); }
+
+/* Navy-Kachel */
+.pfk-navy-kachel {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 26px; border-radius: var(--card-radius);
+  color: #fff;
+  background: radial-gradient(120% 90% at 100% 0%, hsl(213 72% 45%) 0%, transparent 55%), linear-gradient(145deg, hsl(213 72% 36%) 0%, hsl(217 50% 16%) 100%);
+  box-shadow: 0 20px 44px -22px hsl(217 50% 16% / .8);
+}
+@media (min-width: 768px) { .pfk-navy-kachel { padding: 30px; } }
+.pfk-navy-kachel__kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.pfk-navy-kachel__titel { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
+.pfk-navy-kachel__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); flex-shrink: 0; }
+.pfk-navy-kachel__text { margin-top: 10px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 40ch; }
+.pfk-navy-kachel__notiz { margin-top: 18px; font-size: 26px; }
+
+/* ── S6 Verguetung ────────────────────────────────────────────────────── */
+.pfk-verg { display: grid; gap: 20px; }
+@media (min-width: 1024px) { .pfk-verg { grid-template-columns: 7fr 5fr; } }
+.pfk-verg__karte {
+  position: relative; overflow: hidden;
+  padding: 26px 22px; border-radius: 24px; color: #fff;
+  background: radial-gradient(90% 70% at 0% 0%, hsl(213 72% 44%) 0%, transparent 60%), linear-gradient(160deg, hsl(213 72% 34%) 0%, hsl(217 50% 14%) 100%);
+}
+@media (min-width: 768px) { .pfk-verg__karte { padding: 40px; } }
+.pfk-verg__oben { display: grid; gap: 28px; }
+@media (min-width: 768px) { .pfk-verg__oben { grid-template-columns: 1fr auto; align-items: end; } }
+.pfk-verg__klein { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 15px; color: rgba(255,255,255,.85); }
+.pfk-verg__gross {
+  margin-top: 18px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800;
+  font-size: 50px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap;
+  background: linear-gradient(90deg, hsl(33 100% 70%), hsl(25 95% 56%)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (min-width: 768px) { .pfk-verg__gross { font-size: 64px; } }
+@media (min-width: 1280px) { .pfk-verg__gross { font-size: 72px; } }
+.pfk-verg__mittel { margin-top: 6px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 22px; }
+.pfk-verg__zusatz { margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.7); }
+
+.pfk-saeule { display: flex; align-items: flex-end; gap: 16px; }
+.pfk-saeule__stapel { display: flex; flex-direction: column; width: 64px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+.pfk-saeule__teil { display: grid; place-items: center; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+.pfk-saeule__teil--1 { height: 84px; background: rgba(255,255,255,.16); }
+.pfk-saeule__teil--2 { height: 46px; background: hsl(213 72% 55%); }
+.pfk-saeule__teil--3 { height: 34px; background: linear-gradient(180deg, hsl(33 100% 66%), hsl(25 95% 53%)); color: hsl(217 50% 14%); }
+.pfk-saeule__legende { display: grid; gap: 10px; font-size: 13.5px; color: rgba(255,255,255,.88); }
+.pfk-saeule__legende li { display: flex; align-items: center; gap: 10px; }
+.pfk-saeule__legende b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; font-size: 11px; background: rgba(255,255,255,.14); flex-shrink: 0; }
+.pfk-saeule { position: relative; }
+.pfk-saeule figcaption { position: absolute; left: 0; top: -22px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+
+.pfk-verg__liste { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); display: grid; gap: 10px; font-size: 15px; color: rgba(255,255,255,.9); }
+@media (min-width: 768px) { .pfk-verg__liste { grid-template-columns: 1fr 1fr; gap: 10px 24px; } }
+.pfk-verg__liste li { display: flex; gap: 10px; }
+.pfk-verg__liste li span { color: hsl(var(--orange-400)); font-weight: 700; }
+
+.pfk-verg__foto { position: relative; overflow: hidden; border-radius: 24px; min-height: 420px; }
+.pfk-verg__foto picture { position: absolute; inset: 0; }
+.pfk-zitat {
+  position: absolute; left: 16px; right: 16px; bottom: 16px;
+  padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.95);
+  box-shadow: 0 20px 40px -18px rgba(15,23,42,.4); backdrop-filter: blur(6px);
+}
+.pfk-zitat__glyph { color: hsl(var(--sky-300)); }
+.pfk-zitat p { margin-top: 6px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.4; color: hsl(var(--slate-900)); }
+.pfk-zitat footer { margin-top: 8px; font-size: 13px; color: hsl(var(--slate-500)); }
+.pfk-zitat footer strong { color: hsl(var(--slate-800)); }
+
+/* ── S7 Aufgaben ──────────────────────────────────────────────────────── */
+.pfk-aufg { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+@media (min-width: 1024px) { .pfk-aufg { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
+.pfk-aufg li { display: flex; flex-direction: column; gap: 10px; }
+.pfk-aufg h3 { margin-top: 4px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; color: hsl(var(--slate-900)); }
+.pfk-aufg p { font-size: 14px; line-height: 1.55; color: hsl(var(--slate-500)); }
+
+/* ── S8 Einsatzbereiche ───────────────────────────────────────────────── */
+.pfk-einsatz { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (min-width: 1024px) { .pfk-einsatz { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.pfk-einsatz__karte { overflow: hidden; border-radius: 20px; background: #fff; border: 1px solid hsl(var(--slate-200)); box-shadow: var(--shadow-skill-rest); transition: box-shadow .2s, transform .2s; }
+@media (hover: hover) { .pfk-einsatz__karte:hover { box-shadow: var(--shadow-skill-hover); transform: translateY(-2px); } }
+.pfk-einsatz__bild { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.pfk-einsatz__text { padding: 14px 14px 16px; }
+.pfk-einsatz__text h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 15px; color: hsl(var(--slate-900)); }
+.pfk-einsatz__text p { margin-top: 4px; font-size: 13px; line-height: 1.45; color: hsl(var(--slate-500)); }
+@media (min-width: 768px) { .pfk-einsatz__text { padding: 18px 20px 20px; } .pfk-einsatz__text h3 { font-size: 17px; } .pfk-einsatz__text p { font-size: 14px; } }
+
+/* ── S9 Berlin ────────────────────────────────────────────────────────── */
+.pfk-berlin { position: relative; overflow: hidden; border-radius: 28px; background: hsl(217 50% 12%); }
+.pfk-berlin__bild { position: relative; aspect-ratio: 16 / 9; }
+.pfk-berlin__inhalt { position: relative; padding: 26px 20px 30px; }
+.pfk-berlin__text { margin-top: 12px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.82); max-width: 48ch; }
+.pfk-berlin__bezirke { margin: 20px 0 26px; display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; }
+.pfk-berlin__bezirke li { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: rgba(255,255,255,.88); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+@media (min-width: 1024px) {
+  .pfk-berlin { min-height: 460px; display: flex; align-items: center; }
+  .pfk-berlin__bild { position: absolute; inset: 0; aspect-ratio: auto; }
+  .pfk-berlin__bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(217 55% 11% / .96) 0%, hsl(217 55% 11% / .82) 38%, hsl(217 55% 11% / 0) 72%); }
+  .pfk-berlin__inhalt { padding: 56px; max-width: 700px; }
+}
+
+/* ── S11 Schritte ─────────────────────────────────────────────────────── */
+.pfk-schritte { position: relative; display: grid; gap: 14px; }
+.pfk-schritte li { position: relative; display: flex; gap: 16px; align-items: flex-start; }
+.pfk-schritte__nr {
+  position: relative; z-index: 1; display: grid; place-items: center; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 999px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 17px; color: #fff;
+  background: linear-gradient(145deg, hsl(213 72% 50%), hsl(213 72% 36%)); box-shadow: 0 0 0 6px #fff, 0 10px 20px -8px hsl(213 72% 39% / .6);
+}
+.pfk-schritte__karte { flex: 1; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid hsl(var(--slate-200)); box-shadow: var(--shadow-skill-rest); }
+.pfk-schritte__karte h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 16px; color: hsl(var(--slate-900)); }
+.pfk-schritte__karte p { margin-top: 4px; font-size: 14px; line-height: 1.5; color: hsl(var(--slate-500)); }
+/* Linie: senkrecht auf dem Handy, waagerecht ab 1024 px. */
+.pfk-schritte::before {
+  content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px;
+  background: repeating-linear-gradient(180deg, hsl(var(--sky-200)) 0 6px, transparent 6px 12px);
+  transform-origin: top; transition: transform 1.2s var(--ease-out-expo);
+}
+.pfk-js .pfk-schritte:not(.is-gezeichnet)::before { transform: scaleY(0); }
+@media (min-width: 1024px) {
+  .pfk-schritte { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .pfk-schritte li { flex-direction: column; gap: 18px; }
+  .pfk-schritte__karte { width: 100%; }
+  .pfk-schritte::before {
+    left: 22px; right: 22px; top: 21px; bottom: auto; width: auto; height: 2px;
+    background: repeating-linear-gradient(90deg, hsl(var(--sky-200)) 0 8px, transparent 8px 16px);
+    transform-origin: left;
+  }
+  .pfk-js .pfk-schritte:not(.is-gezeichnet)::before { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) { .pfk-schritte::before { transition: none; transform: none !important; } }
+
+/* ── S12 Voraussetzungen ──────────────────────────────────────────────── */
+.pfk-vor { display: grid; overflow: hidden; border-radius: 28px; background: linear-gradient(180deg, hsl(213 70% 96%), hsl(213 70% 98%)); border: 1px solid hsl(213 65% 92%); }
+.pfk-vor__text { padding: 28px 20px; order: 2; }
+.pfk-vor__bild { position: relative; order: 1; height: 340px; }
+.pfk-vor__notiz { position: absolute; left: 20px; bottom: 18px; font-size: 28px; color: #fff; text-shadow: 0 2px 12px rgba(15,23,42,.45); }
+.pfk-checkliste { margin-top: 22px; display: grid; gap: 14px; }
+.pfk-checkliste li { display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: hsl(var(--slate-700)); }
+@media (min-width: 1024px) {
+  .pfk-vor { grid-template-columns: 1.25fr 1fr; }
+  .pfk-vor__text { order: 1; padding: 52px 48px 52px 52px; align-self: center; }
+  .pfk-vor__bild { order: 2; height: auto; min-height: 460px; }
+  .pfk-vor__notiz { left: 28px; bottom: 28px; font-size: 32px; }
+}
+
+/* ── S13 FAQ ──────────────────────────────────────────────────────────── */
+.pfk-faq-raster { display: grid; gap: 8px; }
+@media (min-width: 1024px) { .pfk-faq-raster { grid-template-columns: 5fr 7fr; gap: 56px; } .pfk-kopf--seite { position: sticky; top: 110px; align-self: start; } }
+.pfk-faq { display: grid; gap: 10px; }
+.pfk-faq__eintrag { border-radius: 16px; background: #fff; border: 1px solid hsl(var(--slate-200)); transition: border-color .2s, box-shadow .2s; }
+.pfk-faq__eintrag[open] { border-color: hsl(var(--sky-200)); box-shadow: 0 12px 30px -18px rgba(27,95,173,.35); }
+.pfk-faq__eintrag summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 20px; cursor: pointer; list-style: none;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 15.5px; line-height: 1.4; color: hsl(var(--slate-900));
+}
+.pfk-faq__eintrag summary::-webkit-details-marker { display: none; }
+.pfk-faq__eintrag summary:focus-visible { outline: 3px solid hsl(var(--sky-300)); outline-offset: 2px; border-radius: 16px; }
+.pfk-faq__plus { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; color: hsl(var(--primary)); background: hsl(var(--sky-50)); flex-shrink: 0; transition: transform .25s var(--ease-out-expo); }
+.pfk-faq__eintrag[open] .pfk-faq__plus { transform: rotate(45deg); }
+.pfk-faq__eintrag p { padding: 0 20px 20px; font-size: 15px; line-height: 1.65; color: hsl(var(--slate-700)); }
+.pfk-faq__eintrag { scroll-margin-top: 110px; }
+
+/* ── S14 Bewerbung ────────────────────────────────────────────────────── */
+.pfk-bew { display: grid; gap: 24px; }
+.pfk-bew__bild { position: relative; overflow: hidden; border-radius: 22px; height: 300px; }
+.pfk-bew__chips {
+  position: absolute; left: 12px; bottom: 12px;
+  display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px;
+  background: rgba(255,255,255,.95); box-shadow: 0 14px 30px -14px rgba(15,23,42,.35);
+  font-size: 13.5px; color: hsl(var(--slate-700));
+}
+.pfk-bew__chips li { display: flex; align-items: center; gap: 8px; }
+.pfk-bew__chips li svg { color: hsl(var(--primary)); }
+@media (min-width: 1024px) {
+  .pfk-bew { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; gap: 28px 40px; }
+  .pfk-bew__text { grid-column: 1; grid-row: 1; }
+  .pfk-bew__bild { grid-column: 1; grid-row: 2; height: auto; min-height: 380px; }
+  .pfk-bew__form { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* ── S15 Kontakt ──────────────────────────────────────────────────────── */
+.pfk-kontakt { display: grid; gap: 12px; }
+@media (min-width: 1024px) { .pfk-kontakt { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.pfk-kontakt__karte { display: flex; gap: 16px; padding: 20px; border-radius: 18px; background: #fff; border: 1px solid hsl(var(--slate-200)); box-shadow: var(--shadow-skill-rest); }
+.pfk-kontakt__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: hsl(var(--primary)); background: hsl(var(--sky-50)); flex-shrink: 0; }
+.pfk-kontakt__karte h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 15px; color: hsl(var(--slate-900)); }
+.pfk-kontakt__wert { display: block; margin-top: 2px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 15px; color: hsl(var(--sky-500)); overflow-wrap: anywhere; }
+.pfk-kontakt__wert:hover { text-decoration: underline; }
+.pfk-kontakt__karte p { margin-top: 2px; font-size: 13.5px; color: hsl(var(--slate-500)); }
+.pfk-kontakt__neben { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 600; color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── S16 Schlussbanner ────────────────────────────────────────────────── */
+.pfk-schluss { position: relative; overflow: hidden; border-radius: 28px; background: hsl(217 50% 12%); }
+.pfk-schluss__bild { position: relative; aspect-ratio: 16 / 9; }
+.pfk-schluss__inhalt { position: relative; z-index: 1; padding: 26px 20px 88px; }
+.pfk-schluss__inhalt .pfk-btn { margin-top: 22px; }
+.pfk-schluss__anruf { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,.8); }
+.pfk-schluss__anruf a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pfk-schluss__notiz { position: absolute; right: 22px; bottom: 20px; z-index: 1; font-size: 28px; }
+@media (min-width: 1024px) {
+  .pfk-schluss { min-height: 380px; display: flex; align-items: center; }
+  .pfk-schluss__bild { position: absolute; inset: 0; aspect-ratio: auto; }
+  .pfk-schluss__bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, hsl(217 55% 11% / .95) 0%, hsl(217 55% 11% / .75) 40%, hsl(217 55% 11% / .05) 75%); }
+  .pfk-schluss__inhalt { padding: 56px; }
+  .pfk-schluss__notiz { right: 56px; bottom: 40px; font-size: 34px; }
+}

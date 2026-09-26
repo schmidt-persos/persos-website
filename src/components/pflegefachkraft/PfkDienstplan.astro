@@ -1,0 +1,31 @@
+---
+/**
+ * Das Dienstplan-Widget in der grossen Bento-Kachel.
+ *
+ * Bewusst DEKORATIV (aria-hidden, keine Knoepfe): Es zeigt, wie die Wahl
+ * aussieht, und bucht nichts. Gleiche Regel wie WishRosterPreview.tsx: eine
+ * Bedienoberflaeche, die nichts bedient, darf nicht so tun. Deshalb die
+ * Bildunterschrift "Beispiel, keine Dienstbuchung.".
+ *
+ * Bewegung: Sobald das Widget ins Bild kommt, kippen die Schalter nacheinander
+ * in ihren Zielzustand (pflegefachkraft-seite.ts setzt data-an). Ohne
+ * JavaScript und bei prefers-reduced-motion steht sofort der Endzustand.
+ */
+import { BENTO } from '@/data/pflegefachkraft-berlin';
+const d = BENTO.dienstplan;
+---
+<div class="pfk-plan" aria-hidden="true" data-pfk-plan>
+  <div class="pfk-plan__tage">
+    {d.tage.map((t) => <span class:list={['pfk-plan__tag', { 'is-aktiv': t === d.aktiverTag }]}>{t}</span>)}
+  </div>
+  <ul class="pfk-plan__schichten">
+    {d.schichten.map((s, i) => (
+      <li class="pfk-plan__zeile">
+        <span class:list={['pfk-plan__punkt', { 'is-an': s.an }]}></span>
+        <span class="pfk-plan__name">{s.name}<small>{s.zeit}</small></span>
+        <span class="pfk-schalter" data-ziel={s.an ? 'an' : 'aus'} style={`--pfk-schritt:${i}`}><span></span></span>
+      </li>
+    ))}
+  </ul>
+</div>
+<p class="pfk-plan__hinweis">{d.hinweis}</p>

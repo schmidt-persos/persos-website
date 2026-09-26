@@ -1,0 +1,25 @@
+---
+/** S11 Vier Schritte mit Verbindungslinie, die sich beim Einblenden zeichnet (CSS, ausgeloest von data-pfk-sichtbar). */
+import { SCHRITTE } from '@/data/pflegefachkraft-berlin';
+import PfkLabel from './PfkLabel.astro';
+---
+<section class="pfk-sektion" aria-labelledby="pfk-schr-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-kopf" data-pfk-reveal>
+      <PfkLabel>{SCHRITTE.eyebrow}</PfkLabel>
+      <h2 id="pfk-schr-h2" class="pfk-h2">{SCHRITTE.h2}</h2>
+      <p class="pfk-unterzeile">{SCHRITTE.unterzeile}</p>
+    </div>
+    <ol class="pfk-schritte" data-pfk-linie>
+      {SCHRITTE.eintraege.map((s, i) => (
+        <li data-pfk-reveal style={`--pfk-delay:${i * 120}ms`}>
+          <span class="pfk-schritte__nr" aria-hidden="true">{i + 1}</span>
+          <div class="pfk-schritte__karte">
+            <h3>{s.titel}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
