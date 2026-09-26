@@ -93,6 +93,11 @@ const d = BENTO.dienstplan;
           <PfkHandschrift zeilen={BENTO.navy.handschrift} neigung={-5} ton="orange" class="pfk-navy-kachel__notiz" />
         </article>
       </div>
+
+      <div class="pfk-cta-zeile" data-pfk-reveal>
+        <a href={BENTO.cta.href} class="pfk-btn pfk-btn--orange">{BENTO.cta.text}<PfkIcon name="arrow" size={16} /></a>
+        <p>{BENTO.cta.zusatz}</p>
+      </div>
     </div>
   </div>
 </section>

@@ -26,6 +26,8 @@ import PfkFaq from '@/components/pflegefachkraft/PfkFaq.astro';
 import PfkBewerbung from '@/components/pflegefachkraft/PfkBewerbung.astro';
 import PfkKontakt from '@/components/pflegefachkraft/PfkKontakt.astro';
 import PfkSchluss from '@/components/pflegefachkraft/PfkSchluss.astro';
+import PfkKopf from '@/components/pflegefachkraft/PfkKopf.astro';
+import PfkFuss from '@/components/pflegefachkraft/PfkFuss.astro';
 import { SEITE, strukturierteDaten } from '@/data/pflegefachkraft-berlin';
 import { getImage } from 'astro:assets';
 import heroQuer from '@/assets/pflegefachkraft/pfk-hero-quer.webp';
@@ -42,6 +44,7 @@ const vorab = await getImage({ src: heroQuer, width: 1280, format: 'webp', quali
   structuredData={strukturierteDaten()}
   preloadImage={{ href: vorab.src, media: '(min-width: 768px)' }}
 >
+  <PfkKopf />
   <div class="pfk-seite">
     <PfkHero />
     <PfkNetzwerk />
@@ -51,7 +54,7 @@ const vorab = await getImage({ src: heroQuer, width: 1280, format: 'webp', quali
     <PfkAufgaben />
     <PfkEinsatz />
     <PfkBerlin />
-    <GoogleReviews />
+    <GoogleReviews variante="landing" />
     <PfkSchritte />
     <PfkVoraussetzungen />
     <PfkFaq />
@@ -59,6 +62,7 @@ const vorab = await getImage({ src: heroQuer, width: 1280, format: 'webp', quali
     <PfkKontakt />
     <PfkSchluss />
   </div>
+  <PfkFuss />
 </BaseLayout>
 
 <script>

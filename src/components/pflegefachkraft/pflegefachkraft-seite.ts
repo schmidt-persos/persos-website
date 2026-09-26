@@ -5,7 +5,8 @@
  *    kommt. Die Klasse .pfk-js auf <html> schaltet das Verstecken erst ein,
  *    wenn dieses Skript laeuft; ohne JS ist alles sofort sichtbar.
  * 2. Dienstplan-Widget: die Schalter kippen beim Einblenden (.is-an).
- * 3. Schritte: die Verbindungslinie zeichnet sich (.is-gezeichnet).
+ * 3. "So einfach geht's": prozessTreiber() unten (Desktop einmaliger Ablauf,
+ *    Handy Zustand aus der Scroll-Lage).
  * 4. Sternchen: jeder [data-pfk-stern]-Knopf oeffnet das globale Modal
  *    "Hinweis zur Gesamtverguetung" ueber dasselbe Event wie <PayAsterisk>.
  *
@@ -25,7 +26,6 @@ if (!ruhig && 'IntersectionObserver' in window) {
         const el = e.target as HTMLElement;
         el.classList.add('is-sichtbar');
         if (el.hasAttribute('data-pfk-plan')) el.classList.add('is-an');
-        if (el.hasAttribute('data-pfk-linie')) el.classList.add('is-gezeichnet');
         beobachter.unobserve(el);
       }
     },
@@ -33,14 +33,14 @@ if (!ruhig && 'IntersectionObserver' in window) {
   );
 
   document
-    .querySelectorAll('[data-pfk-reveal], [data-pfk-plan], [data-pfk-linie]')
+    .querySelectorAll('[data-pfk-reveal], [data-pfk-plan]')
     .forEach((el) => {
       // Was beim Laden schon im Bild ist, erscheint ohne Animation.
       const r = el.getBoundingClientRect();
       if (r.top < window.innerHeight * 0.9) {
         el.classList.add('is-sichtbar');
-        // Widget und Linie duerfen trotzdem animieren: sie sind der Effekt.
-        if (el.hasAttribute('data-pfk-plan') || el.hasAttribute('data-pfk-linie')) {
+        // Das Widget darf trotzdem animieren: es ist der Effekt.
+        if (el.hasAttribute('data-pfk-plan')) {
           requestAnimationFrame(() => requestAnimationFrame(() => beobachter.observe(el)));
         }
         return;
@@ -56,3 +56,98 @@ document.addEventListener('click', (ereignis) => {
   ereignis.stopPropagation();
   window.dispatchEvent(new CustomEvent('persos:pay-disclaimer'));
 });
+
+/**
+ * "So einfach geht's".
+ *
+ * Desktop (ab 1024 px): Sobald die Buehne zu gut einem Drittel im Bild ist, faehrt die
+ * Linie in 1,9 s von links nach rechts (CSS-Transition auf --pfk-f), und jeder Schritt
+ * wird in dem Moment aktiv, in dem die Linie seine Mitte erreicht: i/3 der Laufzeit.
+ * Einmalig.
+ *
+ * Handy: Zustand aus der LAGE (Skill stacking-scroll, LESELINIE.md). Der
+ * IntersectionObserver ist nur der Wecker; solange die Buehne im Bild ist, rechnet ein
+ * passiver, rAF-gedrosselter Scroll-Hoerer: Linie = Anteil der Strecke zwischen erstem
+ * und letztem Knoten, der ueber der Leselinie (60 % Fensterhoehe) liegt; ein Schritt ist
+ * an, sobald seine Knotenmitte die Leselinie erreicht hat. So bleibt nach einem Sprung
+ * (Anker, Neuladen) nie ein falscher Zustand stehen.
+ *
+ * Ohne Treiber (kein JS, reduzierte Bewegung) fehlt .ist-js: alles steht im Endzustand.
+ */
+function prozessTreiber(buehne: HTMLElement) {
+  const schritte = [...buehne.querySelectorAll<HTMLElement>('.pfk-prozess__schritt')];
+  if (!schritte.length) return;
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const LAUFZEIT = 1900;
+  let abgespielt = false;
+  let aktiv = false;
+  let wartet = false;
+
+  const setze = (f: number, an: (i: number) => boolean) => {
+    buehne.style.setProperty('--pfk-f', f.toFixed(3));
+    schritte.forEach((el, i) => el.classList.toggle('ist-an', an(i)));
+  };
+
+  const knotenMitte = (el: HTMLElement) => {
+    const ring = el.querySelector<HTMLElement>('.pfk-prozess__ring');
+    const r = (ring ?? el).getBoundingClientRect();
+    return r.top + r.height / 2;
+  };
+
+  const rechneHandy = () => {
+    const linie = window.innerHeight * 0.6;
+    const erster = knotenMitte(schritte[0]);
+    const letzter = knotenMitte(schritte[schritte.length - 1]);
+    const f = Math.min(1, Math.max(0, (linie - erster) / Math.max(1, letzter - erster)));
+    setze(f, (i) => knotenMitte(schritte[i]) <= linie);
+  };
+
+  const abspielen = () => {
+    if (abgespielt) return;
+    abgespielt = true;
+    buehne.style.setProperty('--pfk-f', '1');
+    schritte.forEach((el, i) => {
+      window.setTimeout(() => el.classList.add('ist-an'), (i / (schritte.length - 1)) * LAUFZEIT);
+    });
+  };
+
+  const modus = () => {
+    if (desktop.matches) {
+      if (abgespielt) setze(1, () => true);
+      else setze(0, () => false);
+    } else {
+      rechneHandy();
+    }
+  };
+
+  buehne.classList.add('ist-js');
+  modus();
+
+  new IntersectionObserver(
+    (eintraege) => {
+      const e = eintraege[0];
+      aktiv = e.isIntersecting;
+      if (desktop.matches && e.intersectionRatio >= 0.35) abspielen();
+      if (!desktop.matches) rechneHandy();
+    },
+    { threshold: [0, 0.35] },
+  ).observe(buehne);
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!aktiv || wartet || desktop.matches) return;
+      wartet = true;
+      requestAnimationFrame(() => {
+        wartet = false;
+        rechneHandy();
+      });
+    },
+    { passive: true },
+  );
+  desktop.addEventListener('change', modus);
+}
+
+if (!ruhig && 'IntersectionObserver' in window) {
+  document.querySelectorAll<HTMLElement>('[data-pfk-prozess]').forEach(prozessTreiber);
+}

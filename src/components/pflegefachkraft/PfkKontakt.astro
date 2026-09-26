@@ -1,5 +1,7 @@
 ---
-/** S15 Kontakt. Echte Daten (Footer.astro, KontaktPage.tsx:520-522) statt der Mockup-Platzhalter. */
+/** S15 Kontakt. Echte Daten (Footer.astro, KontaktPage.tsx:520-522) statt der Mockup-Platzhalter.
+ *  Telefon, WhatsApp und E-Mail sind Kontakt-Conversion; die Adresse ist reiner Text,
+ *  ein Maps-Link fuehrte aus dem Funnel (Link-Inventur 26.09.2026). */
 import { KONTAKT, KONTAKT_SEKTION } from '@/data/pflegefachkraft-berlin';
 import PfkIcon from './PfkIcon.astro';
 import PfkLabel from './PfkLabel.astro';
@@ -33,7 +35,7 @@ import PfkLabel from './PfkLabel.astro';
           <span class="pfk-kontakt__icon"><PfkIcon name="map-pin" size={26} /></span>
           <div>
             <h3>Standort</h3>
-            <a href={KONTAKT.mapsHref} class="pfk-kontakt__wert" target="_blank" rel="noopener">{KONTAKT.strasse}, {KONTAKT.ort}</a>
+            <p class="pfk-kontakt__wert">{KONTAKT.strasse}, {KONTAKT.ort}</p>
             <p>{KONTAKT.lage}</p>
           </div>
         </li>
