@@ -11,3 +11,5 @@ den Vorschau-Server: `npx astro build && npx astro preview --port 4461`.
 | `messen-hero-stil.cjs` | getComputedStyle H1/Lead/CTA gegen /pflegekraefte | Tabelle |
 | `aufnehmen-prozess-animation.cjs` | Einzelbilder „So einfach geht's" Desktop und Handy | Bilder |
 | `aufnehmen-sektionen.cjs` | Sektions-Screenshots 1440 und 390 nach docs/screenshots | Bilder |
+| `aufnehmen-einsatzorte.cjs [ziel]` | Einsatzorte-Leiste (Runde 3) vor/waehrend/nach der Einmal-Animation, Handy WebKit + Desktop Chrome | Bilder |
+| `aufnehmen-verguetung-takte.cjs [ziel]` | Verguetungs-Buehne (Runden 3–5): jeder Takt und Punkt, Zahl 0/60, vordere Karte, Liste in Takt 4 unsichtbar, Takt 6 Buehne Deckkraft 0, Finale-Knopf und Logo mittig, Gegenprobe kein Foto/Zitat; dazu ohne JS und reduzierte Bewegung | 0 gruen, 2 rot |

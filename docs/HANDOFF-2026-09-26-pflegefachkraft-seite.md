@@ -4,6 +4,8 @@
 **Stand:** gebaut in zwei Runden, 9 Commits, **nicht gepusht, nicht deployt, nicht gemergt**. Seite steht auf `noindex` und außerhalb der Sitemap.
 **Route:** `/pflegekraefte/pflegefachkraft/berlin`
 
+> **Aktueller Einstieg:** `docs/HANDOFF-2026-09-26-pflegefachkraft-runden-3-bis-5.md` (Runden 3–5, Stand abends). Diese Datei bleibt für O1–O7 und Runden 1–2.
+>
 > **Nachtrag Runde 4 (26.09.2026, spät):** Vergütungs-Bühne Takt 4 = „Dein Paket" (5 Extra-Karten mit animierten Icons,
 > je Listenzeile eine), Takt 5 = „Bewirb dich jetzt" (Bewerbungskarte mit Knopf). KI-Foto + echtes Zitat entfernt, O2 erledigt.
 > Konzept + Ergebnis: Abschnitt „Runde 4" im KONZEPT-Dokument, Aufnahmen `pfk-r4-*`.
