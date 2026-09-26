@@ -4,6 +4,10 @@
 **Stand:** gebaut in zwei Runden, 9 Commits, **nicht gepusht, nicht deployt, nicht gemergt**. Seite steht auf `noindex` und außerhalb der Sitemap.
 **Route:** `/pflegekraefte/pflegefachkraft/berlin`
 
+> **Nachtrag Runde 4 (26.09.2026, spät):** Vergütungs-Bühne Takt 4 = „Dein Paket" (5 Extra-Karten mit animierten Icons,
+> je Listenzeile eine), Takt 5 = „Bewirb dich jetzt" (Bewerbungskarte mit Knopf). KI-Foto + echtes Zitat entfernt, O2 erledigt.
+> Konzept + Ergebnis: Abschnitt „Runde 4" im KONZEPT-Dokument, Aufnahmen `pfk-r4-*`.
+>
 > **Nachtrag Runde 3 (26.09.2026, abends):** Seitensprünge raus (17 Links, 0 führen weg), Kontakt-Sektion raus,
 > Hero mobil entrümpelt, Einsatzorte-Leiste mit eigenen animierten Icons, Vergütungs-Bühne als Scrollytelling
 > (Takte 0–5, Zahl zählt auf 60). Konzept + Ergebnis: Abschnitt „Runde 3" im KONZEPT-Dokument. Prüfskripte neu:
