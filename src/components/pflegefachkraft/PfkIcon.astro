@@ -1,0 +1,139 @@
+---
+/**
+ * Linien-Icons der Seite Pflegefachkraft Berlin.
+ *
+ * Gleicher Stil wie src/components/trust/TrustIcons.tsx (viewBox 40,
+ * Strich 1.8, currentColor, runde Enden), damit die Seite neben den
+ * Vertrauens-Sektionen wie aus einer Hand wirkt. Bewusst als .astro und nicht
+ * als Erweiterung der React-Datei: Die Seite rendert statisch, ein Icon soll
+ * kein React in den Server-Pfad ziehen.
+ */
+import type { PfkIconName } from './pfk-icon-namen';
+
+interface Props {
+  name: PfkIconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: klasse = '' } = Astro.props;
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 40 40"
+  width={size}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class={klasse}
+>
+  {name === 'coins' && (<>
+    <ellipse cx="17" cy="11" rx="9" ry="3.5" />
+    <path d="M8 11v5c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-5" />
+    <path d="M8 16v5c0 1.9 4 3.5 9 3.5 1 0 2-.1 3-.2" />
+    <ellipse cx="25" cy="25" rx="8" ry="3.2" />
+    <path d="M17 25v4.5c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V25" />
+  </>)}
+  {name === 'calendar' && (<>
+    <rect x="7" y="9" width="26" height="24" rx="4" />
+    <path d="M7 16h26M14 6v6M26 6v6" />
+    <path d="M13 22h3M19 22h3M25 22h2M13 27h3M19 27h3" />
+  </>)}
+  {name === 'map-pin' && (<>
+    <path d="M20 35s-10-9.6-10-17a10 10 0 0 1 20 0c0 7.4-10 17-10 17Z" />
+    <circle cx="20" cy="18" r="3.6" />
+  </>)}
+  {name === 'people' && (<>
+    <circle cx="15" cy="14" r="5" />
+    <path d="M6 32c0-5 4-9 9-9s9 4 9 9" />
+    <circle cx="27.5" cy="15.5" r="4" />
+    <path d="M26 23.2c4.4.4 8 3.9 8 8.8" />
+  </>)}
+  {name === 'headset' && (<>
+    <path d="M9 23v-4a11 11 0 0 1 22 0v4" />
+    <rect x="6" y="22" width="6" height="9" rx="2.5" />
+    <rect x="28" y="22" width="6" height="9" rx="2.5" />
+    <path d="M31 31c0 2.5-3 4-7 4h-2" />
+  </>)}
+  {name === 'clock' && (<>
+    <circle cx="20" cy="20" r="13" />
+    <path d="M20 12.5V20l5 3" />
+  </>)}
+  {name === 'clipboard' && (<>
+    <rect x="9" y="8" width="22" height="27" rx="3.5" />
+    <rect x="15" y="5" width="10" height="6" rx="2" />
+    <path d="M13 23h4l2-4 3 8 2-4h4" />
+  </>)}
+  {name === 'route' && (<>
+    <circle cx="10" cy="10" r="3.5" />
+    <circle cx="30" cy="30" r="3.5" />
+    <path d="M13.5 10H24a5 5 0 0 1 0 10H16a5 5 0 0 0 0 10h10.5" />
+  </>)}
+  {name === 'doc-check' && (<>
+    <path d="M24 5H12a3 3 0 0 0-3 3v24a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V12l-7-7Z" />
+    <path d="M24 5v7h7" />
+    <path d="m14.5 23 3.5 3.5 7-7.5" />
+  </>)}
+  {name === 'seal' && (<>
+    <circle cx="20" cy="16" r="9" />
+    <path d="m16 16 3 3 5.5-5.5" />
+    <path d="m14 24-3 10 5-2.5 3 4 1-7M26 24l3 10-5-2.5-3 4-1-7" />
+  </>)}
+  {name === 'hospital' && (<>
+    <path d="M6 34h28M9 34V12h22v22" />
+    <path d="M17 34v-6h6v6" />
+    <path d="M20 15v7M16.5 18.5h7" />
+    <path d="M13 26h.01M27 26h.01" />
+  </>)}
+  {name === 'care-home' && (<>
+    <path d="M6 18 20 7l14 11" />
+    <path d="M10 15v19h20V15" />
+    <path d="M20 30s-6-3.8-6-7.6a3.2 3.2 0 0 1 6-1.6 3.2 3.2 0 0 1 6 1.6C26 26.2 20 30 20 30Z" />
+  </>)}
+  {name === 'home-visit' && (<>
+    <path d="M5 19 16 10l11 9" />
+    <path d="M8 17v16h16V17" />
+    <path d="M14 33v-7h4v7" />
+    <circle cx="31" cy="15" r="3" />
+    <path d="M28 33v-9.5a3 3 0 0 1 6 0V33" />
+  </>)}
+  {name === 'ecg' && (<>
+    <rect x="5" y="8" width="30" height="22" rx="4" />
+    <path d="M9 20h5l2.5-5 4 10 2.5-5H31" />
+    <path d="M14 34h12" />
+  </>)}
+  {name === 'rehab' && (<>
+    <circle cx="20" cy="8" r="3" />
+    <path d="M20 12v10l-5 12M20 22l5 12" />
+    <path d="M12 17h16" />
+  </>)}
+  {name === 'phone' && (<>
+    <path d="M13 6H9a3 3 0 0 0-3 3c0 14 11 25 25 25a3 3 0 0 0 3-3v-4l-7-3-3 3.5c-3.5-1.5-7-5-8.5-8.5L19 16l-3-7-3-3Z" />
+  </>)}
+  {name === 'mail' && (<>
+    <rect x="5" y="9" width="30" height="22" rx="4" />
+    <path d="m6 11 14 10 14-10" />
+  </>)}
+  {name === 'lock' && (<>
+    <rect x="9" y="17" width="22" height="17" rx="4" />
+    <path d="M14 17v-4a6 6 0 0 1 12 0v4M20 24v4" />
+  </>)}
+  {name === 'check' && <path d="m10 21 6.5 6.5L30 13" />}
+  {name === 'arrow' && <path d="M9 20h22M23 12l8 8-8 8" />}
+  {name === 'plus' && <path d="M20 9v22M9 20h22" />}
+  {name === 'star' && (
+    <path fill="currentColor" stroke="none" d="M20 4.5l4.9 9.9 10.9 1.6-7.9 7.7 1.9 10.9L20 29.4l-9.8 5.2 1.9-10.9-7.9-7.7 10.9-1.6z" />
+  )}
+  {name === 'quote' && (
+    <path fill="currentColor" stroke="none" d="M8 29v-7c0-6 3-10 9-12l1.5 2.6C15 14 13.4 16.4 13.3 19H17v10H8Zm15 0v-7c0-6 3-10 9-12l1.5 2.6C30 14 28.4 16.4 28.3 19H32v10h-9Z" />
+  )}
+  {name === 'whatsapp' && (<>
+    <path d="M8 32l2-6a13 13 0 1 1 5 5l-7 1Z" />
+    <path d="M16 15c0 5 4 9 9 9l1.5-2.5-3-1.5-1.5 1.5c-1.5-.5-3-2-3.5-3.5L20 17l-1.5-3L16 15Z" />
+  </>)}
+</svg>

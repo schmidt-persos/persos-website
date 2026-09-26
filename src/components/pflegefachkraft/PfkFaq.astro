@@ -1,0 +1,33 @@
+---
+/**
+ * S13 FAQ. <details> ohne JavaScript; das FAQPage-Schema der Seite entsteht
+ * aus demselben Array (strukturierteDaten() in der Datendatei), sichtbarer
+ * Text und Schema koennen also nicht auseinanderlaufen.
+ */
+import { FAQ } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkText from './PfkText.astro';
+import PfkLabel from './PfkLabel.astro';
+---
+<section id="faq" class="pfk-sektion" aria-labelledby="pfk-faq-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-faq-raster">
+      <div class="pfk-kopf pfk-kopf--seite" data-pfk-reveal>
+        <PfkLabel>{FAQ.eyebrow}</PfkLabel>
+        <h2 id="pfk-faq-h2" class="pfk-h2">{FAQ.h2}</h2>
+        <p class="pfk-unterzeile">{FAQ.unterzeile}</p>
+      </div>
+      <div class="pfk-faq">
+        {FAQ.eintraege.map((e, i) => (
+          <details id={e.id} class="pfk-faq__eintrag" open={i === 0}>
+            <summary>
+              <span>{e.frage}</span>
+              <span class="pfk-faq__plus" aria-hidden="true"><PfkIcon name="plus" size={18} /></span>
+            </summary>
+            <p><PfkText text={e.antwort} /></p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

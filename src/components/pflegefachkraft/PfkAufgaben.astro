@@ -1,0 +1,29 @@
+---
+/**
+ * S7 Aufgaben. Die vier Schritte des Pflegeprozesses; drei davon sind nach
+ * § 4 Abs. 2 PflBG Pflegefachkraeften vorbehalten. Das steht so klein darunter,
+ * weil es die Fachtiefe zeigt, die sonst keine Berliner Anbieterseite hat.
+ */
+import { AUFGABEN } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkLabel from './PfkLabel.astro';
+---
+<section class="pfk-sektion" aria-labelledby="pfk-aufg-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-kopf" data-pfk-reveal>
+      <PfkLabel>{AUFGABEN.eyebrow}</PfkLabel>
+      <h2 id="pfk-aufg-h2" class="pfk-h2">{AUFGABEN.h2.map((z) => <span class="block">{z}</span>)}</h2>
+      <p class="pfk-unterzeile">{AUFGABEN.unterzeile}</p>
+    </div>
+    <ol class="pfk-aufg">
+      {AUFGABEN.eintraege.map((a, i) => (
+        <li data-pfk-reveal style={`--pfk-delay:${i * 80}ms`}>
+          <span class="pfk-icon-kachel pfk-icon-kachel--gross"><PfkIcon name={a.icon} size={30} /></span>
+          <h3>{a.titel}</h3>
+          <p>{a.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="pfk-fussnote">{AUFGABEN.fussnote}</p>
+  </div>
+</section>

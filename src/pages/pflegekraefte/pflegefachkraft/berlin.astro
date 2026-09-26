@@ -1,0 +1,66 @@
+---
+/**
+ * /pflegekraefte/pflegefachkraft/berlin
+ * "Pflegefachmann & Pflegefachfrau: Jobs in Berlin." nach dem Owner-Mockup
+ * vom 26.09.2026 (docs/mockups/2026-09-26-pflegefachkraft-berlin.png).
+ *
+ * Konzept, Wortlaut und jede Abweichung vom Mockup mit Beleg:
+ * docs/KONZEPT-2026-09-26-pflegefachkraft-berlin.md
+ *
+ * Bis zur Owner-Freigabe noindex und ausserhalb der Sitemap (astro.config.mjs).
+ * Alle Texte stehen in src/data/pflegefachkraft-berlin.ts.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GoogleReviews from '@/components/shared/GoogleReviews.astro';
+import PfkHero from '@/components/pflegefachkraft/PfkHero.astro';
+import PfkNetzwerk from '@/components/pflegefachkraft/PfkNetzwerk.astro';
+import PfkStart from '@/components/pflegefachkraft/PfkStart.astro';
+import PfkBento from '@/components/pflegefachkraft/PfkBento.astro';
+import PfkVerguetung from '@/components/pflegefachkraft/PfkVerguetung.astro';
+import PfkAufgaben from '@/components/pflegefachkraft/PfkAufgaben.astro';
+import PfkEinsatz from '@/components/pflegefachkraft/PfkEinsatz.astro';
+import PfkBerlin from '@/components/pflegefachkraft/PfkBerlin.astro';
+import PfkSchritte from '@/components/pflegefachkraft/PfkSchritte.astro';
+import PfkVoraussetzungen from '@/components/pflegefachkraft/PfkVoraussetzungen.astro';
+import PfkFaq from '@/components/pflegefachkraft/PfkFaq.astro';
+import PfkBewerbung from '@/components/pflegefachkraft/PfkBewerbung.astro';
+import PfkKontakt from '@/components/pflegefachkraft/PfkKontakt.astro';
+import PfkSchluss from '@/components/pflegefachkraft/PfkSchluss.astro';
+import { SEITE, strukturierteDaten } from '@/data/pflegefachkraft-berlin';
+import { getImage } from 'astro:assets';
+import heroQuer from '@/assets/pflegefachkraft/pfk-hero-quer.webp';
+import '@/components/pflegefachkraft/pflegefachkraft.css';
+
+// Das LCP-Bild frueh anfordern, in der Groesse, die der Browser auf dem
+// Desktop waehlt. Mobil laedt das Hochformat aus <picture>, deshalb nur ab 768 px.
+const vorab = await getImage({ src: heroQuer, width: 1280, format: 'webp', quality: 76 });
+---
+<BaseLayout
+  title={SEITE.title}
+  description={SEITE.description}
+  noIndex={SEITE.noIndex}
+  structuredData={strukturierteDaten()}
+  preloadImage={{ href: vorab.src, media: '(min-width: 768px)' }}
+>
+  <div class="pfk-seite">
+    <PfkHero />
+    <PfkNetzwerk />
+    <PfkStart />
+    <PfkBento />
+    <PfkVerguetung />
+    <PfkAufgaben />
+    <PfkEinsatz />
+    <PfkBerlin />
+    <GoogleReviews />
+    <PfkSchritte />
+    <PfkVoraussetzungen />
+    <PfkFaq />
+    <PfkBewerbung />
+    <PfkKontakt />
+    <PfkSchluss />
+  </div>
+</BaseLayout>
+
+<script>
+  import '@/components/pflegefachkraft/pflegefachkraft-seite.ts';
+</script>

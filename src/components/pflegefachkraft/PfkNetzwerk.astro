@@ -1,0 +1,23 @@
+---
+/**
+ * S3 Leiste der Einrichtungsarten, direkt unter dem Hero.
+ *
+ * Ersetzt die Klinik-Logos des Mockups (Charite, Vivantes, DRK, Helios, Sana,
+ * vitos). Keiner dieser Namen ist als Partner belegt; bildherkunft.ts fuehrt
+ * die vorhandenen Logos als "fremde Marke, derzeit nicht eingebunden", und
+ * trust.ts sagt ausdruecklich: keine Einrichtungsnamen, keine Logos.
+ * Die Leiste behaelt Ort und Ruhe des Mockups, sagt aber nur, was stimmt.
+ */
+import { NETZWERK } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+---
+<div class="container mx-auto px-4">
+  <div class="pfk-netz">
+    <p class="pfk-netz__label">{NETZWERK.label}</p>
+    <ul class="pfk-netz__liste">
+      {NETZWERK.eintraege.map((e) => (
+        <li><PfkIcon name={e.icon} size={26} /><span>{e.text}</span></li>
+      ))}
+    </ul>
+  </div>
+</div>

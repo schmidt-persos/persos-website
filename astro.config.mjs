@@ -18,6 +18,8 @@ const SITEMAP_EXCLUDE = [
   '/pflegeleasing-berlin',
   '/krankenschwester-berlin',
   '/krankenpfleger-berlin',
+  // Bis zur Owner-Freigabe (Konzept 26.09.2026, O1) nicht im Index.
+  '/pflegekraefte/pflegefachkraft',
 ];
 
 export default defineConfig({
