@@ -1,0 +1,13 @@
+# Prüfungen der Seite /pflegekraefte/pflegefachkraft/berlin
+
+Wegwerf-nahe Prüfskripte aus Runde 2 (26.09.2026). Sie laden Playwright aus
+`~/.claude/skills/playwright-skill/node_modules` (kein Repo-Paket) und messen gegen
+den Vorschau-Server: `npx astro build && npx astro preview --port 4461`.
+
+| Skript | Prüft | Exit |
+|---|---|---|
+| `pruefen-mobil-und-links.cjs` | WebKit + Chrome, 360×640 bis 430×740: CTA im ersten Bildschirm, Foto über H1, nichts steht seitlich über; kein Link verlässt die Seite; Anker haben Ziele | 0 grün, 2 rot |
+| `pruefen-querwischen.cjs <url>` | seitlich scrollbare Behälter (der gemeldete Defekt). Gegenprobe: Startseite wird rot | 0 / 2 |
+| `messen-hero-stil.cjs` | getComputedStyle H1/Lead/CTA gegen /pflegekraefte | Tabelle |
+| `aufnehmen-prozess-animation.cjs` | Einzelbilder „So einfach geht's" Desktop und Handy | Bilder |
+| `aufnehmen-sektionen.cjs` | Sektions-Screenshots 1440 und 390 nach docs/screenshots | Bilder |

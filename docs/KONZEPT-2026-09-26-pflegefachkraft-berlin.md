@@ -446,3 +446,25 @@ Wiederverwendet ohne Änderung: `BaseLayout.astro`, `Header.tsx`, `Footer.astro`
 - **O5 Ansprechperson namentlich** („Lara", BerlinFAQ.tsx:21) mit Foto in der Betreuungs-Kachel? Das stärkt E-E-A-T. Nur wenn sie aktuell zuständig ist und ihr Foto freigegeben ist.
 - **O6 Stufe 2 Kannibalisierung** (Canonical GKP-Jobseite, Menüpunkt umhängen, Gehaltsartikel zusammenführen) nach 2 Wochen. *Empfehlung: ja.*
 - **O7 Rechtsfehler D1–D3 auf der Bestandsseite** in einem eigenen kleinen Commit korrigieren. *Empfehlung: ja, sofort.* § 3b EStG und das EFZG sind keine Stilfragen.
+
+---
+
+## Runde 2 (26.09.2026, nach Owner-Beanstandung) · gebaut, nicht live
+
+**Beanstandet:** Mobil seitlich verschiebbar · Hierarchie Foto/Titel missachtet · § 4-Satz überflüssig · „So einfach geht's" kahl · Links, die aus dem Funnel führen.
+
+| Befund (gemessen) | Behoben durch |
+|---|---|
+| Seitlich wischbar war die Bewertungs-Sektion (`GoogleReviews` = Karussell, Karten bis 947 px in WebKit/iPhone 13); die Seite selbst hatte scrollX 0 | `GoogleReviews variante="landing"`: gestapelt, 3 sichtbar, Rest per Schalter im DOM (Transparenzzusage bleibt wahr), ohne Google-Links. Prüfung „seitlich scrollbare Behälter": Startseite rot (rv-track 3126/358), neue Seite 0 |
+| Mobil erster Bildschirm = Textwand, Foto erst ab ~780 px; Hero-Text nicht im Seitenstil (Skill `mockup-hero` Regel 1 nicht angewendet) | Hero nach Seitenmuster: Foto trägt den Titel, CTA im ersten Bildschirm bei 360×640, 375×553, 390×664, 430×740 (WebKit + Chrome). Textwerte per `getComputedStyle` von `FachkraefteHero.tsx` übernommen (H1 28/48/56 · 1,1 · −0,03em; Lead Jakarta 500 15/18; CTA 15 px, Radius 16) |
+| § 4 PflBG-Fußnote | entfernt |
+| Prozess ohne Bildsprache | 4 eigene Duoton-Icons mit Mikro-Animation, Zeit-Badges, Verlaufslinie (Desktop einmaliger Ablauf, Handy aus der Scroll-Lage nach LESELINIE.md), Abschluss-CTA |
+| Header-CTA führte nach `/pflegekraefte#bewerbung`; 7 Nav-, 16 Footer-, 2 Google-, 1 Maps-Link | Landing-Kopf/-Fuß (`OHNE_SEITENRAHMEN`), kein schwebender Knopf, kein Loader, Adresse als Text. Link-Inventur: 28 Links, 0 führen weg (außer tel/WhatsApp/mailto/Pflichtangaben) |
+
+**Hierarchie-Regel dieser Seite (mobil):** Hero: Foto trägt den Titel. Sektionen: Titel → Inhalt → Foto. Banner: Foto als Fläche, Text darauf. Karten: Bild oben.
+
+**Bewusst in Kauf genommen:** Ohne Navigation verlinkt die Seite nicht mehr intern weiter; eingehende Links bleiben.
+
+**Nebenbefund:** Klassenname `.pfk-kopf` doppelt belegt (Sektionskopf und Landing-Kopf) → Landing-Kopf heißt `pfk-lkopf`.
+
+**Prüfskripte:** `scripts/pflegefachkraft-pruefung/` (Playwright aus dem Skill `playwright-skill`, gegen den Vorschau-Server auf Port 4461).
