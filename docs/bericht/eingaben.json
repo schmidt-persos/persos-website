@@ -92,13 +92,15 @@
       "posten": "Claude, KI-Entwicklung",
       "je_monat": 213,
       "monate": 5,
-      "phase": "danach"
+      "phase": "danach",
+      "berechnet": false,
+      "hinweis": "Nicht in Rechnung gestellt. Alle Aufgaben seit Mai haben dieses Abo benötigt. Ich hatte es ohnehin und habe die Arbeit aus meinem eigenen Kontingent erledigt."
     }
   ],
   "_hinweis_kosten": "kosten_bisher: betrag = je_monat x monate, sonst fester betrag. phase=bau ist in bauphase_pauschale enthalten, phase=danach nicht.",
   "bauphase_pauschale": {
-    "_hinweis": "Owner-Angabe 27.09.2026: Bauphase (164 h, Lovable, Claude Maerz+April) mit dem Kunden pauschal vereinbart; Betrag noch offen.",
+    "_hinweis": "Owner-Angabe 27.09.2026: Arbeitszeit und Werkzeugkosten der Bauphase pauschal 1.450 EUR, gegengerechnet mit alten Restschulden bei Ben.",
     "betrag_eur": 1450,
-    "status": "offen"
+    "verrechnung": "mit meinen alten Restschulden bei Ben gegengerechnet"
   }
 }

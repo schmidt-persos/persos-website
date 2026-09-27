@@ -377,12 +377,12 @@ function tabelleDanachStunden() {
 }
 function tabelleDanachKosten() {
   const posten = kostenPosten.filter((k) => k.phase === 'danach');
-  return posten.map((k) => `<tr><td>${k.zeitraum}</td><td>${kostenText(k)}</td><td class="n">${euro(k.summe)}</td></tr>`).join('');
+  return posten.map((k) => `<tr><td>${k.zeitraum}</td><td>${kostenText(k)}${k.hinweis ? `<br><span class="klein">${k.hinweis}</span>` : ''}</td><td class="n">${euro(k.summe)}${k.berechnet === false ? '<br><span class="klein">nicht berechnet</span>' : ''}</td></tr>`).join('');
 }
-console.log(`   Bauphase: Pauschale ${euro(pauschale.betrag_eur)} (${pauschale.status}), danach ${danachStunden.reduce((a, z) => a + z.stunden, 0)} h`);
+console.log(`   Bauphase: Pauschale ${euro(pauschale.betrag_eur)} (${pauschale.verrechnung}), danach ${danachStunden.reduce((a, z) => a + z.stunden, 0)} h`);
 const AUFWERTE = {
   T_BAU: tabelleBau(), T_DANACH_STUNDEN: tabelleDanachStunden(), T_DANACH_KOSTEN: tabelleDanachKosten(),
-  PAUSCHALE: euro(pauschale.betrag_eur), PAUSCHALE_STATUS: pauschale.status === 'offen' ? 'noch offen' : pauschale.status,
+  PAUSCHALE: euro(pauschale.betrag_eur), PAUSCHALE_VERRECHNUNG: pauschale.verrechnung,
   AUFWAND_STAND: auf.stand,
   T_AUFWAND: tabelleAufwand(),
   T_TAETIGKEITEN: auf.taetigkeiten.map((t) => `<tr><td><b>${t.name}</b></td><td>${t.erklaerung}</td></tr>`).join(''),
