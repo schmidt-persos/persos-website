@@ -97,7 +97,51 @@ function tabelleGit() {
   return Object.entries(git.monate).map(([m, v]) => `<tr><td>${MONATSNAME[m] ?? m}</td><td class="n">${v.commits}</td><td class="n">${v.arbeitstage}</td><td class="n">${ein.stunden_owner_je_monat?.[m] ?? '–'}</td></tr>`).join('');
 }
 
-const stundenSumme = Object.values(ein.stunden_owner_je_monat ?? {}).reduce((a, v) => (typeof v === 'number' ? a + v : a), 0);
+// ---------- Google Analytics (scripts/bericht-ga4.mjs) ----------
+const ga = lies('research/healthcheck/data/ga4-danke-herkunft.json');
+const gaG = (n) => ga.gruppen[n] ?? { aufrufe: 0, personen: 0 };
+const OHNE_ANZEIGE = ['Direktaufruf', 'Google-Suche', 'Google-Stellenkasten', 'Andere Suchmaschinen und KI'];
+const gaOhne = OHNE_ANZEIGE.reduce((a, n) => a + gaG(n).aufrufe, 0);
+function tabelleGa4() {
+  const reihe = (name, erkl, g, klasse = '') => `<tr${klasse}><td><b>${name}</b><br><span class="klein">${erkl}</span></td><td class="n">${g.aufrufe}</td><td class="n">${pct(g.aufrufe, ga.gesamt.aufrufe)} %</td><td class="n">${g.personen ?? '–'}</td></tr>`;
+  const rest = { aufrufe: gaG('Test (Google Tag Assistant)').aufrufe + gaG('nicht zuordenbar').aufrufe + ga.nicht_im_export.aufrufe, personen: null };
+  return [
+    reihe('Google Ads', 'bezahlte Anzeigen', gaG('Google Ads')),
+    reihe('Direktaufruf', 'Adresse eingegeben, Lesezeichen, Links aus Nachrichten', gaG('Direktaufruf')),
+    reihe('Google-Suche', 'normale Suchergebnisse', gaG('Google-Suche')),
+    reihe('Google-Stellenkasten', 'Bewerbung aus der Jobsuche von Google', gaG('Google-Stellenkasten')),
+    reihe('Andere Suchmaschinen und KI', 'Bing, ChatGPT', gaG('Andere Suchmaschinen und KI')),
+    reihe('Nicht zuordenbar / Test', 'ohne Quelle, Testaufrufe, nicht im Export', rest),
+    `<tr class="summe"><td>Summe</td><td class="n">${ga.gesamt.aufrufe}</td><td class="n">100 %</td><td class="n">${ga.gesamt.personen}</td></tr>`,
+    `<tr><td><b>davon ohne Anzeige</b></td><td class="n"><b>${gaOhne}</b></td><td class="n"><b>${pct(gaOhne, ga.gesamt.aufrufe)} %</b></td><td></td></tr>`,
+  ].join('');
+}
+
+function tabelleMonate2() {
+  return monate.map((m) => {
+    const x = bew.monate[m]; const g = x.gruppen;
+    const sonst = x.gesamt - (g.Fachkraft ?? 0) - (g.Hilfskraft ?? 0);
+    const anf = (leads.formulare.anfrage_einrichtung.monate[m]?.gesamt ?? 0) + (leads.formulare.quiz_einrichtung.monate[m]?.gesamt ?? 0);
+    const ohneGruppe = m === '2026-04';
+    return `<tr><td>${MONATSNAME[m]}</td><td class="n"><b>${x.gesamt}</b></td><td class="n">${ohneGruppe ? '–' : g.Fachkraft ?? 0}</td><td class="n">${ohneGruppe ? '–' : g.Hilfskraft ?? 0}</td><td class="n">${ohneGruppe ? '–' : sonst}</td><td class="n">${ohneGruppe ? '–' : pct(g.Fachkraft ?? 0, x.gesamt) + ' %'}</td><td class="n">${anf}</td></tr>`;
+  }).join('') + `<tr class="summe"><td>Summe</td><td class="n">${gesamtBew}</td><td class="n">${fach}</td><td class="n">${hilf}</td><td class="n">${gesamtBew - fach - hilf}</td><td class="n">${pct(fach, gesamtBew)} %</td><td class="n">${anfragen}</td></tr>`;
+}
+
+const ADS_PFADE = ['/zeitarbeit-pflege-berlin', '/pflegeleasing-berlin', '/krankenschwester-berlin', '/krankenpfleger-berlin', '/pflege-jobs-berlin'];
+const adsSumme = (k) => ADS_PFADE.reduce((a, p) => a + (bew.seiten[p]?.gruppen[k] ?? 0), 0);
+
+function tabelleSeiten2() {
+  const namen = { '/pflegekraefte': 'Pflegekräfte (Hauptseite)', '/zeitarbeit-pflege-berlin': 'Anzeigenseite Zeitarbeit Pflege', '/pflegeleasing-berlin': 'Anzeigenseite Pflegeleasing', '/krankenschwester-berlin': 'Anzeigenseite Krankenschwester', '/krankenpfleger-berlin': 'Anzeigenseite Krankenpfleger', '/jobs/job-als-pflegehelfer-in-ph': 'Stelle Pflegehelfer/in', '/jobs/job-als-einzelbetreuer-in-sitzwache': 'Stelle Sitzwache', '/': 'Startseite' };
+  return Object.entries(bew.seiten).filter(([p]) => namen[p]).sort((a, b) => b[1].gesamt - a[1].gesamt).slice(0, 7)
+    .map(([p, s]) => `<tr><td>${namen[p]}</td><td>${ADS_PFADE.includes(p) ? 'Anzeige' : 'Website'}</td><td class="n"><b>${s.gesamt}</b></td><td class="n">${s.gruppen.Fachkraft ?? 0}</td><td class="n">${s.gruppen.Hilfskraft ?? 0}</td></tr>`).join('');
+}
+
+function tabelleSuchgruppen2() {
+  const reihen = [['Fachkraft', 'Pflegefachkraft, Krankenschwester, GKP, Altenpflege'], ['Spezialisierung', 'OP-Schwester, OTA, Intensiv, IMC'], ['Hilfskraft', 'Sitzwache, Pflegehelfer'], ['Kunden/B2B', 'Pflegeleasing, Personalvermittlung, Zeitarbeitsfirma'], ['Marke', 'persos, persus']];
+  return reihen.map(([r, e]) => { const g = gsc.gruppen[r]; return `<tr><td><b>${r === 'Kunden/B2B' ? 'Einrichtungen' : r}</b> <span class="klein">${e}</span></td><td class="n">${zahl(g.impressionen)}</td><td class="n">${g.klicks}</td><td class="n">${kom(g.pos_gewichtet, 1)}</td></tr>`; }).join('');
+}
+
+const stundenSumme =Object.values(ein.stunden_owner_je_monat ?? {}).reduce((a, v) => (typeof v === 'number' ? a + v : a), 0);
 
 const WERTE = {
   STAND: '27.09.2026',
@@ -133,6 +177,13 @@ const WERTE = {
   GSC_HK_CTR: kom(gsc.gruppen.Hilfskraft.ctr_prozent, 1),
   T_MONATE: tabelleMonate(), T_GRUPPEN: tabelleGruppen(), T_SEITEN: tabelleSeiten(),
   T_SUCHGRUPPEN: tabelleSuchgruppen(), T_GIT: tabelleGit(),
+  GA_GESAMT: zahl(ga.gesamt.aufrufe), GA_OHNE: zahl(gaOhne),
+  GA_OHNE_PCT: pct(gaOhne, ga.gesamt.aufrufe), GA_ADS_PCT: pct(gaG('Google Ads').aufrufe, ga.gesamt.aufrufe),
+  HS_ECHT_GESAMT: zahl(Object.values(leads.formulare).reduce((a, f) => a + f.echt, 0)),
+  ADS_HILF: adsSumme('Hilfskraft'), ADS_FACH: adsSumme('Fachkraft'),
+  QUIZ_GESAMT: leads.formulare.quiz_pflegekraft.echt + leads.formulare.quiz_einrichtung.echt,
+  VON_ZEILE: ein.absender ? ` · Von: ${ein.absender}` : '',
+  T_GA4: tabelleGa4(), T_MONATE2: tabelleMonate2(), T_SEITEN2: tabelleSeiten2(), T_SUCHGRUPPEN2: tabelleSuchgruppen2(),
 };
 
 let html = readFileSync(join(ROOT, 'docs/bericht/vorlage.html'), 'utf8');

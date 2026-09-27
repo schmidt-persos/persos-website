@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>PERSOS · Website-Bericht und Fahrplan</title>
-<!-- Vorlage. Zahlen als Platzhalter in doppelten geschweiften Klammern, gefuellt von docs/bericht/build.mjs. Nicht die Datei in docs/praesentation/ bearbeiten. -->
+<title>PERSOS · Website-Leistung April bis September 2026</title>
+<!-- Vorlage. Zahlen als Platzhalter in doppelten geschweiften Klammern, gefuellt von docs/bericht/build.mjs. -->
 <style>
 /*SCHRIFTEN*/
 @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
@@ -124,6 +124,10 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
 .seitenplan .sb dd{ margin:0; }
 .eng table{ font-size:7.9pt; } .eng td{ padding:1mm 1.6mm; }
 .fuss-quelle{ font-size:8pt; color:var(--tinte-blass); margin-top:-2mm; margin-bottom:4mm; }
+
+
+.beleg{ break-inside:avoid; border:1px solid var(--linie); border-radius:4px; padding:3mm; margin-top:3mm; }
+.beleg img{ width:100%; display:block; margin-bottom:2mm; }
 </style>
 </head>
 <body>
@@ -132,544 +136,251 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
 <section class="titel">
   <div>
     <div class="marke">PERSOS PERSONAL SERVICES · WEBSITE-BERICHT</div>
-    <h1>Was die Website bringt<br>und wie sie <span>Fachkräfte</span> gewinnt</h1>
-    <p class="unter">Bewerbungen und Anfragen seit dem Start der neuen Website, was Menschen bei Google suchen,
-      wo die Wettbewerber stehen, und welche Seiten wir in welcher Reihenfolge bauen.
-      Mit Aufwand, erwarteter Wirkung und den Entscheidungen, die bei Ihnen liegen.</p>
+    <h1>Website-Leistung<br>April bis September 2026</h1>
+    <p class="unter">Ergebnis, Marktlage und Maßnahmenplan für die Gewinnung von Pflegefachkräften und Einrichtungen.</p>
   </div>
   <div>
     <div class="statusband">
-      <div><b>{{BEWERBUNGEN}} Bewerbungen</b><span>echte Einsendungen seit 23.04.2026, Testsendungen herausgerechnet</span></div>
-      <div class="warn"><b>Rund die Hälfte Hilfskräfte</b><span>Ziel ist die Umstellung auf examinierte Fachkräfte</span></div>
-      <div class="warn"><b>{{ANFRAGEN}} Kundenanfragen</b><span>Einrichtungen finden PERSOS bei Google kaum</span></div>
+      <div><b>{{GA_GESAMT}} Bewerbungen und Anfragen</b><span>abgeschlossen über die Website, 1. April bis 27. September</span></div>
+      <div><b>{{GA_OHNE_PCT}} % ohne Anzeige</b><span>Google Ads: {{GA_ADS_PCT}} %</span></div>
+      <div class="warn"><b>{{HILF_PCT}} % Hilfskräfte</b><span>Ziel: Fachkräfte. Heute {{FACH_PCT}} %</span></div>
     </div>
-    <p class="quelle" style="margin-top:6mm">Stand {{STAND}} · Für: {{EMPFAENGER}} ·
-      Datenquellen: HubSpot (Formular-Einsendungen), Google Search Console (Export 18.03.–17.09.2026),
-      eigene Messungen an www.persos-personal.de, Wettbewerbsrecherche vom 27.09.2026.
-      Jede Zahl ist im Anhang ihrer Quelle zugeordnet.</p>
+    <p class="quelle" style="margin-top:6mm">Für: {{EMPFAENGER}}{{VON_ZEILE}} · Stand {{STAND}}<br>
+      Quellen: Google Analytics, HubSpot, Google Search Console, Wettbewerbsanalyse vom 27.09.2026.</p>
   </div>
 </section>
 
-<!-- ═══════════ 1 KURZFASSUNG ═══════════ -->
+<!-- ═══════════ 1 ZUSAMMENFASSUNG ═══════════ -->
 <section class="seite">
-  <div class="frage">Frage 1</div>
-  <h2>Worum geht es, auf einer Seite?</h2>
-  <p class="h2sub">Für alle, die nur diese Seite lesen.</p>
+  <h2><span class="nr">1</span> Zusammenfassung</h2>
+  <p class="h2sub">Das Wichtigste auf einer Seite.</p>
 
   <div class="zahlen">
-    <div class="zahl"><b>{{BEWERBUNGEN}}</b><span>echte Bewerbungen, 23.04. bis 27.09.2026</span></div>
-    <div class="zahl gruen"><b>{{BEW_WEB}}</b><span>davon über die Website abgeschickt, nicht auf einer Anzeigenseite</span></div>
-    <div class="zahl rot"><b>{{FACH_PCT}} %</b><span>Fachkräfte. Hilfskräfte: {{HILF_PCT}} %</span></div>
-    <div class="zahl rot"><b>{{ANFRAGEN}}</b><span>Anfragen von Einrichtungen in fünf Monaten</span></div>
+    <div class="zahl"><b>{{GA_GESAMT}}</b><span>abgeschlossene Bewerbungen und Anfragen</span></div>
+    <div class="zahl gruen"><b>{{GA_OHNE}}</b><span>davon ohne Anzeige, das sind {{GA_OHNE_PCT}} %</span></div>
+    <div class="zahl rot"><b>{{HILF_PCT}} %</b><span>der Bewerber sind Hilfskräfte</span></div>
+    <div class="zahl rot"><b>{{ANFRAGEN}}</b><span>Anfragen von Einrichtungen</span></div>
   </div>
 
-  <p class="lead">Die Website liefert Bewerbungen, und zwar gleichmäßig: {{JUN}} im Juni, {{AUG}} im August,
-    {{SEP}} im September bis zum 27. <strong>Bei den Bewerbungen gab es keinen Einbruch.</strong> Der Rückgang, den die
-    Search Console im August zeigte, war ein Messfehler, weil die falsche Ansicht (ohne „www“) ausgewertet wurde.
-    Die technischen Fehler dahinter sind seit dem 27.09. behoben.</p>
+  <p class="lead">Die Website bringt seit April gleichmäßig Bewerbungen, rund drei am Tag. Mehr als die
+    Hälfte davon kommt ohne bezahlte Anzeige: über die Google-Suche, den Google-Stellenkasten, direkte Aufrufe und
+    andere Suchmaschinen. Einen Einbruch im August gab es nicht.</p>
 
-  <h3>Drei Dinge, die wir ändern müssen</h3>
+  <h3>Handlungsbedarf</h3>
   <ul class="liste">
-    <li><strong>Zu viele Hilfskräfte.</strong> Etwa die Hälfte der Bewerbungen kommt von Hilfskräften, auch über die
-      Anzeigen, die für examinierte Fachkräfte geschaltet sind. Die Website lädt Hilfskräfte an mehreren Stellen
-      ausdrücklich ein (Menü, Formularauswahl „Quereinstieg willkommen“, Stellenkacheln).</li>
-    <li><strong>Einrichtungen finden PERSOS kaum.</strong> Suchen wie „pflege leasing berlin“ zeigen PERSOS im Schnitt
-      auf Platz {{GSC_B2B_POS}}, also auf Seite 2 bis 3. Daraus kamen {{GSC_B2B_KLICKS}} Klicks in sechs Monaten.</li>
-    <li><strong>Die Herkunft einer Bewerbung ist nicht messbar.</strong> Die Werbe-Kennung von Google Ads kommt in
-      HubSpot nicht an, weil das Feld in den HubSpot-Formularen fehlt. Deshalb lässt sich heute nicht sauber
-      belegen, wie viele Bewerbungen ohne Anzeige kamen.</li>
+    <li><strong>Falsche Zielgruppe.</strong> {{HILF_PCT}} % der Bewerber sind Hilfskräfte, {{FACH_PCT}} % Fachkräfte. Auch die
+      Anzeigen für Fachkräfte bringen mehrheitlich Hilfskräfte, weil Formular und Seiten sie ausdrücklich einladen.</li>
+    <li><strong>Einrichtungen finden PERSOS nicht.</strong> Bei Suchen wie „pflege leasing berlin“ steht PERSOS im Schnitt
+      auf Platz {{GSC_B2B_POS}}. Ergebnis: {{ANFRAGEN}} Kundenanfragen in fünf Monaten.</li>
+    <li><strong>Die Herkunft einzelner Bewerber ist in HubSpot nicht sichtbar.</strong> Die Anzeigen-Kennung wird nicht
+      übernommen. Es ist deshalb nicht messbar, welche Anzeige welchen Bewerber gebracht hat.</li>
   </ul>
 
-  <h3>Die nächsten drei Schritte</h3>
+  <h3>Empfehlung für die nächsten acht Wochen</h3>
   <ol class="liste">
-    <li><strong>Herkunft messbar machen</strong> (Felder in HubSpot anlegen, Website sendet sie mit). Ohne das
-      bleibt jede Erfolgsmessung eine Schätzung.</li>
-    <li><strong>Die Fachkraft-Wege bereinigen und die neue Seite „Pflegefachkraft Berlin“ freigeben.</strong>
-      Die Seite ist gebaut und wartet auf Ihre Freigabe.</li>
-    <li><strong>Stellenübersicht und Stellendaten erneuern</strong>, damit PERSOS wieder im Stellen-Kasten von
-      Google erscheint. Das war bisher die Darstellung mit den meisten Klicks.</li>
+    <li>Bewerbungswege und Anzeigen konsequent auf examinierte Fachkräfte ausrichten und die fertige Seite
+      „Pflegefachkraft Berlin“ live nehmen.</li>
+    <li>Stellenübersicht und Stellendaten erneuern (Gehalt, Datum), um im Google-Stellenkasten sichtbar zu sein.</li>
+    <li>Eine starke Seite „Pflegeleasing Berlin“ für Einrichtungen aufbauen und die Kundenanfrage vereinfachen.</li>
   </ol>
 
   <div class="kasten gelb">
-    <div class="kt">Was wir von Ihnen brauchen</div>
-    <p>Echte Gehaltsspannen je Qualifikation · Daten der Erlaubnis zur Arbeitnehmerüberlassung (Nummer, Behörde,
-      Datum) · Freigabe der Seite „Pflegefachkraft Berlin“ · Google-Ads-Zahlen je Monat · die Entscheidung,
-      ob Hilfskräfte, Rettungsdienst und Sozialassistenz weiter vermittelt werden. Einzeln aufgeführt auf der letzten Seite.</p>
+    <div class="kt">Benötigt von PERSOS</div>
+    <p>Gehaltsspannen je Qualifikation · Daten der Erlaubnis zur Arbeitnehmerüberlassung · Freigabe der Seite
+      „Pflegefachkraft Berlin“ · Entscheidung, ob Hilfskräfte weiter vermittelt werden. Details in Kapitel 8.</p>
   </div>
 </section>
 
-<!-- ═══════════ 2 ZUM EINLESEN ═══════════ -->
+<!-- ═══════════ 2 ERGEBNIS ═══════════ -->
 <section class="seite">
-  <div class="frage">Frage 2</div>
-  <h2>Wie bringt Google Bewerber und Kunden?</h2>
-  <p class="h2sub">Zum Einlesen, ohne Vorwissen.</p>
-
-  <p>Wer bei Google „pflegefachkraft jobs berlin“ eingibt, bekommt zwei Arten von Ergebnissen. Oben stehen oft
-    <strong>Anzeigen</strong>: Dafür zahlt PERSOS je Klick. Darunter stehen die <strong>normalen Ergebnisse</strong>:
-    Die kosten nichts, man muss sie sich aber verdienen. Bei Stellensuchen zeigt Google zusätzlich einen
-    <strong>Stellen-Kasten</strong> mit einzelnen Stellenanzeigen, auch denen von PERSOS.</p>
-  <p>Welche Seite oben steht, entscheidet Google danach, wie gut sie die Frage beantwortet, wie aktuell sie ist
-    und wie sehr andere Seiten ihr vertrauen (Verlinkungen, Bewertungen, Erwähnungen). Eine gute Seite für
-    „Pflegeleasing Berlin“ muss also genau dieses Thema vollständig behandeln, mit echten Angaben.</p>
-  <p>Ein Besuch allein bringt noch nichts. Er wird erst wertvoll, wenn daraus eine <strong>Bewerbung</strong> oder
-    eine <strong>Anfrage</strong> wird. Deshalb behandelt dieser Bericht beides: gefunden werden und überzeugen.</p>
-
-  <h3>Die Begriffe in diesem Bericht</h3>
-  <dl class="glossar">
-    <dt>Impression</dt><dd>PERSOS wurde in den Google-Ergebnissen angezeigt, egal ob jemand geklickt hat.</dd>
-    <dt>Klick</dt><dd>Jemand hat auf das Ergebnis geklickt und ist auf die Website gekommen.</dd>
-    <dt>Position</dt><dd>Der Platz in den Ergebnissen. Plätze 1 bis 10 sind Seite 1; ab Platz 11 sieht kaum noch jemand hin.</dd>
-    <dt>Search Console</dt><dd>Das kostenlose Werkzeug von Google, das zeigt, wofür eine Website angezeigt und angeklickt wird.</dd>
-    <dt>Stellen-Kasten</dt><dd>Der Kasten „Jobs“ in den Google-Ergebnissen. PERSOS erscheint dort, wenn jede Stellenseite ihre Daten (Gehalt, Datum, Ort) in maschinenlesbarer Form mitliefert.</dd>
-    <dt>Weiterleitung</dt><dd>Eine alte Adresse schickt Besucher und Google automatisch zur neuen. Ohne sie landet man auf einer Fehlerseite.</dd>
-    <dt>Conversion</dt><dd>Eine abgeschlossene Bewerbung oder Anfrage. Google Ads zählt sie für jede Anzeige.</dd>
-    <dt>Autorität</dt><dd>Wie sehr Google einer Website vertraut. Sie wächst vor allem durch Verweise von anderen, glaubwürdigen Seiten.</dd>
-  </dl>
-</section>
-
-<!-- ═══════════ 3 WAS HAT DIE WEBSITE GEBRACHT ═══════════ -->
-<section class="seite">
-  <div class="frage">Frage 3</div>
-  <h2>Was hat die Website gebracht?</h2>
-  <p class="h2sub">Echte Bewerbungen und Anfragen je Monat, direkt aus HubSpot gezählt.</p>
+  <h2><span class="nr">2</span> Ergebnis: Woher die Bewerbungen kommen</h2>
+  <p class="h2sub">Abgeschlossene Bewerbungen und Anfragen nach Herkunft des Besuchs, 1. April bis 27. September 2026.</p>
 
   <table>
-    <tr><th>Monat</th><th>Bewerbungen</th><th>davon auf Anzeigenseite</th><th>davon übrige Website</th><th>ohne Zuordnung</th><th>Quiz Pflegekraft</th><th>Anfragen Einrichtungen</th><th>Ads-Conversions (Google)</th></tr>
-    {{T_MONATE}}
+    <tr><th>Herkunft</th><th>Bewerbungen und Anfragen</th><th>Anteil</th><th>Personen</th></tr>
+    {{T_GA4}}
   </table>
-  <p class="fuss-quelle">Quelle: HubSpot, alle vier Formulare, abgerufen 27.09.2026. {{TESTS}} von {{ROH}} Einsendungen waren Testsendungen der Prüfsoftware und sind nicht enthalten. Ads-Conversions: {{ADS_STATUS}}.</p>
+  <p class="fuss-quelle">Quelle: Google Analytics, Aufrufe der Bestätigungsseite nach dem Absenden (/bewerbung_gesendet), Herkunft = Quelle des Besuchs. Gegenprobe: HubSpot zählt im selben Zeitraum {{HS_ECHT_GESAMT}} echte Einsendungen.</p>
+
+  <div class="beleg">
+    <img src="../bericht/belege/ga4-danke-seite-herkunft.png" alt="Google Analytics: Aufrufe der Bestätigungsseite nach Herkunft">
+    <div class="klein">Originalansicht Google Analytics. Oben der Tagesverlauf: gleichmäßig über den ganzen Zeitraum, ohne Einbruch im August.</div>
+  </div>
+</section>
+
+<!-- ═══════════ 3 BEWERBER ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">3</span> Wer sich bewirbt</h2>
+  <p class="h2sub">Bewerbungen je Monat nach Berufsgruppe, aus HubSpot.</p>
+
+  <table>
+    <tr><th>Monat</th><th>Bewerbungen</th><th>Fachkraft</th><th>Hilfskraft</th><th>Sonstige*</th><th>Anteil Fachkraft</th><th>Anfragen Einrichtungen</th></tr>
+    {{T_MONATE2}}
+  </table>
+  <p class="fuss-quelle">Quelle: HubSpot, Bewerbungsformular, Feld „Berufsgruppe“; Testsendungen herausgerechnet. * Büro/Intern, andere Berufe, ohne Angabe. Im April fragte das Formular die Berufsgruppe noch nicht ab.</p>
+
+  <h3>Die Seiten mit den meisten Bewerbungen</h3>
+  <table>
+    <tr><th>Seite</th><th>Weg</th><th>Bewerbungen</th><th>Fachkraft</th><th>Hilfskraft</th></tr>
+    {{T_SEITEN2}}
+  </table>
 
   <div class="kasten">
-    <div class="kt">So ist gezählt, und was das heißt</div>
-    <p><strong>„Auf Anzeigenseite“</strong> heißt: Die Bewerbung wurde auf einer der fünf Seiten abgeschickt, die nur über
-      Google-Anzeigen erreichbar sind, oder die Adresse trug die Werbe-Kennung. Das sind {{BEW_ADS}} ({{BEW_ADS_PCT}} %).</p>
-    <p><strong>„Übrige Website“</strong> heißt: abgeschickt auf einer normalen Seite, etwa „Pflegekräfte“ oder einer
-      Stellenseite. Das sind {{BEW_WEB}} ({{BEW_WEB_PCT}} %). Darin stecken Besucher aus der Google-Suche, dem
-      Stellen-Kasten, von Instagram, direkte Aufrufe, und <strong>auch Anzeigen-Besucher, die erst weitergeklickt
-      haben</strong>. Diese Spalte ist deshalb eine Obergrenze für „ohne Anzeige“.</p>
-    <p><strong>Der saubere Vergleich</strong> ist: alle Bewerbungen minus die Conversions, die Google Ads selbst zählt.
-      Dafür fehlt die letzte Spalte. Sobald die Ads-Zahlen vorliegen, steht hier die belastbare Aufteilung.</p>
-  </div>
-
-  <div class="kasten gruen">
-    <div class="kt">Was sich trotzdem sicher sagen lässt</div>
-    <p>Die Website bringt in jedem Monat seit Mai gleichmäßig Bewerbungen, auch im August ({{AUG}}) und September
-      ({{SEP}}). Auf normalen Seiten wurden im September {{SEP_WEB}} Bewerbungen abgeschickt, so viele wie in keinem
-      Monat davor. Wie viele davon ursprünglich über eine Anzeige kamen, zeigt erst der Abgleich mit den Ads-Zahlen.</p>
-  </div>
-
-  <div class="kasten rot">
-    <div class="kt">Zwei Formulare, die fast nichts bringen</div>
-    <p>Das <strong>Pflegekraft-Quiz</strong> hat in fünf Monaten {{QUIZ_PK}} echte Einsendungen gebracht, das
-      <strong>Einrichtungs-Quiz</strong> {{QUIZ_EI}}. Beide stehen trotzdem prominent im Menü und direkt vor dem
-      Bewerbungsformular. Sie lenken Besucher vom Formular weg, das funktioniert.</p>
+    <div class="kt">Einordnung</div>
+    <p>Die vier Anzeigenseiten für Fachkräfte bringen mehr Hilfskräfte als Fachkräfte ({{ADS_HILF}} zu {{ADS_FACH}}).
+      Die Fachkraft-Zahl ist dabei noch zu hoch angesetzt: Auf den Anzeigenseiten ist „Pflegefachkraft“ im Formular
+      vorausgewählt. Die beiden Quiz-Formulare haben seit April zusammen {{QUIZ_GESAMT}} echte Einsendungen gebracht
+      und werden trotzdem prominent vor dem Bewerbungsformular angeboten.</p>
   </div>
 </section>
 
-<!-- ═══════════ 4 WELCHE SEITEN ═══════════ -->
-<section class="seite">
-  <div class="frage">Frage 4</div>
-  <h2>Welche Seiten bringen die Bewerbungen, und von wem?</h2>
-  <p class="h2sub">Die zehn Seiten mit den meisten Bewerbungen, aufgeteilt nach Berufsgruppe.</p>
-
-  <table>
-    <tr><th>Seite</th><th>Weg</th><th>Bewerbungen</th><th>Fachkraft</th><th>Hilfskraft</th><th>Intern*</th></tr>
-    {{T_SEITEN}}
-  </table>
-  <p class="fuss-quelle">Quelle: HubSpot, Feld „Berufsgruppe“, zugeordnet nach fester Liste (scripts/bericht-leads.mjs). * „Interne Karriere bei Persos“ (Büro, Disposition).</p>
-
-  <h3>Fachkräfte und Hilfskräfte je Monat</h3>
-  <table>
-    <tr><th>Monat</th><th>Fachkraft</th><th>Hilfskraft</th><th>Intern</th><th>Rest / ohne Angabe</th><th>Anteil Fachkraft</th></tr>
-    {{T_GRUPPEN}}
-  </table>
-  <p class="fuss-quelle">April fehlt, weil das Formular damals noch keine Berufsgruppe abfragte.</p>
-
-  <div class="kasten gelb">
-    <div class="kt">Warum die Fachkraft-Zahl eher zu hoch ist</div>
-    <p>Auf den Anzeigenseiten ist „Pflegefachkraft“ im Formular vorausgewählt. Wer das stehen lässt, zählt als
-      Fachkraft. Die Stellenseite „Sitzwache“ wählt sogar „Funktionsfachkraft (OTA/ATA)“ vor, obwohl Sitzwache eine
-      Hilfskraft-Stelle ist. Die echte Fachkraft-Zahl liegt deshalb eher niedriger. Die Korrektur ist Teil von Schritt 1.</p>
-  </div>
-</section>
-
-<!-- ═══════════ 5 TRAFFIC ═══════════ -->
-<section class="seite">
-  <div class="frage">Frage 5</div>
-  <h2>Ist der Google-Traffic eingebrochen?</h2>
-  <p class="h2sub">Nein. Was im August nach Einbruch aussah, und was wirklich kaputt war.</p>
-
-  <p>Im Bericht vom 26.09.2026 stand, die Klicks über Google seien seit dem 22. August auf unter einen am Tag
-    gefallen. <strong>Das war falsch gemessen.</strong> Die ausgewertete Search-Console-Ansicht war die der Adresse
-    <em>ohne</em> „www“. Weil diese Adresse nur vorläufig auf „www“ weiterleitete, hat Google monatelang ihr die
-    Besuche zugeschrieben und Mitte August auf die www-Adresse umgestellt. Ab da standen die Zahlen in der anderen
-    Ansicht. Seit der Einreichung der www-Ansicht sehen Sie dort wieder steigende Zahlen, und die Bewerbungen
-    (Seite 3) sind im August nicht gesunken.</p>
-
-  <h3>Was trotzdem kaputt war und am 27.09.2026 repariert wurde</h3>
-  <table>
-    <tr><th>Fehler</th><th>Folge</th><th>Stand</th></tr>
-    <tr><td>Weiterleitung von „persos-personal.de“ auf „www“ nur vorläufig (307)</td><td>Google führte zwei Adressen und verteilte die Besuche</td><td><span class="marker m-ok">behoben</span> dauerhaft (308)</td></tr>
-    <tr><td>Alte Adressen der früheren WordPress-Seite liefen auf die Fehlerseite, z. B. „/jobs/“ (früher Platz 3,7)</td><td>Google meldete 9 Fehlerseiten, alte Verweise liefen ins Leere</td><td><span class="marker m-ok">behoben</span> 15 Adressen, je mit und ohne Schrägstrich</td></tr>
-    <tr><td>Impressum war für Google gesperrt, stand aber in der Sitemap</td><td>widersprüchliches Signal, Markensuchen ohne Impressum</td><td><span class="marker m-ok">behoben</span></td></tr>
-    <tr><td>Keine automatische Prüfung für diese Fehler</td><td>sie blieben ein halbes Jahr unbemerkt</td><td><span class="marker m-ok">behoben</span> Prüfung läuft vor jeder Veröffentlichung</td></tr>
-  </table>
-  <p class="fuss-quelle">Nachweis: Messung gegen die Live-Seite vor und nach der Änderung, alle Prüfungen grün, Bewerbungsweg und Anzeigen-Zählung danach geprüft.</p>
-
-  <div class="kasten">
-    <div class="kt">Noch offen</div>
-    <p>Die Zahlen der www-Ansicht seit August liegen noch nicht als Export vor. Sobald sie da sind, lässt sich der
-      echte Verlauf über beide Ansichten zusammen zeigen. Empfohlen ist außerdem eine „Domain-Property“, die beide
-      Adressen zusammen zählt. Dann kann diese Verwechslung nicht wieder passieren.</p>
-  </div>
-</section>
-
-<!-- ═══════════ 6 SUCHE ═══════════ -->
-<section class="seite">
-  <div class="frage">Frage 6</div>
-  <h2>Wonach suchen Menschen, und wo steht PERSOS?</h2>
-  <p class="h2sub">Alle 1.000 Suchbegriffe aus der Search Console, nach Zielgruppe sortiert (18.03. bis 17.09.2026).</p>
-
-  <table>
-    <tr><th>Suchgruppe</th><th>Impressionen</th><th>Klicks</th><th>Klickrate</th><th>Ø Platz</th></tr>
-    {{T_SUCHGRUPPEN}}
-  </table>
-  <p class="fuss-quelle">Quelle: Search Console, Export Suchanfragen, Zuordnung nach offengelegter Wortliste (docs/bericht/research/seo-nachfrage-und-seitenplan.md, Abschnitt 2). <b>Korrektur zum Bericht vom 26.09.:</b> Dort standen die Kunden-Suchen mit 4.163 Impressionen, darin waren Stellensuchen wie „op schwester“ enthalten. Richtig zugeordnet sind es {{GSC_B2B_IMPR}}.</p>
-
-  <div class="zwei">
-    <div class="kasten rot">
-      <div class="kt">Fachkräfte: kaum sichtbar</div>
-      <p>Fachkraft- und Spezialisierungs-Suchen zusammen: {{GSC_FK_IMPR}} Impressionen, {{GSC_FK_KLICKS}} Klicks in
-        sechs Monaten. Die Seiten stehen oft auf Seite 1, werden aber kaum angeklickt, weil Gehalt und Titel im
-        Suchergebnis nicht überzeugen.</p>
-    </div>
-    <div class="kasten gruen">
-      <div class="kt">Hilfskräfte: stark</div>
-      <p>{{GSC_HK_IMPR}} Impressionen, {{GSC_HK_KLICKS}} Klicks, Klickrate {{GSC_HK_CTR}} %. Fast alles davon ist
-        „Sitzwache“. Diese Seiten laufen gut und bleiben, bekommen aber keine neue Arbeit.</p>
-    </div>
-  </div>
-
-  <h3>Die Begriffe mit dem größten Abstand zu Seite 1</h3>
-  <table>
-    <tr><th>Suchbegriff</th><th>Zielgruppe</th><th>Impressionen</th><th>Platz heute</th></tr>
-    <tr><td>leasing pflege berlin</td><td>Einrichtung</td><td class="n">228</td><td class="n">19,9</td></tr>
-    <tr><td>op schwester</td><td>Fachkraft (OP)</td><td class="n">216</td><td class="n">19,2</td></tr>
-    <tr><td>pflege leasing berlin</td><td>Einrichtung</td><td class="n">194</td><td class="n">21,8</td></tr>
-    <tr><td>leasingfirma pflege berlin</td><td>Einrichtung</td><td class="n">125</td><td class="n">18,5</td></tr>
-    <tr><td>op schwester stelle</td><td>Fachkraft (OP)</td><td class="n">121</td><td class="n">20,1</td></tr>
-    <tr><td>zeitarbeit pflege berlin</td><td>Fachkraft</td><td class="n">92</td><td class="n">26,8</td></tr>
-  </table>
-  <p class="fuss-quelle">Quelle: Search Console, Suchanfragen.csv. Wichtig: Die Search Console zeigt nur, wofür PERSOS schon angezeigt wird, nicht wie viele Menschen insgesamt suchen. Die echten Suchvolumina liefert der Keyword-Planer im Google-Ads-Konto.</p>
-
-</section>
-
-<!-- ═══════════ 7 WETTBEWERB ═══════════ -->
+<!-- ═══════════ 4 MARKT ═══════════ -->
 <section class="seite eng">
-  <div class="frage">Frage 7</div>
-  <h2>Wer steht vor uns, und warum?</h2>
-  <p class="h2sub">Live-Recherche vom 27.09.2026: 15 Anbieter, 20 Suchbegriffe mit Berlin-Bezug.</p>
+  <h2><span class="nr">4</span> Suche und Wettbewerb</h2>
+  <p class="h2sub">Wofür PERSOS bei Google erscheint, und wer die Plätze davor belegt.</p>
 
   <table>
-    <tr><th>Anbieter</th><th>Was sie haben</th><th>Was ihnen fehlt</th></tr>
-    <tr><td><b>BREKSTAR</b><br><span class="klein">Sitz Eschborn, neu seit Juli</span></td><td>Eigene Seiten je Beruf (Pflegefachkraft, Intensiv, OTA …) und je Stadt, auch Berlin. Stundenlohn im Seitentitel („OTA Zeitarbeit: bis zu 35 €/h + Dienstwagen“). Bewerbung unter einer Minute. Viele Ratgeber-Artikel.</td><td>Kein Sitz in Berlin, Frankfurter Telefonnummer. Die Berufsseiten sind bundesweit, nicht auf Berlin zugeschnitten.</td></tr>
-    <tr><td><b>Pacura med</b><br><span class="klein">bundesweit</span></td><td>Seit September sieben Fachbereichsseiten mit Beträgen (Fachkrankenpflege bis 5.612 €, OTA bis 5.460 €), Lohnrechner, „Einkommensgarantie“ (Lohn auch ohne Einsatz).</td><td>Kein Berlin-Bezug, keine Berliner Niederlassung.</td></tr>
-    <tr><td><b>Medical Care Personalservice</b></td><td>Rund 90 Seiten je Stadt, Kunde und Beruf × Stadt, darunter eine Kundenseite Berlin.</td><td>Kundenseite kurz (rund 440 Wörter).</td></tr>
-    <tr><td><b>Berliner Anbieter</b><br><span class="klein">MASKEmed, vitago, pflegeagenten, op-med, Connect Medical</span></td><td>Sitz in Berlin, teils gute Bewertungen.</td><td>Keine Gehaltsangabe in Euro, keine Seiten je Spezialisierung, dünne Kundenseiten.</td></tr>
+    <tr><th>Suchgruppe</th><th>Impressionen</th><th>Klicks</th><th>Ø Platz</th></tr>
+    {{T_SUCHGRUPPEN2}}
   </table>
-  <p class="fuss-quelle">Quelle: docs/bericht/research/markt-wettbewerb-2026-09.md (54 Quellen mit Abrufdatum). Seitentitel von BREKSTAR am 27.09.2026 zusätzlich selbst abgerufen. Die Suchmaschine der Recherche zeigt keine exakte Berliner Rangfolge; genannt ist, wer in den Ergebnissen gesehen wurde.</p>
+  <p class="fuss-quelle">Quelle: Google Search Console, 1.000 Suchbegriffe, 18.03. bis 17.09.2026. Impression = PERSOS wurde angezeigt.</p>
 
-  <h3>Wo die Lücke ist</h3>
   <table>
-    <tr><th>Lücke</th><th>Beleg</th><th>Was PERSOS dafür braucht</th></tr>
-    <tr><td><b>Spezialisierung + Berlin + Gehalt</b></td><td>Für Intensiv, Anästhesie, OP/OTA und Fachkrankenpflege gibt es keine Berlin-Seite eines Personaldienstleisters mit Gehalt. PERSOS erscheint dort schon mit der allgemeinen Berlin-Seite.</td><td>echte Stundensätze je Spezialisierung</td></tr>
-    <tr><td><b>Berliner Gehaltstransparenz</b></td><td>Fünf von acht Berliner Anbietern nennen keinen Eurobetrag. Konkrete Beträge nennt vor allem der Anbieter aus Eschborn.</td><td>eine einheitliche Zahl: heute steht auf der Startseite „bis zu 60 % über Tarif“, auf der Berlin-Seite „38 % über Tarif“</td></tr>
-    <tr><td><b>Antwort auf die DRK-Kritik an Leasing</b></td><td>Bei „pflege leasing berlin“ erscheint ein Artikel der DRK Kliniken: „Acht Gründe, warum ein Job im Leasing … nicht dauerhaft glücklich machen wird“. Kein Anbieter antwortet darauf.</td><td>sachliche Antworten mit PERSOS-Fakten (Vertrag, Rente, Weiterbildung, Einsatzsicherheit)</td></tr>
-    <tr><td><b>Berliner Vertragsrahmen für Kliniken</b></td><td>Der Mustervertrag der Berliner Krankenhausgesellschaft erscheint bei „arbeitnehmerüberlassung pflege berlin“. Auf keiner von neun Kundenseiten der Anbieter wird er erwähnt.</td><td>Auskunft, ob PERSOS nach diesem Rahmen arbeitet</td></tr>
+    <tr><th>Wettbewerber</th><th>Stärke</th><th>Schwäche</th></tr>
+    <tr><td><b>BREKSTAR</b> (Eschborn)</td><td>Eigene Seiten je Beruf und Stadt, Stundenlohn im Suchergebnis („OTA Zeitarbeit: bis zu 35 €/h“), Bewerbung in unter einer Minute</td><td>kein Berliner Standort</td></tr>
+    <tr><td><b>Pacura med</b> (bundesweit)</td><td>Fachbereichsseiten mit Gehalt, Lohnrechner, Einkommensgarantie</td><td>kein Berlin-Bezug</td></tr>
+    <tr><td><b>Medical Care Personalservice</b></td><td>rund 90 Seiten je Stadt und Beruf, eigene Kundenseite Berlin</td><td>dünne Kundenseiten</td></tr>
+    <tr><td><b>Berliner Anbieter</b><br><span class="klein">MASKEmed, vitago, pflegeagenten, op-med</span></td><td>Standort Berlin</td><td>keine Gehaltsangaben, keine Seiten je Spezialisierung</td></tr>
   </table>
+  <p class="fuss-quelle">Quelle: Wettbewerbsanalyse 27.09.2026, 15 Anbieter, 20 Suchbegriffe mit Berlin-Bezug.</p>
 
   <div class="kasten gelb">
-    <div class="kt">Was das für die Reihenfolge heißt</div>
-    <p>Wer als Erster in Berlin eine vollständige Seite je Spezialisierung mit echtem Stundenlohn hat, besetzt ein
-      freies Feld. Die Zahlen aus der Search Console belegen heute nur für OP/OTA genug Nachfrage (Punkt 4 im
-      Seitenplan). Intensiv und Anästhesie folgen, sobald die Suchvolumina aus dem Keyword-Planer vorliegen oder die
-      OP-Seite zeigt, dass das Muster funktioniert.</p>
+    <div class="kt">Die Marktlücke</div>
+    <p>Für Intensivpflege, Anästhesie, OP/OTA und Fachkrankenpflege gibt es in Berlin keine Seite eines
+      Personaldienstleisters mit konkretem Stundenlohn. Wer diese Seiten zuerst mit echten Zahlen und Berliner Bezug
+      besetzt, hat einen klaren Vorsprung. Voraussetzung sind belegbare Stundensätze je Qualifikation und eine
+      einheitliche Aussage zur Vergütung (die Website nennt heute „bis zu 60 %“ und „38 %“ über Tarif).</p>
   </div>
 </section>
 
-
-<!-- ═══════════ 8 WARUM FACHKRAEFTE ═══════════ -->
+<!-- ═══════════ 5 MASSNAHMEN ═══════════ -->
 <section class="seite">
-  <div class="frage">Frage 8</div>
-  <h2>Warum der Umbau auf Fachkräfte, und was sich ändert</h2>
-  <p class="h2sub">Die Website soll examinierte Pflegekräfte gewinnen. Heute lädt sie an vielen Stellen Hilfskräfte ein.</p>
+  <h2><span class="nr">5</span> Maßnahmenplan</h2>
+  <p class="h2sub">In dieser Reihenfolge, jede Maßnahme einzeln freigegeben und gemessen.</p>
 
-  <div class="zahlen">
-    <div class="zahl"><b>{{FACH}}</b><span>Bewerbungen von Fachkräften (eher weniger, siehe Seite 4)</span></div>
-    <div class="zahl rot"><b>{{HILF}}</b><span>Bewerbungen von Hilfskräften</span></div>
-    <div class="zahl rot"><b>51 %</b><span>Hilfskräfte auf den Anzeigenseiten für Fachkräfte (89 von 175)</span></div>
-    <div class="zahl"><b>1</b><span>Fachkraft aus dem Pflegekraft-Quiz in fünf Monaten</span></div>
-  </div>
-
-  <h3>Wo die Website heute Hilfskräfte einlädt</h3>
   <table>
-    <tr><th>Stelle</th><th>Was dort steht</th><th>Änderung</th></tr>
-    <tr><td>Bewerbungsformular, auch auf den Fachkraft-Anzeigenseiten</td><td>Auswahl „Pflegehilfskraft ohne Erfahrung (Quereinstieg willkommen)“ und „Interne Karriere“</td><td>eigene, kurze Auswahl für Fachkraft-Seiten</td></tr>
-    <tr><td>Hauptmenü</td><td>„Hilfskräfte: Mit & ohne Ausbildung“ gleichrangig neben Fachkräften</td><td>Fachkräfte zuerst, Hilfskräfte als letzte Gruppe</td></tr>
-    <tr><td>Fachkraft-Seiten und Anzeigenseiten</td><td>Stellenkacheln „Von Pflegehilfskräften bis zur Intensivpflege“</td><td>auf Anzeigenseiten nur Fachkraft-Stellen</td></tr>
-    <tr><td>Formularkopf</td><td>„Ohne Lebenslauf. Ohne Anschreiben. 100 % unverbindlich.“</td><td>für Fachkräfte: „Deine Examensurkunde reicht. Antwort in 24 Stunden.“</td></tr>
-    <tr><td>Direkt vor dem Formular</td><td>Hinweis, der Fachkräfte ins Quiz schickt</td><td>entfernen</td></tr>
+    <tr><th>#</th><th>Maßnahme</th><th>Ziel</th><th>Zeitraum</th></tr>
+    <tr><td>1</td><td><b>Herkunft in HubSpot erfassen</b><br><span class="klein">Anzeigen-Kennung und Kampagne als versteckte Felder in allen Formularen</span></td><td>Kosten je Fachkraft-Bewerbung je Anzeige messbar</td><td>Okt., Woche 1</td></tr>
+    <tr><td>2</td><td><b>Bewerbungswege auf Fachkräfte ausrichten</b><br><span class="klein">kürzere Berufsauswahl ohne „Quereinstieg“, Formulartext für Examinierte, Anzeigenseiten ohne Hilfskraft-Stellen, Quiz-Hinweis vor dem Formular entfernen, widersprüchliche Angaben korrigieren</span></td><td>Anteil Fachkräfte deutlich über {{FACH_PCT}} %</td><td>Okt., Woche 1–2</td></tr>
+    <tr><td>3</td><td><b>Google Ads schärfen</b><br><span class="klein">Ausschluss-Begriffe (Pflegehelfer, ohne Ausbildung), „examiniert“ im Anzeigentext</span></td><td>weniger Budget für Hilfskräfte</td><td>Okt., Woche 1</td></tr>
+    <tr><td>4</td><td><b>Seite „Pflegefachkraft Berlin“ live</b>, als Ziel der Fachkraft-Anzeigen testen</td><td>eigene Seite für die wichtigste Zielgruppe</td><td>Okt., Woche 2</td></tr>
+    <tr><td>5</td><td><b>Stellenübersicht und Stellendaten</b><br><span class="klein">alle Stellen auf einer Seite, Gehalt und aktuelles Datum je Stelle</span></td><td>Sichtbarkeit im Google-Stellenkasten</td><td>Okt., Woche 3–4</td></tr>
+    <tr><td>6</td><td><b>Seite „Pflegeleasing Berlin“</b> für Einrichtungen</td><td>Seite 1 bei Kunden-Suchen</td><td>November</td></tr>
+    <tr><td>7</td><td><b>Kundenanfrage vereinfachen</b><br><span class="klein">5 statt 11 Pflichtangaben, Rückruf-Zusage am Knopf, Einrichtungs-Quiz entfernen</span></td><td>mehr Anfragen aus den vorhandenen Besuchern</td><td>November</td></tr>
+    <tr><td>8</td><td><b>Seite OP-Pflege / OTA</b>, danach Intensiv und Anästhesie</td><td>die Marktlücke aus Kapitel 4 besetzen</td><td>Dezember</td></tr>
+    <tr><td>9</td><td><b>Seite Personalvermittlung</b> für Einrichtungen</td><td>zweites Kundenprodukt sichtbar machen</td><td>Januar</td></tr>
+    <tr><td>10</td><td><b>Ratgeber</b>, 2 Artikel im Monat zu belegten Suchfragen</td><td>mehr Themen bei Google abdecken</td><td>laufend</td></tr>
+    <tr><td>11</td><td><b>Verweise von außen</b><br><span class="klein">Google-Unternehmensprofil, Branchenverzeichnisse, Bewertungen</span></td><td>Vertrauen der Website bei Google stärken</td><td>Okt.–Dez.</td></tr>
+    <tr><td>12</td><td><b>Gehaltsreport Pflege Berlin</b> aus eigenen Abrechnungsdaten</td><td>zitierfähige Zahlen, belegte Gehälter</td><td>ab Januar</td></tr>
   </table>
-  <p class="fuss-quelle">Quelle: Conversion-Analyse, docs/bericht/research/conversion-fachkraefte.md, mit Datei und Zeile je Befund.</p>
+  <p class="fuss-quelle">Maßnahmen 1–7 wirken direkt auf Bewerbungen und Anfragen. Maßnahmen 8–12 bauen die Sichtbarkeit bei Google auf; diese Wirkung braucht in der Regel drei bis sechs Monate. Artikel und Verweise verbessern die Google-Suche, nicht die Anzeigen; die Anzeigen werden über Maßnahmen 2–4 verbessert.</p>
+</section>
 
-  <div class="kasten">
-    <div class="kt">Was mit den Hilfskraft-Seiten passiert</div>
-    <p>Sie bleiben online. Die Seiten „Pflegehelfer“ und „Sitzwache“ bringen ohne Werbekosten viele Bewerbungen,
-      und sie schaden den Fachkraft-Seiten nicht. Sie bekommen aber keine neue Arbeit, keine Anzeigen und keinen
-      Platz mehr auf den Fachkraft-Wegen. In HubSpot sollten Hilfskraft-Bewerbungen in eine eigene Liste laufen,
-      damit die Disposition Fachkräfte zuerst anruft.</p>
+<!-- ═══════════ 6 SEITENKONZEPTE ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">6</span> Die wichtigsten neuen Seiten</h2>
+  <p class="h2sub">Was jede Seite enthält und warum sie ranken kann.</p>
+
+  <div class="seitenplan">
+    <div class="sk"><h3>Stellenübersicht und Stellendaten</h3><span class="meta">Maßnahme 5</span></div>
+    <div class="sb"><dl>
+      <dt>Inhalt</dt><dd>Alle Stellen auf einer Seite, Fachkräfte zuerst. Jede Stelle mit eigener Gehaltsspanne und aktuellem Datum. Heute tragen alle 33 Stellen dieselbe Spanne (2.800–6.200 €) und dasselbe Datum vom April.</dd>
+      <dt>Warum</dt><dd>Der Google-Stellenkasten war die Darstellung mit den meisten Klicks (310 von 916). Er bringt nachweislich Bewerbungen (Kapitel 2).</dd>
+    </dl></div>
   </div>
-  <div class="kasten gelb">
-    <div class="kt">Ihre Entscheidung</div>
-    <p>Vermittelt PERSOS weiterhin Hilfskräfte, Rettungskräfte und Sozialassistenz? Wenn nicht, dürfen diese Seiten
-      keine Stellenanzeigen mehr an Google melden. Sie bleiben dann als Berufsinformation stehen und werden nicht gelöscht.</p>
+
+  <div class="seitenplan">
+    <div class="sk"><h3>Pflegefachkraft Berlin</h3><span class="meta">Maßnahme 4 · gebaut, wartet auf Freigabe</span></div>
+    <div class="sb"><dl>
+      <dt>Inhalt</dt><dd>Nur für examinierte Pflegefachkräfte: Vergütung Baustein für Baustein, Aufgaben nach Pflegeberufegesetz, Einsatzbereiche in Berlin, Google-Bewertungen, Fragen und Antworten, Formular direkt auf der Seite.</dd>
+      <dt>Warum</dt><dd>„pflegefachkraft jobs berlin“ und verwandte Suchen stehen heute auf Platz 5 bis 10, ohne passende Seite. Kein Berliner Wettbewerber hat dafür eine eigene Seite.</dd>
+    </dl></div>
+  </div>
+
+  <div class="seitenplan">
+    <div class="sk"><h3>Pflegeleasing Berlin</h3><span class="meta">Maßnahme 6 · Ausbau der Seite Arbeitnehmerüberlassung</span></div>
+    <div class="sb"><dl>
+      <dt>Inhalt</dt><dd>Verfügbare Qualifikationen, Ablauf bis zum ersten Dienst, Rechtliches mit Erlaubnis-Daten, Preisbestandteile, Fragen und Antworten, kurze Anfrage mit Rückruf-Zusage.</dd>
+      <dt>Warum</dt><dd>44 Leasing-Suchen mit 1.546 Impressionen stehen im Schnitt auf Platz 19,5. Einrichtungen suchen nach „Leasing“, die Seite heißt heute „Arbeitnehmerüberlassung“. Die Kundenseiten der Wettbewerber sind kurz; keine erwähnt den Berliner Mustervertrag der Krankenhausgesellschaft.</dd>
+    </dl></div>
+  </div>
+
+  <div class="seitenplan">
+    <div class="sk"><h3>OP-Pflege und OTA</h3><span class="meta">Maßnahme 8 · Ausbau der bestehenden Stellenseite</span></div>
+    <div class="sb"><dl>
+      <dt>Inhalt</dt><dd>Berufsbild, Aufgaben im OP, Einsatzarten, eigene Gehaltsspanne, Fragen aus echten Suchen.</dd>
+      <dt>Warum</dt><dd>Die Spezialisierung mit der größten Nachfrage in den eigenen Daten: 29 Suchbegriffe, 606 Impressionen, Platz 21. Der stärkste Wettbewerber wirbt hier mit bis zu 35 €/h, ohne Berliner Standort.</dd>
+    </dl></div>
   </div>
 </section>
 
-<!-- ═══════════ 9–10 SEITENPLAN ═══════════ -->
+<!-- ═══════════ 7 AUFWAND ═══════════ -->
 <section class="seite">
-  <div class="frage">Frage 9</div>
-  <h2>Welche Seiten bauen wir, wie, und warum?</h2>
-  <p class="h2sub">Reihenfolge nach Wirkung geteilt durch Aufwand. Jede Wirkung ist aus den eigenen Daten gerechnet und eine Untergrenze.</p>
-
-  <div class="kasten">
-    <div class="kt">Wie die Wirkung gerechnet ist</div>
-    <p>Impressionen je Monat aus der Search Console mal die Klickrate, die PERSOS selbst auf dem Zielplatz hat
-      (Platz 1 bis 3: 6,4 %, Platz 4 bis 10: 2,1 %, Kundensuchen: 0,6 %). Nicht eingerechnet ist, dass eine Seite auf
-      Seite 1 deutlich mehr Impressionen bekommt als heute auf Seite 2. Deshalb sind alle Zahlen Untergrenzen.
-      Echte Suchvolumina aus dem Keyword-Planer würden die Rechnung vervollständigen.</p>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>1 · Stellenübersicht und Stellen-Kasten</h3><span class="meta">Claude 5–8 h · Adresse /jobs/</span></div>
-    <div class="sb"><dl>
-      <dt>Was</dt><dd>Eine echte Übersicht aller Stellen, Fachkräfte zuerst, nach Fachbereich sortiert. Jede Stelle mit eigener Gehaltsspanne, aktuellem Datum und Ablaufdatum. Heute tragen alle 33 Stellen dasselbe Gehalt (2.800–6.200 €) und dasselbe Datum vom April.</dd>
-      <dt>Warum</dt><dd>Der Stellen-Kasten brachte 310 von 916 Klicks, mehr als jede andere Darstellung. „/jobs/“ stand ohne Inhalt auf Platz 3,7. Kinderkrankenpflege-Suchen stehen auf Platz 4 und bekommen null Klicks, vermutlich weil das Gehalt fehlt.</dd>
-      <dt>Wirkung</dt><dd>bis zu 52 bis 76 Klicks im Monat aus dem Stellen-Kasten, falls die Stellen wegen veralteter Daten herausgefallen sind (nicht bewiesen). Dazu 1 bis 5 Klicks im Monat aus Kinderkrankenpflege.</dd>
-      <dt>Von Ihnen</dt><dd>Gehaltsspanne je Qualifikation (ca. 1 Stunde). Einmal im Monat bestätigen, welche Stellen offen sind.</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>2 · Pflegefachkraft Berlin</h3><span class="meta">Claude 2–4 h · gebaut, wartet auf Freigabe</span></div>
-    <div class="sb"><dl>
-      <dt>Was</dt><dd>Eine Seite nur für examinierte Pflegefachkräfte: Vergütung Baustein für Baustein, Aufgaben nach Pflegeberufegesetz, Einsatzbereiche in Berlin, echte Google-Bewertungen, 10 Fragen und Antworten, Formular direkt auf der Seite, keine Abzweige.</dd>
-      <dt>Warum</dt><dd>„pflegefachkraft jobs berlin“ und ähnliche Suchen stehen heute auf Platz 5 bis 10, ohne passende Seite. Die Berliner Wettbewerber haben für diese Berufsbezeichnung keine eigene Seite mit Fragen und Gehaltserklärung.</dd>
-      <dt>Wirkung</dt><dd>1 bis 5 Klicks im Monat aus der Suche (Untergrenze), dazu der Einsatz als Ziel der Fachkraft-Anzeigen, im direkten Vergleich zu den heutigen Anzeigenseiten.</dd>
-      <dt>Von Ihnen</dt><dd>Durchsicht und Freigabe (ca. 1 Stunde).</dd>
-    </dl></div>
-  </div>
-
-</section>
-
-<section class="seite">
-  <div class="frage">Frage 9, Fortsetzung</div>
-  <h2>Kunden und Spezialisierung</h2>
-  <p class="h2sub">Pflegeleasing für Einrichtungen und die erste Spezialisierung.</p>
-  <div class="seitenplan">
-    <div class="sk"><h3>3 · Pflegeleasing für Einrichtungen</h3><span class="meta">Claude 6–10 h · Ausbau der Seite Arbeitnehmerüberlassung</span></div>
-    <div class="sb"><dl>
-      <dt>Was</dt><dd>Die Seite heißt künftig „Pflegeleasing Berlin“, weil Einrichtungen so suchen, nicht „Arbeitnehmerüberlassung“. Inhalt: welche Qualifikationen verfügbar sind, Ablauf bis zum ersten Dienst, Rechtliches in Klartext mit Erlaubnis-Daten, woraus sich der Preis zusammensetzt, Fragen und Antworten, kurzes Anfrageformular.</dd>
-      <dt>Warum</dt><dd>44 Leasing-Suchen mit 1.546 Impressionen stehen im Schnitt auf Platz 19,5. Google hält PERSOS also für relevant, nur zu schwach. Die Leasing-Seiten der Wettbewerber sind dünn.</dd>
-      <dt>Wirkung</dt><dd>2 bis 7 Klicks im Monat von Einrichtungen. Wenige Klicks, aber jede Einrichtung kann viele Dienste bedeuten.</dd>
-      <dt>Von Ihnen</dt><dd>Erlaubnis-Nummer, Behörde, Datum · belegbare Reaktionszeit · welche Qualifikationen im Pool sind · optional eine Referenz.</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>4 · OP-Pflege und OTA</h3><span class="meta">Claude 5–8 h · Ausbau der bestehenden Stellenseite</span></div>
-    <div class="sb"><dl>
-      <dt>Was</dt><dd>Die Stelle „OTA / OP-Schwester“ wird zur vollständigen Seite: Berufsbezeichnungen erklärt, Aufgaben im OP, Einsatzarten, Dienstmodell, eigene Gehaltsspanne, Fragen aus echten Suchen („was macht eine op schwester“).</dd>
-      <dt>Warum</dt><dd>Die einzige Spezialisierung mit echter Nachfrage in den Daten: 29 Suchbegriffe, 606 Impressionen, Platz 21. Für Onkologie, Stroke Unit oder Anästhesie gibt es heute keinen Beleg für eigene Seiten.</dd>
-      <dt>Wirkung</dt><dd>2 bis 3 Klicks im Monat aus der Suche, mehr über den Stellen-Kasten, wenn das Gehalt stimmt.</dd>
-      <dt>Von Ihnen</dt><dd>Gehaltsspanne OP, welche Einsatzarten es wirklich gibt.</dd>
-    </dl></div>
-  </div>
-
-</section>
-
-<section class="seite">
-  <div class="frage">Frage 9, Fortsetzung</div>
-  <h2>Die weiteren Seiten</h2>
-  <p class="h2sub">Erst bauen, wenn die ersten Seiten laufen und gemessen sind.</p>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>5 · Personalvermittlung für Einrichtungen</h3><span class="meta">Claude 4–7 h · Ausbau der bestehenden Seite</span></div>
-    <div class="sb"><dl>
-      <dt>Was</dt><dd>Wann Vermittlung besser passt als Leasing, Ablauf und Dauer bis zur Einstellung, Honorarmodell, Nachbesetzung, Fragen zu Kosten.</dd>
-      <dt>Warum</dt><dd>37 Vermittlungs-Suchen mit 640 Impressionen auf Platz 36. Die heutige Seite wird von Google für diese Suchen gar nicht gezeigt.</dd>
-      <dt>Wirkung</dt><dd>1 bis 2 Klicks im Monat von Einrichtungen.</dd>
-      <dt>Von Ihnen</dt><dd>Honorarmodell und Garantie.</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>6 · Gehaltsreport Pflege Berlin</h3><span class="meta">Claude 8–14 h · neue Seite</span></div>
-    <div class="sb"><dl>
-      <dt>Was</dt><dd>Echte Stunden- und Monatsspannen je Qualifikation aus den eigenen Abrechnungen, anonymisiert, mit Zuschlägen und Methodik.</dd>
-      <dt>Warum</dt><dd>Nicht wegen der Suche (dort ist die Nachfrage klein), sondern weil eigene Zahlen die Quelle sind, auf die andere Seiten, Presse und KI-Antworten verweisen. Das stärkt die Autorität der ganzen Website. Und die Stellen brauchen belegte Gehälter.</dd>
-      <dt>Wirkung</dt><dd>aus der Suche unter 2 Klicks im Monat; der Hauptnutzen ist indirekt und nicht vorab bezifferbar.</dd>
-      <dt>Von Ihnen</dt><dd>anonymisierter Lohndaten-Export über ein Jahr, Freigabe jeder veröffentlichten Zahl.</dd>
-    </dl></div>
-  </div>
-
-  <div class="kasten gelb">
-    <div class="kt">Was „Platz 1“ realistisch heißt</div>
-    <p>Platz 1 ist erreichbar für die Marke, für Berliner Kunden-Suchen (Pflegeleasing, Personalvermittlung), für
-      Spezialberufe mit Berlin-Bezug und über den Stellen-Kasten. Für breite Suchen wie „pflege jobs berlin“ stehen
-      Portale wie Indeed und Stepstone oben. Dort ist der Weg nach oben der Stellen-Kasten, nicht die normale Ergebnisliste.</p>
-  </div>
-</section>
-
-<!-- ═══════════ 11 CONVERSION ═══════════ -->
-<section class="seite">
-  <div class="frage">Frage 10</div>
-  <h2>Wie werden aus Besuchern mehr Fachkraft-Bewerbungen?</h2>
-  <p class="h2sub">Die Hebel aus der Conversion-Analyse, in der Reihenfolge, in der wir sie umsetzen.</p>
+  <h2><span class="nr">7</span> Aufwand und bisherige Leistung</h2>
+  <p class="h2sub">Aufwand je Zeitraum und bisher geleistete Arbeit. Umsetzung mit KI-gestützter Entwicklung.</p>
 
   <table>
-    <tr><th>#</th><th>Hebel</th><th>Warum</th><th>Aufwand</th></tr>
-    <tr><td>1</td><td><b>Herkunft messbar machen:</b> Werbe-Kennung und Kampagne als versteckte Felder in allen vier HubSpot-Formularen</td><td>Heute nicht messbar, welche Anzeige oder Seite eine Fachkraft gebracht hat</td><td>HubSpot ca. 2 h, Website klein</td></tr>
-    <tr><td>2</td><td><b>Kurze Auswahl für Fachkräfte</b> ohne „Quereinstieg willkommen“ und „Interne Karriere“</td><td>Was im Formular steht, liest man als Einladung. 47 Einsendungen landeten als „Intern“</td><td>klein</td></tr>
-    <tr><td>3</td><td><b>Eine belegte Euro-Zahl</b> neben „bis zu 60 % über Tarif“</td><td>Ein Prozentwert ohne Ausgangszahl ist nicht vergleichbar. Wettbewerber und Portale nennen Beträge</td><td>Ihre Entscheidung, dann klein</td></tr>
-    <tr><td>4</td><td><b>Quiz-Hinweis vor dem Formular entfernen</b></td><td>Er schickt Fachkräfte in einen Weg mit 1 Fachkraft-Bewerbung in fünf Monaten</td><td>sehr klein</td></tr>
-    <tr><td>5</td><td><b>Anzeigenseiten ohne Abzweige:</b> keine Hilfskraft-Kacheln</td><td>51 % Hilfskräfte auf den Fachkraft-Anzeigen</td><td>klein</td></tr>
-    <tr><td>6</td><td><b>Schnellbewerbung oben auf der Seite vorbelegen</b> und ihren Text korrigieren („zwei Angaben“, fragt aber drei ab)</td><td>Der wichtigste Knopf führt heute in ein Formular ohne Zusammenhang</td><td>klein</td></tr>
-    <tr><td>7</td><td><b>Formularkopf für Fachkräfte:</b> Qualifikation statt „ohne alles“</td><td>„Ohne Lebenslauf, ohne Anschreiben“ wirkt auf Examinierte beliebig</td><td>sehr klein</td></tr>
-    <tr><td>8</td><td><b>Seite „Pflegefachkraft Berlin“ als Ziel der Anzeigen testen</b></td><td>passt genau zur Suche, ohne Abzweige</td><td>mittel</td></tr>
-    <tr><td>9</td><td><b>Stimmen von Fachkräften</b> mit Berufsangabe neben dem Formular</td><td>Fachkräfte vertrauen Kolleginnen, nicht Pauschalzahlen</td><td>mittel, Material von Ihnen</td></tr>
-    <tr><td>10</td><td><b>Widersprüche beseitigen:</b> Urlaubstage (32 gegen „bis zu 35“), „Lohnfortzahlung ab Tag 1“ (gesetzlich erst nach vier Wochen)</td><td>Fachkräfte kennen diese Regeln; ein falscher Satz entwertet die anderen</td><td>sehr klein</td></tr>
-    <tr><td>11</td><td><b>Anzeigen schärfen:</b> Ausschluss-Begriffe wie „Pflegehelfer“, „ohne Ausbildung“; „examiniert“ in den Anzeigentext</td><td>Auswahl in der Anzeige ist billiger als im Formular</td><td>klein, im Ads-Konto</td></tr>
+    <tr><th>Zeitraum</th><th>Maßnahmen</th><th>Umsetzung</th><th>Prüfung und Abnahme</th><th>Zuarbeit PERSOS</th></tr>
+    <tr><td>Oktober</td><td>1–5</td><td class="n">12–20 h</td><td class="n">7–11 h</td><td>Gehaltsspannen, Freigaben, versteckte Felder in HubSpot</td></tr>
+    <tr><td>November</td><td>6–7</td><td class="n">7–12 h</td><td class="n">3–4 h</td><td>Erlaubnis-Daten, Reaktionszeit, Pflichtfelder in HubSpot</td></tr>
+    <tr><td>Dezember–Januar</td><td>8–9</td><td class="n">9–15 h</td><td class="n">2–4 h</td><td>Gehaltsspanne OP, Honorarmodell Vermittlung</td></tr>
+    <tr><td>laufend</td><td>10–11</td><td class="n">4–8 h / Monat</td><td class="n">1–2 h / Monat</td><td>fachliche Durchsicht, Bewertungsanfragen</td></tr>
+    <tr><td>ab Januar</td><td>12</td><td class="n">8–14 h</td><td class="n">3–4 h</td><td>Lohndaten-Export</td></tr>
   </table>
+  <p class="fuss-quelle">Umsetzungszeiten aus der Seitenplanung; Prüfung und Abnahme geschätzt mit rund einem Drittel der Umsetzungszeit, mindestens eine Stunde je Maßnahme.</p>
 
-  <h3>Für Einrichtungen</h3>
-  <ul class="liste">
-    <li><strong>Anfrageformular kürzen:</strong> heute elf Pflichtangaben, künftig fünf (Name, Einrichtung, Telefon, E-Mail, Datenschutz).</li>
-    <li><strong>Einrichtungs-Quiz aus Menü und Seite nehmen:</strong> null echte Anfragen.</li>
-    <li><strong>Rückruf-Zusage mit Person an den Knopf:</strong> „Rückruf von Björn in 2 Stunden“ statt „Jetzt anfragen“.</li>
-    <li><strong>Auf Kundenseiten „Personal anfragen“ oben rechts</strong> statt „Jetzt bewerben“.</li>
-    <li><strong>Zwei bis drei freigegebene Referenzen</strong> (Einrichtungsart, Zeitraum, besetzte Dienste).</li>
-  </ul>
-  <p class="fuss-quelle">Keiner dieser Hebel berührt die Danke-Seite nach der Bewerbung oder die Zählung der Anzeigen-Conversions.</p>
-</section>
-
-<!-- ═══════════ 12 AUTORITAET ═══════════ -->
-<section class="seite">
-  <div class="frage">Frage 11</div>
-  <h2>Wie wächst die Autorität der Website?</h2>
-  <p class="h2sub">Mehr gute Artikel, mehr Verweise von außen, und eine ehrliche Einordnung, was das bringt.</p>
-
-  <div class="kasten">
-    <div class="kt">Was Artikel bewirken, und was nicht</div>
-    <p>Ratgeber-Artikel zu echten Suchfragen machen PERSOS für mehr Themen sichtbar und leiten Besucher auf die
-      Stellen- und Kundenseiten weiter. Die <strong>Autorität</strong> einer Website wächst vor allem durch Verweise von
-      anderen glaubwürdigen Seiten: Verzeichnisse, Bewertungsportale, Presse, eigene Zahlen, die andere zitieren.
-      <strong>Die Anzeigen profitieren davon nicht direkt.</strong> Google bewertet eine Anzeige an der Seite, auf die sie
-      führt. Deshalb verbessern wir die Anzeigenseiten gesondert (Frage 10).</p>
-  </div>
-
-  <h3>Ratgeber-Plan, sechs Monate, zwei Artikel im Monat</h3>
+  <h3>Bisher geleistet</h3>
   <table>
-    <tr><th>Monat</th><th>Artikel</th><th>Für</th><th>belegt durch Suchen</th></tr>
-    <tr><td>Okt</td><td>Pflegeleasing aus Sicht der Pflegekraft: Gehalt, Einsatzplanung, Rechte</td><td>Fachkraft</td><td class="n">231 Impr.</td></tr>
-    <tr><td>Okt</td><td>Seriöse Leasingfirma in der Pflege erkennen: Erlaubnis, Equal Pay, Prüfliste</td><td>Einrichtung</td><td class="n">143 Impr.</td></tr>
-    <tr><td>Nov</td><td>Personal für die Altenpflege gewinnen: Leasing, Vermittlung, Personalmarketing</td><td>Einrichtung</td><td class="n">361 Impr.</td></tr>
-    <tr><td>Nov</td><td>Pflege-Abkürzungen erklärt: GKP, GKKP, FGKP, PFA, APH, KPH</td><td>Fachkraft</td><td class="n">185 Impr.</td></tr>
-    <tr><td>Dez</td><td>OP-Schwester, OTA, Fachkraft für OP-Pflege: Aufgaben und Unterschiede</td><td>Fachkraft</td><td class="n">90 Impr.</td></tr>
-    <tr><td>Dez</td><td>Planbare Dienste in der stationären Altenpflege</td><td>Fachkraft</td><td class="n">397 Impr.*</td></tr>
-    <tr><td>Jan</td><td>Was kostet Personalvermittlung in der Pflege?</td><td>Einrichtung</td><td class="n">57 Impr.</td></tr>
-    <tr><td>Jan</td><td>Intensivpflege und IMC in der Zeitarbeit</td><td>Fachkraft</td><td class="n">78 Impr.</td></tr>
-    <tr><td>Feb</td><td>Reisepflege von Berlin aus (nur wenn PERSOS das anbietet)</td><td>Fachkraft</td><td class="n">163 Impr.*</td></tr>
-    <tr><td>Feb</td><td>Stationsassistenz und Pflegefachassistenz: der Weg zur Fachkraft</td><td>Hilfskraft → Fachkraft</td><td class="n">55 Impr.</td></tr>
-  </table>
-  <p class="fuss-quelle">Quelle: Search Console, Belegbegriffe je Artikel in docs/bericht/research/gsc-gruppen.json. * nur durch automatisch erzeugte Teilanfragen von Googles KI-Suche belegt, schwächerer Beleg. Je Artikel: Claude 1,5–3 h, Ihre Durchsicht 15–30 Minuten.</p>
-
-  <h3>Verweise von außen</h3>
-  <ul class="liste">
-    <li><strong>Google-Unternehmensprofil</strong> vollständig pflegen (Kategorien Personalvermittlung und Zeitarbeitsfirma, Leistungen, Link auf die Kundenseite).</li>
-    <li><strong>Einträge</strong> in Branchen- und Vergleichsverzeichnissen, zum Beispiel provenservice.de (Pflege-Personaldienstleister) und wlw.de (Einkäufer).</li>
-    <li><strong>Bewertungen</strong> von Pflegekräften und von Einrichtungen aktiv einsammeln, bei Google und kununu.</li>
-    <li><strong>Der Gehaltsreport</strong> (Punkt 6 im Seitenplan) als Zahlenquelle, die andere zitieren.</li>
-  </ul>
-</section>
-
-<!-- ═══════════ 13 ZEIT UND KOSTEN ═══════════ -->
-<section class="seite">
-  <div class="frage">Frage 12</div>
-  <h2>Was kostet das an Zeit und Geld?</h2>
-  <p class="h2sub">Je Schritt: Arbeit von Claude (KI-Entwicklung), Prüfen und Freigeben durch {{ABSENDER_KURZ}}, Zuarbeit von PERSOS.</p>
-
-  <table>
-    <tr><th>Schritt</th><th>Claude</th><th>Vorarbeit, Prüfen, Nacharbeit</th><th>Zuarbeit PERSOS</th><th>Wann</th></tr>
-    <tr><td>Herkunft messbar machen (HubSpot + Website)</td><td class="n">1–2 h</td><td class="n">2–3 h</td><td>—</td><td>Oktober, Woche 1</td></tr>
-    <tr><td>Fachkraft-Wege bereinigen (Hebel 2, 4–7, 10)</td><td class="n">3–5 h</td><td class="n">1–2 h</td><td>Wortlaut bestätigen</td><td>Oktober, Woche 1–2</td></tr>
-    <tr><td>Pflegefachkraft Berlin freigeben</td><td class="n">2–4 h</td><td class="n">1–2 h</td><td>Freigabe</td><td>Oktober, Woche 2</td></tr>
-    <tr><td>Stellenübersicht und Stellendaten</td><td class="n">5–8 h</td><td class="n">2–3 h</td><td>Gehaltsspannen, monatliche Stellenbestätigung</td><td>Oktober, Woche 3–4</td></tr>
-    <tr><td>Pflegeleasing</td><td class="n">6–10 h</td><td class="n">2–3 h</td><td>Erlaubnis-Daten, Reaktionszeit, Pool</td><td>November</td></tr>
-    <tr><td>Kundenformular kürzen, Einrichtungs-Quiz raus</td><td class="n">1–2 h</td><td class="n">1 h</td><td>Pflichtfelder in HubSpot anpassen</td><td>November</td></tr>
-    <tr><td>OP-Pflege / OTA</td><td class="n">5–8 h</td><td class="n">1–2 h</td><td>Gehaltsspanne OP</td><td>Dezember</td></tr>
-    <tr><td>Personalvermittlung</td><td class="n">4–7 h</td><td class="n">1–2 h</td><td>Honorarmodell</td><td>Januar</td></tr>
-    <tr><td>Gehaltsreport</td><td class="n">8–14 h</td><td class="n">3–4 h</td><td>Lohndaten-Export</td><td>ab Januar</td></tr>
-    <tr><td>Ratgeber, 2 Artikel im Monat</td><td class="n">3–6 h / Monat</td><td class="n">1 h / Monat</td><td>Fachliche Durchsicht</td><td>laufend ab Oktober</td></tr>
-    <tr><td>Verzeichnisse, Unternehmensprofil, Bewertungen</td><td class="n">1–2 h (Texte)</td><td class="n">2–4 h</td><td>Zugänge, Bewertungsanfragen</td><td>Oktober bis Dezember</td></tr>
-    <tr class="summe"><td>Summe bis Januar ohne Ratgeber</td><td class="n">35–60 h</td><td class="n">16–26 h</td><td></td><td></td></tr>
-  </table>
-  <p class="fuss-quelle">Claude-Stunden aus der Seitenplanung (docs/bericht/research/seo-nachfrage-und-seitenplan.md, Abschnitt 6). Prüf- und Nacharbeitszeit ist eine Schätzung: rund ein Drittel der Bauzeit, mindestens eine Stunde je Schritt für Sichtprüfung auf Computer und Handy, Freigabe und Kontrolle nach der Veröffentlichung.</p>
-
-</section>
-
-<section class="seite">
-  <div class="frage">Frage 12, Fortsetzung</div>
-  <h2>Was bisher geleistet wurde</h2>
-  <p class="h2sub">Belegt aus der Versionsverwaltung der Website, ergänzt um Angaben, die nur der Ersteller kennt.</p>
-  <table>
-    <tr><th>Monat</th><th>Commits (einzelne Änderungen)</th><th>Arbeitstage</th><th>Stunden</th></tr>
+    <tr><th>Monat</th><th>Änderungen an der Website</th><th>Arbeitstage</th><th>Stunden</th></tr>
     {{T_GIT}}
   </table>
-  <p class="fuss-quelle">Quelle: Versionsverwaltung der Website, alle Zweige, seit {{GIT_VON}}. {{COMMITS}} Änderungen an {{ARBEITSTAGE}} Arbeitstagen. Recherche, Abstimmung und Prüfung ohne eigene Änderung sind darin nicht sichtbar.
+  <p class="fuss-quelle">Quelle: Versionsverwaltung der Website seit {{GIT_VON}}: {{COMMITS}} Änderungen an {{ARBEITSTAGE}} Arbeitstagen. Recherche, Abstimmung und Tests ohne Codeänderung sind darin nicht enthalten.
     Stunden gesamt: {{STUNDEN_OWNER}} · Stundensatz: {{STUNDENSATZ}} · KI-Kosten: {{TOKENKOSTEN}}.</p>
+
+  <div class="kasten gruen">
+    <div class="kt">Behoben am 27.09.2026</div>
+    <p>Die Adresse ohne „www“ leitete nur vorläufig weiter; Google führte deshalb zwei Adressen und die Search Console zeigte
+      im August einen scheinbaren Einbruch. Dazu liefen 15 alte Adressen der früheren Website ins Leere, und das Impressum war
+      für Google gesperrt. Alle drei Fehler sind behoben, eine automatische Prüfung verhindert, dass sie wiederkehren.</p>
+  </div>
 </section>
 
-<!-- ═══════════ 14 ENTSCHEIDUNGEN + QUELLEN ═══════════ -->
+<!-- ═══════════ 8 ENTSCHEIDUNGEN ═══════════ -->
 <section class="seite">
-  <div class="frage">Frage 13</div>
-  <h2>Was liegt bei Ihnen?</h2>
-  <p class="h2sub">Entscheidungen und Material, geordnet danach, was sie blockieren.</p>
+  <h2><span class="nr">8</span> Entscheidungen und Unterlagen von PERSOS</h2>
+  <p class="h2sub">Geordnet danach, was sie blockieren.</p>
 
   <table>
-    <tr><th>#</th><th>Was</th><th>blockiert</th><th>Empfehlung</th></tr>
-    <tr><td>1</td><td><b>Gehaltsspannen je Qualifikation</b> (Stunde oder Monat, brutto)</td><td>Stellenübersicht, OP-Seite, Euro-Anker</td><td>eine belegbare Spanne je Gruppe</td></tr>
-    <tr><td>2</td><td><b>Freigabe „Pflegefachkraft Berlin“</b></td><td>Seite 2 im Plan, Anzeigen-Test</td><td>freigeben nach Durchsicht</td></tr>
-    <tr><td>3</td><td><b>Erlaubnis zur Arbeitnehmerüberlassung:</b> Nummer, Behörde, Datum; Reaktionszeit; verfügbare Qualifikationen</td><td>Pflegeleasing-Seite</td><td>Bescheid als Kopie</td></tr>
-    <tr><td>4</td><td><b>Versteckte Felder in HubSpot</b> anlegen (Anleitung liefern wir)</td><td>jede Erfolgsmessung</td><td>zuerst erledigen</td></tr>
-    <tr><td>5</td><td><b>Google-Ads-Zahlen</b> je Monat (Kosten, Conversions) und Keyword-Planer-Volumina</td><td>sauberer Vergleich Website gegen Anzeigen</td><td>Export aus dem Ads-Konto</td></tr>
-    <tr><td>6</td><td><b>Vermitteln Sie weiter Hilfskräfte, Rettungskräfte, Sozialassistenz?</b></td><td>Umgang mit diesen Seiten</td><td>Seiten behalten, solange vermittelt wird</td></tr>
-    <tr><td>7</td><td><b>Honorarmodell Personalvermittlung</b></td><td>Personalvermittlungs-Seite</td><td>Modell nennen oder Abschnitt ohne Zahl</td></tr>
-    <tr><td>8</td><td><b>Lohndaten-Export</b>, anonymisiert, ein Jahr</td><td>Gehaltsreport</td><td>später, nach Schritt 1–5</td></tr>
+    <tr><th>#</th><th>Was</th><th>für Maßnahme</th><th>Empfehlung</th></tr>
+    <tr><td>1</td><td><b>Gehaltsspannen je Qualifikation</b> (Stunde oder Monat, brutto)</td><td>2, 5, 8</td><td>je Gruppe eine belegbare Spanne; eine einheitliche Aussage zu „über Tarif“</td></tr>
+    <tr><td>2</td><td><b>Freigabe der Seite „Pflegefachkraft Berlin“</b></td><td>4</td><td>freigeben nach Durchsicht</td></tr>
+    <tr><td>3</td><td><b>Vermittelt PERSOS weiter Hilfskräfte, Rettungskräfte, Sozialassistenz?</b></td><td>2, 3</td><td>Seiten behalten, aber nicht mehr bewerben</td></tr>
+    <tr><td>4</td><td><b>Versteckte Felder in HubSpot</b> anlegen (Anleitung liefern wir)</td><td>1</td><td>zuerst erledigen</td></tr>
+    <tr><td>5</td><td><b>Erlaubnis zur Arbeitnehmerüberlassung</b> (Nummer, Behörde, Datum), Reaktionszeit, verfügbare Qualifikationen; Arbeiten Sie nach dem BKG-Mustervertrag?</td><td>6</td><td>Bescheid als Kopie</td></tr>
+    <tr><td>6</td><td><b>Honorarmodell Personalvermittlung</b></td><td>9</td><td>Modell nennen oder Seite ohne Zahl</td></tr>
+    <tr><td>7</td><td><b>Lohndaten</b>, anonymisiert, zwölf Monate</td><td>12</td><td>nach Maßnahme 1–7</td></tr>
   </table>
 
-  <h3>Quellen</h3>
+  <h3>Methodik</h3>
   <table class="anhang">
-    <tr><th>Angabe</th><th>Quelle</th><th>Art</th></tr>
-    <tr><td>Bewerbungen, Anfragen, Berufsgruppen, Absende-Seiten</td><td>HubSpot Formular-Schnittstelle, abgerufen 27.09.2026 (scripts/bericht-leads.mjs)</td><td>gemessen</td></tr>
-    <tr><td>Suchbegriffe, Impressionen, Klicks, Plätze</td><td>Search Console, Export 18.03.–17.09.2026, Ansicht ohne www</td><td>gemessen</td></tr>
-    <tr><td>Erwartete Klicks je Seite</td><td>eigene Klickrate je Platz × Impressionen, Rechenweg in seo-nachfrage-und-seitenplan.md</td><td>gerechnet, Untergrenze</td></tr>
-    <tr><td>Wettbewerb</td><td>Live-Recherche 27.09.2026, markt-wettbewerb-2026-09.md</td><td>recherchiert</td></tr>
-    <tr><td>Befunde auf der Website</td><td>conversion-fachkraefte.md, je Befund Datei und Zeile</td><td>geprüft im Code</td></tr>
-    <tr><td>Reparatur vom 27.09.</td><td>Prüfung vor und nach der Änderung gegen die Live-Seite</td><td>gemessen</td></tr>
-    <tr><td>Stunden, Kosten, Ads-Zahlen</td><td>Angaben von {{ABSENDER_KURZ}} bzw. von PERSOS</td><td>Angabe</td></tr>
+    <tr><th>Angabe</th><th>Quelle</th></tr>
+    <tr><td>Bewerbungen nach Herkunft</td><td>Google Analytics, Aufrufe der Bestätigungsseite je Quelle des Besuchs</td></tr>
+    <tr><td>Bewerbungen nach Berufsgruppe und Seite</td><td>HubSpot, alle vier Formulare, {{TESTS}} Testsendungen der Prüfsoftware herausgerechnet</td></tr>
+    <tr><td>Suchbegriffe, Plätze, Klicks</td><td>Google Search Console, Export 18.03.–17.09.2026</td></tr>
+    <tr><td>Wettbewerb</td><td>Analyse von 15 Anbietern am 27.09.2026, mit Quellenangabe je Aussage</td></tr>
+    <tr><td>Aufwand bisher</td><td>Versionsverwaltung der Website; Stunden und Kosten als Angabe</td></tr>
   </table>
-  <p class="fuss-quelle">Alle Unterlagen liegen in der Versionsverwaltung der Website unter docs/bericht/.</p>
+  <p class="fuss-quelle">Alle Rohdaten, Auswertungsskripte und Einzelanalysen liegen in der Versionsverwaltung der Website unter docs/bericht/ und research/healthcheck/data/.</p>
 </section>
 
 </body>

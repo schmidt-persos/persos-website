@@ -1,0 +1,118 @@
+{
+  "erzeugt": "2026-09-27T13:27:36.776Z",
+  "quelle": "research/healthcheck/data/ga4-danke-seite-herkunft-2026-04-01-bis-09-27.pdf",
+  "zeitraum": "Apr 1 - Sep 27, 2026",
+  "gesamt": {
+    "aufrufe": 550,
+    "personen": 381
+  },
+  "nicht_im_export": {
+    "aufrufe": 10
+  },
+  "gruppen": {
+    "Google Ads": {
+      "aufrufe": 229,
+      "personen": 170,
+      "quellen": [
+        "google / cpc",
+        "adwords / ppc"
+      ]
+    },
+    "Direktaufruf": {
+      "aufrufe": 172,
+      "personen": 141,
+      "quellen": [
+        "(direct) / (none)"
+      ]
+    },
+    "Google-Suche": {
+      "aufrufe": 89,
+      "personen": 54,
+      "quellen": [
+        "google / organic"
+      ]
+    },
+    "Andere Suchmaschinen und KI": {
+      "aufrufe": 17,
+      "personen": 6,
+      "quellen": [
+        "bing / organic",
+        "chatgpt.com / (not set)"
+      ]
+    },
+    "Google-Stellenkasten": {
+      "aufrufe": 12,
+      "personen": 8,
+      "quellen": [
+        "google_jobs_apply / organic"
+      ]
+    },
+    "Test (Google Tag Assistant)": {
+      "aufrufe": 11,
+      "personen": 1,
+      "quellen": [
+        "tagassistant.google.com / referral"
+      ]
+    },
+    "nicht zuordenbar": {
+      "aufrufe": 10,
+      "personen": 7,
+      "quellen": [
+        "(data not available)",
+        "(not set)"
+      ]
+    }
+  },
+  "zeilen": [
+    {
+      "quelle": "google / cpc",
+      "aufrufe": 221,
+      "personen": 166
+    },
+    {
+      "quelle": "(direct) / (none)",
+      "aufrufe": 172,
+      "personen": 141
+    },
+    {
+      "quelle": "google / organic",
+      "aufrufe": 89,
+      "personen": 54
+    },
+    {
+      "quelle": "bing / organic",
+      "aufrufe": 12,
+      "personen": 3
+    },
+    {
+      "quelle": "google_jobs_apply / organic",
+      "aufrufe": 12,
+      "personen": 8
+    },
+    {
+      "quelle": "tagassistant.google.com / referral",
+      "aufrufe": 11,
+      "personen": 1
+    },
+    {
+      "quelle": "adwords / ppc",
+      "aufrufe": 8,
+      "personen": 4
+    },
+    {
+      "quelle": "(data not available)",
+      "aufrufe": 6,
+      "personen": 4
+    },
+    {
+      "quelle": "chatgpt.com / (not set)",
+      "aufrufe": 5,
+      "personen": 3
+    },
+    {
+      "quelle": "(not set)",
+      "aufrufe": 4,
+      "personen": 3
+    }
+  ]
+}
