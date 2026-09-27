@@ -204,6 +204,29 @@ function tabelleMonate3() {
 }
 const tage = Math.round((new Date('2026-09-27') - new Date('2026-04-01')) / 864e5) + 1;
 
+// ---------- Besucher gesamt (scripts/bericht-ga4-traffic.mjs, GA4-Exporte 27.09.) ----------
+const tr = lies('research/healthcheck/data/ga4-traffic.json');
+const kanalBesuche = (...namen) => tr.kanaele.filter((k) => namen.includes(k.kanal)).reduce((a, k) => a + k.besuche, 0);
+function tabelleBesuchKanal() {
+  // Bewerbungen = Aufrufe der Bestaetigungsseite nach Herkunft (ga4-danke-herkunft.json).
+  const reihen = [
+    ['Bezahlte Google-Anzeigen', 'Google Ads', kanalBesuche('Paid Search'), gaG('Google Ads').aufrufe],
+    ['Direkt aufgerufen', 'Adresse eingegeben, Lesezeichen, Link aus WhatsApp oder E-Mail', kanalBesuche('Direct'), gaG('Direktaufruf').aufrufe],
+    ['Google-Suche und Google-Jobs', 'unbezahlte Suchergebnisse, auch Bing', kanalBesuche('Organic Search'), gaG('Google-Suche').aufrufe + gaG('Google-Stellenkasten').aufrufe],
+  ];
+  const rest = tr.gesamt.besuche - reihen.reduce((a, r) => a + r[2], 0);
+  const restBew = ga.gesamt.aufrufe - reihen.reduce((a, r) => a + r[3], 0);
+  const r = ([name, erkl, b, bew], quote = true) => `<tr><td><b>${name}</b><br><span class="klein">${erkl}</span></td><td class="n">${zahl(b)}</td><td class="n">${pct(b, tr.gesamt.besuche)} %</td><td class="n">${bew}</td><td class="n">${quote ? '<b>' + Math.round((bew / b) * 100) + '</b>' : '–'}</td></tr>`;
+  return reihen.map((x) => r(x)).join('')
+    + r(['Übrige', 'Verweise von anderen Seiten, ChatGPT, soziale Netzwerke, nicht zuzuordnen', rest, restBew], false)
+    + `<tr class="summe"><td>Zusammen</td><td class="n">${zahl(tr.gesamt.besuche)}</td><td class="n">100 %</td><td class="n">${ga.gesamt.aufrufe}</td><td class="n">${Math.round((ga.gesamt.aufrufe / tr.gesamt.besuche) * 100)}</td></tr>`;
+}
+const SEITENNAME = { '/': 'Startseite', '/pflegekraefte': 'Pflegekräfte (Hauptseite für Bewerber)', '/zeitarbeit-pflege-berlin': 'Anzeigenseite Zeitarbeit Pflege', '/pflegeleasing-berlin': 'Anzeigenseite Pflegeleasing', '/krankenschwester-berlin': 'Anzeigenseite Krankenschwester', '/krankenpfleger-berlin': 'Anzeigenseite Krankenpfleger', '/ueber-uns': 'Über uns', '/jobs/fachkraefte-und-hilfskraefte': 'Alte Adresse der früheren Website <span class="klein">(führte bis 27.09. auf keine Seite, seitdem umgeleitet)</span>' };
+function tabelleEinstieg() {
+  return tr.einstiegsseiten.top.filter((e) => SEITENNAME[e.seite])
+    .map((e) => `<tr><td>${SEITENNAME[e.seite]}</td><td class="n">${zahl(e.besuche)}</td><td class="n">${pct(e.besuche, tr.gesamt.besuche)} %</td></tr>`).join('');
+}
+
 // ---------- Search-Console-Export (Rohdateien, research/healthcheck/data/gsc-export-2026-09-20) ----------
 function csv(datei) {
   const text = readFileSync(join(ROOT, 'research/healthcheck/data/gsc-export-2026-09-20', datei), 'utf8');
@@ -294,6 +317,12 @@ const WERTE = {
   JOB_FK_G: jobFk.g, JOB_FK_F: jobFk.f,
   ADS_G: adsSeiten.g, ADS_FACH_PCT: pct(adsSeiten.f, adsSeiten.g),
   LEASING_IMPR: zahl(gsc.seitenplan_cluster.S_leasing.i), LEASING_POS: kom(gsc.seitenplan_cluster.S_leasing.pos, 0),
+  T_BESUCH_KANAL: tabelleBesuchKanal(), T_EINSTIEG: tabelleEinstieg(),
+  BESUCHER: zahl(tr.gesamt.besucher), BESUCHE: zahl(tr.gesamt.besuche), SEITENAUFRUFE: zahl(tr.gesamt.seitenaufrufe),
+  NEUE: zahl(tr.gesamt.neue_besucher), WIEDERKEHR: zahl(tr.gesamt.wiederkehrende), DAUER: tr.gesamt.dauer_je_besuch.replace('m ', ' Min. ').replace(/s$/, ' Sek.'),
+  AKTIV_PCT: Math.round(tr.gesamt.aktiv_quote_prozent), EINSTIEG_GESAMT: tr.einstiegsseiten.gesamt_zeilen,
+  BEW_JE_100: Math.round((ga.gesamt.aufrufe / tr.gesamt.besuche) * 100), GA_PERSONEN: zahl(ga.gesamt.personen),
+  BESUCHER_PCT_BEW: pct(ga.gesamt.personen, tr.gesamt.besucher),
   T_GA4: tabelleGa4(), T_MONATE2: tabelleMonate2(), T_SEITEN2: tabelleSeiten2(), T_SUCHGRUPPEN2: tabelleSuchgruppen2(),
 };
 
