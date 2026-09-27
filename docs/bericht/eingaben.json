@@ -1,0 +1,25 @@
+{
+  "_hinweis": "Owner-Angaben. Alles hier steht im Bericht als 'Angabe' gekennzeichnet, nicht als Messung. null = liegt noch nicht vor.",
+  "absender": null,
+  "empfaenger": null,
+  "google_ads_je_monat": {
+    "_einheit": "kosten in EUR, conversions = von Google Ads gezaehlte Bewerbungen/Anfragen",
+    "2026-04": { "kosten": null, "conversions": null },
+    "2026-05": { "kosten": null, "conversions": null },
+    "2026-06": { "kosten": null, "conversions": null },
+    "2026-07": { "kosten": null, "conversions": null },
+    "2026-08": { "kosten": null, "conversions": null },
+    "2026-09": { "kosten": null, "conversions": null }
+  },
+  "stunden_owner_je_monat": {
+    "2026-04": null, "2026-05": null, "2026-06": null,
+    "2026-07": null, "2026-08": null, "2026-09": null
+  },
+  "stundensatz_eur": null,
+  "tokenkosten_eur_je_monat": null,
+  "wert_je_vermittlung": {
+    "_einheit": "Marge oder Umsatz je Monat und Kopf, vom Inhaber",
+    "fachkraft": null,
+    "hilfskraft": null
+  }
+}
