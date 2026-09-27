@@ -24,6 +24,7 @@ const leads = lies('research/healthcheck/data/leads-monatlich.json');
 const git = lies('research/healthcheck/data/arbeit-git.json');
 const gsc = lies('docs/bericht/research/gsc-gruppen.json');
 const ein = lies('docs/bericht/eingaben.json');
+const tr = lies('research/healthcheck/data/ga4-traffic.json');
 
 const zahl = (n) => (n ?? 0).toLocaleString('de-DE');
 const kom = (n, d = 1) => Number(n).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -178,12 +179,19 @@ const jobFk = seitenSumme((p) => p.startsWith('/jobs/') && FK_STELLE.test(p));
 const jobHk = seitenSumme((p) => p.startsWith('/jobs/') && HK_STELLE.test(p));
 const adsSeiten = seitenSumme((p) => ADS_PFADE.includes(p));
 const haupt = seitenSumme((p) => p === '/pflegekraefte');
+// Welche Seite wen anzieht: Aufrufe aus GA4 (alle 99 Seiten), Bewerbungen aus HubSpot,
+// beide ueber DIESELBE Seitenliste (ga4-traffic.json seiten_gruppen).
+function woWer(gruppe) {
+  const x = tr.seiten_gruppen[gruppe];
+  const hs = x.seiten.reduce((a, p) => { const s = bew.seiten[p]; return s ? { g: a.g + s.gesamt, f: a.f + (s.gruppen.Fachkraft ?? 0) } : a; }, { g: 0, f: 0 });
+  return { aufrufe: x.aufrufe, sek: x.sek_je_besucher, g: hs.g, f: hs.f, seiten: x.seiten.length };
+}
+const woFk = woWer('Stellen für Fachkräfte'), woHk = woWer('Stellen für Hilfskräfte'), woAds = woWer('Anzeigenseiten');
 function tabelleWoWer() {
-  const r = (name, erkl, x) => `<tr><td><b>${name}</b><br><span class="klein">${erkl}</span></td><td class="n">${x.g}</td><td class="n">${x.f}</td><td class="n">${x.h}</td><td class="n"><b>${pct(x.f, x.g)} %</b></td></tr>`;
-  return r('Stellenanzeigen für Fachkräfte', 'Altenpflege, Krankenpflege, Intensiv, OP u. a.', jobFk)
-    + r('Hauptseite „Pflegekräfte“', 'für alle Berufsgruppen', haupt)
-    + r('Anzeigenseiten', 'Ziel der Google-Anzeigen für Fachkräfte', adsSeiten)
-    + r('Stellenanzeigen für Hilfskräfte', 'Pflegehelfer, Sitzwache, Pflegefachassistenz u. a.', jobHk);
+  const r = (name, erkl, x) => `<tr><td><b>${name}</b><br><span class="klein">${erkl}</span></td><td class="n">${zahl(x.aufrufe)}</td><td class="n">${x.sek} Sek.</td><td class="n">${x.g}</td><td class="n">${x.f}</td><td class="n"><b>${kom((x.g / x.aufrufe) * 100, 0)}</b></td></tr>`;
+  return r('Stellen für Fachkräfte', `${woFk.seiten} Stellen: Altenpflege, Krankenpflege, Intensiv, OP u. a.`, woFk)
+    + r('Stellen für Hilfskräfte', `${woHk.seiten} Stellen: Pflegehelfer, Sitzwache, Pflegefachassistenz u. a.`, woHk)
+    + r('Anzeigenseiten', 'Ziel der Google-Anzeigen für Fachkräfte', woAds);
 }
 function tabelleGa4Kurz() {
   const g = (n) => gaG(n).aufrufe;
@@ -205,7 +213,6 @@ function tabelleMonate3() {
 const tage = Math.round((new Date('2026-09-27') - new Date('2026-04-01')) / 864e5) + 1;
 
 // ---------- Besucher gesamt (scripts/bericht-ga4-traffic.mjs, GA4-Exporte 27.09.) ----------
-const tr = lies('research/healthcheck/data/ga4-traffic.json');
 const kanalBesuche = (...namen) => tr.kanaele.filter((k) => namen.includes(k.kanal)).reduce((a, k) => a + k.besuche, 0);
 function tabelleBesuchKanal() {
   // Bewerbungen = Aufrufe der Bestaetigungsseite nach Herkunft (ga4-danke-herkunft.json).
@@ -314,7 +321,9 @@ const WERTE = {
   AP_POS: kom(gscQ.Altenpflege.pos_gewichtet, 0), GKKP_POS: kom(gscQ.Kinderkrankenpflege.pos_gewichtet, 0),
   GKKP_IMPR: zahl(gscQ.Kinderkrankenpflege.impressionen), OP_IMPR: zahl(gscQ['OP-Pflege, OTA, ATA'].impressionen),
   OP_POS: kom(gscQ['OP-Pflege, OTA, ATA'].pos_gewichtet, 0),
-  JOB_FK_G: jobFk.g, JOB_FK_F: jobFk.f,
+  JOB_FK_G: woFk.g, JOB_FK_F: woFk.f, FK_AUFRUFE: zahl(woFk.aufrufe), HK_AUFRUFE: zahl(woHk.aufrufe),
+  FK_JE100: kom((woFk.g / woFk.aufrufe) * 100, 0), HK_JE100: kom((woHk.g / woHk.aufrufe) * 100, 0), FK_SEK: woFk.sek, HK_SEK: woHk.sek,
+  HANDY: (tr.geraete.handy_gerundet ? 'rund ' : '') + zahl(tr.geraete.handy), COMPUTER: zahl(tr.geraete.computer), TABLET: tr.geraete.tablet,
   ADS_G: adsSeiten.g, ADS_FACH_PCT: pct(adsSeiten.f, adsSeiten.g),
   LEASING_IMPR: zahl(gsc.seitenplan_cluster.S_leasing.i), LEASING_POS: kom(gsc.seitenplan_cluster.S_leasing.pos, 0),
   T_BESUCH_KANAL: tabelleBesuchKanal(), T_EINSTIEG: tabelleEinstieg(),
