@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-27T15:35:43.032Z",
+  "erzeugt": "2026-09-27T15:48:33.413Z",
   "zeitraum": "2026-04-01 bis 2026-09-27",
   "quelle": "GA4-Exporte (PDF) in research/healthcheck/data/ga4-export-2026-09-27",
   "hinweis": "Seiten und Einstiegsseiten: nur die ersten 10 Zeilen des Exports",
@@ -170,5 +170,126 @@
         "besucher": 87
       }
     ]
-  }
+  },
+  "seiten_gruppen": {
+    "Allgemeine Seiten": {
+      "aufrufe": 5082,
+      "besucher_summe": 2991,
+      "sek_je_besucher": 38,
+      "seiten": [
+        "/",
+        "/pflegekraefte",
+        "/bewerbung_gesendet",
+        "/ueber-uns",
+        "/quiz",
+        "/kontakt",
+        "/jobs/fachkraefte-und-hilfskraefte",
+        "/jobs/bewerbung",
+        "/prop-ed-med",
+        "/impressum",
+        "/jobs",
+        "/datenschutz",
+        "/blog",
+        "/jobs/bewerbung/danke",
+        "/quiz/einrichtung",
+        "/datenschutzerklaerung",
+        "/404",
+        "/danke",
+        "/haftungsausschluss",
+        "//checkout",
+        "/blog/gehalt-gesundheits-krankenpfleger-berlin",
+        "/blog/gkp-gehalt-berlin-2025",
+        "/blog/wunschdienstplan-pflege-zeitarbeit",
+        "/q",
+        "/sitemap",
+        "/sitemap.xlm"
+      ]
+    },
+    "Anzeigenseiten": {
+      "aufrufe": 1181,
+      "besucher_summe": 917,
+      "sek_je_besucher": 31,
+      "seiten": [
+        "/zeitarbeit-pflege-berlin",
+        "/pflegeleasing-berlin",
+        "/krankenschwester-berlin",
+        "/krankenpfleger-berlin",
+        "/pflege-jobs-berlin"
+      ]
+    },
+    "Stellen für Hilfskräfte": {
+      "aufrufe": 575,
+      "besucher_summe": 423,
+      "sek_je_besucher": 52,
+      "seiten": [
+        "/jobs/job-als-pflegehelfer-in-ph",
+        "/jobs/job-als-einzelbetreuer-in-sitzwache",
+        "/jobs/job-in-wachkoma-beatmung",
+        "/jobs/job-als-alten-und-krankenpflegehelfer-in-aph-kph",
+        "/jobs/job-als-pflegefachassistent-in",
+        "/jobs/job-als-stationsassistent-in-stat"
+      ]
+    },
+    "Stellen für Fachkräfte": {
+      "aufrufe": 941,
+      "besucher_summe": 799,
+      "sek_je_besucher": 22,
+      "seiten": [
+        "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
+        "/jobs/job-als-examinierte-altenpfleger-in-ap",
+        "/jobs/job-als-ota-op-schwester",
+        "/jobs/job-als-krankenschwester-und-krankenpfleger",
+        "/recruiting/gesundheits-und-krankenpfleger",
+        "/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp",
+        "/jobs/job-als-imc-intensiv-kraft",
+        "/recruiting/altenpfleger",
+        "/jobs/fgkp-its",
+        "/jobs/fgkp-gerontopsychiatrie",
+        "/jobs/fgkp-geriatrie",
+        "/jobs/fgkp-imc",
+        "/jobs/fgkp-op-pflege",
+        "/jobs/fgkp-psychiatrie",
+        "/jobs/fgkp-stroke-unit",
+        "/jobs/fgkp-notfallpflege",
+        "/jobs/fgkp-onkologie",
+        "/jobs/gkkp-its-erwachsene",
+        "/jobs/job-ota-op-schwester"
+      ]
+    },
+    "Seiten für Einrichtungen": {
+      "aufrufe": 236,
+      "besucher_summe": 182,
+      "sek_je_besucher": 38,
+      "seiten": [
+        "/einrichtungen",
+        "/einrichtungen/arbeitnehmerueberlassung",
+        "/einrichtungen/personalvermittlung",
+        "/einrichtungen/team-coaching",
+        "/entleiher-kunden",
+        "/coachings"
+      ]
+    },
+    "Stellen für andere Berufe": {
+      "aufrufe": 349,
+      "besucher_summe": 306,
+      "sek_je_besucher": 25,
+      "seiten": [
+        "/jobs/job-als-rettungssanitaeter-in",
+        "/jobs/job-als-rettungsassistent-in-bzw-notfallsanitaeter-in",
+        "/recruiting/rettungssanitaeter",
+        "/jobs/job-als-sozialassistent-in",
+        "/jobs/medizinische-fachangestellte-mfa",
+        "/jobs/intern-bei-persos-personalmanagement",
+        "/jobs/buchhaltung-sachbearbeitung",
+        "/jobs/disposition-personalmanagent"
+      ]
+    }
+  },
+  "geraete": {
+    "handy": 1800,
+    "handy_gerundet": true,
+    "computer": 706,
+    "tablet": 12
+  },
+  "hinweis_gruppen": "besucher_summe = Summe der Besucher je Seite (ein Besucher mehrerer Seiten zaehlt mehrfach); sek_je_besucher = aktive Zeit je Besucher, nach Besuchern gewichtet"
 }
