@@ -10,6 +10,8 @@ const SITEMAP_EXCLUDE = [
   '/pflegekraefte-v2',
   '/prop-ed-med',
   '/links',
+  // noindex (datenschutz.astro:8) — eine noindex-Seite in der Sitemap ist ein Widerspruch.
+  '/datenschutz',
   '/bewerbung_gesendet',
   '/pflege-jobs-berlin',
   '/zeitarbeit-pflege-berlin',
