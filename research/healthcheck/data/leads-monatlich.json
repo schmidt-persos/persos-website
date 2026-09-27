@@ -1,0 +1,715 @@
+{
+  "erzeugt": "2026-09-27T12:33:24.740Z",
+  "quelle": "HubSpot Forms-API /form-integrations/v1/submissions",
+  "hinweis": "ads = Absende-Adresse mit Werbe-Kennung oder eine der 5 Ads-Landingpages; website = alles andere (Obergrenze, da gclid HubSpot nie erreicht)",
+  "formulare": {
+    "bewerbung": {
+      "name": "Bewerbung (Form C)",
+      "zielgruppe": "bewerber",
+      "roh": 581,
+      "tests": 59,
+      "echt": 522,
+      "monate": {
+        "2026-09": {
+          "gesamt": 94,
+          "herkunft": {
+            "website": 70,
+            "ads": 23,
+            "unbekannt": 1
+          },
+          "gruppen": {
+            "Hilfskraft": 49,
+            "Intern": 10,
+            "Fachkraft": 34,
+            "ohne Angabe": 1
+          }
+        },
+        "2026-08": {
+          "gesamt": 90,
+          "herkunft": {
+            "website": 57,
+            "ads": 31,
+            "kampagne": 1,
+            "unbekannt": 1
+          },
+          "gruppen": {
+            "Hilfskraft": 46,
+            "Intern": 5,
+            "Fachkraft": 38,
+            "ohne Angabe": 1
+          }
+        },
+        "2026-07": {
+          "gesamt": 98,
+          "herkunft": {
+            "website": 54,
+            "ads": 42,
+            "kampagne": 2
+          },
+          "gruppen": {
+            "Hilfskraft": 58,
+            "Fachkraft": 30,
+            "Intern": 10
+          }
+        },
+        "2026-06": {
+          "gesamt": 125,
+          "herkunft": {
+            "ads": 55,
+            "website": 64,
+            "kampagne": 2,
+            "unbekannt": 4
+          },
+          "gruppen": {
+            "Fachkraft": 36,
+            "Hilfskraft": 64,
+            "Intern": 20,
+            "ohne Angabe": 4,
+            "Andere Fachberufe": 1
+          }
+        },
+        "2026-05": {
+          "gesamt": 88,
+          "herkunft": {
+            "website": 41,
+            "ads": 32,
+            "kampagne": 5,
+            "unbekannt": 10
+          },
+          "gruppen": {
+            "Fachkraft": 17,
+            "Intern": 2,
+            "Andere Fachberufe": 4,
+            "Hilfskraft": 24,
+            "Sonstiges": 8,
+            "ohne Angabe": 33
+          }
+        },
+        "2026-04": {
+          "gesamt": 27,
+          "herkunft": {
+            "website": 10,
+            "unbekannt": 17
+          },
+          "gruppen": {
+            "ohne Angabe": 27
+          }
+        }
+      },
+      "seiten": {
+        "/jobs/job-als-pflegehelfer-in-ph": {
+          "gesamt": 45,
+          "herkunft": {
+            "website": 45
+          },
+          "gruppen": {
+            "Hilfskraft": 44,
+            "Fachkraft": 1
+          },
+          "monate": {
+            "2026-09": 15,
+            "2026-08": 11,
+            "2026-07": 5,
+            "2026-06": 9,
+            "2026-05": 5
+          }
+        },
+        "/pflegekraefte": {
+          "gesamt": 161,
+          "herkunft": {
+            "website": 153,
+            "ads": 8
+          },
+          "gruppen": {
+            "Intern": 36,
+            "Hilfskraft": 57,
+            "Fachkraft": 42,
+            "Sonstiges": 2,
+            "ohne Angabe": 24
+          },
+          "monate": {
+            "2026-09": 32,
+            "2026-08": 25,
+            "2026-07": 32,
+            "2026-06": 35,
+            "2026-05": 28,
+            "2026-04": 9
+          }
+        },
+        "/jobs/fgkp-its": {
+          "gesamt": 4,
+          "herkunft": {
+            "website": 4
+          },
+          "gruppen": {
+            "Fachkraft": 4
+          },
+          "monate": {
+            "2026-09": 1,
+            "2026-08": 3
+          }
+        },
+        "/jobs/job-als-einzelbetreuer-in-sitzwache": {
+          "gesamt": 32,
+          "herkunft": {
+            "website": 29,
+            "kampagne": 3
+          },
+          "gruppen": {
+            "Hilfskraft": 22,
+            "Fachkraft": 10
+          },
+          "monate": {
+            "2026-09": 11,
+            "2026-08": 3,
+            "2026-07": 11,
+            "2026-06": 6,
+            "2026-05": 1
+          }
+        },
+        "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp": {
+          "gesamt": 6,
+          "herkunft": {
+            "website": 6
+          },
+          "gruppen": {
+            "Fachkraft": 6
+          },
+          "monate": {
+            "2026-09": 2,
+            "2026-08": 1,
+            "2026-06": 2,
+            "2026-05": 1
+          }
+        },
+        "/jobs/job-als-alten-und-krankenpflegehelfer-in-aph-kph": {
+          "gesamt": 4,
+          "herkunft": {
+            "website": 4
+          },
+          "gruppen": {
+            "Hilfskraft": 3,
+            "Fachkraft": 1
+          },
+          "monate": {
+            "2026-09": 1,
+            "2026-08": 1,
+            "2026-05": 2
+          }
+        },
+        "/jobs/job-als-pflegefachassistent-in": {
+          "gesamt": 12,
+          "herkunft": {
+            "website": 11,
+            "kampagne": 1
+          },
+          "gruppen": {
+            "Hilfskraft": 12
+          },
+          "monate": {
+            "2026-09": 2,
+            "2026-08": 3,
+            "2026-06": 5,
+            "2026-05": 2
+          }
+        },
+        "/jobs/job-als-examinierte-altenpfleger-in-ap": {
+          "gesamt": 13,
+          "herkunft": {
+            "website": 13
+          },
+          "gruppen": {
+            "Fachkraft": 12,
+            "Hilfskraft": 1
+          },
+          "monate": {
+            "2026-09": 4,
+            "2026-08": 3,
+            "2026-06": 5,
+            "2026-05": 1
+          }
+        },
+        "/zeitarbeit-pflege-berlin": {
+          "gesamt": 68,
+          "herkunft": {
+            "ads": 68
+          },
+          "gruppen": {
+            "Fachkraft": 32,
+            "Hilfskraft": 33,
+            "Sonstiges": 2,
+            "ohne Angabe": 1
+          },
+          "monate": {
+            "2026-09": 13,
+            "2026-08": 10,
+            "2026-07": 9,
+            "2026-06": 23,
+            "2026-05": 13
+          }
+        },
+        "/jobs/job-als-rettungssanitaeter-in": {
+          "gesamt": 5,
+          "herkunft": {
+            "website": 4,
+            "kampagne": 1
+          },
+          "gruppen": {
+            "Hilfskraft": 4,
+            "Andere Fachberufe": 1
+          },
+          "monate": {
+            "2026-09": 1,
+            "2026-07": 2,
+            "2026-06": 1,
+            "2026-05": 1
+          }
+        },
+        "/pflegeleasing-berlin": {
+          "gesamt": 45,
+          "herkunft": {
+            "ads": 45
+          },
+          "gruppen": {
+            "Hilfskraft": 26,
+            "Fachkraft": 17,
+            "Sonstiges": 1,
+            "ohne Angabe": 1
+          },
+          "monate": {
+            "2026-09": 7,
+            "2026-08": 13,
+            "2026-07": 12,
+            "2026-06": 9,
+            "2026-05": 4
+          }
+        },
+        "/krankenpfleger-berlin": {
+          "gesamt": 25,
+          "herkunft": {
+            "ads": 25
+          },
+          "gruppen": {
+            "Hilfskraft": 12,
+            "Fachkraft": 8,
+            "Intern": 3,
+            "Sonstiges": 1,
+            "ohne Angabe": 1
+          },
+          "monate": {
+            "2026-09": 1,
+            "2026-08": 6,
+            "2026-07": 12,
+            "2026-06": 4,
+            "2026-05": 2
+          }
+        },
+        "/jobs/medizinische-fachangestellte-mfa": {
+          "gesamt": 4,
+          "herkunft": {
+            "website": 4
+          },
+          "gruppen": {
+            "Hilfskraft": 2,
+            "Fachkraft": 1,
+            "Andere Fachberufe": 1
+          },
+          "monate": {
+            "2026-09": 1,
+            "2026-08": 1,
+            "2026-07": 1,
+            "2026-06": 1
+          }
+        },
+        "(keine Adresse)": {
+          "gesamt": 33,
+          "herkunft": {
+            "unbekannt": 33
+          },
+          "gruppen": {
+            "ohne Angabe": 33
+          },
+          "monate": {
+            "2026-09": 1,
+            "2026-08": 1,
+            "2026-06": 4,
+            "2026-05": 10,
+            "2026-04": 17
+          }
+        },
+        "/jobs/fgkp-psychiatrie": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {
+            "Fachkraft": 1
+          },
+          "monate": {
+            "2026-09": 1
+          }
+        },
+        "/": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {
+            "Hilfskraft": 1
+          },
+          "monate": {
+            "2026-09": 1
+          }
+        },
+        "/kontakt": {
+          "gesamt": 5,
+          "herkunft": {
+            "website": 5
+          },
+          "gruppen": {
+            "Fachkraft": 4,
+            "Intern": 1
+          },
+          "monate": {
+            "2026-08": 3,
+            "2026-06": 1,
+            "2026-05": 1
+          }
+        },
+        "/jobs/job-als-ota-op-schwester": {
+          "gesamt": 3,
+          "herkunft": {
+            "website": 3
+          },
+          "gruppen": {
+            "Fachkraft": 3
+          },
+          "monate": {
+            "2026-08": 1,
+            "2026-05": 2
+          }
+        },
+        "/recruiting/gesundheits-und-krankenpfleger": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {
+            "Fachkraft": 1
+          },
+          "monate": {
+            "2026-08": 1
+          }
+        },
+        "/jobs/job-als-sozialassistent-in": {
+          "gesamt": 8,
+          "herkunft": {
+            "website": 4,
+            "kampagne": 4
+          },
+          "gruppen": {
+            "Hilfskraft": 5,
+            "Andere Fachberufe": 3
+          },
+          "monate": {
+            "2026-08": 3,
+            "2026-07": 2,
+            "2026-05": 3
+          }
+        },
+        "/krankenschwester-berlin": {
+          "gesamt": 36,
+          "herkunft": {
+            "ads": 36
+          },
+          "gruppen": {
+            "Hilfskraft": 18,
+            "Fachkraft": 8,
+            "Intern": 5,
+            "Sonstiges": 1,
+            "ohne Angabe": 4
+          },
+          "monate": {
+            "2026-08": 1,
+            "2026-07": 8,
+            "2026-06": 17,
+            "2026-05": 10
+          }
+        },
+        "/recruiting/altenpfleger": {
+          "gesamt": 2,
+          "herkunft": {
+            "website": 2
+          },
+          "gruppen": {
+            "Fachkraft": 1,
+            "ohne Angabe": 1
+          },
+          "monate": {
+            "2026-07": 1,
+            "2026-04": 1
+          }
+        },
+        "/blog": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {
+            "Hilfskraft": 1
+          },
+          "monate": {
+            "2026-07": 1
+          }
+        },
+        "/jobs/job-als-stationsassistent-in-stat": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {
+            "Fachkraft": 1
+          },
+          "monate": {
+            "2026-07": 1
+          }
+        },
+        "/jobs/fgkp-op-pflege": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {
+            "Fachkraft": 1
+          },
+          "monate": {
+            "2026-07": 1
+          }
+        },
+        "/jobs/intern-bei-persos-personalmanagement": {
+          "gesamt": 2,
+          "herkunft": {
+            "website": 2
+          },
+          "gruppen": {
+            "Intern": 2
+          },
+          "monate": {
+            "2026-06": 2
+          }
+        },
+        "/jobs/fgkp-notfallpflege": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {
+            "Fachkraft": 1
+          },
+          "monate": {
+            "2026-06": 1
+          }
+        },
+        "/jobs/buchhaltung-sachbearbeitung": {
+          "gesamt": 1,
+          "herkunft": {
+            "kampagne": 1
+          },
+          "gruppen": {
+            "Sonstiges": 1
+          },
+          "monate": {
+            "2026-05": 1
+          }
+        },
+        "/pflege-jobs-berlin": {
+          "gesamt": 1,
+          "herkunft": {
+            "ads": 1
+          },
+          "gruppen": {
+            "ohne Angabe": 1
+          },
+          "monate": {
+            "2026-05": 1
+          }
+        }
+      }
+    },
+    "quiz_pflegekraft": {
+      "name": "Quiz Pflegekraft (Form A)",
+      "zielgruppe": "bewerber",
+      "roh": 77,
+      "tests": 65,
+      "echt": 12,
+      "monate": {
+        "2026-09": {
+          "gesamt": 6,
+          "herkunft": {
+            "website": 6
+          },
+          "gruppen": {
+            "Sonstiges": 3,
+            "Fachkraft": 1,
+            "Hilfskraft": 1,
+            "Andere Fachberufe": 1
+          }
+        },
+        "2026-04": {
+          "gesamt": 6,
+          "herkunft": {
+            "unbekannt": 6
+          },
+          "gruppen": {
+            "ohne Angabe": 6
+          }
+        }
+      },
+      "seiten": {
+        "/quiz": {
+          "gesamt": 6,
+          "herkunft": {
+            "website": 6
+          },
+          "gruppen": {
+            "Sonstiges": 3,
+            "Fachkraft": 1,
+            "Hilfskraft": 1,
+            "Andere Fachberufe": 1
+          },
+          "monate": {
+            "2026-09": 6
+          }
+        },
+        "(keine Adresse)": {
+          "gesamt": 6,
+          "herkunft": {
+            "unbekannt": 6
+          },
+          "gruppen": {
+            "ohne Angabe": 6
+          },
+          "monate": {
+            "2026-04": 6
+          }
+        }
+      }
+    },
+    "anfrage_einrichtung": {
+      "name": "Anfrage Einrichtung (Form D)",
+      "zielgruppe": "kunde",
+      "roh": 34,
+      "tests": 22,
+      "echt": 12,
+      "monate": {
+        "2026-09": {
+          "gesamt": 3,
+          "herkunft": {
+            "website": 3
+          },
+          "gruppen": {}
+        },
+        "2026-08": {
+          "gesamt": 3,
+          "herkunft": {
+            "website": 3
+          },
+          "gruppen": {}
+        },
+        "2026-07": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {}
+        },
+        "2026-06": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {}
+        },
+        "2026-05": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {}
+        },
+        "2026-04": {
+          "gesamt": 3,
+          "herkunft": {
+            "unbekannt": 3
+          },
+          "gruppen": {}
+        }
+      },
+      "seiten": {
+        "/einrichtungen": {
+          "gesamt": 4,
+          "herkunft": {
+            "website": 4
+          },
+          "gruppen": {},
+          "monate": {
+            "2026-09": 2,
+            "2026-06": 1,
+            "2026-05": 1
+          }
+        },
+        "/einrichtungen/arbeitnehmerueberlassung": {
+          "gesamt": 3,
+          "herkunft": {
+            "website": 3
+          },
+          "gruppen": {},
+          "monate": {
+            "2026-09": 1,
+            "2026-08": 1,
+            "2026-07": 1
+          }
+        },
+        "/einrichtungen/team-coaching": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {},
+          "monate": {
+            "2026-08": 1
+          }
+        },
+        "/kontakt": {
+          "gesamt": 1,
+          "herkunft": {
+            "website": 1
+          },
+          "gruppen": {},
+          "monate": {
+            "2026-08": 1
+          }
+        },
+        "(keine Adresse)": {
+          "gesamt": 3,
+          "herkunft": {
+            "unbekannt": 3
+          },
+          "gruppen": {},
+          "monate": {
+            "2026-04": 3
+          }
+        }
+      }
+    },
+    "quiz_einrichtung": {
+      "name": "Quiz Einrichtung (Form B)",
+      "zielgruppe": "kunde",
+      "roh": 33,
+      "tests": 33,
+      "echt": 0,
+      "monate": {},
+      "seiten": {}
+    }
+  }
+}
