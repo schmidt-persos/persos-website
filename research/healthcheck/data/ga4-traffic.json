@@ -1,0 +1,174 @@
+{
+  "erzeugt": "2026-09-27T15:35:43.032Z",
+  "zeitraum": "2026-04-01 bis 2026-09-27",
+  "quelle": "GA4-Exporte (PDF) in research/healthcheck/data/ga4-export-2026-09-27",
+  "hinweis": "Seiten und Einstiegsseiten: nur die ersten 10 Zeilen des Exports",
+  "gesamt": {
+    "besuche": 3687,
+    "aktive_besuche": 2141,
+    "aktiv_quote_prozent": 58.07,
+    "dauer_je_besuch": "53s",
+    "besucher": 2558,
+    "seitenaufrufe": 8363,
+    "nutzer_gesamt": 2566,
+    "neue_besucher": 2509,
+    "wiederkehrende": 368
+  },
+  "kanaele": [
+    {
+      "kanal": "Paid Search",
+      "besuche": 1276,
+      "aktive_besuche": 768
+    },
+    {
+      "kanal": "Direct",
+      "besuche": 1150,
+      "aktive_besuche": 623
+    },
+    {
+      "kanal": "Organic Search",
+      "besuche": 997,
+      "aktive_besuche": 619
+    },
+    {
+      "kanal": "Referral",
+      "besuche": 116,
+      "aktive_besuche": 66
+    },
+    {
+      "kanal": "Unassigned",
+      "besuche": 65,
+      "aktive_besuche": 26
+    },
+    {
+      "kanal": "Paid Other",
+      "besuche": 39,
+      "aktive_besuche": 8
+    },
+    {
+      "kanal": "Organic Social",
+      "besuche": 16,
+      "aktive_besuche": 7
+    },
+    {
+      "kanal": "Cross-network",
+      "besuche": 12,
+      "aktive_besuche": 12
+    },
+    {
+      "kanal": "AI Assistant",
+      "besuche": 11,
+      "aktive_besuche": 9
+    }
+  ],
+  "seiten": {
+    "gesamt_zeilen": 99,
+    "top": [
+      {
+        "seite": "/",
+        "aufrufe": 1672,
+        "besucher": 849
+      },
+      {
+        "seite": "/pflegekraefte",
+        "aufrufe": 1183,
+        "besucher": 720
+      },
+      {
+        "seite": "/bewerbung_gesendet",
+        "aufrufe": 550,
+        "besucher": 381
+      },
+      {
+        "seite": "/zeitarbeit-pflege-berlin",
+        "aufrufe": 434,
+        "besucher": 327
+      },
+      {
+        "seite": "/ueber-uns",
+        "aufrufe": 399,
+        "besucher": 151
+      },
+      {
+        "seite": "/pflegeleasing-berlin",
+        "aufrufe": 288,
+        "besucher": 221
+      },
+      {
+        "seite": "/krankenschwester-berlin",
+        "aufrufe": 256,
+        "besucher": 222
+      },
+      {
+        "seite": "/quiz",
+        "aufrufe": 247,
+        "besucher": 178
+      },
+      {
+        "seite": "/kontakt",
+        "aufrufe": 204,
+        "besucher": 111
+      },
+      {
+        "seite": "/krankenpfleger-berlin",
+        "aufrufe": 184,
+        "besucher": 142
+      }
+    ]
+  },
+  "einstiegsseiten": {
+    "gesamt_zeilen": 60,
+    "top": [
+      {
+        "seite": "/",
+        "besuche": 1179,
+        "besucher": 765
+      },
+      {
+        "seite": "/pflegekraefte",
+        "besuche": 360,
+        "besucher": 308
+      },
+      {
+        "seite": "/zeitarbeit-pflege-berlin",
+        "besuche": 347,
+        "besucher": 309
+      },
+      {
+        "seite": "/pflegeleasing-berlin",
+        "besuche": 224,
+        "besucher": 197
+      },
+      {
+        "seite": "/krankenschwester-berlin",
+        "besuche": 217,
+        "besucher": 206
+      },
+      {
+        "seite": "/ueber-uns",
+        "besuche": 149,
+        "besucher": 85
+      },
+      {
+        "seite": "/krankenpfleger-berlin",
+        "besuche": 145,
+        "besucher": 132
+      },
+      {
+        "seite": "/bewerbung_gesendet",
+        "besuche": 112,
+        "besucher": 88
+      },
+      {
+        "seite": "(not set)",
+        "besuche": 100,
+        "besucher": 59
+      },
+      {
+        "seite": "/jobs/fachkraefte-und-hilfskraefte",
+        "besuche": 93,
+        "besucher": 87
+      }
+    ]
+  }
+}
