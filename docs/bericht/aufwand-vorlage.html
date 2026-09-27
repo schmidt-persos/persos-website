@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PERSOS · Aufwand und Zeitplan</title>
+<!-- Vorlage. Zahlen kommen aus docs/bericht/aufwand.json und eingaben.json, gefuellt von docs/bericht/build.mjs. -->
+<style>
+/*SCHRIFTEN*/
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root{ --blau:#1b5fad; --blau-blass:#eaf2fb; --orange:#fa6e10; --orange-blass:#fff2e8;
+  --tinte:#0d1826; --tinte-weich:#3f5570; --tinte-blass:#6b819b; --karte:#f7f9fc; --linie:#d7e3f0; }
+html,body{ margin:0; background:#fff; color:var(--tinte); font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:9pt; line-height:1.4; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+h1,h2,h3{ font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif; margin:0; line-height:1.2; }
+.marke{ color:var(--blau); font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; letter-spacing:.14em; font-size:9pt; }
+h1{ font-size:20pt; font-weight:800; margin:2mm 0 1mm; }
+.unter{ color:var(--tinte-weich); margin-bottom:3mm; }
+h2{ font-size:12pt; font-weight:800; margin:4mm 0 1.5mm; }
+table{ width:100%; border-collapse:collapse; font-size:8.3pt; margin:0 0 2mm; }
+th{ text-align:left; font-family:"Plus Jakarta Sans",sans-serif; font-weight:700; font-size:8.3pt; color:var(--tinte-weich);
+  border-bottom:2px solid var(--blau); padding:1.6mm 1.8mm; vertical-align:bottom; }
+td{ border-bottom:1px solid var(--linie); padding:1.2mm 1.8mm; vertical-align:top; }
+td.n, th.n{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; background:var(--blau-blass); }
+table.plan{ table-layout:fixed; } table.plan th:first-child, table.plan td:first-child{ width:48mm; }
+table.taet td:first-child{ width:48mm; white-space:nowrap; }
+table.plan th.n{ text-align:center; white-space:normal; } table.plan td.n{ text-align:center; }
+.klein{ font-size:7.8pt; color:var(--tinte-blass); }
+.quelle{ font-size:7.8pt; color:var(--tinte-blass); margin:0 0 3mm; }
+.kasten{ border:1px solid var(--linie); border-left:4px solid var(--blau); background:var(--karte); border-radius:0 4px 4px 0; padding:3mm 5mm; margin-top:4mm; }
+.kasten b{ font-family:"Plus Jakarta Sans",sans-serif; }
+</style>
+</head>
+<body>
+  <div class="marke">PERSOS PERSONAL SERVICES · ANLAGE ZUM WEBSITE-BERICHT</div>
+  <h1>Aufwand und Zeitplan</h1>
+  <p class="unter">Geplanter Aufwand je Monat, nach Tätigkeit. Stand {{AUFWAND_STAND}}.</p>
+
+  <h2>Monatsplan</h2>
+  <table class="plan">
+    {{T_AUFWAND}}
+  </table>
+  <p class="quelle">Stunden je Monat als Spanne (von–bis). Planwerte; der tatsächliche Aufwand hängt vom Umfang der Abstimmungen und Korrekturrunden ab. Jede Maßnahme beginnt mit Research und Abstimmung, veröffentlicht wird erst nach Ihrer Freigabe, die Wirkung wird sechs Wochen danach gemessen.</p>
+
+  <h2>Was die Tätigkeiten umfassen</h2>
+  <table class="taet">
+    {{T_TAETIGKEITEN}}
+  </table>
+
+  <h2>Bisher erbracht</h2>
+  <table>
+    <tr><th>Zeitraum</th><th>Leistung</th><th class="n">Stunden</th></tr>
+    {{T_BISHER_STUNDEN}}
+  </table>
+  <p class="quelle">Umfang zusätzlich belegt durch die Versionsverwaltung der Website: {{COMMITS}} Änderungen an {{ARBEITSTAGE}} Arbeitstagen seit {{GIT_VON}}.</p>
+
+
+</body>
+</html>

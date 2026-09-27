@@ -168,8 +168,7 @@ const gscKlicksGesamt = csv('Diagramm.csv').reduce((a, z) => a + (Number(z[1]) |
 const bisher = ein.leistung_bisher ?? [];
 const stundenBisher = bisher.reduce((a, z) => a + (z.stunden ?? 0), 0);
 function tabelleNachweis() {
-  return bisher.map((z) => `<tr><td>${z.zeitraum}</td><td>${z.leistung}</td><td class="n">${z.stunden} h</td></tr>`).join('')
-    + `<tr class="summe"><td colspan="2">Summe bisher</td><td class="n">${stundenBisher} h</td></tr>`;
+  return bisher.map((z) => `<tr><td>${z.zeitraum}</td><td>${z.leistung}</td></tr>`).join('');
 }
 const cpa = ein.ads_kosten_je_conversion_eur;
 
@@ -234,3 +233,30 @@ html = html.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_, k) => {
 if (fehlend.size) { console.error('❌ Platzhalter ohne Wert: ' + [...fehlend].join(', ')); process.exit(2); }
 writeFileSync(join(ROOT, 'docs/praesentation/leistungsbericht.html'), html);
 console.log(`✅ docs/praesentation/leistungsbericht.html (${gesamtBew} Bewerbungen, ${anfragen} Anfragen, ${git.commits} Commits)`);
+
+// ---------- Anlage „Aufwand und Zeitplan“ (docs/bericht/aufwand.json) ----------
+// Stunden stehen bewusst NUR in dieser Anlage, nicht im Bericht (Owner-Vorgabe 27.09.).
+const auf = lies('docs/bericht/aufwand.json');
+const spanne = ([a, b]) => (a === b ? `${a}` : `${a}–${b}`);
+function tabelleAufwand() {
+  const kopf = `<tr><th>Tätigkeit</th>${auf.monate.map((m) => `<th class="n">${m.name}<br><span class="klein">${m.inhalt}</span></th>`).join('')}</tr>`;
+  const zeilen = auf.taetigkeiten.map((t) => `<tr><td>${t.name}</td>${auf.monate.map((m) => `<td class="n">${spanne(t.stunden[m.key])} h</td>`).join('')}</tr>`).join('');
+  const summen = auf.monate.map((m) => auf.taetigkeiten.reduce(([a, b], t) => [a + t.stunden[m.key][0], b + t.stunden[m.key][1]], [0, 0]));
+  const summe = `<tr class="summe"><td>Summe je Monat</td>${summen.map((s) => `<td class="n">${spanne(s)} h</td>`).join('')}</tr>`;
+  auf.monate.forEach((m, i) => console.log(`   ${m.name.padEnd(11)} ${spanne(summen[i])} h`));
+  return kopf + zeilen + summe;
+}
+const AUFWERTE = {
+  AUFWAND_STAND: auf.stand,
+  T_AUFWAND: tabelleAufwand(),
+  T_TAETIGKEITEN: auf.taetigkeiten.map((t) => `<tr><td><b>${t.name}</b></td><td>${t.erklaerung}</td></tr>`).join(''),
+  T_BISHER_STUNDEN: bisher.map((z) => `<tr><td>${z.zeitraum}</td><td>${z.leistung}</td><td class="n">${z.stunden} h</td></tr>`).join('')
+    + `<tr class="summe"><td colspan="2">Summe bisher</td><td class="n">${stundenBisher} h</td></tr>`,
+  COMMITS: WERTE.COMMITS, ARBEITSTAGE: WERTE.ARBEITSTAGE, GIT_VON: WERTE.GIT_VON,
+};
+let anlage = readFileSync(join(ROOT, 'docs/bericht/aufwand-vorlage.html'), 'utf8');
+const fehlendA = new Set();
+anlage = anlage.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_, k) => (k in AUFWERTE ? String(AUFWERTE[k]) : (fehlendA.add(k), `{{${k}}}`)));
+if (fehlendA.size) { console.error('❌ Anlage, Platzhalter ohne Wert: ' + [...fehlendA].join(', ')); process.exit(2); }
+writeFileSync(join(ROOT, 'docs/praesentation/aufwand.html'), anlage);
+console.log('✅ docs/praesentation/aufwand.html');
