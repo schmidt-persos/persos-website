@@ -141,6 +141,38 @@ function tabelleSuchgruppen2() {
   return reihen.map(([r, e]) => { const g = gsc.gruppen[r]; return `<tr><td><b>${r === 'Kunden/B2B' ? 'Einrichtungen' : r}</b> <span class="klein">${e}</span></td><td class="n">${zahl(g.impressionen)}</td><td class="n">${g.klicks}</td><td class="n">${kom(g.pos_gewichtet, 1)}</td></tr>`; }).join('');
 }
 
+// ---------- Search-Console-Export (Rohdateien, research/healthcheck/data/gsc-export-2026-09-20) ----------
+function csv(datei) {
+  const text = readFileSync(join(ROOT, 'research/healthcheck/data/gsc-export-2026-09-20', datei), 'utf8');
+  const zeilen = []; let feld = '', zeile = [], inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) { if (c === '"' && text[i + 1] === '"') { feld += '"'; i++; } else if (c === '"') inQ = false; else feld += c; }
+    else if (c === '"') inQ = true;
+    else if (c === ',') { zeile.push(feld); feld = ''; }
+    else if (c === '\n') { zeile.push(feld); zeilen.push(zeile); zeile = []; feld = ''; }
+    else if (c !== '\r') feld += c;
+  }
+  if (feld || zeile.length) { zeile.push(feld); zeilen.push(zeile); }
+  return zeilen.slice(1);
+}
+const gscSeiten = csv('Seiten.csv');
+const sitzwacheGsc = gscSeiten.filter((z) => /sitzwache/.test(z[0]))
+  .reduce((a, z) => ({ klicks: a.klicks + Number(z[1]), impr: a.impr + Number(z[2]), pos: Number(z[4]) }), { klicks: 0, impr: 0, pos: 0 });
+const sitzwacheHs = Object.entries(bew.seiten).filter(([p]) => /sitzwache/.test(p))
+  .reduce((a, [, s]) => ({ gesamt: a.gesamt + s.gesamt, ads: a.ads + (s.herkunft.ads ?? 0) }), { gesamt: 0, ads: 0 });
+const stellenkasten = csv('Darstellung in der Suche.csv').find((z) => z[0] === 'Stellenangebot');
+const gscKlicksGesamt = csv('Diagramm.csv').reduce((a, z) => a + (Number(z[1]) || 0), 0);
+
+// ---------- Leistungsnachweis (Owner-Angabe) ----------
+const bisher = ein.leistung_bisher ?? [];
+const stundenBisher = bisher.reduce((a, z) => a + (z.stunden ?? 0), 0);
+function tabelleNachweis() {
+  return bisher.map((z) => `<tr><td>${z.zeitraum}</td><td>${z.leistung}</td><td class="n">${z.stunden} h</td></tr>`).join('')
+    + `<tr class="summe"><td colspan="2">Summe bisher</td><td class="n">${stundenBisher} h</td></tr>`;
+}
+const cpa = ein.ads_kosten_je_conversion_eur;
+
 const stundenSumme =Object.values(ein.stunden_owner_je_monat ?? {}).reduce((a, v) => (typeof v === 'number' ? a + v : a), 0);
 
 const WERTE = {
@@ -183,6 +215,13 @@ const WERTE = {
   ADS_HILF: adsSumme('Hilfskraft'), ADS_FACH: adsSumme('Fachkraft'),
   QUIZ_GESAMT: leads.formulare.quiz_pflegekraft.echt + leads.formulare.quiz_einrichtung.echt,
   VON_ZEILE: ein.absender ? ` · Von: ${ein.absender}` : '',
+  SITZ_KLICKS: sitzwacheGsc.klicks, SITZ_POS: kom(sitzwacheGsc.pos, 1), SITZ_BEW: sitzwacheHs.gesamt, SITZ_ADS: sitzwacheHs.ads,
+  SITZ_ADS_TEXT: sitzwacheHs.ads === 0 ? 'keine davon' : `${sitzwacheHs.ads} davon`,
+  STK_KLICKS: Number(stellenkasten[1]), GSC_KLICKS: zahl(gscKlicksGesamt), GA_STK: gaG('Google-Stellenkasten').aufrufe,
+  GA_ADS: gaG('Google Ads').aufrufe,
+  WERT_OHNE_ANZEIGE: cpa ? `${zahl(Math.round(gaOhne * cpa))} €` : OFFEN,
+  CPA: cpa ? `${zahl(cpa)} €` : OFFEN,
+  STUNDEN_BISHER: stundenBisher, T_NACHWEIS: tabelleNachweis(),
   T_GA4: tabelleGa4(), T_MONATE2: tabelleMonate2(), T_SEITEN2: tabelleSeiten2(), T_SUCHGRUPPEN2: tabelleSuchgruppen2(),
 };
 
