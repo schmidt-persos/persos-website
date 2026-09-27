@@ -398,6 +398,15 @@ let anlage = readFileSync(join(ROOT, 'docs/bericht/aufwand-vorlage.html'), 'utf8
 const fehlendA = new Set();
 anlage = anlage.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_, k) => (k in AUFWERTE ? String(AUFWERTE[k]) : (fehlendA.add(k), `{{${k}}}`)));
 if (fehlendA.size) { console.error('❌ Anlage, Platzhalter ohne Wert: ' + [...fehlendA].join(', ')); process.exit(2); }
-writeFileSync(join(ROOT, 'docs/praesentation/aufwand.html'), anlage);
-console.log('✅ docs/praesentation/aufwand.html');
+// Zwei Fassungen aus EINER Vorlage: BEN (Geschaeftsfuehrer, mit Abrechnung) und TEAM
+// (Gruppenchat: nur Arbeitszeit seit der Veroeffentlichung, ohne Gesamtbetrag/Restschulden/Werkzeugkosten).
+const fassung = (html, weg, bleibt) => html
+  .replace(new RegExp(`<!--${weg}-->[\\s\\S]*?<!--/${weg}-->`, 'g'), '')
+  .replace(new RegExp(`<!--/?${bleibt}-->`, 'g'), '');
+const ben = fassung(anlage, 'TEAM', 'BEN');
+const team = fassung(anlage, 'BEN', 'TEAM');
+if (/Restschulden|Gesamtbetrag|Werkzeugkosten|Lovable/.test(team)) { console.error('❌ Team-Fassung enthaelt Abrechnung'); process.exit(2); }
+writeFileSync(join(ROOT, 'docs/praesentation/aufwand.html'), ben);
+writeFileSync(join(ROOT, 'docs/praesentation/aufwand-team.html'), team);
+console.log('✅ docs/praesentation/aufwand.html + aufwand-team.html');
 

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<!-- Zwei Fassungen aus dieser Vorlage, Markierungen BEN und TEAM; build.mjs schneidet die jeweils andere heraus. -->
+<meta charset="utf-8">
+<title>PERSOS · Aufwand und Zeitplan</title>
+<!-- Vorlage. Zahlen kommen aus docs/bericht/aufwand.json und eingaben.json, gefuellt von docs/bericht/build.mjs. -->
+<style>
+/*SCHRIFTEN*/
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root{ --blau:#1b5fad; --blau-blass:#eaf2fb; --orange:#fa6e10; --orange-blass:#fff2e8;
+  --tinte:#0d1826; --tinte-weich:#3f5570; --tinte-blass:#6b819b; --karte:#f7f9fc; --linie:#d7e3f0; }
+html,body{ margin:0; background:#fff; color:var(--tinte); font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:9pt; line-height:1.4; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+h1,h2,h3{ font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif; margin:0; line-height:1.2; }
+.marke{ color:var(--blau); font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; letter-spacing:.14em; font-size:9pt; }
+h1{ font-size:20pt; font-weight:800; margin:2mm 0 1mm; }
+.unter{ color:var(--tinte-weich); margin-bottom:3mm; }
+h2{ font-size:12pt; font-weight:800; margin:4mm 0 1.5mm; }
+table{ width:100%; border-collapse:collapse; font-size:8.3pt; margin:0 0 2mm; }
+th{ text-align:left; font-family:"Plus Jakarta Sans",sans-serif; font-weight:700; font-size:8.3pt; color:var(--tinte-weich);
+  border-bottom:2px solid var(--blau); padding:1.6mm 1.8mm; vertical-align:bottom; }
+td{ border-bottom:1px solid var(--linie); padding:1.2mm 1.8mm; vertical-align:top; }
+td.n, th.n{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; background:var(--blau-blass); }
+table.plan{ table-layout:fixed; } table.plan th:first-child, table.plan td:first-child{ width:48mm; }
+table.taet td:first-child{ width:48mm; white-space:nowrap; }
+table.plan th.n{ text-align:center; white-space:normal; } table.plan td.n{ text-align:center; }
+.klein{ font-size:7.8pt; color:var(--tinte-blass); }
+.quelle{ font-size:7.8pt; color:var(--tinte-blass); margin:0 0 3mm; }
+.kasten{ border:1px solid var(--linie); border-left:4px solid var(--blau); background:var(--karte); border-radius:0 4px 4px 0; padding:3mm 5mm; margin-top:4mm; }
+.kasten b{ font-family:"Plus Jakarta Sans",sans-serif; }
+</style>
+</head>
+<body>
+  <div class="marke">PERSOS PERSONAL SERVICES · ANLAGE ZUM WEBSITE-BERICHT</div>
+  <h1>Aufwand und Zeitplan</h1>
+  <p class="unter">Geplanter Aufwand je Monat, nach Tätigkeit. Stand 27.09.2026.</p>
+
+  <h2>Monatsplan</h2>
+  <table class="plan">
+    <tr><th>Tätigkeit</th><th class="n">Oktober<br><span class="klein">Paket 1 · Fachkräfte zuerst</span></th><th class="n">November<br><span class="klein">Paket 2 · Fachkräfte in der Breite, dazu Einrichtungen</span></th><th class="n">Dezember<br><span class="klein">Paket 2 · weitere Qualifikationen</span></th><th class="n">Januar<br><span class="klein">Paket 3 · weitere Fachgebiete, Personalvermittlung</span></th><th class="n">ab Februar<br><span class="klein">Paket 3, Paket 4 Gehaltsreport, laufende Betreuung</span></th></tr><tr><td>Recherche und Auswertung</td><td class="n">5–7 h</td><td class="n">4–6 h</td><td class="n">4–6 h</td><td class="n">5–7 h</td><td class="n">3–4 h</td></tr><tr><td>Abstimmung mit PERSOS</td><td class="n">3–4 h</td><td class="n">2–3 h</td><td class="n">2–3 h</td><td class="n">2–3 h</td><td class="n">2–3 h</td></tr><tr><td>Konzeption</td><td class="n">3–4 h</td><td class="n">3–4 h</td><td class="n">2–3 h</td><td class="n">3–4 h</td><td class="n">2 h</td></tr><tr><td>Gestaltung und Bilder</td><td class="n">3–4 h</td><td class="n">4–6 h</td><td class="n">4–6 h</td><td class="n">4–5 h</td><td class="n">3–4 h</td></tr><tr><td>Umsetzung</td><td class="n">6–8 h</td><td class="n">5–7 h</td><td class="n">5–7 h</td><td class="n">5–7 h</td><td class="n">5–6 h</td></tr><tr><td>Test und Abnahme</td><td class="n">2–3 h</td><td class="n">2–3 h</td><td class="n">2–3 h</td><td class="n">2–3 h</td><td class="n">1–2 h</td></tr><tr><td>Veröffentlichung und Messung</td><td class="n">1–2 h</td><td class="n">1–2 h</td><td class="n">1–2 h</td><td class="n">1–2 h</td><td class="n">2 h</td></tr><tr><td>Fachartikel (Monatspaket)</td><td class="n">6–8 h</td><td class="n">6–8 h</td><td class="n">6–8 h</td><td class="n">6–8 h</td><td class="n">7–8 h</td></tr><tr class="summe"><td>Summe je Monat</td><td class="n">29–40 h</td><td class="n">27–39 h</td><td class="n">26–38 h</td><td class="n">28–39 h</td><td class="n">25–31 h</td></tr>
+  </table>
+  <p class="quelle">Stunden je Monat als Spanne (von–bis). Planwerte; der tatsächliche Aufwand hängt vom Umfang der Abstimmungen und Korrekturrunden ab. Jedes Paket beginnt mit Recherche und Abstimmung. Veröffentlicht wird erst nach eurer Freigabe, gemessen sechs Wochen danach.</p>
+
+  <h2>Was die Tätigkeiten umfassen</h2>
+  <table class="taet">
+    <tr><td><b>Recherche und Auswertung</b></td><td>Wettbewerb, Google-Daten, Analytics und HubSpot auswerten; Ergebnisse prüfen</td></tr><tr><td><b>Abstimmung mit PERSOS</b></td><td>Gespräche, Rückfragen, Material einholen, Freigaben</td></tr><tr><td><b>Konzeption</b></td><td>Aufbau der Seiten, Suchbegriffe, Texte, Entwürfe</td></tr><tr><td><b>Gestaltung und Bilder</b></td><td>Bilder, Grafiken, bewegte Elemente</td></tr><tr><td><b>Umsetzung</b></td><td>Seiten, Formulare, Messung der Bewerbungen, Gehalt und Datum je Stelle</td></tr><tr><td><b>Test und Abnahme</b></td><td>Prüfung auf Computer und Handy, Testbewerbungen, Korrekturrunden</td></tr><tr><td><b>Veröffentlichung und Messung</b></td><td>Veröffentlichen, Kontrolle danach, Monatsauswertung</td></tr><tr><td><b>Fachartikel (Monatspaket)</b></td><td>ein Artikel im Monat, 1.800–2.500 Wörter, für Google aufbereitet, mit eigenen Grafiken</td></tr>
+  </table>
+
+  <div style="break-before:page"></div>
+  <div class="marke">ANLAGE · SEITE 2</div>
+  <h1>Bisher erbracht</h1>
+  
+  <p class="unter">Arbeitszeit seit der Veröffentlichung der Website.</p>
+
+  
+
+  <h2>Seit der Veröffentlichung</h2>
+  <table>
+    <tr><th>Zeitraum</th><th>Leistung</th><th class="n">Stunden</th></tr>
+    <tr><td>Veröffentlichung bis Mitte September 2026</td><td>Laufende Betreuung, Abstimmungen und Anpassungen</td><td class="n">60 h</td></tr><tr><td>21. bis 26. September</td><td>Seite „Pflegefachkraft Berlin“: Konzept, Recherche, Gestaltung, bewegte Grafik zur Vergütung, elf Bilder, fünf Abstimmungsrunden</td><td class="n">8 h</td></tr><tr><td>27. September</td><td>Google-Analyse und Reparatur (live), Auswertung von Google Analytics und HubSpot, dieser Bericht</td><td class="n">4 h</td></tr><tr class="summe"><td colspan="2">Summe seit der Veröffentlichung</td><td class="n">72 h</td></tr>
+  </table>
+  
+  <p class="quelle">Umfang zusätzlich belegt durch die Versionsverwaltung der Website: 296 Änderungen an 43 Arbeitstagen seit 06.04.2026.</p>
+
+</body>
+</html>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<!-- Zwei Fassungen aus dieser Vorlage, Markierungen BEN und TEAM; build.mjs schneidet die jeweils andere heraus. -->
 <meta charset="utf-8">
 <title>PERSOS · Aufwand und Zeitplan</title>
 <!-- Vorlage. Zahlen kommen aus docs/bericht/aufwand.json und eingaben.json, gefuellt von docs/bericht/build.mjs. -->
@@ -40,7 +41,7 @@ table.plan th.n{ text-align:center; white-space:normal; } table.plan td.n{ text-
   <table class="plan">
     {{T_AUFWAND}}
   </table>
-  <p class="quelle">Stunden je Monat als Spanne (von–bis). Planwerte; der tatsächliche Aufwand hängt vom Umfang der Abstimmungen und Korrekturrunden ab. Jedes Paket beginnt mit Recherche und Abstimmung. Veröffentlicht wird erst nach deiner Freigabe, gemessen sechs Wochen danach.</p>
+  <p class="quelle">Stunden je Monat als Spanne (von–bis). Planwerte; der tatsächliche Aufwand hängt vom Umfang der Abstimmungen und Korrekturrunden ab. Jedes Paket beginnt mit Recherche und Abstimmung. Veröffentlicht wird erst nach <!--BEN-->deiner<!--/BEN--><!--TEAM-->eurer<!--/TEAM--> Freigabe, gemessen sechs Wochen danach.</p>
 
   <h2>Was die Tätigkeiten umfassen</h2>
   <table class="taet">
@@ -50,24 +51,27 @@ table.plan th.n{ text-align:center; white-space:normal; } table.plan td.n{ text-
   <div style="break-before:page"></div>
   <div class="marke">ANLAGE · SEITE 2</div>
   <h1>Bisher erbracht</h1>
-  <p class="unter">Leistungen und Kosten seit Beginn des Projekts im März 2026, getrennt nach Bauphase und der Zeit danach.</p>
+  <!--BEN--><p class="unter">Leistungen und Kosten seit Beginn des Projekts im März 2026, getrennt nach Bauphase und der Zeit danach.</p><!--/BEN-->
+  <!--TEAM--><p class="unter">Arbeitszeit seit der Veröffentlichung der Website.</p><!--/TEAM-->
 
+  <!--BEN-->
   <h2>Bauphase März bis April 2026: Gesamtbetrag vereinbart</h2>
   <table>
     <tr><th>Posten</th><th class="n">Umfang</th></tr>
     {{T_BAU}}
   </table>
   <div class="kasten"><b>Vereinbarter Gesamtbetrag nach Abzug der alten Restschulden, die bei dir offen waren: {{PAUSCHALE}}.</b> Damit sind Arbeitszeit und Werkzeugkosten der Bauphase abgegolten.</div>
+  <!--/BEN-->
 
-  <h2>Seit der Veröffentlichung: nicht im Gesamtbetrag enthalten</h2>
+  <h2>Seit der Veröffentlichung<!--BEN-->: nicht im Gesamtbetrag enthalten<!--/BEN--></h2>
   <table>
     <tr><th>Zeitraum</th><th>Leistung</th><th class="n">Stunden</th></tr>
     {{T_DANACH_STUNDEN}}
   </table>
-  <table>
+  <!--BEN--><table>
     <tr><th>Zeitraum</th><th>Werkzeugkosten</th><th class="n">Betrag</th></tr>
     {{T_DANACH_KOSTEN}}
-  </table>
+  </table><!--/BEN-->
   <p class="quelle">Umfang zusätzlich belegt durch die Versionsverwaltung der Website: {{COMMITS}} Änderungen an {{ARBEITSTAGE}} Arbeitstagen seit {{GIT_VON}}.</p>
 
 </body>
