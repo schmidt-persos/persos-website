@@ -130,7 +130,7 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
 .kasten.gruen .kt{ color:var(--gruen); } .kasten.rot .kt{ color:var(--rot); }
 .begriffe{ display:grid; grid-template-columns:1fr 1fr; gap:2mm 6mm; font-size:8.8pt; }
 .begriffe div{ break-inside:avoid; } .begriffe b{ display:block; font-family:"Plus Jakarta Sans",sans-serif; }
-.beleg img{ width:100%; display:block; margin-bottom:2mm; }
+.beleg img{ width:100%; max-height:98mm; object-fit:contain; display:block; margin-bottom:2mm; }
 </style>
 </head>
 <body>
@@ -207,7 +207,7 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
     <tr><th>Herkunft</th><th class="n">Besuche</th><th class="n">Anteil</th><th class="n">Bewerbungen und Anfragen</th><th class="n">je 100 Besuche</th></tr>
     <tr><td><b>Bezahlte Google-Anzeigen</b><br><span class="klein">Google Ads</span></td><td class="n">1.276</td><td class="n">35 %</td><td class="n">229</td><td class="n"><b>18</b></td></tr><tr><td><b>Direkt aufgerufen</b><br><span class="klein">Adresse, Lesezeichen, WhatsApp, E-Mail</span></td><td class="n">1.150</td><td class="n">31 %</td><td class="n">172</td><td class="n"><b>15</b></td></tr><tr><td><b>Google-Suche und Google-Jobs</b><br><span class="klein">unbezahlte Suchergebnisse, auch Bing</span></td><td class="n">997</td><td class="n">27 %</td><td class="n">101</td><td class="n"><b>10</b></td></tr><tr><td><b>Übrige</b><br><span class="klein">andere Seiten, ChatGPT, soziale Netzwerke, unklar</span></td><td class="n">264</td><td class="n">7 %</td><td class="n">48</td><td class="n">–</td></tr><tr class="summe"><td>Zusammen</td><td class="n">3.687</td><td class="n">100 %</td><td class="n">550</td><td class="n">15</td></tr>
   </table>
-  <p class="fuss-quelle">Quelle: Google Analytics. Bewerbungen und Anfragen = Aufrufe der Bestätigungsseite nach dem Absenden.</p>
+  <p class="fuss-quelle">Quelle: Google Analytics, Originalansichten in Anhang C. Bewerbungen und Anfragen = Aufrufe der Bestätigungsseite nach dem Absenden.</p>
 
   <div class="kasten">
     <div class="kt">Manche haben sich mehrfach beworben</div>
@@ -482,6 +482,38 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
   </table>
   <p class="fuss-quelle">Zwei Einschränkungen: Auf den Anzeigenseiten ist „Pflegefachkraft“ im Formular vorausgewählt; die Zahl der Fachkräfte dort ist deshalb eher zu hoch.
     Dasselbe gilt für OTA/ATA bei Sitzwache und Stationsassistenz. Rohdaten und Auswertungsskripte liegen in der Versionsverwaltung unter docs/bericht/ und research/healthcheck/data/.</p>
+</section>
+
+<!-- ═══════════ ANHANG C BELEGE ═══════════ -->
+<section class="seite anhang">
+  <h2>Anhang C · Belege aus Google Analytics</h2>
+  <p class="h2sub">Originalansichten, exportiert aus dem PERSOS-Konto am 27.09.2026, Zeitraum 1. April bis 27. September 2026.</p>
+  <div class="beleg">
+    <img src="../bericht/belege/ga4-besuche-nach-herkunft.png" alt="Google Analytics: Besuche nach Herkunft">
+    <div class="klein"><b>Besuche nach Herkunft</b> (Kapitel 2): 3.687 Besuche, Paid Search = bezahlte Google-Anzeigen, Direct = direkt aufgerufen, Organic Search = Google-Suche.</div>
+  </div>
+  <div class="beleg">
+    <img src="../bericht/belege/ga4-danke-seite-herkunft.png" alt="Google Analytics: Aufrufe der Bestätigungsseite nach Herkunft">
+    <div class="klein"><b>Bewerbungen und Anfragen je Tag und Herkunft</b> (Kapitel 2): Aufrufe der Bestätigungsseite nach dem Absenden. Gleichmäßig über den ganzen Zeitraum, ohne Einbruch.</div>
+  </div>
+</section>
+
+<section class="seite anhang">
+  <div class="beleg">
+    <img src="../bericht/belege/ga4-einstiegsseiten.png" alt="Google Analytics: Einstiegsseiten">
+    <div class="klein"><b>Einstiegsseiten</b> (Kapitel 2): erste Seite jedes Besuchs, 2.558 Besucher.</div>
+  </div>
+  <div class="beleg">
+    <img src="../bericht/belege/ga4-seitenaufrufe.png" alt="Google Analytics: Seitenaufrufe">
+    <div class="klein"><b>Seitenaufrufe</b> (Kapitel 2 und 3): 8.363 Aufrufe. Die vollständige Liste aller 99 Seiten liegt als Export vor.</div>
+  </div>
+</section>
+
+<section class="seite anhang">
+  <div class="beleg">
+    <img src="../bericht/belege/ga4-geraete.png" alt="Google Analytics: Geräte und Betriebssysteme">
+    <div class="klein"><b>Geräte</b> (Kapitel 2): web / mobile = Handy, web / desktop = Computer, web / tablet = Tablet.</div>
+  </div>
 </section>
 
 </body>
