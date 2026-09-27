@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-09-27T15:02:26.272Z",
+  "erzeugt": "2026-09-27T16:09:21.474Z",
   "quelle": "HubSpot Forms-API /form-integrations/v1/submissions",
   "hinweis": "ads = Absende-Adresse mit Werbe-Kennung oder eine der 5 Ads-Landingpages; website = alles andere (Obergrenze, da gclid HubSpot nie erreicht)",
   "formulare": {
@@ -841,5 +841,16 @@
       "monate": {},
       "seiten": {}
     }
+  },
+  "personen": {
+    "hinweis": "alle vier Formulare, echte Einsendungen, gezaehlt ueber die E-Mail-Adresse; geschwaerzte Adressen getrennt",
+    "einsendungen_mit_email": 504,
+    "einsendungen_geschwaerzt": 42,
+    "verschiedene_emails": 410,
+    "personen_einmal": 335,
+    "personen_mehrfach": 75,
+    "einsendungen_von_mehrfach": 169,
+    "mehrfach_ueber_mehrere_seiten": 39,
+    "hoechste_anzahl": 4
   }
 }

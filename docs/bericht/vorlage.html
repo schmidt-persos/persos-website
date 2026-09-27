@@ -199,7 +199,7 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
     <div class="zahl"><b>{{BESUCHER}}</b><span>Besucher, davon {{WIEDERKEHR}} mehr als einmal</span></div>
     <div class="zahl"><b>{{BESUCHE}}</b><span>Besuche</span></div>
     <div class="zahl"><b>{{SEITENAUFRUFE}}</b><span>aufgerufene Seiten</span></div>
-    <div class="zahl gruen"><b>{{GA_GESAMT}}</b><span>Bewerbungen und Anfragen, abgeschickt von {{GA_PERSONEN}} Personen</span></div>
+    <div class="zahl gruen"><b>{{GA_GESAMT}}</b><span>Bewerbungen und Anfragen, davon {{P_MEHRFACH}} Personen mehrfach</span></div>
   </div>
 
   <h3>Woher die Besucher kommen und wer sich bewirbt</h3>
@@ -207,8 +207,15 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
     <tr><th>Herkunft</th><th class="n">Besuche</th><th class="n">Anteil</th><th class="n">Bewerbungen und Anfragen</th><th class="n">je 100 Besuche</th></tr>
     {{T_BESUCH_KANAL}}
   </table>
-  <p class="fuss-quelle">Quelle: Google Analytics. Bewerbungen und Anfragen = Aufrufe der Bestätigungsseite nach dem Absenden.
-    Gegenprobe: HubSpot zählt im selben Zeitraum {{HS_ECHT_GESAMT}} echte Einsendungen.</p>
+  <p class="fuss-quelle">Quelle: Google Analytics. Bewerbungen und Anfragen = Aufrufe der Bestätigungsseite nach dem Absenden.</p>
+
+  <div class="kasten">
+    <div class="kt">Manche haben sich mehrfach beworben</div>
+    <p>Alle Einsendungen sind gezählt, keine ist herausgenommen. In HubSpot stehen {{HS_ECHT_GESAMT}} echte Einsendungen.
+      {{P_MAIL}} davon kommen von {{P_PERSONEN}} Personen: {{P_EINMAL}} haben einmal geschickt, {{P_MEHRFACH}} zwei- bis {{P_MAX}}-mal
+      (zusammen {{P_MEHRFACH_EINS}} Einsendungen). {{P_MEHRERE_SEITEN}} von ihnen haben sich über verschiedene Stellen oder Seiten beworben.
+      Bei {{P_GESCHW}} Einsendungen ist die E-Mail-Adresse in HubSpot gelöscht; wer dahinter steht, ist nicht mehr erkennbar.</p>
+  </div>
 
   <p>Die meisten kommen mit dem Handy: {{HANDY}} Besucher, dazu {{COMPUTER}} am Computer und {{TABLET}} mit einem Tablet.</p>
   <h3>Wo die Besucher einsteigen</h3>

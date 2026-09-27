@@ -93,6 +93,10 @@ async function alleEinsendungen(guid) {
 
 const ergebnis = { erzeugt: new Date().toISOString(), quelle: 'HubSpot Forms-API /form-integrations/v1/submissions', hinweis: 'ads = Absende-Adresse mit Werbe-Kennung oder eine der 5 Ads-Landingpages; website = alles andere (Obergrenze, da gclid HubSpot nie erreicht)', formulare: {} };
 const unbekannt = new Set();
+// Mehrfach-Einsendungen: gezaehlt ueber die E-Mail-Adresse (klein geschrieben).
+// Gespeichert werden NUR Zahlen, keine Adressen.
+const alleMails = new Map();
+let geschwaerzt = 0;
 
 for (const f of FORMULARE) {
   const roh = await alleEinsendungen(f.guid);
@@ -101,6 +105,10 @@ for (const f of FORMULARE) {
   const monate = {};
   const seiten = {};
   for (const s of echt) {
+    // "*redacted*" = von HubSpot geschwaerzt (Loeschung): viele verschiedene Personen, NICHT eine.
+    const mail = wert(s, 'email').toLowerCase();
+    if (mail === '*redacted*') geschwaerzt++;
+    else if (mail) { const x = alleMails.get(mail) ?? { n: 0, seiten: new Set() }; x.n++; x.seiten.add(herkunft(s.pageUrl).pfad); alleMails.set(mail, x); }
     const m = new Date(s.submittedAt).toISOString().slice(0, 7);
     const { art, pfad } = herkunft(s.pageUrl);
     let gruppe = null;
@@ -136,6 +144,20 @@ if (unbekannt.size) {
   for (const u of unbekannt) console.error('   ' + u);
   process.exit(2);
 }
+
+const mehrfach = [...alleMails.values()].filter((x) => x.n > 1);
+ergebnis.personen = {
+  hinweis: 'alle vier Formulare, echte Einsendungen, gezaehlt ueber die E-Mail-Adresse; geschwaerzte Adressen getrennt',
+  einsendungen_mit_email: [...alleMails.values()].reduce((a, x) => a + x.n, 0),
+  einsendungen_geschwaerzt: geschwaerzt,
+  verschiedene_emails: alleMails.size,
+  personen_einmal: alleMails.size - mehrfach.length,
+  personen_mehrfach: mehrfach.length,
+  einsendungen_von_mehrfach: mehrfach.reduce((a, x) => a + x.n, 0),
+  mehrfach_ueber_mehrere_seiten: mehrfach.filter((x) => x.seiten.size > 1).length,
+  hoechste_anzahl: Math.max(0, ...[...alleMails.values()].map((x) => x.n)),
+};
+console.log('Personen:', ergebnis.personen);
 
 mkdirSync(dirname(ZIEL), { recursive: true });
 writeFileSync(ZIEL, JSON.stringify(ergebnis, null, 2) + '\n');

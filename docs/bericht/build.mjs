@@ -218,19 +218,21 @@ function tabelleBesuchKanal() {
   // Bewerbungen = Aufrufe der Bestaetigungsseite nach Herkunft (ga4-danke-herkunft.json).
   const reihen = [
     ['Bezahlte Google-Anzeigen', 'Google Ads', kanalBesuche('Paid Search'), gaG('Google Ads').aufrufe],
-    ['Direkt aufgerufen', 'Adresse eingegeben, Lesezeichen, Link aus WhatsApp oder E-Mail', kanalBesuche('Direct'), gaG('Direktaufruf').aufrufe],
+    ['Direkt aufgerufen', 'Adresse, Lesezeichen, WhatsApp, E-Mail', kanalBesuche('Direct'), gaG('Direktaufruf').aufrufe],
     ['Google-Suche und Google-Jobs', 'unbezahlte Suchergebnisse, auch Bing', kanalBesuche('Organic Search'), gaG('Google-Suche').aufrufe + gaG('Google-Stellenkasten').aufrufe],
   ];
   const rest = tr.gesamt.besuche - reihen.reduce((a, r) => a + r[2], 0);
   const restBew = ga.gesamt.aufrufe - reihen.reduce((a, r) => a + r[3], 0);
   const r = ([name, erkl, b, bew], quote = true) => `<tr><td><b>${name}</b><br><span class="klein">${erkl}</span></td><td class="n">${zahl(b)}</td><td class="n">${pct(b, tr.gesamt.besuche)} %</td><td class="n">${bew}</td><td class="n">${quote ? '<b>' + Math.round((bew / b) * 100) + '</b>' : '–'}</td></tr>`;
   return reihen.map((x) => r(x)).join('')
-    + r(['Übrige', 'Verweise von anderen Seiten, ChatGPT, soziale Netzwerke, nicht zuzuordnen', rest, restBew], false)
+    + r(['Übrige', 'andere Seiten, ChatGPT, soziale Netzwerke, unklar', rest, restBew], false)
     + `<tr class="summe"><td>Zusammen</td><td class="n">${zahl(tr.gesamt.besuche)}</td><td class="n">100 %</td><td class="n">${ga.gesamt.aufrufe}</td><td class="n">${Math.round((ga.gesamt.aufrufe / tr.gesamt.besuche) * 100)}</td></tr>`;
 }
 const SEITENNAME = { '/': 'Startseite', '/pflegekraefte': 'Pflegekräfte (Hauptseite für Bewerber)', '/zeitarbeit-pflege-berlin': 'Anzeigenseite Zeitarbeit Pflege', '/pflegeleasing-berlin': 'Anzeigenseite Pflegeleasing', '/krankenschwester-berlin': 'Anzeigenseite Krankenschwester', '/krankenpfleger-berlin': 'Anzeigenseite Krankenpfleger', '/ueber-uns': 'Über uns', '/jobs/fachkraefte-und-hilfskraefte': 'Alte Adresse der früheren Website <span class="klein">(führte bis 27.09. auf keine Seite, seitdem umgeleitet)</span>' };
 function tabelleEinstieg() {
-  return tr.einstiegsseiten.top.filter((e) => SEITENNAME[e.seite])
+  const echt = tr.einstiegsseiten.top.filter((e) => SEITENNAME[e.seite]);
+  // Die vier haeufigsten, dazu die alte Adresse (Befund der Weiterleitungs-Reparatur).
+  return [...echt.slice(0, 4), ...echt.slice(4).filter((e) => e.seite === '/jobs/fachkraefte-und-hilfskraefte')]
     .map((e) => `<tr><td>${SEITENNAME[e.seite]}</td><td class="n">${zahl(e.besuche)}</td><td class="n">${pct(e.besuche, tr.gesamt.besuche)} %</td></tr>`).join('');
 }
 
@@ -332,6 +334,10 @@ const WERTE = {
   AKTIV_PCT: Math.round(tr.gesamt.aktiv_quote_prozent), EINSTIEG_GESAMT: tr.einstiegsseiten.gesamt_zeilen,
   BEW_JE_100: Math.round((ga.gesamt.aufrufe / tr.gesamt.besuche) * 100), GA_PERSONEN: zahl(ga.gesamt.personen),
   BESUCHER_PCT_BEW: pct(ga.gesamt.personen, tr.gesamt.besucher),
+  P_MAIL: leads.personen.einsendungen_mit_email, P_GESCHW: leads.personen.einsendungen_geschwaerzt,
+  P_PERSONEN: leads.personen.verschiedene_emails, P_EINMAL: leads.personen.personen_einmal,
+  P_MEHRFACH: leads.personen.personen_mehrfach, P_MEHRFACH_EINS: leads.personen.einsendungen_von_mehrfach,
+  P_MEHRERE_SEITEN: leads.personen.mehrfach_ueber_mehrere_seiten, P_MAX: leads.personen.hoechste_anzahl,
   T_GA4: tabelleGa4(), T_MONATE2: tabelleMonate2(), T_SEITEN2: tabelleSeiten2(), T_SUCHGRUPPEN2: tabelleSuchgruppen2(),
 };
 
