@@ -127,6 +127,9 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
 
 
 .beleg{ break-inside:avoid; border:1px solid var(--linie); border-radius:4px; padding:3mm; margin-top:3mm; }
+.kasten.gruen .kt{ color:var(--gruen); } .kasten.rot .kt{ color:var(--rot); }
+.begriffe{ display:grid; grid-template-columns:1fr 1fr; gap:2mm 6mm; font-size:8.8pt; }
+.begriffe div{ break-inside:avoid; } .begriffe b{ display:block; font-family:"Plus Jakarta Sans",sans-serif; }
 .beleg img{ width:100%; display:block; margin-bottom:2mm; }
 </style>
 </head>
@@ -137,356 +140,330 @@ tr.summe td{ border-top:2px solid var(--tinte-weich); font-weight:700; }
   <div>
     <div class="marke">PERSOS PERSONAL SERVICES · WEBSITE-BERICHT</div>
     <h1>Website-Leistung<br>April bis September 2026</h1>
-    <p class="unter">Ergebnis, Marktlage und Maßnahmenplan für die Gewinnung von Pflegefachkräften und Einrichtungen.</p>
+    <p class="unter">Wie viele Bewerbungen die Website bringt, warum zu wenige Fachkräfte darunter sind und was wir vorschlagen.</p>
   </div>
   <div>
     <div class="statusband">
-      <div><b>550 Bewerbungen und Anfragen</b><span>abgeschlossen über die Website, 1. April bis 27. September</span></div>
-      <div><b>53 % ohne Anzeige</b><span>Google Ads: 42 %</span></div>
-      <div class="warn"><b>46 % Hilfskräfte</b><span>Ziel: Fachkräfte. Heute 30 %</span></div>
+      <div><b>550 Bewerbungen und Anfragen</b><span>über die Website, 1. April bis 27. September</span></div>
+      <div><b>53 % ohne bezahlte Anzeige</b><span>über Google-Anzeigen: 42 %</span></div>
+      <div class="warn"><b>30 % Fachkräfte</b><span>46 % der Bewerber sind Hilfskräfte</span></div>
     </div>
     <p class="quelle" style="margin-top:6mm">Für: Persos Personal Services GmbH · Stand 27.09.2026<br>
-      Quellen: Google Analytics, HubSpot, Google Search Console, Wettbewerbsanalyse vom 27.09.2026.</p>
+      Quellen: Google Analytics, HubSpot, Google Search Console, Wettbewerbsvergleich vom 27.09.2026. Begriffe erklärt im Anhang A.</p>
   </div>
 </section>
 
-<!-- ═══════════ 1 ZUSAMMENFASSUNG ═══════════ -->
+<!-- ═══════════ 1 AUF EINEN BLICK ═══════════ -->
 <section class="seite">
-  <h2><span class="nr">1</span> Zusammenfassung</h2>
+  <h2><span class="nr">1</span> Auf einen Blick</h2>
   <p class="h2sub">Das Wichtigste auf einer Seite.</p>
 
   <div class="zahlen">
-    <div class="zahl"><b>550</b><span>abgeschlossene Bewerbungen und Anfragen</span></div>
-    <div class="zahl gruen"><b>290</b><span>davon ohne Anzeige, das sind 53 %</span></div>
-    <div class="zahl rot"><b>46 %</b><span>der Bewerber sind Hilfskräfte</span></div>
+    <div class="zahl"><b>550</b><span>Bewerbungen und Anfragen seit 1. April</span></div>
+    <div class="zahl gruen"><b>290</b><span>davon ohne bezahlte Anzeige</span></div>
+    <div class="zahl rot"><b>30 %</b><span>der Bewerber sind Fachkräfte</span></div>
     <div class="zahl rot"><b>12</b><span>Anfragen von Einrichtungen</span></div>
   </div>
 
-  <p class="lead">Die Website bringt seit April gleichmäßig Bewerbungen, rund drei am Tag. Mehr als die
-    Hälfte davon kommt ohne bezahlte Anzeige: über die Google-Suche, den Google-Stellenkasten, direkte Aufrufe und
-    andere Suchmaschinen. Einen Einbruch im August gab es nicht.</p>
-
-  <h3>Handlungsbedarf</h3>
-  <ul class="liste">
-    <li><strong>Falsche Zielgruppe.</strong> 46 % der Bewerber sind Hilfskräfte, 30 % Fachkräfte. Auch die
-      Anzeigen für Fachkräfte bringen mehrheitlich Hilfskräfte, weil Formular und Seiten sie ausdrücklich einladen.</li>
-    <li><strong>Einrichtungen finden PERSOS nicht.</strong> Bei Suchen wie „pflege leasing berlin“ steht PERSOS im Schnitt
-      auf Platz 25,1. Ergebnis: 12 Kundenanfragen in fünf Monaten.</li>
-    <li><strong>Die Herkunft einzelner Bewerber ist in HubSpot nicht sichtbar.</strong> Die Anzeigen-Kennung wird nicht
-      übernommen. Es ist deshalb nicht messbar, welche Anzeige welchen Bewerber gebracht hat.</li>
-  </ul>
-
-  <h3>Empfehlung für die nächsten acht Wochen</h3>
-  <ol class="liste">
-    <li>Bewerbungswege und Anzeigen konsequent auf examinierte Fachkräfte ausrichten und die fertige Seite
-      „Pflegefachkraft Berlin“ live nehmen.</li>
-    <li>Stellenübersicht und Stellendaten erneuern (Gehalt, Datum), um im Google-Stellenkasten sichtbar zu sein.</li>
-    <li>Eine starke Seite „Pflegeleasing Berlin“ für Einrichtungen aufbauen und die Kundenanfrage vereinfachen.</li>
-  </ol>
-
+  <div class="kasten gruen">
+    <div class="kt">Was gut läuft</div>
+    <p>Die Website bringt rund 3 Bewerbungen am Tag, gleichmäßig seit April.
+      Mehr als die Hälfte kommt ohne bezahlte Anzeige.</p>
+  </div>
+  <div class="kasten rot">
+    <div class="kt">Was fehlt</div>
+    <p>Nur 30 % der Bewerber sind Fachkräfte. Für Altenpflege, Intensivpflege, OP-Pflege und die anderen
+      Fachgebiete gibt es keine eigene Seite. Bei Google ist PERSOS für diese Berufe kaum zu finden.
+      Einrichtungen finden PERSOS im Schnitt erst auf Platz 25,1, also auf der dritten Ergebnisseite.</p>
+  </div>
+  <div class="kasten">
+    <div class="kt">Was wir vorschlagen</div>
+    <p><b>Oktober:</b> Die Bewerbungswege auf Fachkräfte umstellen und die fertige Seite „Pflegefachkraft Berlin“ veröffentlichen.<br>
+      <b>November und Dezember:</b> Für jede gesuchte Qualifikation eine eigene Seite mit Gehalt. Dazu eine Seite für Einrichtungen.<br>
+      <b>Ab Januar:</b> Weitere Fachgebiete, Personalvermittlung, ein Gehaltsreport.<br>
+      Jeder Schritt wird einzeln beauftragt und sechs Wochen nach dem Start gemessen.</p>
+  </div>
   <div class="kasten gelb">
-    <div class="kt">Benötigt von PERSOS</div>
-    <p>Gehaltsspannen je Qualifikation · Daten der Erlaubnis zur Arbeitnehmerüberlassung · Freigabe der Seite
-      „Pflegefachkraft Berlin“ · Entscheidung, ob Hilfskräfte weiter vermittelt werden. Details in Kapitel 8, das Angebot in Kapitel 7.</p>
+    <div class="kt">Was wir von Ihnen brauchen</div>
+    <p>Gehaltsspannen je Qualifikation · Freigabe der Seite „Pflegefachkraft Berlin“ · zwei neue Felder in HubSpot
+      (Anleitung von uns). Alle Punkte in Kapitel 8.</p>
   </div>
 </section>
 
-<!-- ═══════════ 2 ERGEBNIS ═══════════ -->
+<!-- ═══════════ 2 HERKUNFT ═══════════ -->
 <section class="seite">
-  <h2><span class="nr">2</span> Ergebnis: Woher die Bewerbungen kommen</h2>
-  <p class="h2sub">Abgeschlossene Bewerbungen und Anfragen nach Herkunft des Besuchs, 1. April bis 27. September 2026.</p>
+  <h2><span class="nr">2</span> Mehr als die Hälfte der Bewerbungen kommt ohne bezahlte Anzeige</h2>
+  <p class="h2sub">Abgeschlossene Bewerbungen und Anfragen, nach Herkunft des Besuchs. 1. April bis 27. September 2026.</p>
 
   <table>
-    <tr><th>Herkunft</th><th>Bewerbungen und Anfragen</th><th>Anteil</th><th>Personen</th></tr>
-    <tr><td><b>Google Ads</b><br><span class="klein">bezahlte Anzeigen</span></td><td class="n">229</td><td class="n">42 %</td><td class="n">170</td></tr><tr><td><b>Direktaufruf</b><br><span class="klein">Adresse eingegeben, Lesezeichen, Links aus Nachrichten</span></td><td class="n">172</td><td class="n">31 %</td><td class="n">141</td></tr><tr><td><b>Google-Suche</b><br><span class="klein">normale Suchergebnisse</span></td><td class="n">89</td><td class="n">16 %</td><td class="n">54</td></tr><tr><td><b>Google-Stellenkasten</b><br><span class="klein">Bewerbung aus der Jobsuche von Google</span></td><td class="n">12</td><td class="n">2 %</td><td class="n">8</td></tr><tr><td><b>Andere Suchmaschinen und KI</b><br><span class="klein">Bing, ChatGPT</span></td><td class="n">17</td><td class="n">3 %</td><td class="n">6</td></tr><tr><td><b>Nicht zuordenbar / Test</b><br><span class="klein">ohne Quelle, Testaufrufe, nicht im Export</span></td><td class="n">31</td><td class="n">6 %</td><td class="n">–</td></tr><tr class="summe"><td>Summe</td><td class="n">550</td><td class="n">100 %</td><td class="n">381</td></tr><tr><td><b>davon ohne Anzeige</b></td><td class="n"><b>290</b></td><td class="n"><b>53 %</b></td><td></td></tr>
+    <tr><th>Herkunft</th><th class="n">Bewerbungen und Anfragen</th><th class="n">Anteil</th></tr>
+    <tr><td><b>Bezahlte Google-Anzeigen</b><br><span class="klein">Google Ads</span></td><td class="n">229</td><td class="n">42 %</td></tr><tr><td><b>Direkt aufgerufen</b><br><span class="klein">Adresse eingegeben, Lesezeichen, Link aus einer Nachricht</span></td><td class="n">172</td><td class="n">31 %</td></tr><tr><td><b>Google-Suche und Google-Jobs</b><br><span class="klein">unbezahlte Suchergebnisse und die Jobsuche von Google</span></td><td class="n">101</td><td class="n">18 %</td></tr><tr><td><b>Andere Suchmaschinen und ChatGPT</b><br><span class="klein">Bing, ChatGPT</span></td><td class="n">17</td><td class="n">3 %</td></tr><tr><td><b>Nicht zuzuordnen</b><br><span class="klein">ohne erkennbare Herkunft, Testaufrufe</span></td><td class="n">31</td><td class="n">6 %</td></tr><tr class="summe"><td>Zusammen</td><td class="n">550</td><td class="n">100 %</td></tr>
   </table>
-  <p class="fuss-quelle">Quelle: Google Analytics, Aufrufe der Bestätigungsseite nach dem Absenden (/bewerbung_gesendet), Herkunft = Quelle des Besuchs. Gegenprobe: HubSpot zählt im selben Zeitraum 546 echte Einsendungen.</p>
+  <p class="fuss-quelle">Quelle: Google Analytics, gezählt wird die Bestätigungsseite nach dem Absenden.
+    Gegenprobe: HubSpot zählt im selben Zeitraum 546 echte Einsendungen.</p>
+
+  <p>Ohne Anzeige kamen 290 Bewerbungen und Anfragen. Jede davon hätte sonst über eine Google-Anzeige
+    bezahlt werden müssen. Das rechnet Kapitel 6 in Euro aus.</p>
 
   <div class="beleg">
     <img src="../bericht/belege/ga4-danke-seite-herkunft.png" alt="Google Analytics: Aufrufe der Bestätigungsseite nach Herkunft">
-    <div class="klein">Originalansicht Google Analytics. Oben der Tagesverlauf: gleichmäßig über den ganzen Zeitraum, ohne Einbruch im August.</div>
+    <div class="klein">Originalansicht Google Analytics. Oben der Verlauf je Tag: gleichmäßig über den ganzen Zeitraum, ohne Einbruch.</div>
   </div>
 </section>
 
-<!-- ═══════════ 3 BEWERBER ═══════════ -->
+<!-- ═══════════ 3 FACHKRAEFTE ═══════════ -->
 <section class="seite">
-  <h2><span class="nr">3</span> Wer sich bewirbt</h2>
-  <p class="h2sub">Bewerbungen je Monat nach Berufsgruppe, aus HubSpot.</p>
+  <h2><span class="nr">3</span> Nur 30 % der Bewerber sind Fachkräfte</h2>
+  <p class="h2sub">Bewerbungen je Monat nach Berufsgruppe, aus HubSpot. Testsendungen sind herausgerechnet.</p>
 
   <table>
-    <tr><th>Monat</th><th>Bewerbungen</th><th>Fachkraft</th><th>Hilfskraft</th><th>Sonstige*</th><th>Anteil Fachkraft</th><th>Anfragen Einrichtungen</th></tr>
-    <tr><td>April (ab 23.)</td><td class="n"><b>27</b></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">3</td></tr><tr><td>Mai</td><td class="n"><b>88</b></td><td class="n">17</td><td class="n">24</td><td class="n">47</td><td class="n">19 %</td><td class="n">1</td></tr><tr><td>Juni</td><td class="n"><b>125</b></td><td class="n">36</td><td class="n">64</td><td class="n">25</td><td class="n">29 %</td><td class="n">1</td></tr><tr><td>Juli</td><td class="n"><b>98</b></td><td class="n">30</td><td class="n">58</td><td class="n">10</td><td class="n">31 %</td><td class="n">1</td></tr><tr><td>August</td><td class="n"><b>90</b></td><td class="n">38</td><td class="n">46</td><td class="n">6</td><td class="n">42 %</td><td class="n">3</td></tr><tr><td>September (bis 27.)</td><td class="n"><b>94</b></td><td class="n">34</td><td class="n">49</td><td class="n">11</td><td class="n">36 %</td><td class="n">3</td></tr><tr class="summe"><td>Summe</td><td class="n">522</td><td class="n">155</td><td class="n">241</td><td class="n">126</td><td class="n">30 %</td><td class="n">12</td></tr>
+    <tr><th>Monat</th><th class="n">Bewerbungen</th><th class="n">Fachkräfte</th><th class="n">Hilfskräfte</th><th class="n">Übrige*</th><th class="n">Anteil Fachkräfte</th></tr>
+    <tr><td>Mai</td><td class="n">88</td><td class="n"><b>17</b></td><td class="n">24</td><td class="n">47</td><td class="n"><b>19 %</b></td></tr><tr><td>Juni</td><td class="n">125</td><td class="n"><b>36</b></td><td class="n">64</td><td class="n">25</td><td class="n"><b>29 %</b></td></tr><tr><td>Juli</td><td class="n">98</td><td class="n"><b>30</b></td><td class="n">58</td><td class="n">10</td><td class="n"><b>31 %</b></td></tr><tr><td>August</td><td class="n">90</td><td class="n"><b>38</b></td><td class="n">46</td><td class="n">6</td><td class="n"><b>42 %</b></td></tr><tr><td>September (bis 27.)</td><td class="n">94</td><td class="n"><b>34</b></td><td class="n">49</td><td class="n">11</td><td class="n"><b>36 %</b></td></tr>
   </table>
-  <p class="fuss-quelle">Quelle: HubSpot, Bewerbungsformular, Feld „Berufsgruppe“; Testsendungen herausgerechnet. * Büro/Intern, andere Berufe, ohne Angabe. Im April fragte das Formular die Berufsgruppe noch nicht ab.</p>
+  <p class="fuss-quelle">* Bewerbungen für die PERSOS-Verwaltung, andere Berufe, ohne Angabe. April fehlt: Das Formular fragte die Berufsgruppe damals noch nicht ab.</p>
 
-  <h3>Die Seiten mit den meisten Bewerbungen</h3>
+  <h3>Welche Fachkräfte sich bewerben</h3>
   <table>
-    <tr><th>Seite</th><th>Weg</th><th>Bewerbungen</th><th>Fachkraft</th><th>Hilfskraft</th></tr>
-    <tr><td>Pflegekräfte (Hauptseite)</td><td>Website</td><td class="n"><b>161</b></td><td class="n">42</td><td class="n">57</td></tr><tr><td>Anzeigenseite Zeitarbeit Pflege</td><td>Anzeige</td><td class="n"><b>68</b></td><td class="n">32</td><td class="n">33</td></tr><tr><td>Stelle Pflegehelfer/in</td><td>Website</td><td class="n"><b>45</b></td><td class="n">1</td><td class="n">44</td></tr><tr><td>Anzeigenseite Pflegeleasing</td><td>Anzeige</td><td class="n"><b>45</b></td><td class="n">17</td><td class="n">26</td></tr><tr><td>Anzeigenseite Krankenschwester</td><td>Anzeige</td><td class="n"><b>36</b></td><td class="n">8</td><td class="n">18</td></tr><tr><td>Stelle Sitzwache</td><td>Website</td><td class="n"><b>32</b></td><td class="n">10</td><td class="n">22</td></tr><tr><td>Anzeigenseite Krankenpfleger</td><td>Anzeige</td><td class="n"><b>25</b></td><td class="n">8</td><td class="n">12</td></tr>
+    <tr><th>Qualifikation</th><th class="n">Bewerbungen</th><th class="n">Anteil</th></tr>
+    <tr><td>Pflegefachkraft, Gesundheits- und Krankenpflege</td><td class="n"><b>77</b></td><td class="n">50 %</td></tr><tr><td>Altenpflege</td><td class="n"><b>54</b></td><td class="n">35 %</td></tr><tr><td>OP-Pflege, OTA, ATA <span class="klein">(davon 7 von Sitzwache und Stationsassistenz, dort vorausgewählt)</span></td><td class="n"><b>15</b></td><td class="n">10 %</td></tr><tr><td>Fachpflege: Intensiv, Anästhesie, Psychiatrie u. a.</td><td class="n"><b>9</b></td><td class="n">6 %</td></tr><tr class="summe"><td>Fachkräfte zusammen</td><td class="n">155</td><td class="n">100 %</td></tr>
+  </table>
+
+  <h3>Welche Seite wen anzieht</h3>
+  <table>
+    <tr><th>Seite</th><th class="n">Bewerbungen</th><th class="n">Fachkräfte</th><th class="n">Hilfskräfte</th><th class="n">Anteil Fachkräfte</th></tr>
+    <tr><td><b>Stellenanzeigen für Fachkräfte</b><br><span class="klein">Altenpflege, Krankenpflege, Intensiv, OP u. a.</span></td><td class="n">29</td><td class="n">28</td><td class="n">1</td><td class="n"><b>97 %</b></td></tr><tr><td><b>Hauptseite „Pflegekräfte“</b><br><span class="klein">für alle Berufsgruppen</span></td><td class="n">161</td><td class="n">42</td><td class="n">57</td><td class="n"><b>26 %</b></td></tr><tr><td><b>Anzeigenseiten</b><br><span class="klein">Ziel der Google-Anzeigen für Fachkräfte</span></td><td class="n">175</td><td class="n">65</td><td class="n">89</td><td class="n"><b>37 %</b></td></tr><tr><td><b>Stellenanzeigen für Hilfskräfte</b><br><span class="klein">Pflegehelfer, Sitzwache, Pflegefachassistenz u. a.</span></td><td class="n">94</td><td class="n">13</td><td class="n">81</td><td class="n"><b>14 %</b></td></tr>
   </table>
 
   <div class="kasten">
-    <div class="kt">Einordnung</div>
-    <p>Die vier Anzeigenseiten für Fachkräfte bringen mehr Hilfskräfte als Fachkräfte (89 zu 65).
-      Die Fachkraft-Zahl ist dabei noch zu hoch angesetzt: Auf den Anzeigenseiten ist „Pflegefachkraft“ im Formular
-      vorausgewählt. Die beiden Quiz-Formulare haben seit April zusammen 12 echte Einsendungen gebracht
-      und werden trotzdem prominent vor dem Bewerbungsformular angeboten.</p>
+    <div class="kt">Was die Tabelle zeigt</div>
+    <p>Eine Seite für einen bestimmten Beruf zieht genau diesen Beruf an: Auf den Stellenanzeigen für Fachkräfte sind
+      28 von 29 Bewerbern Fachkräfte.</p>
+    <p>Die Anzeigenseiten sollen Fachkräfte gewinnen, bringen aber mehr Hilfskräfte (89 zu 65).
+      Das Formular dort bietet alle Stufen bis „Quereinstieg“ an, und die Seiten zeigen auch Stellen für Hilfskräfte.</p>
   </div>
 </section>
 
-<!-- ═══════════ 4 MARKT ═══════════ -->
-<section class="seite eng">
-  <h2><span class="nr">4</span> Suche und Wettbewerb</h2>
-  <p class="h2sub">Wofür PERSOS bei Google erscheint, und wer die Plätze davor belegt.</p>
+<!-- ═══════════ 4 GOOGLE ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">4</span> Fachkräfte finden bei Google keine passende PERSOS-Seite</h2>
+  <p class="h2sub">Suchen nach einer Qualifikation, bei denen PERSOS in den Ergebnissen stand. 18. März bis 17. September 2026.</p>
 
   <table>
-    <tr><th>Suchgruppe</th><th>Impressionen</th><th>Klicks</th><th>Ø Platz</th></tr>
-    <tr><td><b>Fachkraft</b> <span class="klein">Pflegefachkraft, Krankenschwester, GKP, Altenpflege</span></td><td class="n">1.158</td><td class="n">7</td><td class="n">10,3</td></tr><tr><td><b>Spezialisierung</b> <span class="klein">OP-Schwester, OTA, Intensiv, IMC</span></td><td class="n">746</td><td class="n">4</td><td class="n">18,6</td></tr><tr><td><b>Hilfskraft</b> <span class="klein">Sitzwache, Pflegehelfer</span></td><td class="n">724</td><td class="n">64</td><td class="n">5,1</td></tr><tr><td><b>Einrichtungen</b> <span class="klein">Pflegeleasing, Personalvermittlung, Zeitarbeitsfirma</span></td><td class="n">3.258</td><td class="n">12</td><td class="n">25,1</td></tr><tr><td><b>Marke</b> <span class="klein">persos, persus</span></td><td class="n">3.294</td><td class="n">295</td><td class="n">4,8</td></tr>
+    <tr><th>Suchen nach</th><th class="n">So oft wurde PERSOS angezeigt</th><th class="n">Platz bei Google</th><th class="n">Klicks</th><th>Eigene Seite?</th></tr>
+    <tr><td><b>Pflegefachkraft, Krankenpflege</b></td><td class="n">348</td><td class="n">8</td><td class="n">4</td><td>fertig, wartet auf Ihre Freigabe</td></tr><tr><td><b>Altenpflege</b></td><td class="n">35</td><td class="n">53</td><td class="n">0</td><td>nein, nur eine Stellenanzeige</td></tr><tr><td><b>Kinderkrankenpflege</b></td><td class="n">364</td><td class="n">4</td><td class="n">0</td><td>nein, nur eine Stellenanzeige</td></tr><tr><td><b>Intensiv, IMC, Anästhesie</b></td><td class="n">76</td><td class="n">8</td><td class="n">2</td><td>nein, nur Stellenanzeigen</td></tr><tr><td><b>OP-Pflege, OTA, ATA</b></td><td class="n">606</td><td class="n">21</td><td class="n">0</td><td>nein, nur Stellenanzeigen</td></tr><tr><td><b>Weitere Fachgebiete</b></td><td class="n">64</td><td class="n">8</td><td class="n">2</td><td>nein, nur Stellenanzeigen</td></tr>
   </table>
-  <p class="fuss-quelle">Quelle: Google Search Console, 1.000 Suchbegriffe, 18.03. bis 17.09.2026. Impression = PERSOS wurde angezeigt.</p>
+  <p class="fuss-quelle">Quelle: Google Search Console. Platz 1 bis 10 ist die erste Ergebnisseite. Zum Vergleich Suchen von Einrichtungen:
+    3.258-mal angezeigt, Platz 25,1, 12 Klicks.</p>
 
+  <ul class="liste">
+    <li><b>Altenpflege</b> bringt 54 Bewerbungen, die zweitgrößte Gruppe. Bei Google steht PERSOS dafür aber
+      im Schnitt erst auf Platz 53.</li>
+    <li><b>Kinderkrankenpflege</b> steht schon auf Platz 4, bekommt aber keinen Klick. Das Suchergebnis
+      zeigt weder Gehalt noch einen passenden Titel.</li>
+    <li><b>OP-Pflege</b> hat die meisten Suchen der Fachgebiete (606), PERSOS steht dort auf Platz 21.</li>
+  </ul>
+
+  <h3>Was die Wettbewerber anders machen</h3>
   <table>
-    <tr><th>Wettbewerber</th><th>Stärke</th><th>Schwäche</th></tr>
-    <tr><td><b>BREKSTAR</b> (Eschborn)</td><td>Eigene Seiten je Beruf und Stadt, Stundenlohn im Suchergebnis („OTA Zeitarbeit: bis zu 35 €/h“), Bewerbung in unter einer Minute</td><td>kein Berliner Standort</td></tr>
-    <tr><td><b>Pacura med</b> (bundesweit)</td><td>Fachbereichsseiten mit Gehalt, Lohnrechner, Einkommensgarantie</td><td>kein Berlin-Bezug</td></tr>
-    <tr><td><b>Medical Care Personalservice</b></td><td>rund 90 Seiten je Stadt und Beruf, eigene Kundenseite Berlin</td><td>dünne Kundenseiten</td></tr>
-    <tr><td><b>Berliner Anbieter</b><br><span class="klein">MASKEmed, vitago, pflegeagenten, op-med</span></td><td>Standort Berlin</td><td>keine Gehaltsangaben, keine Seiten je Spezialisierung</td></tr>
+    <tr><th>Anbieter</th><th>Was sie haben</th><th>Was ihnen fehlt</th></tr>
+    <tr><td><b>BREKSTAR, Pacura med</b><br><span class="klein">bundesweit</span></td><td>eine Seite je Beruf, mit Stundenlohn im Suchergebnis (z. B. „OTA Zeitarbeit: bis zu 35 €/h“)</td><td>kein Standort in Berlin</td></tr>
+    <tr><td><b>Medical Care Personalservice</b></td><td>rund 90 Seiten je Stadt und Beruf</td><td>kurze, austauschbare Texte</td></tr>
+    <tr><td><b>Berliner Anbieter</b><br><span class="klein">MASKEmed, vitago, pflegeagenten, op-med</span></td><td>Standort Berlin</td><td>keine Gehälter, keine Seiten je Fachgebiet</td></tr>
   </table>
-  <p class="fuss-quelle">Quelle: Wettbewerbsanalyse 27.09.2026, 15 Anbieter, 20 Suchbegriffe mit Berlin-Bezug.</p>
+  <p class="fuss-quelle">Quelle: Vergleich von 15 Anbietern und 20 Suchbegriffen mit Berlin-Bezug, 27.09.2026.</p>
 
   <div class="kasten gelb">
-    <div class="kt">Die Marktlücke</div>
-    <p>Für Intensivpflege, Anästhesie, OP/OTA und Fachkrankenpflege gibt es in Berlin keine Seite eines
-      Personaldienstleisters mit konkretem Stundenlohn. Wer diese Seiten zuerst mit echten Zahlen und Berliner Bezug
-      besetzt, hat einen klaren Vorsprung. Voraussetzung sind belegbare Stundensätze je Qualifikation und eine
-      einheitliche Aussage zur Vergütung (die Website nennt heute „bis zu 60 %“ und „38 %“ über Tarif).</p>
+    <div class="kt">Die Chance</div>
+    <p>In Berlin hat kein Personaldienstleister eigene Seiten je Fachgebiet mit konkretem Gehalt. PERSOS kann der erste sein.
+      Voraussetzung sind belegbare Gehaltsspannen je Qualifikation und eine einheitliche Aussage zur Bezahlung.
+      Heute nennt die Website „bis zu 60 %“ und „38 %“ über Tarif.</p>
   </div>
 </section>
 
-<!-- ═══════════ 5 MASSNAHMEN ═══════════ -->
+<!-- ═══════════ 5 PLAN ═══════════ -->
 <section class="seite">
-  <h2><span class="nr">5</span> Maßnahmenplan</h2>
-  <p class="h2sub">In dieser Reihenfolge, jede Maßnahme einzeln freigegeben und gemessen.</p>
+  <h2><span class="nr">5</span> Der Plan: vier Pakete, jedes einzeln beauftragt</h2>
+  <p class="h2sub">Erst die Bewerbungswege, dann eine Seite je Qualifikation. Einrichtungen laufen ab November mit.</p>
 
   <table>
-    <tr><th>#</th><th>Maßnahme</th><th>Ziel</th><th>Zeitraum</th><th>Paket</th></tr>
-    <tr><td>1</td><td><b>Herkunft in HubSpot erfassen</b><br><span class="klein">Anzeigen-Kennung und Kampagne als versteckte Felder in allen Formularen</span></td><td>Kosten je Fachkraft-Bewerbung je Anzeige messbar</td><td>Okt., Woche 1</td><td>1</td></tr>
-    <tr><td>2</td><td><b>Bewerbungswege auf Fachkräfte ausrichten</b><br><span class="klein">kürzere Berufsauswahl ohne „Quereinstieg“, Formulartext für Examinierte, Anzeigenseiten ohne Hilfskraft-Stellen, Quiz-Hinweis vor dem Formular entfernen, widersprüchliche Angaben korrigieren</span></td><td>Anteil Fachkräfte deutlich über 30 %</td><td>Okt., Woche 1–2</td><td>1</td></tr>
-    <tr><td>3</td><td><b>Google Ads schärfen</b><br><span class="klein">Ausschluss-Begriffe (Pflegehelfer, ohne Ausbildung), „examiniert“ im Anzeigentext</span></td><td>weniger Budget für Hilfskräfte</td><td>Okt., Woche 1</td><td>1</td></tr>
-    <tr><td>4</td><td><b>Seite „Pflegefachkraft Berlin“ live</b>, als Ziel der Fachkraft-Anzeigen testen</td><td>eigene Seite für die wichtigste Zielgruppe</td><td>Okt., Woche 2</td><td>1</td></tr>
-    <tr><td>5</td><td><b>Stellenübersicht und Stellendaten</b><br><span class="klein">alle Stellen auf einer Seite, Gehalt und aktuelles Datum je Stelle</span></td><td>Sichtbarkeit im Google-Stellenkasten</td><td>Okt., Woche 3–4</td><td>1</td></tr>
-    <tr><td>6</td><td><b>Seite „Pflegeleasing Berlin“</b> für Einrichtungen</td><td>Seite 1 bei Kunden-Suchen</td><td>November</td><td>2</td></tr>
-    <tr><td>7</td><td><b>Kundenanfrage vereinfachen</b><br><span class="klein">5 statt 11 Pflichtangaben, Rückruf-Zusage am Knopf, Einrichtungs-Quiz entfernen</span></td><td>mehr Anfragen aus den vorhandenen Besuchern</td><td>November</td><td>2</td></tr>
-    <tr><td>8</td><td><b>Seite OP-Pflege / OTA</b>, danach Intensiv und Anästhesie</td><td>die Marktlücke aus Kapitel 4 besetzen</td><td>Dezember</td><td>3</td></tr>
-    <tr><td>9</td><td><b>Seite Personalvermittlung</b> für Einrichtungen</td><td>zweites Kundenprodukt sichtbar machen</td><td>Januar</td><td>3</td></tr>
-    <tr><td>10</td><td><b>Ratgeber</b>, 2 Artikel im Monat zu belegten Suchfragen</td><td>mehr Themen bei Google abdecken</td><td>laufend</td><td>Monat</td></tr>
-    <tr><td>11</td><td><b>Verweise von außen</b><br><span class="klein">Google-Unternehmensprofil, Branchenverzeichnisse, Bewertungen</span></td><td>Vertrauen der Website bei Google stärken</td><td>Okt.–Dez.</td><td>Monat</td></tr>
-    <tr><td>12</td><td><b>Gehaltsreport Pflege Berlin</b> aus eigenen Abrechnungsdaten</td><td>zitierfähige Zahlen, belegte Gehälter</td><td>ab Januar</td><td>4</td></tr>
+    <tr><th>Paket</th><th>Zeitraum</th><th>Wofür</th><th>Wann es wirkt</th></tr>
+    <tr><td><b>1 · Fachkräfte zuerst</b></td><td>Oktober</td><td>Bewerbungswege und Anzeigen auf Fachkräfte umstellen</td><td>sofort</td></tr>
+    <tr><td><b>2 · Fachkräfte in der Breite, dazu Einrichtungen</b></td><td>November, Dezember</td><td>eine Seite je Qualifikation; eine Seite für Einrichtungen</td><td>Anzeigen sofort, Google nach 3 bis 6 Monaten</td></tr>
+    <tr><td><b>3 · Weitere Fachgebiete, Personalvermittlung</b></td><td>Januar, Februar</td><td>die nächsten Fachgebiete nach gemessener Nachfrage</td><td>nach 3 bis 6 Monaten</td></tr>
+    <tr><td><b>4 · Gehaltsreport</b></td><td>ab Februar</td><td>echte Gehälter aus Ihren Abrechnungen</td><td>langfristig</td></tr>
+    <tr><td><b>Monatlich</b></td><td>ab Oktober</td><td>ein Fachartikel und eine Monatsauswertung</td><td>wächst mit jedem Artikel</td></tr>
   </table>
-  <p class="fuss-quelle">Die Pakete stehen in Kapitel 7.3 und 7.4. Maßnahmen 1–7 wirken direkt auf Bewerbungen und Anfragen. Maßnahmen 8–12 bauen die Sichtbarkeit bei Google auf; diese Wirkung braucht in der Regel drei bis sechs Monate. Artikel und Verweise verbessern die Google-Suche, nicht die Anzeigen; die Anzeigen werden über Maßnahmen 2–4 verbessert.</p>
-</section>
-
-<!-- ═══════════ 6 SEITENKONZEPTE ═══════════ -->
-<section class="seite">
-  <h2><span class="nr">6</span> Die wichtigsten neuen Seiten</h2>
-  <p class="h2sub">Was jede Seite enthält und warum sie ranken kann.</p>
+  <p class="fuss-quelle">Der Aufwand je Monat steht in der Anlage „Aufwand und Zeitplan“.</p>
 
   <div class="seitenplan">
-    <div class="sk"><h3>Stellenübersicht und Stellendaten</h3><span class="meta">Maßnahme 5</span></div>
+    <div class="sk"><h3>Paket 1 · Fachkräfte zuerst</h3><span class="meta">Oktober</span></div>
     <div class="sb"><dl>
-      <dt>Inhalt</dt><dd>Alle Stellen auf einer Seite, Fachkräfte zuerst. Jede Stelle mit eigener Gehaltsspanne und aktuellem Datum. Heute tragen alle 33 Stellen dieselbe Spanne (2.800–6.200 €) und dasselbe Datum vom April.</dd>
-      <dt>Warum</dt><dd>Der Google-Stellenkasten war die Darstellung mit den meisten Klicks (310 von 916). Er bringt nachweislich Bewerbungen (Kapitel 2).</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>Pflegefachkraft Berlin</h3><span class="meta">Maßnahme 4 · gebaut, wartet auf Freigabe</span></div>
-    <div class="sb"><dl>
-      <dt>Inhalt</dt><dd>Nur für examinierte Pflegefachkräfte: Vergütung Baustein für Baustein, Aufgaben nach Pflegeberufegesetz, Einsatzbereiche in Berlin, Google-Bewertungen, Fragen und Antworten, Formular direkt auf der Seite.</dd>
-      <dt>Warum</dt><dd>„pflegefachkraft jobs berlin“ und verwandte Suchen stehen heute auf Platz 5 bis 10, ohne passende Seite. Kein Berliner Wettbewerber hat dafür eine eigene Seite.</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>Pflegeleasing Berlin</h3><span class="meta">Maßnahme 6 · Ausbau der Seite Arbeitnehmerüberlassung</span></div>
-    <div class="sb"><dl>
-      <dt>Inhalt</dt><dd>Verfügbare Qualifikationen, Ablauf bis zum ersten Dienst, Rechtliches mit Erlaubnis-Daten, Preisbestandteile, Fragen und Antworten, kurze Anfrage mit Rückruf-Zusage.</dd>
-      <dt>Warum</dt><dd>44 Leasing-Suchen mit 1.546 Impressionen stehen im Schnitt auf Platz 19,5. Einrichtungen suchen nach „Leasing“, die Seite heißt heute „Arbeitnehmerüberlassung“. Die Kundenseiten der Wettbewerber sind kurz; keine erwähnt den Berliner Mustervertrag der Krankenhausgesellschaft.</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>OP-Pflege und OTA</h3><span class="meta">Maßnahme 8 · Ausbau der bestehenden Stellenseite</span></div>
-    <div class="sb"><dl>
-      <dt>Inhalt</dt><dd>Berufsbild, Aufgaben im OP, Einsatzarten, eigene Gehaltsspanne, Fragen aus echten Suchen.</dd>
-      <dt>Warum</dt><dd>Die Spezialisierung mit der größten Nachfrage in den eigenen Daten: 29 Suchbegriffe, 606 Impressionen, Platz 21. Der stärkste Wettbewerber wirbt hier mit bis zu 35 €/h, ohne Berliner Standort.</dd>
+      <dt>Ziel</dt><dd>Wer über eine Anzeige oder die Website kommt, bewirbt sich als Fachkraft.</dd>
+      <dt>Sie bekommen</dt><dd>
+        In HubSpot steht bei jeder Bewerbung, über welche Anzeige sie kam.<br>
+        Formulare und Anzeigenseiten sprechen nur noch Fachkräfte an. Hilfskraft-Stellen und Quiz-Hinweis fallen dort weg.<br>
+        Die Seite „Pflegefachkraft Berlin“ geht live und wird Ziel der Anzeigen.<br>
+        Jede Stelle bekommt ihre eigene Gehaltsspanne und ein aktuelles Datum. Dann zeigt Google sie in der Jobsuche.<br>
+        Vorschläge für die Google-Anzeigen: Suchen nach „Pflegehelfer“ ausschließen, „examiniert“ in den Anzeigentext.</dd>
+      <dt>Warum</dt><dd>Die Anzeigenseiten bringen heute 37 % Fachkräfte. Stellen für Fachkräfte zeigen, dass es besser geht.</dd>
+      <dt>Erfolg messen wir an</dt><dd>Anteil Fachkräfte an allen Bewerbungen, heute 30 %.</dd>
+      <dt>Wir brauchen</dt><dd>Gehaltsspannen je Qualifikation · Freigabe der Seite · zwei Felder in HubSpot</dd>
     </dl></div>
   </div>
 </section>
 
-<!-- ═══════════ 7 WERT ═══════════ -->
 <section class="seite">
-  <h2><span class="nr">7.1</span> Warum sich die Investition lohnt</h2>
-  <p class="h2sub">Belegt mit den eigenen Daten von PERSOS, nicht mit Branchenversprechen.</p>
+  <div class="seitenplan">
+    <div class="sk"><h3>Paket 2 · Fachkräfte in der Breite, dazu Einrichtungen</h3><span class="meta">November, Dezember</span></div>
+    <div class="sb"><dl>
+      <dt>Ziel</dt><dd>Für jede gesuchte Qualifikation gibt es eine eigene Seite mit Gehalt, Aufgaben und Einsatzorten in Berlin.</dd>
+      <dt>Sie bekommen</dt><dd>
+        Je eine Seite für <b>Altenpflege</b>, <b>Kinderkrankenpflege</b>, <b>Intensivpflege und Anästhesie</b> sowie
+        <b>OP-Pflege mit OTA und ATA</b>. Aufbau und Bilder wie bei der Seite „Pflegefachkraft Berlin“.<br>
+        Die passenden Stellen werden von jeder dieser Seiten aus verlinkt.<br>
+        Google-Anzeigen getrennt je Qualifikation. So sehen Sie, welche Anzeige welche Fachkraft bringt.<br>
+        <b>Zusätzlich für Einrichtungen:</b> eine Seite „Pflegeleasing Berlin“ und eine kürzere Anfrage mit Rückruf-Zusage.</dd>
+      <dt>Warum</dt><dd>Seiten für einen Beruf ziehen diesen Beruf an (Kapitel 3). Bei Google fehlen genau diese Seiten (Kapitel 4).
+        Einrichtungen suchen nach „Pflegeleasing“: 1.546-mal angezeigt, im Schnitt auf Platz 20.</dd>
+      <dt>Erfolg messen wir an</dt><dd>Bewerbungen je Qualifikation im Monat · Platz bei Google je Qualifikation · Anfragen von Einrichtungen, heute 12 seit April.</dd>
+      <dt>Wir brauchen</dt><dd>Gehaltsspannen und Einsatzbereiche je Qualifikation · Erlaubnis zur Arbeitnehmerüberlassung (Nummer, Behörde, Datum) · Ihre Reaktionszeit auf Anfragen</dd>
+    </dl></div>
+  </div>
+
+  <div class="seitenplan">
+    <div class="sk"><h3>Paket 3 · Weitere Fachgebiete und Personalvermittlung</h3><span class="meta">Januar, Februar</span></div>
+    <div class="sb"><dl>
+      <dt>Ziel</dt><dd>Die übrigen Fachgebiete abdecken, in der Reihenfolge der gemessenen Nachfrage.</dd>
+      <dt>Sie bekommen</dt><dd>Seiten für die nächsten Fachgebiete, etwa Notfallpflege, Psychiatrie, Onkologie, Palliativpflege. Welche zuerst kommen, entscheiden die Zahlen aus Paket 2.<br>
+        Eine Seite „Personalvermittlung“ für Einrichtungen.</dd>
+      <dt>Erfolg messen wir an</dt><dd>wie Paket 2</dd>
+      <dt>Wir brauchen</dt><dd>Gehaltsspannen dieser Fachgebiete · Ihr Honorarmodell für die Vermittlung</dd>
+    </dl></div>
+  </div>
+
+  <div class="seitenplan">
+    <div class="sk"><h3>Paket 4 · Gehaltsreport Pflege Berlin</h3><span class="meta">ab Februar</span></div>
+    <div class="sb"><dl>
+      <dt>Sie bekommen</dt><dd>Eine Seite mit echten Gehaltsspannen je Qualifikation aus Ihren Abrechnungen, anonymisiert.</dd>
+      <dt>Warum</dt><dd>Belegte Gehälter überzeugen Fachkräfte am stärksten. Andere Seiten verweisen auf solche Zahlen, das hilft PERSOS bei Google.</dd>
+      <dt>Wir brauchen</dt><dd>anonymisierte Lohndaten über zwölf Monate · Ihre Freigabe jeder veröffentlichten Zahl</dd>
+    </dl></div>
+  </div>
+
+  <div class="seitenplan">
+    <div class="sk"><h3>Monatlich · Fachartikel und Auswertung</h3><span class="meta">ab Oktober</span></div>
+    <div class="sb"><dl>
+      <dt>Sie bekommen</dt><dd>Jeden Monat einen ausführlichen Artikel zu einer Frage, die Fachkräfte bei Google stellen, mit eigenen Grafiken.<br>
+        Eine Seite Monatsauswertung: Bewerbungen nach Herkunft und Qualifikation, Plätze bei Google.</dd>
+      <dt>Wir brauchen</dt><dd>15 bis 30 Minuten fachliche Durchsicht je Artikel</dd>
+    </dl></div>
+  </div>
+</section>
+
+<!-- ═══════════ 6 WERT ═══════════ -->
+<section class="seite">
+  <h2><span class="nr">6</span> Was die Website schon heute einspart</h2>
+  <p class="h2sub">Gerechnet mit den eigenen Zahlen von PERSOS.</p>
 
   <div class="zahlen">
-    <div class="zahl gruen"><b>290</b><span>Bewerbungen und Anfragen ohne Anzeige, seit April</span></div>
-    <div class="zahl"><b>229</b><span>über Google Ads im selben Zeitraum</span></div>
-    <div class="zahl gruen"><b>32</b><span>Bewerbungen über eine einzige Seite auf Google-Platz 4,5</span></div>
-    <div class="zahl"><b>310</b><span>von 916 Google-Klicks kamen über den Stellenkasten</span></div>
+    <div class="zahl gruen"><b>290</b><span>Bewerbungen und Anfragen ohne Anzeige</span></div>
+    <div class="zahl"><b>229</b><span>über Google-Anzeigen</span></div>
+    <div class="zahl gruen"><b>32</b><span>Bewerbungen über eine einzige Seite auf Platz 4,5</span></div>
+    <div class="zahl"><b>310</b><span>von 916 Google-Klicks über die Jobsuche von Google</span></div>
   </div>
 
-  <h3>1. Die Website spart heute schon Werbebudget</h3>
-  <p>Jede Bewerbung, die ohne Anzeige kommt, müsste sonst über Google Ads eingekauft werden.
-    290 Bewerbungen ohne Anzeige × <span class="offen">liegt noch nicht vor</span> Kosten je Ads-Conversion = <strong><span class="offen">liegt noch nicht vor</span></strong>
-    eingespartes Werbebudget seit April.</p>
+  <h3>Eingespartes Werbebudget</h3>
+  <p>290 Bewerbungen ohne Anzeige × <span class="offen">liegt noch nicht vor</span> Kosten je Bewerbung über Google Ads = <strong><span class="offen">liegt noch nicht vor</span></strong> seit April.</p>
 
-  <h3>2. Der Beweis, dass Suchmaschinen-Arbeit wirkt, steht schon auf der Website</h3>
-  <p>Die Stellenseite „Sitzwache“ steht bei Google auf Platz 4,5. Sie brachte seit März 228 Klicks aus
-    der normalen Suche, und auf ihr gingen 32 Bewerbungen ein, keine davon über eine Anzeige. Genau diese
-    Mechanik fehlt bei den Seiten, die zählen: Die Fachkraft-Seiten werden angezeigt, aber kaum angeklickt, und die
-    Kundenseiten stehen im Schnitt auf Platz 25,1. Die Arbeit besteht darin, für Fachkräfte und Einrichtungen
-    dasselbe zu erreichen wie heute für Hilfskräfte.</p>
-
-  <h3>3. Wo wir gegenüber dem Wettbewerb angreifen</h3>
-  <table>
-    <tr><th>Hebel</th><th>Heute</th><th>Wettbewerb</th><th>Ziel</th></tr>
-    <tr><td><b>Kunden-Suchen</b><br><span class="klein">Pflegeleasing Berlin</span></td><td>1.546 Impressionen auf Platz 19,5; 12 Anfragen in fünf Monaten</td><td>kurze Kundenseiten; keiner nennt den Berliner Mustervertrag der Krankenhausgesellschaft</td><td>Seite 1. Jede gewonnene Einrichtung bringt wiederkehrende Einsätze</td></tr>
-    <tr><td><b>Spezialisierungen</b><br><span class="klein">OP/OTA, Intensiv, Anästhesie</span></td><td>OP/OTA: 606 Impressionen auf Platz 21</td><td>kein Anbieter mit Berlin-Seite und Stundenlohn; BREKSTAR (Eschborn) wirbt bundesweit mit bis zu 35 €/h</td><td>als erster Berliner Anbieter besetzen</td></tr>
-    <tr><td><b>Google-Stellenkasten</b></td><td>310 Klicks, 12 belegte Bewerbungen; alle Stellen mit gleichem Gehalt und Datum vom April</td><td>Portale mit aktuellen Stellen und Gehalt</td><td>jede Stelle mit echtem Gehalt und aktuellem Datum</td></tr>
-    <tr><td><b>Anzeigenbudget</b></td><td>Fachkraft-Anzeigen bringen 89 Hilfskräfte und 65 Fachkräfte</td><td>–</td><td>Budget nur noch für Fachkräfte</td></tr>
-  </table>
-  <p class="fuss-quelle">Quellen: Google Analytics (Herkunft der Bewerbungen), HubSpot (Bewerbungen je Seite), Search Console 18.03.–17.09.2026 (Klicks, Plätze, Stellenkasten), Wettbewerbsanalyse 27.09.2026. Kosten je Ads-Conversion: Angabe aus dem Google-Ads-Konto.
-    Suchmaschinen-Arbeit wirkt nach drei bis sechs Monaten; die Anpassungen an Formularen und Anzeigen wirken sofort.</p>
+  <h3>Ein guter Platz bei Google bringt Bewerbungen ohne Werbekosten</h3>
+  <p>Beispiel Sitzwache: Die Stellenanzeige steht bei Google auf Platz 4,5. Sie brachte 228 Besucher
+    aus der Suche und 32 Bewerbungen, keine davon über eine Anzeige.</p>
+  <p>Für Fachkräfte fehlt das heute. Bei ihren Suchen wurde PERSOS 1.904-mal angezeigt und 11-mal angeklickt.
+    Die Pakete 1 bis 3 sollen für Fachkräfte erreichen, was heute bei der Sitzwache schon funktioniert.</p>
+  <p class="fuss-quelle">Quellen: Google Analytics, HubSpot, Search Console 18.03. bis 17.09.2026. Kosten je Bewerbung: Angabe aus Ihrem Google-Ads-Konto.
+    Änderungen an Formularen und Anzeigen wirken sofort. Bessere Plätze bei Google brauchen in der Regel drei bis sechs Monate.</p>
 </section>
 
-<!-- ═══════════ 7b NACHWEIS ═══════════ -->
+<!-- ═══════════ 7 NACHWEIS ═══════════ -->
 <section class="seite">
-  <h2><span class="nr">7.2</span> Bisher erbrachte Leistung</h2>
-  <p class="h2sub">Leistungen seit dem Launch der neuen Website.</p>
+  <h2><span class="nr">7</span> Bisher erbracht</h2>
+  <p class="h2sub">Leistungen seit Beginn des Projekts.</p>
 
   <table>
     <tr><th>Zeitraum</th><th>Leistung</th></tr>
-    <tr><td>März bis April 2026</td><td>Bau der neuen Website bis zum Launch</td></tr><tr><td>Launch bis Mitte September 2026</td><td>Laufende Betreuung, Abstimmungen und Anpassungen</td></tr><tr><td>21. bis 26. September</td><td>Seite „Pflegefachkraft Berlin“: Konzept, Research, Gestaltung, Scrollytelling, elf Bilder, fünf Abstimmungsrunden</td></tr><tr><td>27. September</td><td>SEO-Analyse und Reparatur (live), Auswertung Analytics und HubSpot, dieser Bericht</td></tr>
+    <tr><td>März bis April 2026</td><td>Bau der neuen Website bis zur Veröffentlichung</td></tr><tr><td>Veröffentlichung bis Mitte September 2026</td><td>Laufende Betreuung, Abstimmungen und Anpassungen</td></tr><tr><td>21. bis 26. September</td><td>Seite „Pflegefachkraft Berlin“: Konzept, Recherche, Gestaltung, bewegte Grafik zur Vergütung, elf Bilder, fünf Abstimmungsrunden</td></tr><tr><td>27. September</td><td>Google-Analyse und Reparatur (live), Auswertung von Google Analytics und HubSpot, dieser Bericht</td></tr>
   </table>
-  <p class="fuss-quelle">Der Aufwand steht im separaten Blatt „Aufwand und Zeitplan“. Umfang belegt durch die Versionsverwaltung der Website: 296 Änderungen an 43 Arbeitstagen seit 06.04.2026.</p>
+  <p class="fuss-quelle">Der Aufwand steht in der Anlage „Aufwand und Zeitplan“. Belegt durch die Versionsverwaltung der Website: 296 Änderungen an 43 Arbeitstagen seit 06.04.2026.</p>
 
-  <h3>Ergebnisse, die bereits live sind</h3>
+  <h3>Bereits live</h3>
   <ul class="liste">
-    <li>Neue Website mit Stellenseiten, Kunden- und Anzeigenseiten, Bewerbungs- und Anfrageformularen an HubSpot</li>
-    <li>Nachverfolgung der Anzeigen-Conversions in Google Ads, geprüft über alle Einwilligungsvarianten</li>
-    <li>Automatische Prüfung aller Bewerbungswege bei jeder Änderung und täglich</li>
-    <li>Am 27.09.: dauerhafte Weiterleitung auf www, 15 alte Adressen umgeleitet, Impressum für Google freigegeben</li>
+    <li>Neue Website mit Stellenseiten, Seiten für Einrichtungen und Anzeigen, Formulare verbunden mit HubSpot</li>
+    <li>Google Ads zählt jede Bewerbung über eine Anzeige, geprüft für alle Cookie-Einstellungen</li>
+    <li>Alle Bewerbungswege werden bei jeder Änderung und täglich automatisch getestet</li>
+    <li>27. September: 15 alte Adressen führen wieder auf echte Seiten, das Impressum ist bei Google auffindbar</li>
   </ul>
 
-  <h3>Fertig und bereit zur Veröffentlichung</h3>
+  <h3>Fertig, wartet auf Ihre Freigabe</h3>
   <table>
     <tr><th>Ergebnis</th><th>Stand</th></tr>
-    <tr><td><b>Seite „Pflegefachkraft Berlin“</b> mit Scrollytelling zur Vergütung, elf gestalteten Bildern, Formular auf der Seite</td><td>fertig, wartet auf Freigabe</td></tr>
-    <tr><td><b>Neue Bestätigungsseite</b> nach der Bewerbung, nach Ihrer Vorlage</td><td>fertig, wartet auf Freigabe</td></tr>
-    <tr><td><b>Vertrauens-Sektionen</b> mit Zahlen, Leistungen und Fotos</td><td>fertig, wartet auf Freigabe</td></tr>
-    <tr><td><b>Konzept für aussagekräftige Quiz-Ergebnisse</b></td><td>Konzept fertig</td></tr>
-    <tr><td><b>Dieser Bericht</b> mit Wettbewerbsanalyse und Maßnahmenplan</td><td>fertig</td></tr>
+    <tr><td><b>Seite „Pflegefachkraft Berlin“</b> mit bewegter Grafik zur Vergütung, elf eigenen Bildern und Formular auf der Seite</td><td>wartet auf Freigabe</td></tr>
+    <tr><td><b>Neue Bestätigungsseite</b> nach der Bewerbung, nach Ihrer Vorlage</td><td>wartet auf Freigabe</td></tr>
+    <tr><td><b>Abschnitte mit Zahlen, Leistungen und Fotos</b>, die Vertrauen schaffen</td><td>wartet auf Freigabe</td></tr>
+    <tr><td><b>Konzept für ein aussagekräftiges Quiz-Ergebnis</b></td><td>Konzept fertig</td></tr>
   </table>
-</section>
-
-<!-- ═══════════ 7c PAKETE 1–2 ═══════════ -->
-<section class="seite">
-  <h2><span class="nr">7.3</span> Angebot: Aufbau-Pakete</h2>
-  <p class="h2sub">Vier Aufbau-Pakete und ein Monatspaket. Jedes Paket wird einzeln beauftragt und abgenommen.</p>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>Paket 1 · Fachkraft-Offensive</h3><span class="meta">Oktober</span></div>
-    <div class="sb"><dl>
-      <dt>Sie bekommen</dt><dd>Herkunft jeder Bewerbung in HubSpot sichtbar · Bewerbungswege auf examinierte Fachkräfte umgestellt (Auswahl, Formulartexte, Anzeigenseiten ohne Hilfskraft-Stellen) · Seite „Pflegefachkraft Berlin“ live und als Anzeigenziel getestet · Stellenübersicht mit Gehalt und aktuellem Datum je Stelle · Empfehlungen für die Google-Ads-Kampagnen</dd>
-      <dt>Warum es wirkt</dt><dd>Die Anzeigen bringen heute mehr Hilfskräfte als Fachkräfte; der Stellenkasten brachte 310 Klicks und liefert nachweislich Bewerbungen.</dd>
-      <dt>Wir brauchen</dt><dd>Gehaltsspannen je Qualifikation · Freigabe der Seite · versteckte Felder in HubSpot (Anleitung von uns) · monatliche Bestätigung offener Stellen</dd>
-      <dt>Abnahme</dt><dd>Sichtprüfung auf Computer und Handy, Testbewerbung, Messung nach sechs Wochen</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>Paket 2 · Einrichtungen gewinnen</h3><span class="meta">November</span></div>
-    <div class="sb"><dl>
-      <dt>Sie bekommen</dt><dd>Seite „Pflegeleasing Berlin“ mit eigenen Visuals und Scroll-Elementen, gestaltet auf dem Niveau der Pflegefachkraft-Seite · kurze Kundenanfrage mit Rückruf-Zusage · Einrichtungs-Quiz entfernt</dd>
-      <dt>Warum es wirkt</dt><dd>Einrichtungen suchen nach „Leasing“, finden PERSOS aber erst auf Platz 19,5; die Seiten der Wettbewerber sind kurz.</dd>
-      <dt>Wir brauchen</dt><dd>Erlaubnis zur Arbeitnehmerüberlassung (Nummer, Behörde, Datum) · Reaktionszeit · verfügbare Qualifikationen · Angabe zum BKG-Mustervertrag · optional eine Referenz</dd>
-      <dt>Abnahme</dt><dd>Freigabe der Inhalte, Testanfrage, Messung nach sechs Wochen</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>Paket 3 · Spezialisierungen</h3><span class="meta">Dezember–Januar</span></div>
-    <div class="sb"><dl>
-      <dt>Sie bekommen</dt><dd>Seite OP-Pflege/OTA und Seite Personalvermittlung, je mit Visuals · optional Intensiv und Anästhesie, sobald die Nachfrage belegt ist</dd>
-      <dt>Warum es wirkt</dt><dd>Kein Personaldienstleister hat für diese Spezialisierungen eine Berlin-Seite mit Stundenlohn.</dd>
-      <dt>Wir brauchen</dt><dd>Gehaltsspanne OP · Einsatzarten · Honorarmodell der Vermittlung</dd>
-      <dt>Abnahme</dt><dd>Freigabe der Inhalte, Messung nach sechs Wochen</dd>
-    </dl></div>
-  </div>
-</section>
-
-<!-- ═══════════ 7d PAKETE 4 + MONAT + UEBERSICHT ═══════════ -->
-<section class="seite">
-  <h2><span class="nr">7.4</span> Angebot: Daten und laufender Ausbau</h2>
-  <p class="h2sub">Zitierfähige Daten und laufender Aufbau der Sichtbarkeit.</p>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>Paket 4 · Gehaltsreport Pflege Berlin</h3><span class="meta">ab Januar</span></div>
-    <div class="sb"><dl>
-      <dt>Sie bekommen</dt><dd>Eigene Seite mit Gehaltsspannen je Qualifikation aus Ihren Abrechnungsdaten, Diagrammen und Methodik</dd>
-      <dt>Warum es wirkt</dt><dd>Eigene Zahlen werden von anderen Seiten und von KI-Antworten zitiert und stärken so die ganze Website; zugleich die Grundlage für belegte Gehälter in allen Stellen.</dd>
-      <dt>Wir brauchen</dt><dd>anonymisierter Lohndaten-Export über zwölf Monate, Freigabe jeder veröffentlichten Zahl</dd>
-    </dl></div>
-  </div>
-
-  <div class="seitenplan">
-    <div class="sk"><h3>Monatspaket · Fachartikel</h3><span class="meta">monatlich ab Oktober</span></div>
-    <div class="sb"><dl>
-      <dt>Sie bekommen</dt><dd>Jeden Monat einen vollständig suchmaschinenoptimierten Fachartikel mit 1.800 bis 2.500 Wörtern, Scroll-Animationen und eigens gestalteten Visuals und Grafiken, auf dem Niveau eines Marktführers · eine Monatsauswertung auf einer Seite (Bewerbungen nach Herkunft, Google-Plätze der Zielbegriffe)</dd>
-      <dt>Warum es wirkt</dt><dd>Jedes Thema ist durch echte Suchanfragen belegt, bei denen PERSOS heute schon angezeigt wird; jeder Artikel führt auf die Stellen- und Kundenseiten.</dd>
-      <dt>Wir brauchen</dt><dd>15–30 Minuten fachliche Durchsicht je Artikel</dd>
-    </dl></div>
-  </div>
-
-  <h3>Übersicht</h3>
-  <table>
-    <tr><th>Paket</th><th>Zeitraum</th><th>Wirkung</th></tr>
-    <tr><td>1 · Fachkraft-Offensive</td><td>Oktober</td><td>sofort bei Formularen und Anzeigen, Stellenkasten nach Wochen</td></tr>
-    <tr><td>2 · Einrichtungen gewinnen</td><td>November</td><td>Anfrage sofort, Google-Platz nach 3–6 Monaten</td></tr>
-    <tr><td>3 · Spezialisierungen</td><td>Dezember–Januar</td><td>nach 3–6 Monaten</td></tr>
-    <tr><td>4 · Gehaltsreport</td><td>ab Januar</td><td>langfristig, stärkt die ganze Website</td></tr>
-    <tr><td>Monatspaket</td><td>ab Oktober</td><td>wächst mit jedem Artikel</td></tr>
-  </table>
-  <p class="fuss-quelle">Aufwand und monatlicher Zeitplan stehen im separaten Blatt „Aufwand und Zeitplan“.</p>
 </section>
 
 <!-- ═══════════ 8 ENTSCHEIDUNGEN ═══════════ -->
 <section class="seite">
-  <h2><span class="nr">8</span> Entscheidungen und Unterlagen von PERSOS</h2>
-  <p class="h2sub">Geordnet danach, was sie blockieren. Die Zuordnung zu den Paketen steht in Kapitel 7.</p>
+  <h2><span class="nr">8</span> Ihre Entscheidungen</h2>
+  <p class="h2sub">Nach Paket geordnet. Was bei Paket 1 steht, blockiert den Start.</p>
 
   <table>
-    <tr><th>#</th><th>Was</th><th>für Maßnahme</th><th>Empfehlung</th></tr>
-    <tr><td>1</td><td><b>Gehaltsspannen je Qualifikation</b> (Stunde oder Monat, brutto)</td><td>2, 5, 8</td><td>je Gruppe eine belegbare Spanne; eine einheitliche Aussage zu „über Tarif“</td></tr>
-    <tr><td>2</td><td><b>Freigabe der Seite „Pflegefachkraft Berlin“</b></td><td>4</td><td>freigeben nach Durchsicht</td></tr>
-    <tr><td>3</td><td><b>Vermittelt PERSOS weiter Hilfskräfte, Rettungskräfte, Sozialassistenz?</b></td><td>2, 3</td><td>Seiten behalten, aber nicht mehr bewerben</td></tr>
-    <tr><td>4</td><td><b>Versteckte Felder in HubSpot</b> anlegen (Anleitung liefern wir)</td><td>1</td><td>zuerst erledigen</td></tr>
-    <tr><td>5</td><td><b>Erlaubnis zur Arbeitnehmerüberlassung</b> (Nummer, Behörde, Datum), Reaktionszeit, verfügbare Qualifikationen; Arbeiten Sie nach dem BKG-Mustervertrag?</td><td>6</td><td>Bescheid als Kopie</td></tr>
-    <tr><td>6</td><td><b>Honorarmodell Personalvermittlung</b></td><td>9</td><td>Modell nennen oder Seite ohne Zahl</td></tr>
-    <tr><td>7</td><td><b>Lohndaten</b>, anonymisiert, zwölf Monate</td><td>12</td><td>nach Maßnahme 1–7</td></tr>
+    <tr><th>Paket</th><th>Was wir brauchen</th><th>Unsere Empfehlung</th></tr>
+    <tr><td>1</td><td><b>Gehaltsspannen je Qualifikation</b>: Pflegefachkraft, Altenpflege, Kinderkrankenpflege, Fachpflege, OTA/ATA. Brutto, je Stunde oder Monat.</td><td>je Qualifikation eine Spanne, die Sie belegen können. Dazu eine einzige Aussage zu „über Tarif“.</td></tr>
+    <tr><td>1</td><td><b>Freigabe der Seite „Pflegefachkraft Berlin“</b></td><td>nach Durchsicht freigeben</td></tr>
+    <tr><td>1</td><td><b>Zwei neue Felder in HubSpot</b>, damit die Herkunft jeder Bewerbung ankommt</td><td>als Erstes erledigen, Anleitung liefern wir</td></tr>
+    <tr><td>1</td><td><b>Vermittelt PERSOS weiter Hilfskräfte, Rettungsdienst und Sozialassistenz?</b></td><td>Seiten behalten, aber nicht mehr bewerben. Ob Notfallsanitäter als Fachkräfte dazukommen, entscheiden Sie.</td></tr>
+    <tr><td>2</td><td><b>Einsatzbereiche je Qualifikation</b>: Krankenhaus, Altenheim, ambulant, Intensiv</td><td>kurze Liste je Qualifikation</td></tr>
+    <tr><td>2</td><td><b>Erlaubnis zur Arbeitnehmerüberlassung</b> (Nummer, Behörde, Datum) und Ihre Reaktionszeit auf Anfragen</td><td>Bescheid als Kopie</td></tr>
+    <tr><td>2</td><td><b>Arbeiten Sie mit dem Mustervertrag der Berliner Krankenhausgesellschaft?</b></td><td>wenn ja, auf der Seite für Einrichtungen nennen; kein Wettbewerber tut das</td></tr>
+    <tr><td>3</td><td><b>Honorarmodell der Personalvermittlung</b></td><td>Modell nennen oder die Seite ohne Preis</td></tr>
+    <tr><td>4</td><td><b>Lohndaten</b>, anonymisiert, zwölf Monate</td><td>nach Paket 2</td></tr>
   </table>
+</section>
 
-  <h3>Methodik</h3>
-  <table class="anhang">
+<!-- ═══════════ ANHANG ═══════════ -->
+<section class="seite anhang">
+  <h2>Anhang A · Begriffe</h2>
+  <div class="begriffe">
+    <div><b>Google Ads, Google-Anzeigen</b> Bezahlte Anzeigen über den Suchergebnissen. Jeder Klick kostet Geld.</div>
+    <div><b>Google-Suche</b> Die normalen, unbezahlten Suchergebnisse.</div>
+    <div><b>Google-Jobs</b> Der Kasten mit Stellenangeboten, den Google bei Jobsuchen über den Ergebnissen zeigt. Dafür braucht jede Stelle Gehalt und Datum.</div>
+    <div><b>Angezeigt</b> So oft stand PERSOS in den Suchergebnissen, egal ob jemand geklickt hat.</div>
+    <div><b>Platz bei Google</b> Durchschnittliche Position in den Suchergebnissen. Platz 1 bis 10 ist die erste Seite, dort landen fast alle Klicks.</div>
+    <div><b>Google Analytics</b> Zählt Besuche auf der Website und woher sie kommen.</div>
+    <div><b>Google Search Console</b> Googles Auskunft, bei welchen Suchen PERSOS erscheint und auf welchem Platz.</div>
+    <div><b>HubSpot</b> Das System, in dem Bewerbungen und Anfragen von der Website ankommen.</div>
+    <div><b>Arbeitnehmerüberlassung, Pflegeleasing</b> PERSOS stellt einer Einrichtung Personal. Die Fachkraft bleibt bei PERSOS angestellt.</div>
+    <div><b>Personalvermittlung</b> PERSOS vermittelt. Die Fachkraft wird bei der Einrichtung angestellt.</div>
+  </div>
+
+  <h2 style="margin-top:6mm">Anhang B · Daten und Methodik</h2>
+  <h3>Alle Suchen nach Zielgruppe</h3>
+  <table>
+    <tr><th>Suchen nach</th><th class="n">So oft angezeigt</th><th class="n">Klicks</th><th class="n">Platz</th></tr>
+    <tr><td><b>Fachkraft</b> <span class="klein">Pflegefachkraft, Krankenschwester, GKP, Altenpflege</span></td><td class="n">1.158</td><td class="n">7</td><td class="n">10,3</td></tr><tr><td><b>Spezialisierung</b> <span class="klein">OP-Schwester, OTA, Intensiv, IMC</span></td><td class="n">746</td><td class="n">4</td><td class="n">18,6</td></tr><tr><td><b>Hilfskraft</b> <span class="klein">Sitzwache, Pflegehelfer</span></td><td class="n">724</td><td class="n">64</td><td class="n">5,1</td></tr><tr><td><b>Einrichtungen</b> <span class="klein">Pflegeleasing, Personalvermittlung, Zeitarbeitsfirma</span></td><td class="n">3.258</td><td class="n">12</td><td class="n">25,1</td></tr><tr><td><b>Marke</b> <span class="klein">persos, persus</span></td><td class="n">3.294</td><td class="n">295</td><td class="n">4,8</td></tr>
+  </table>
+  <table>
     <tr><th>Angabe</th><th>Quelle</th></tr>
-    <tr><td>Bewerbungen nach Herkunft</td><td>Google Analytics, Aufrufe der Bestätigungsseite je Quelle des Besuchs</td></tr>
-    <tr><td>Bewerbungen nach Berufsgruppe und Seite</td><td>HubSpot, alle vier Formulare, 179 Testsendungen der Prüfsoftware herausgerechnet</td></tr>
-    <tr><td>Suchbegriffe, Plätze, Klicks</td><td>Google Search Console, Export 18.03.–17.09.2026</td></tr>
-    <tr><td>Wettbewerb</td><td>Analyse von 15 Anbietern am 27.09.2026, mit Quellenangabe je Aussage</td></tr>
+    <tr><td>Bewerbungen nach Herkunft</td><td>Google Analytics, Aufrufe der Bestätigungsseite je Herkunft</td></tr>
+    <tr><td>Bewerbungen nach Berufsgruppe, Qualifikation und Seite</td><td>HubSpot, alle vier Formulare. 179 Testsendungen der Prüfsoftware sind herausgerechnet.</td></tr>
+    <tr><td>Suchen, Plätze, Klicks</td><td>Google Search Console, Export für 18.03. bis 17.09.2026</td></tr>
+    <tr><td>Wettbewerb</td><td>Vergleich von 15 Anbietern am 27.09.2026, mit Quelle je Aussage</td></tr>
     <tr><td>Leistung bisher</td><td>Versionsverwaltung der Website</td></tr>
   </table>
-  <p class="fuss-quelle">Alle Rohdaten, Auswertungsskripte und Einzelanalysen liegen in der Versionsverwaltung der Website unter docs/bericht/ und research/healthcheck/data/.</p>
+  <p class="fuss-quelle">Zwei Einschränkungen: Auf den Anzeigenseiten ist „Pflegefachkraft“ im Formular vorausgewählt; die Zahl der Fachkräfte dort ist deshalb eher zu hoch.
+    Dasselbe gilt für OTA/ATA bei Sitzwache und Stationsassistenz. Rohdaten und Auswertungsskripte liegen in der Versionsverwaltung unter docs/bericht/ und research/healthcheck/data/.</p>
 </section>
 
 </body>

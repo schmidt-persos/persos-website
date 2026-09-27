@@ -9,6 +9,8 @@
 //   research/healthcheck/data/leads-monatlich.json   (scripts/bericht-leads.mjs, HubSpot)
 //   research/healthcheck/data/arbeit-git.json        (scripts/bericht-git.mjs)
 //   docs/bericht/research/gsc-gruppen.json           (Search-Console-Export 20.09.)
+//   research/healthcheck/data/gsc-qualifikationen.json (scripts/bericht-gsc-qualifikationen.mjs)
+//   research/healthcheck/data/ga4-danke-herkunft.json (scripts/bericht-ga4.mjs)
 //   docs/bericht/eingaben.json                       (Owner-Angaben, null = liegt nicht vor)
 // Ein Platzhalter ohne Wert bricht den Bau ab (Exit 2). Eine Luecke im Bericht
 // ist besser sichtbar als eine stille.
@@ -141,6 +143,67 @@ function tabelleSuchgruppen2() {
   return reihen.map(([r, e]) => { const g = gsc.gruppen[r]; return `<tr><td><b>${r === 'Kunden/B2B' ? 'Einrichtungen' : r}</b> <span class="klein">${e}</span></td><td class="n">${zahl(g.impressionen)}</td><td class="n">${g.klicks}</td><td class="n">${kom(g.pos_gewichtet, 1)}</td></tr>`; }).join('');
 }
 
+// ---------- Fachkraefte je Qualifikation (seit 27.09.2026) ----------
+const gscQ = lies('research/healthcheck/data/gsc-qualifikationen.json').qualifikationen;
+const qSumme = (n) => monate.reduce((a, m) => a + (bew.monate[m].qualifikationen?.[n] ?? 0), 0);
+const Q = { pfk: qSumme('Pflegefachkraft'), ap: qSumme('Altenpflege'), fp: qSumme('Fachpflege'), ota: qSumme('OTA/ATA') };
+if (Q.pfk + Q.ap + Q.fp + Q.ota !== fach) { console.error(`❌ Qualifikationen ${Q.pfk + Q.ap + Q.fp + Q.ota} ≠ Fachkraefte ${fach}`); process.exit(2); }
+// Sitzwache und Stationsassistenz sind im Formular mit "Funktionsfachkraft (ATA / OTA)" vorbelegt.
+const otaVorbelegt = ['/jobs/job-als-einzelbetreuer-in-sitzwache', '/jobs/job-als-stationsassistent-in-stat']
+  .reduce((a, p) => a + (bew.seiten[p]?.qualifikationen?.['OTA/ATA'] ?? 0), 0);
+function tabelleQualiBew() {
+  const r = (name, n, fuss = '') => `<tr><td>${name}${fuss}</td><td class="n"><b>${n}</b></td><td class="n">${pct(n, fach)} %</td></tr>`;
+  return r('Pflegefachkraft, Gesundheits- und Krankenpflege', Q.pfk) + r('Altenpflege', Q.ap)
+    + r('OP-Pflege, OTA, ATA', Q.ota, ` <span class="klein">(davon ${otaVorbelegt} von Sitzwache und Stationsassistenz, dort vorausgewählt)</span>`)
+    + r('Fachpflege: Intensiv, Anästhesie, Psychiatrie u. a.', Q.fp)
+    + `<tr class="summe"><td>Fachkräfte zusammen</td><td class="n">${fach}</td><td class="n">100 %</td></tr>`;
+}
+const EIGENE_SEITE = {
+  'Pflegefachkraft, Krankenpflege': 'fertig, wartet auf Ihre Freigabe',
+  'Altenpflege': 'nein, nur eine Stellenanzeige',
+  'Kinderkrankenpflege': 'nein, nur eine Stellenanzeige',
+  'Intensiv, IMC, Anästhesie': 'nein, nur Stellenanzeigen',
+  'OP-Pflege, OTA, ATA': 'nein, nur Stellenanzeigen',
+  'Weitere Fachgebiete': 'nein, nur Stellenanzeigen',
+};
+function tabelleQualiSuche() {
+  return Object.keys(EIGENE_SEITE).map((n) => { const g = gscQ[n]; return `<tr><td><b>${n}</b></td><td class="n">${zahl(g.impressionen)}</td><td class="n">${kom(g.pos_gewichtet, 0)}</td><td class="n">${g.klicks}</td><td>${EIGENE_SEITE[n]}</td></tr>`; }).join('');
+}
+// Stellenanzeigen je Zielgruppe: Welche Seite zieht wen an?
+const FK_STELLE = /gkp|gkkp|altenpfleger|ota|imc|intensiv|fgkp|anaesthesie/;
+const HK_STELLE = /pflegehelfer|sitzwache|aph-kph|pflegefachassistent|stationsassistent/;
+const seitenSumme = (test) => Object.entries(bew.seiten).filter(([p]) => test(p))
+  .reduce((a, [, s]) => ({ g: a.g + s.gesamt, f: a.f + (s.gruppen.Fachkraft ?? 0), h: a.h + (s.gruppen.Hilfskraft ?? 0) }), { g: 0, f: 0, h: 0 });
+const jobFk = seitenSumme((p) => p.startsWith('/jobs/') && FK_STELLE.test(p));
+const jobHk = seitenSumme((p) => p.startsWith('/jobs/') && HK_STELLE.test(p));
+const adsSeiten = seitenSumme((p) => ADS_PFADE.includes(p));
+const haupt = seitenSumme((p) => p === '/pflegekraefte');
+function tabelleWoWer() {
+  const r = (name, erkl, x) => `<tr><td><b>${name}</b><br><span class="klein">${erkl}</span></td><td class="n">${x.g}</td><td class="n">${x.f}</td><td class="n">${x.h}</td><td class="n"><b>${pct(x.f, x.g)} %</b></td></tr>`;
+  return r('Stellenanzeigen für Fachkräfte', 'Altenpflege, Krankenpflege, Intensiv, OP u. a.', jobFk)
+    + r('Hauptseite „Pflegekräfte“', 'für alle Berufsgruppen', haupt)
+    + r('Anzeigenseiten', 'Ziel der Google-Anzeigen für Fachkräfte', adsSeiten)
+    + r('Stellenanzeigen für Hilfskräfte', 'Pflegehelfer, Sitzwache, Pflegefachassistenz u. a.', jobHk);
+}
+function tabelleGa4Kurz() {
+  const g = (n) => gaG(n).aufrufe;
+  const rest = ga.gesamt.aufrufe - g('Google Ads') - g('Google-Suche') - g('Google-Stellenkasten') - g('Direktaufruf') - g('Andere Suchmaschinen und KI');
+  const r = (name, erkl, n, b = false) => `<tr><td><b>${name}</b><br><span class="klein">${erkl}</span></td><td class="n">${b ? '<b>' + n + '</b>' : n}</td><td class="n">${pct(n, ga.gesamt.aufrufe)} %</td></tr>`;
+  return r('Bezahlte Google-Anzeigen', 'Google Ads', g('Google Ads'))
+    + r('Direkt aufgerufen', 'Adresse eingegeben, Lesezeichen, Link aus einer Nachricht', g('Direktaufruf'))
+    + r('Google-Suche und Google-Jobs', 'unbezahlte Suchergebnisse und die Jobsuche von Google', g('Google-Suche') + g('Google-Stellenkasten'))
+    + r('Andere Suchmaschinen und ChatGPT', 'Bing, ChatGPT', g('Andere Suchmaschinen und KI'))
+    + r('Nicht zuzuordnen', 'ohne erkennbare Herkunft, Testaufrufe', rest)
+    + `<tr class="summe"><td>Zusammen</td><td class="n">${ga.gesamt.aufrufe}</td><td class="n">100 %</td></tr>`;
+}
+function tabelleMonate3() {
+  return monate.filter((m) => m !== '2026-04').map((m) => {
+    const x = bew.monate[m]; const g = x.gruppen;
+    return `<tr><td>${MONATSNAME[m]}</td><td class="n">${x.gesamt}</td><td class="n"><b>${g.Fachkraft ?? 0}</b></td><td class="n">${g.Hilfskraft ?? 0}</td><td class="n">${x.gesamt - (g.Fachkraft ?? 0) - (g.Hilfskraft ?? 0)}</td><td class="n"><b>${pct(g.Fachkraft ?? 0, x.gesamt)} %</b></td></tr>`;
+  }).join('');
+}
+const tage = Math.round((new Date('2026-09-27') - new Date('2026-04-01')) / 864e5) + 1;
+
 // ---------- Search-Console-Export (Rohdateien, research/healthcheck/data/gsc-export-2026-09-20) ----------
 function csv(datei) {
   const text = readFileSync(join(ROOT, 'research/healthcheck/data/gsc-export-2026-09-20', datei), 'utf8');
@@ -221,6 +284,16 @@ const WERTE = {
   WERT_OHNE_ANZEIGE: cpa ? `${zahl(Math.round(gaOhne * cpa))} €` : OFFEN,
   CPA: cpa ? `${zahl(cpa)} €` : OFFEN,
   STUNDEN_BISHER: stundenBisher, T_NACHWEIS: tabelleNachweis(),
+  T_QUALI_BEW: tabelleQualiBew(), T_QUALI_SUCHE: tabelleQualiSuche(), T_WO_WER: tabelleWoWer(),
+  T_GA4_KURZ: tabelleGa4Kurz(), T_MONATE3: tabelleMonate3(),
+  PRO_TAG: kom(ga.gesamt.aufrufe / tage, 0), TAGE: tage,
+  Q_AP: Q.ap, Q_PFK: Q.pfk,
+  AP_POS: kom(gscQ.Altenpflege.pos_gewichtet, 0), GKKP_POS: kom(gscQ.Kinderkrankenpflege.pos_gewichtet, 0),
+  GKKP_IMPR: zahl(gscQ.Kinderkrankenpflege.impressionen), OP_IMPR: zahl(gscQ['OP-Pflege, OTA, ATA'].impressionen),
+  OP_POS: kom(gscQ['OP-Pflege, OTA, ATA'].pos_gewichtet, 0),
+  JOB_FK_G: jobFk.g, JOB_FK_F: jobFk.f,
+  ADS_G: adsSeiten.g, ADS_FACH_PCT: pct(adsSeiten.f, adsSeiten.g),
+  LEASING_IMPR: zahl(gsc.seitenplan_cluster.S_leasing.i), LEASING_POS: kom(gsc.seitenplan_cluster.S_leasing.pos, 0),
   T_GA4: tabelleGa4(), T_MONATE2: tabelleMonate2(), T_SEITEN2: tabelleSeiten2(), T_SUCHGRUPPEN2: tabelleSuchgruppen2(),
 };
 
