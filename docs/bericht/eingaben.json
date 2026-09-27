@@ -41,22 +41,26 @@
     {
       "zeitraum": "März bis April 2026",
       "leistung": "Bau der neuen Website bis zur Veröffentlichung",
-      "stunden": 164
+      "stunden": 164,
+      "phase": "bau"
     },
     {
       "zeitraum": "Veröffentlichung bis Mitte September 2026",
       "leistung": "Laufende Betreuung, Abstimmungen und Anpassungen",
-      "stunden": 60
+      "stunden": 60,
+      "phase": "danach"
     },
     {
       "zeitraum": "21. bis 26. September",
       "leistung": "Seite „Pflegefachkraft Berlin“: Konzept, Recherche, Gestaltung, bewegte Grafik zur Vergütung, elf Bilder, fünf Abstimmungsrunden",
-      "stunden": 8
+      "stunden": 8,
+      "phase": "danach"
     },
     {
       "zeitraum": "27. September",
       "leistung": "Google-Analyse und Reparatur (live), Auswertung von Google Analytics und HubSpot, dieser Bericht",
-      "stunden": 4
+      "stunden": 4,
+      "phase": "danach"
     }
   ],
   "ads_kosten_je_conversion_eur": null,
@@ -74,22 +78,27 @@
       "je_monat": null,
       "monate": null,
       "betrag": 600,
-      "berechnet": true
+      "phase": "bau"
     },
     {
       "zeitraum": "März bis April 2026",
       "posten": "Claude, KI-Entwicklung",
       "je_monat": 213,
       "monate": 2,
-      "berechnet": true
+      "phase": "bau"
     },
     {
       "zeitraum": "Mai bis September 2026",
-      "posten": "Claude, KI-Entwicklung, aus eigenem Abo getragen",
+      "posten": "Claude, KI-Entwicklung",
       "je_monat": 213,
       "monate": 5,
-      "berechnet": false
+      "phase": "danach"
     }
   ],
-  "_hinweis_kosten": "kosten_bisher: betrag = je_monat x monate, sonst fester betrag. berechnet=false heisst: nicht in Rechnung gestellt."
+  "_hinweis_kosten": "kosten_bisher: betrag = je_monat x monate, sonst fester betrag. phase=bau ist in bauphase_pauschale enthalten, phase=danach nicht.",
+  "bauphase_pauschale": {
+    "_hinweis": "Owner-Angabe 27.09.2026: Bauphase (164 h, Lovable, Claude Maerz+April) mit dem Kunden pauschal vereinbart; Betrag noch offen.",
+    "betrag_eur": 1450,
+    "status": "offen"
+  }
 }

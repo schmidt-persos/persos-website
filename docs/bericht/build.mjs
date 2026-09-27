@@ -160,7 +160,7 @@ function tabelleQualiBew() {
     + `<tr class="summe"><td>Fachkräfte zusammen</td><td class="n">${fach}</td><td class="n">100 %</td></tr>`;
 }
 const EIGENE_SEITE = {
-  'Pflegefachkraft, Krankenpflege': 'fertig, wartet auf Ihre Freigabe',
+  'Pflegefachkraft, Krankenpflege': 'fertig, wartet auf deine Freigabe',
   'Altenpflege': 'nein, nur eine Stellenanzeige',
   'Kinderkrankenpflege': 'nein, nur eine Stellenanzeige',
   'Intensiv, IMC, Anästhesie': 'nein, nur Stellenanzeigen',
@@ -357,22 +357,35 @@ function tabelleAufwand() {
   auf.monate.forEach((m, i) => console.log(`   ${m.name.padEnd(11)} ${spanne(summen[i])} h`));
   return kopf + zeilen + summe;
 }
-// Bisherige Werkzeugkosten (Owner-Angabe, eingaben.json kosten_bisher).
+// Bisherige Leistungen und Kosten, getrennt: Bauphase (pauschal vereinbart) und danach.
+// Owner-Angabe 27.09.2026, eingaben.json bauphase_pauschale / phase.
 const euro = (n) => `${n.toLocaleString('de-DE')} €`;
-function tabelleKostenBisher() {
-  const posten = (ein.kosten_bisher ?? []).map((k) => ({ ...k, summe: k.betrag ?? k.je_monat * k.monate }));
-  const nicht = posten.filter((k) => k.berechnet === false).reduce((a, k) => a + k.summe, 0);
-  console.log(`   Werkzeugkosten: ${posten.length} Posten, ${euro(posten.reduce((a, k) => a + k.summe, 0))}, davon ${euro(nicht)} nicht berechnet`);
-  return posten.map((k) => `<tr><td>${k.zeitraum}</td><td>${k.posten}${k.je_monat ? ` <span class="klein">(${k.monate} × ${euro(k.je_monat)})</span>` : ''}</td><td class="n">${euro(k.summe)}</td><td>${k.berechnet === false ? 'nicht in Rechnung gestellt' : ''}</td></tr>`).join('')
-    + `<tr class="summe"><td colspan="2">Summe</td><td class="n">${euro(posten.reduce((a, k) => a + k.summe, 0))}</td><td>${nicht ? `davon ${euro(nicht)} nicht in Rechnung gestellt` : ''}</td></tr>`;
+const kostenPosten = (ein.kosten_bisher ?? []).map((k) => ({ ...k, summe: k.betrag ?? k.je_monat * k.monate }));
+const kostenText = (k) => `${k.posten}${k.je_monat ? ` <span class="klein">(${k.monate} × ${euro(k.je_monat)})</span>` : ''}`;
+const bauStunden = bisher.filter((z) => z.phase === 'bau');
+const danachStunden = bisher.filter((z) => z.phase === 'danach');
+const pauschale = ein.bauphase_pauschale;
+if (!pauschale?.betrag_eur || !bauStunden.length) { console.error('❌ Bauphase: Pauschale oder Stunden fehlen in eingaben.json'); process.exit(2); }
+function tabelleBau() {
+  return bauStunden.map((z) => `<tr><td>${z.leistung}</td><td class="n">${z.stunden} h</td></tr>`).join('')
+    + kostenPosten.filter((k) => k.phase === 'bau').map((k) => `<tr><td>${kostenText(k)}</td><td class="n">${euro(k.summe)}</td></tr>`).join('');
 }
+function tabelleDanachStunden() {
+  const summe = danachStunden.reduce((a, z) => a + z.stunden, 0);
+  return danachStunden.map((z) => `<tr><td>${z.zeitraum}</td><td>${z.leistung}</td><td class="n">${z.stunden} h</td></tr>`).join('')
+    + `<tr class="summe"><td colspan="2">Summe seit der Veröffentlichung</td><td class="n">${summe} h</td></tr>`;
+}
+function tabelleDanachKosten() {
+  const posten = kostenPosten.filter((k) => k.phase === 'danach');
+  return posten.map((k) => `<tr><td>${k.zeitraum}</td><td>${kostenText(k)}</td><td class="n">${euro(k.summe)}</td></tr>`).join('');
+}
+console.log(`   Bauphase: Pauschale ${euro(pauschale.betrag_eur)} (${pauschale.status}), danach ${danachStunden.reduce((a, z) => a + z.stunden, 0)} h`);
 const AUFWERTE = {
-  T_KOSTEN_BISHER: tabelleKostenBisher(),
+  T_BAU: tabelleBau(), T_DANACH_STUNDEN: tabelleDanachStunden(), T_DANACH_KOSTEN: tabelleDanachKosten(),
+  PAUSCHALE: euro(pauschale.betrag_eur), PAUSCHALE_STATUS: pauschale.status === 'offen' ? 'noch offen' : pauschale.status,
   AUFWAND_STAND: auf.stand,
   T_AUFWAND: tabelleAufwand(),
   T_TAETIGKEITEN: auf.taetigkeiten.map((t) => `<tr><td><b>${t.name}</b></td><td>${t.erklaerung}</td></tr>`).join(''),
-  T_BISHER_STUNDEN: bisher.map((z) => `<tr><td>${z.zeitraum}</td><td>${z.leistung}</td><td class="n">${z.stunden} h</td></tr>`).join('')
-    + `<tr class="summe"><td colspan="2">Summe bisher</td><td class="n">${stundenBisher} h</td></tr>`,
   COMMITS: WERTE.COMMITS, ARBEITSTAGE: WERTE.ARBEITSTAGE, GIT_VON: WERTE.GIT_VON,
 };
 let anlage = readFileSync(join(ROOT, 'docs/bericht/aufwand-vorlage.html'), 'utf8');
