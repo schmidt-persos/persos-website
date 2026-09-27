@@ -23,6 +23,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCHRITTE = [
   { name: 'Typen-Gate',       cmd: 'node', args: ['scripts/gate-typen.mjs'],       abbruchBeiRot: true },
   { name: 'Build',            cmd: 'npm',  args: ['run', 'build'],                 abbruchBeiRot: true },
+  // Alte Adressen, noindex in der Sitemap. Stand ein halbes Jahr unbemerkt
+  // live, weil keiner der Pruefer SEO sah. Apex 308 nur mit --live.
+  { name: 'SEO (Adressen, Sitemap)', cmd: 'node', args: ['scripts/gate-seo.mjs'] },
   { name: 'Formular-Inventur',cmd: 'node', args: ['scripts/scan-formulare.mjs'] },
   // Jedes Bild muss eine Herkunft haben. Ohne diesen Schritt haengt die
   // KI-Kennzeichnung daran, dass jemand daran denkt.
