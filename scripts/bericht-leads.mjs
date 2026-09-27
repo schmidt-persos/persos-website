@@ -1,5 +1,5 @@
 // Zaehlt die echten Bewerbungen und Anfragen aus HubSpot, je Monat, Herkunft,
-// Absende-Seite und Berufsgruppe. Nur lesend (Forms-API, Bereich `forms`).
+// Absende-Seite, Berufsgruppe und (bei Fachkraeften) Qualifikation. Nur lesend (Forms-API, Bereich `forms`).
 //
 //   HUBSPOT_TOKEN=… node scripts/bericht-leads.mjs
 //   → research/healthcheck/data/leads-monatlich.json + Tabelle auf der Konsole
@@ -49,6 +49,17 @@ const GRUPPEN = [
   ['Sonstiges', /^sonstiges$|anderes/i],
 ];
 
+// Fachkraefte je Qualifikation (seit 27.09.2026). Reihenfolge zaehlt: OTA/ATA und
+// Fachpflege vor Altenpflege, Pflegefachkraft als Rest. ACHTUNG: Sitzwache und
+// Stationsassistenz sind mit "Funktionsfachkraft (ATA / OTA)" VORBELEGT
+// (src/lib/berufsgruppen.ts), die Zeile OTA/ATA ist deshalb eine Obergrenze.
+const QUALIFIKATIONEN = [
+  ['OTA/ATA', /funktionsfachkraft|\bATA\b|\bOTA\b/i],
+  ['Fachpflege', /fachpflege|spezialfachkraft/i],
+  ['Altenpflege', /altenpfleg|\bAP\b/i],
+  ['Pflegefachkraft', /pflegefachkraft|GKP|krankenpfleger/i],
+];
+
 // PROBE: Handtest ueber die Seite /probe am 04.09.2026, in allen vier Formularen.
 const istTest = (s) => /zztest|funnelpruefung-persos\.de|funneltest|example\.invalid|zz_gibt_es_nicht|"PROBE"/i.test(JSON.stringify(s.values)) || /\/probe(\/|$|\?)/.test(s.pageUrl ?? '');
 const wert = (s, feld) => (s.values.find((v) => v.name === feld)?.value ?? '').trim();
@@ -93,17 +104,24 @@ for (const f of FORMULARE) {
     const m = new Date(s.submittedAt).toISOString().slice(0, 7);
     const { art, pfad } = herkunft(s.pageUrl);
     let gruppe = null;
+    let quali = null;
     if (f.feld) {
       const w = wert(s, f.feld);
       gruppe = GRUPPEN.find(([, re]) => re.test(w))?.[0];
       if (!gruppe) { unbekannt.add(`${f.key}: "${w}"`); continue; }
       if (gruppe === 'Test') continue;
+      if (gruppe === 'Fachkraft') {
+        quali = QUALIFIKATIONEN.find(([, re]) => re.test(w))?.[0];
+        if (!quali) { unbekannt.add(`${f.key} Qualifikation: "${w}"`); continue; }
+      }
     }
-    monate[m] ??= { gesamt: 0, herkunft: {}, gruppen: {} };
+    monate[m] ??= { gesamt: 0, herkunft: {}, gruppen: {}, qualifikationen: {} };
+    if (quali) monate[m].qualifikationen[quali] = (monate[m].qualifikationen[quali] ?? 0) + 1;
     monate[m].gesamt++;
     monate[m].herkunft[art] = (monate[m].herkunft[art] ?? 0) + 1;
     if (gruppe) monate[m].gruppen[gruppe] = (monate[m].gruppen[gruppe] ?? 0) + 1;
-    seiten[pfad] ??= { gesamt: 0, herkunft: {}, gruppen: {}, monate: {} };
+    seiten[pfad] ??= { gesamt: 0, herkunft: {}, gruppen: {}, qualifikationen: {}, monate: {} };
+    if (quali) seiten[pfad].qualifikationen[quali] = (seiten[pfad].qualifikationen[quali] ?? 0) + 1;
     seiten[pfad].gesamt++;
     seiten[pfad].herkunft[art] = (seiten[pfad].herkunft[art] ?? 0) + 1;
     seiten[pfad].monate[m] = (seiten[pfad].monate[m] ?? 0) + 1;

@@ -1,0 +1,109 @@
+{
+  "erzeugt": "2026-09-27T15:03:29.064Z",
+  "quelle": "Search Console, Export 2026-09-20 (18.03.–17.09.2026), Gruppenregeln aus docs/bericht/research/gsc-gruppen.json",
+  "gruppen_geprueft": {
+    "Fachkraft": {
+      "begriffe": 114,
+      "impressionen": 1158,
+      "klicks": 7
+    },
+    "Spezialisierung": {
+      "begriffe": 75,
+      "impressionen": 746,
+      "klicks": 4
+    }
+  },
+  "qualifikationen": {
+    "OP-Pflege, OTA, ATA": {
+      "begriffe": 29,
+      "impressionen": 606,
+      "klicks": 0,
+      "pos_gewichtet": 21.1,
+      "top": [
+        "op schwester",
+        "op schwester stelle",
+        "op schwester stellenangebote",
+        "stellenangebote op schwester",
+        "was macht ein op schwester"
+      ]
+    },
+    "Intensiv, IMC, Anästhesie": {
+      "begriffe": 21,
+      "impressionen": 76,
+      "klicks": 2,
+      "pos_gewichtet": 7.9,
+      "top": [
+        "imc zeitarbeit",
+        "intensivpflege zeitarbeit job",
+        "intensivpflege berlin stellenangebote",
+        "imc jobs",
+        "stellenangebote beatmungspflege"
+      ]
+    },
+    "Weitere Fachgebiete": {
+      "begriffe": 25,
+      "impressionen": 64,
+      "klicks": 2,
+      "pos_gewichtet": 8.4,
+      "top": [
+        "fgkp",
+        "onkologe jobs berlin",
+        "rehabilitation jobs",
+        "jobs rehabilitation",
+        "reha stellenangebote"
+      ]
+    },
+    "Kinderkrankenpflege": {
+      "begriffe": 17,
+      "impressionen": 364,
+      "klicks": 0,
+      "pos_gewichtet": 4.1,
+      "top": [
+        "gkkp",
+        "gesundheits und kinderkrankenpfleger stellenangebote",
+        "kinderkrankenpfleger jobs",
+        "examinierte kinderkrankenschwester",
+        "kinderkrankenpfleger stellenangebote"
+      ]
+    },
+    "Altenpflege": {
+      "begriffe": 9,
+      "impressionen": 35,
+      "klicks": 0,
+      "pos_gewichtet": 52.7,
+      "top": [
+        "examinierter altenpfleger",
+        "examinierte altenpfleger",
+        "examinierte altenpflegerin stellenangebote",
+        "altenpfleger jobs berlin",
+        "arbeitsvermittlung altenpflege"
+      ]
+    },
+    "Pflegefachkraft, Krankenpflege": {
+      "begriffe": 56,
+      "impressionen": 348,
+      "klicks": 4,
+      "pos_gewichtet": 7.5,
+      "top": [
+        "examinierte gesundheits- und krankenpfleger stellenangebote",
+        "pflegefachkraft jobs berlin",
+        "pflegefachkraft stellenangebote",
+        "stellenangebote pflegefachkraft berlin",
+        "pflegefachkraft stellenangebote berlin"
+      ]
+    },
+    "Pflege allgemein, ohne Beruf": {
+      "begriffe": 32,
+      "impressionen": 411,
+      "klicks": 3,
+      "pos_gewichtet": 14.7,
+      "top": [
+        "leasing pflege berlin gehalt",
+        "zeitarbeit pflege berlin",
+        "zeitarbeit pflege job",
+        "jobs zeitarbeit pflege berlin",
+        "job zeitarbeit pflege"
+      ]
+    }
+  }
+}
