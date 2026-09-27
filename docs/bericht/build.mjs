@@ -1,0 +1,146 @@
+// Baut den Leistungsbericht: Messwerte automatisch, Urteil von Hand.
+//
+//   node docs/bericht/build.mjs
+//   → docs/praesentation/leistungsbericht.html  (Druckvorlage)
+//   node docs/praesentation/drucken.mjs leistungsbericht.html docs/PERSOS-Leistungsbericht-2026-09.pdf "<fuss>"
+//
+// Die Vorlage docs/bericht/vorlage.html enthaelt den Text. Jede Zahl, die aus
+// einer Messung stammt, steht dort als {{PLATZHALTER}} und kommt aus:
+//   research/healthcheck/data/leads-monatlich.json   (scripts/bericht-leads.mjs, HubSpot)
+//   research/healthcheck/data/arbeit-git.json        (scripts/bericht-git.mjs)
+//   docs/bericht/research/gsc-gruppen.json           (Search-Console-Export 20.09.)
+//   docs/bericht/eingaben.json                       (Owner-Angaben, null = liegt nicht vor)
+// Ein Platzhalter ohne Wert bricht den Bau ab (Exit 2). Eine Luecke im Bericht
+// ist besser sichtbar als eine stille.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const lies = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
+const leads = lies('research/healthcheck/data/leads-monatlich.json');
+const git = lies('research/healthcheck/data/arbeit-git.json');
+const gsc = lies('docs/bericht/research/gsc-gruppen.json');
+const ein = lies('docs/bericht/eingaben.json');
+
+const zahl = (n) => (n ?? 0).toLocaleString('de-DE');
+const kom = (n, d = 1) => Number(n).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const MONATSNAME = { '2026-04': 'April (ab 23.)', '2026-05': 'Mai', '2026-06': 'Juni', '2026-07': 'Juli', '2026-08': 'August', '2026-09': 'September (bis 27.)' };
+const OFFEN = '<span class="offen">liegt noch nicht vor</span>';
+
+const bew = leads.formulare.bewerbung;
+const monate = Object.keys(bew.monate).sort();
+const summe = (f, pfad) => Object.values(f.monate).reduce((a, m) => a + (pfad(m) ?? 0), 0);
+
+const gesamtBew = bew.echt;
+const adsBew = summe(bew, (m) => m.herkunft.ads);
+const webBew = summe(bew, (m) => m.herkunft.website);
+const fach = summe(bew, (m) => m.gruppen.Fachkraft);
+const hilf = summe(bew, (m) => m.gruppen.Hilfskraft);
+const anfragen = leads.formulare.anfrage_einrichtung.echt + leads.formulare.quiz_einrichtung.echt;
+
+// ---------- Tabellen ----------
+function tabelleMonate() {
+  const ads = ein.google_ads_je_monat ?? {};
+  let z = '';
+  for (const m of monate) {
+    const x = bew.monate[m];
+    const ohne = x.gesamt - (x.herkunft.ads ?? 0) - (x.herkunft.website ?? 0);
+    const adsConv = ads[m]?.conversions;
+    const anf = (leads.formulare.anfrage_einrichtung.monate[m]?.gesamt ?? 0) + (leads.formulare.quiz_einrichtung.monate[m]?.gesamt ?? 0);
+    const quiz = leads.formulare.quiz_pflegekraft.monate[m]?.gesamt ?? 0;
+    z += `<tr><td>${MONATSNAME[m] ?? m}</td><td class="n"><b>${x.gesamt}</b></td><td class="n">${x.herkunft.ads ?? 0}</td><td class="n">${x.herkunft.website ?? 0}</td><td class="n">${ohne}</td><td class="n">${quiz}</td><td class="n">${anf}</td><td class="n">${adsConv ?? '–'}</td></tr>`;
+  }
+  const ohneSum = gesamtBew - adsBew - webBew;
+  const adsSum = Object.values(ein.google_ads_je_monat ?? {}).reduce((a, v) => (v && typeof v === 'object' && v.conversions != null ? a + v.conversions : a), 0);
+  z += `<tr class="summe"><td>Summe</td><td class="n"><b>${gesamtBew}</b></td><td class="n">${adsBew}</td><td class="n">${webBew}</td><td class="n">${ohneSum}</td><td class="n">${leads.formulare.quiz_pflegekraft.echt}</td><td class="n">${anfragen}</td><td class="n">${adsSum || '–'}</td></tr>`;
+  return z;
+}
+
+function tabelleGruppen() {
+  let z = '';
+  for (const m of monate.filter((m) => m !== '2026-04')) {
+    const g = bew.monate[m].gruppen;
+    const rest = bew.monate[m].gesamt - (g.Fachkraft ?? 0) - (g.Hilfskraft ?? 0) - (g.Intern ?? 0);
+    z += `<tr><td>${MONATSNAME[m]}</td><td class="n">${g.Fachkraft ?? 0}</td><td class="n">${g.Hilfskraft ?? 0}</td><td class="n">${g.Intern ?? 0}</td><td class="n">${rest}</td><td class="n">${pct(g.Fachkraft ?? 0, bew.monate[m].gesamt)} %</td></tr>`;
+  }
+  return z;
+}
+
+function tabelleSeiten() {
+  const namen = {
+    '/pflegekraefte': 'Pflegekräfte (Hauptseite)', '/zeitarbeit-pflege-berlin': 'Anzeigenseite „Zeitarbeit Pflege“',
+    '/pflegeleasing-berlin': 'Anzeigenseite „Pflegeleasing“', '/krankenschwester-berlin': 'Anzeigenseite „Krankenschwester“',
+    '/krankenpfleger-berlin': 'Anzeigenseite „Krankenpfleger“', '/jobs/job-als-pflegehelfer-in-ph': 'Stelle Pflegehelfer/in',
+    '/jobs/job-als-einzelbetreuer-in-sitzwache': 'Stelle Sitzwache', '/': 'Startseite',
+    '/jobs/job-als-examinierte-altenpfleger-in-ap': 'Stelle Altenpfleger/in', '/jobs/job-als-pflegefachassistent-in': 'Stelle Pflegefachassistent/in',
+    '(keine Adresse)': 'ohne Absende-Adresse (ältere Formularfassung)',
+  };
+  const liste = Object.entries(bew.seiten).sort((a, b) => b[1].gesamt - a[1].gesamt).slice(0, 10);
+  return liste.map(([p, s]) => {
+    const art = (s.herkunft.ads ?? 0) >= s.gesamt / 2 ? 'Anzeige' : 'Website';
+    return `<tr><td>${namen[p] ?? p}</td><td>${art}</td><td class="n"><b>${s.gesamt}</b></td><td class="n">${s.gruppen.Fachkraft ?? 0}</td><td class="n">${s.gruppen.Hilfskraft ?? 0}</td><td class="n">${s.gruppen.Intern ?? 0}</td></tr>`;
+  }).join('');
+}
+
+function tabelleSuchgruppen() {
+  const reihen = ['Fachkraft', 'Spezialisierung', 'Hilfskraft', 'Kunden/B2B', 'Marke', 'Sonstiges'];
+  const erkl = { Fachkraft: 'Pflegefachkraft, Krankenschwester, GKP, Altenpfleger …', Spezialisierung: 'OP-Schwester, OTA, Intensiv, IMC …', Hilfskraft: 'Sitzwache, Pflegehelfer, Stationsassistenz …', 'Kunden/B2B': 'Pflegeleasing, Personalvermittlung, Zeitarbeitsfirma …', Marke: 'persos, persus …', Sonstiges: 'Rettungsdienst, Sozialassistenz, „jobs berlin“ …' };
+  return reihen.map((r) => {
+    const g = gsc.gruppen[r];
+    return `<tr><td><b>${r === 'Kunden/B2B' ? 'Einrichtungen (Kunden)' : r}</b><br><span class="klein">${erkl[r]}</span></td><td class="n">${zahl(g.impressionen)}</td><td class="n">${zahl(g.klicks)}</td><td class="n">${kom(g.ctr_prozent, 2)} %</td><td class="n">${kom(g.pos_gewichtet, 1)}</td></tr>`;
+  }).join('') + `<tr class="summe"><td>Summe (Kontrolle: stimmt mit der Datei überein)</td><td class="n">${zahl(gsc.kontrollsumme.impressionen)}</td><td class="n">${zahl(gsc.kontrollsumme.klicks)}</td><td class="n">${kom(gsc.gesamt_datei.ctr_prozent, 2)} %</td><td class="n">${kom(gsc.gesamt_datei.pos_gewichtet, 1)}</td></tr>`;
+}
+
+function tabelleGit() {
+  return Object.entries(git.monate).map(([m, v]) => `<tr><td>${MONATSNAME[m] ?? m}</td><td class="n">${v.commits}</td><td class="n">${v.arbeitstage}</td><td class="n">${ein.stunden_owner_je_monat?.[m] ?? '–'}</td></tr>`).join('');
+}
+
+const stundenSumme = Object.values(ein.stunden_owner_je_monat ?? {}).reduce((a, v) => (typeof v === 'number' ? a + v : a), 0);
+
+const WERTE = {
+  STAND: '27.09.2026',
+  BEWERBUNGEN: zahl(gesamtBew),
+  BEW_ADS: zahl(adsBew),
+  BEW_WEB: zahl(webBew),
+  BEW_WEB_PCT: pct(webBew, gesamtBew),
+  BEW_ADS_PCT: pct(adsBew, gesamtBew),
+  FACH: zahl(fach), HILF: zahl(hilf),
+  FACH_PCT: pct(fach, gesamtBew), HILF_PCT: pct(hilf, gesamtBew),
+  ANFRAGEN: zahl(anfragen),
+  QUIZ_PK: zahl(leads.formulare.quiz_pflegekraft.echt),
+  QUIZ_EI: zahl(leads.formulare.quiz_einrichtung.echt),
+  TESTS: zahl(Object.values(leads.formulare).reduce((a, f) => a + f.tests, 0)),
+  ROH: zahl(Object.values(leads.formulare).reduce((a, f) => a + f.roh, 0)),
+  AUG: bew.monate['2026-08'].gesamt, SEP: bew.monate['2026-09'].gesamt,
+  AUG_WEB: bew.monate['2026-08'].herkunft.website ?? 0, SEP_WEB: bew.monate['2026-09'].herkunft.website ?? 0,
+  JUN: bew.monate['2026-06'].gesamt,
+  COMMITS: zahl(git.commits), ARBEITSTAGE: git.arbeitstage, GIT_VON: git.erster_tag.split('-').reverse().join('.'),
+  STUNDEN_OWNER: stundenSumme ? zahl(stundenSumme) + ' Stunden' : OFFEN,
+  STUNDENSATZ: ein.stundensatz_eur ? zahl(ein.stundensatz_eur) + ' €' : OFFEN,
+  TOKENKOSTEN: ein.tokenkosten_eur_je_monat ? zahl(ein.tokenkosten_eur_je_monat) + ' € im Monat' : OFFEN,
+  ADS_STATUS: Object.values(ein.google_ads_je_monat ?? {}).some((v) => v?.conversions != null) ? 'eingetragen' : OFFEN,
+  ABSENDER: ein.absender ?? '',
+  // Rollenwoerter wie "Auftragnehmer" verwirren je nach Blickwinkel; hier steht der Name.
+  ABSENDER_KURZ: ein.absender ?? 'den Ersteller dieses Berichts',
+  EMPFAENGER: ein.empfaenger ?? 'Persos Personal Services GmbH',
+  GSC_B2B_IMPR: zahl(gsc.gruppen['Kunden/B2B'].impressionen), GSC_B2B_KLICKS: gsc.gruppen['Kunden/B2B'].klicks,
+  GSC_B2B_POS: kom(gsc.gruppen['Kunden/B2B'].pos_gewichtet, 1),
+  GSC_FK_IMPR: zahl(gsc.gruppen.Fachkraft.impressionen + gsc.gruppen.Spezialisierung.impressionen),
+  GSC_FK_KLICKS: gsc.gruppen.Fachkraft.klicks + gsc.gruppen.Spezialisierung.klicks,
+  GSC_HK_IMPR: zahl(gsc.gruppen.Hilfskraft.impressionen), GSC_HK_KLICKS: gsc.gruppen.Hilfskraft.klicks,
+  GSC_HK_CTR: kom(gsc.gruppen.Hilfskraft.ctr_prozent, 1),
+  T_MONATE: tabelleMonate(), T_GRUPPEN: tabelleGruppen(), T_SEITEN: tabelleSeiten(),
+  T_SUCHGRUPPEN: tabelleSuchgruppen(), T_GIT: tabelleGit(),
+};
+
+let html = readFileSync(join(ROOT, 'docs/bericht/vorlage.html'), 'utf8');
+const fehlend = new Set();
+html = html.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_, k) => {
+  if (!(k in WERTE)) { fehlend.add(k); return `{{${k}}}`; }
+  return String(WERTE[k]);
+});
+if (fehlend.size) { console.error('❌ Platzhalter ohne Wert: ' + [...fehlend].join(', ')); process.exit(2); }
+writeFileSync(join(ROOT, 'docs/praesentation/leistungsbericht.html'), html);
+console.log(`✅ docs/praesentation/leistungsbericht.html (${gesamtBew} Bewerbungen, ${anfragen} Anfragen, ${git.commits} Commits)`);
