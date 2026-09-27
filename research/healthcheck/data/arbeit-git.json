@@ -1,0 +1,34 @@
+{
+  "erzeugt": "2026-09-27T12:33:49.652Z",
+  "quelle": "git log --all (Repo athleticbmx-bot/persos-1)",
+  "commits": 296,
+  "arbeitstage": 43,
+  "erster_tag": "2026-04-06",
+  "letzter_tag": "2026-09-27",
+  "monate": {
+    "2026-04": {
+      "commits": 143,
+      "arbeitstage": 16
+    },
+    "2026-05": {
+      "commits": 25,
+      "arbeitstage": 7
+    },
+    "2026-06": {
+      "commits": 9,
+      "arbeitstage": 8
+    },
+    "2026-07": {
+      "commits": 12,
+      "arbeitstage": 2
+    },
+    "2026-08": {
+      "commits": 39,
+      "arbeitstage": 3
+    },
+    "2026-09": {
+      "commits": 68,
+      "arbeitstage": 7
+    }
+  }
+}
