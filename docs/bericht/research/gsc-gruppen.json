@@ -1,0 +1,1889 @@
+{
+ "quelle": "/Users/shawn/Downloads/https___persos-personal.de_-Performance-on-Search-2026-09-20/Suchanfragen.csv",
+ "zeitraum": "2026-03-18 bis 2026-09-17",
+ "gesamt_datei": {
+  "begriffe": 1000,
+  "impressionen": 15822,
+  "klicks": 515,
+  "ctr_prozent": 3.25,
+  "pos_gewichtet": 12.65
+ },
+ "gruppen": {
+  "Fachkraft": {
+   "begriffe": 114,
+   "impressionen": 1158,
+   "klicks": 7,
+   "ctr_prozent": 0.6,
+   "pos_gewichtet": 10.34
+  },
+  "Spezialisierung": {
+   "begriffe": 75,
+   "impressionen": 746,
+   "klicks": 4,
+   "ctr_prozent": 0.54,
+   "pos_gewichtet": 18.63
+  },
+  "Hilfskraft": {
+   "begriffe": 59,
+   "impressionen": 724,
+   "klicks": 64,
+   "ctr_prozent": 8.84,
+   "pos_gewichtet": 5.1
+  },
+  "Kunden/B2B": {
+   "begriffe": 143,
+   "impressionen": 3258,
+   "klicks": 12,
+   "ctr_prozent": 0.37,
+   "pos_gewichtet": 25.08
+  },
+  "Marke": {
+   "begriffe": 19,
+   "impressionen": 3294,
+   "klicks": 295,
+   "ctr_prozent": 8.96,
+   "pos_gewichtet": 4.77
+  },
+  "Sonstiges": {
+   "begriffe": 590,
+   "impressionen": 6642,
+   "klicks": 133,
+   "ctr_prozent": 2.0,
+   "pos_gewichtet": 11.01
+  }
+ },
+ "untergruppen": {
+  "marke": {
+   "begriffe": 19,
+   "impressionen": 3294,
+   "klicks": 295,
+   "ctr_prozent": 8.96,
+   "pos_gewichtet": 4.77,
+   "hauptgruppe": "Marke"
+  },
+  "b2b": {
+   "begriffe": 143,
+   "impressionen": 3258,
+   "klicks": 12,
+   "ctr_prozent": 0.37,
+   "pos_gewichtet": 25.08,
+   "hauptgruppe": "Kunden/B2B"
+  },
+  "rettung": {
+   "begriffe": 79,
+   "impressionen": 2110,
+   "klicks": 63,
+   "ctr_prozent": 2.99,
+   "pos_gewichtet": 8.62,
+   "hauptgruppe": "Sonstiges"
+  },
+  "jobs_generisch": {
+   "begriffe": 129,
+   "impressionen": 1188,
+   "klicks": 25,
+   "ctr_prozent": 2.1,
+   "pos_gewichtet": 9.97,
+   "hauptgruppe": "Sonstiges"
+  },
+  "personal_generisch": {
+   "begriffe": 99,
+   "impressionen": 952,
+   "klicks": 2,
+   "ctr_prozent": 0.21,
+   "pos_gewichtet": 13.49,
+   "hauptgruppe": "Sonstiges"
+  },
+  "fachkraft": {
+   "begriffe": 90,
+   "impressionen": 773,
+   "klicks": 4,
+   "ctr_prozent": 0.52,
+   "pos_gewichtet": 8.29,
+   "hauptgruppe": "Fachkraft"
+  },
+  "spezialisierung": {
+   "begriffe": 75,
+   "impressionen": 746,
+   "klicks": 4,
+   "ctr_prozent": 0.54,
+   "pos_gewichtet": 18.63,
+   "hauptgruppe": "Spezialisierung"
+  },
+  "hilfskraft": {
+   "begriffe": 59,
+   "impressionen": 724,
+   "klicks": 64,
+   "ctr_prozent": 8.84,
+   "pos_gewichtet": 5.1,
+   "hauptgruppe": "Hilfskraft"
+  },
+  "sozialassistenz": {
+   "begriffe": 35,
+   "impressionen": 677,
+   "klicks": 34,
+   "ctr_prozent": 5.02,
+   "pos_gewichtet": 10.9,
+   "hauptgruppe": "Sonstiges"
+  },
+  "ki_fanout": {
+   "begriffe": 19,
+   "impressionen": 620,
+   "klicks": 0,
+   "ctr_prozent": 0.0,
+   "pos_gewichtet": 6.09,
+   "hauptgruppe": "Sonstiges"
+  },
+  "buero_hr": {
+   "begriffe": 79,
+   "impressionen": 494,
+   "klicks": 7,
+   "ctr_prozent": 1.42,
+   "pos_gewichtet": 9.95,
+   "hauptgruppe": "Sonstiges"
+  },
+  "pflege_allgemein": {
+   "begriffe": 24,
+   "impressionen": 385,
+   "klicks": 3,
+   "ctr_prozent": 0.78,
+   "pos_gewichtet": 14.45,
+   "hauptgruppe": "Fachkraft"
+  },
+  "fremdmarke": {
+   "begriffe": 70,
+   "impressionen": 324,
+   "klicks": 0,
+   "ctr_prozent": 0.0,
+   "pos_gewichtet": 29.52,
+   "hauptgruppe": "Sonstiges"
+  },
+  "ausbildung": {
+   "begriffe": 53,
+   "impressionen": 235,
+   "klicks": 2,
+   "ctr_prozent": 0.85,
+   "pos_gewichtet": 15.85,
+   "hauptgruppe": "Sonstiges"
+  },
+  "rauschen": {
+   "begriffe": 19,
+   "impressionen": 32,
+   "klicks": 0,
+   "ctr_prozent": 0.0,
+   "pos_gewichtet": 19.84,
+   "hauptgruppe": "Sonstiges"
+  },
+  "rest": {
+   "begriffe": 4,
+   "impressionen": 6,
+   "klicks": 0,
+   "ctr_prozent": 0.0,
+   "pos_gewichtet": 34.17,
+   "hauptgruppe": "Sonstiges"
+  },
+  "mfa_arzt": {
+   "begriffe": 4,
+   "impressionen": 4,
+   "klicks": 0,
+   "ctr_prozent": 0.0,
+   "pos_gewichtet": 5.0,
+   "hauptgruppe": "Sonstiges"
+  }
+ },
+ "b2b_segmente": {
+  "Pflege": {
+   "begriffe": 83,
+   "impressionen": 2281,
+   "klicks": 10,
+   "ctr_prozent": 0.44,
+   "pos_gewichtet": 24.01
+  },
+  "branchenlos": {
+   "begriffe": 50,
+   "impressionen": 817,
+   "klicks": 2,
+   "ctr_prozent": 0.24,
+   "pos_gewichtet": 28.86
+  },
+  "Rettungsdienst": {
+   "begriffe": 10,
+   "impressionen": 160,
+   "klicks": 0,
+   "ctr_prozent": 0.0,
+   "pos_gewichtet": 20.94
+  }
+ },
+ "regeln": {
+  "rauschen": "site:|^\\+?\\d[\\d ]{6,}$|ota-buchungssystem|rufbereitschaft|parameteranpassung|^ja$|^job\\.$|car leasing|leasing car|^12 jahre|^an welche$|^suche weitere$|^finden\"$|^ist es eine gute firma|braucht man daf",
+  "ki_fanout": "\"|\\?|^(vergleiche|welche|wo kann|wie funktioniert|ich bin) |personalvermittlungen |früh- und spätdienste|reisekosten|dienstpl[aä]n",
+  "marke": "persos|persus|περσος|\\bpers os\\b|\\bperso s\\b|benjamin haas|haas benjamin|marina milosevic|joachimsthaler|haas zeitarbeit",
+  "fremdmarke": "pluss|prios|aretia|toleo|anbosa|persoplan|per4med|perlease|persorent|impuls personal|profimed|city personal|first choice|sileos|agilios|busse personal|pegasus|\\blios\\b|opeso|persolia|persolib|persorange|persenius|persohn|germanpersonnel|german person|allpersonal|a1 personal|oneclickpersonal|primero|personal cosmos|personal enterprise|e plus gruppe|bpg berliner|plankontor|preos|persoo|pes personalservice|kph services|pe s personal|sos personal|personal sos|epos berlin|aawsepersonal|solid personal|premium personal|profi personal|personal profi|100% personal|super personal|hi personal|kinda personal|pozpersonal|petra . personal",
+  "b2b": "leasing|\\blease\\b|leasingfirm|arbeitnehmerüberlassung|überlassung|personalbereitstellung|personalvermittl|personalvermittler|vermittlungsagentur|\\bvermittlung\\b|personaldienstleist|pflegepersonaldienstleist|zeitarbeitsfirm|zeitarbeitgeber|leihfirm|leiharbeitsfirm|personalagentur|personalberat|personalberater|personalmarketing|personalgewinnung|erecruiting|einstellen|personal mieten|pflegepersonal mieten|personalvermietung|kostengünstiges personal|kurzfristiges personal|aushilfspersonal|personallösungen|personalüberlassung|aüg|^personal (altenpflege|altenheim|pflege|rettungsdienst)$|op-fachkräfte temporär|personaldienste",
+  "ausbildung": "(?<!ohne )ausbildung|wie werde|werden$|^rettungssanitäter werden",
+  "spezialisierung": "op[ -]?schwester|operationsschwester|\\bop[ -]personal|op-personal|\\bop pflege|op-fachkraft|\\bota\\b|\\bata\\b|anästhesie|anaesthesie|\\bits\\b|intensiv|\\bimc\\b|onkolog|stroke|notfallpflege|psychiatr|palliativ|hospiz|geriatrie|neurologie|\\breha|rehabilitation|beatmung|wachkoma|1 zu 1|dialyse|\\bfgkp\\b|personalberater operation|personalberatung operation",
+  "hilfskraft": "sitzwache|einzelbetreuer|betreuer|betreuungshelfer|seniorenbetreuung|pflegehelfer|pflegehilf|krankenpflegehelfer|\\bkph\\b|\\baph\\b|basiskurs|quereinst|stationsassist|pflegefachassist|\\bpfa\\b|pflegeassist",
+  "fachkraft": "pflegefachkraft|pflegefachm|pflegefachfrau|examinier|\\bgkp\\b|\\bgkkp\\b|krankenschwester|krankenpfleg|kinderkrankenpfleg|gesundheits|altenpfleg|pflegekr[aä]f|pflegepersonal|pflegeberuf|säuglingsschwester|\\bpflege\\b|krankenpflege|altenpflege|pflege jobs|zeitarbeit (in der )?pflege|pflege zeitarbeit|^zeitarbeit krankenpflege|^pfleger",
+  "rettung": "rettungs|notfallsanit|rettungsanit|rettungsassist|krankenwagen|rettungshelfer|rettungsdienst|rettungsfach",
+  "sozialassistenz": "sozial ?assist|sozialassistent",
+  "mfa_arzt": "\\bmfa\\b|medizinische fachangestellte|arzt|ärzt|onkologe",
+  "buero_hr": "\\bhr\\b|buchhalt|sachbearbeit|office|praktikum|praktikant|intern\\b|internship|trainee|personalsachbearbeiter|assistenz|assistent|\\bit\\b|it-jobs|personalleiter|recruiting jobs|geschäftsführung|rechnungswesen|debitoren|praktikums",
+  "jobs_generisch": "\\bjobs?\\b|stelle|arbeit|karriere|minijob|teilzeit|vollzeit|bewerbung|berufe|mitarbeiter|near me|jobangebot|jobsuche|jobbörse|stellenanzeige|stellenausschreib|zeitarbeit|in der nähe|spandau|moabit|tempelhof|zehlendorf|steglitz|friedrichshain|reinickendorf|aushilfe|mit kindern|im sitzen|gesundheit",
+  "personal_generisch": "person|pers|servic|people|perso|peso|pelos|perseo|peos|pereso|peeso|poerso|pesonel|0ersonal|rersonal|petsonal|peronals|pozpersonal|private services|assistent personal|telefon personal|logo personal|praxis personal|www\\.per"
+ },
+ "regel_bewerbersignal_schlaegt_b2b": "\\bjobs?\\b|(?<!ein)stelle|gehalt|lohn|verdien|minijob|bewerb|arbeiten als|jobbörse",
+ "kontrollsumme": {
+  "begriffe": 1000,
+  "impressionen": 15822,
+  "klicks": 515,
+  "stimmt": true
+ },
+ "ctr_kurve_ohne_marke": [
+  {
+   "von": 1,
+   "bis": 1.5,
+   "begriffe": 71,
+   "impressionen": 151,
+   "klicks": 6,
+   "ctr_prozent": 3.97,
+   "pos_gewichtet": 1.18
+  },
+  {
+   "von": 1.5,
+   "bis": 2.5,
+   "begriffe": 47,
+   "impressionen": 371,
+   "klicks": 8,
+   "ctr_prozent": 2.16,
+   "pos_gewichtet": 1.8
+  },
+  {
+   "von": 2.5,
+   "bis": 3.5,
+   "begriffe": 38,
+   "impressionen": 658,
+   "klicks": 61,
+   "ctr_prozent": 9.27,
+   "pos_gewichtet": 2.89
+  },
+  {
+   "von": 3.5,
+   "bis": 4.5,
+   "begriffe": 26,
+   "impressionen": 291,
+   "klicks": 5,
+   "ctr_prozent": 1.72,
+   "pos_gewichtet": 4.05
+  },
+  {
+   "von": 4.5,
+   "bis": 5.5,
+   "begriffe": 42,
+   "impressionen": 364,
+   "klicks": 4,
+   "ctr_prozent": 1.1,
+   "pos_gewichtet": 5.0
+  },
+  {
+   "von": 5.5,
+   "bis": 7.5,
+   "begriffe": 102,
+   "impressionen": 1842,
+   "klicks": 50,
+   "ctr_prozent": 2.71,
+   "pos_gewichtet": 6.58
+  },
+  {
+   "von": 7.5,
+   "bis": 10.5,
+   "begriffe": 159,
+   "impressionen": 2226,
+   "klicks": 39,
+   "ctr_prozent": 1.75,
+   "pos_gewichtet": 9.06
+  },
+  {
+   "von": 10.5,
+   "bis": 15.5,
+   "begriffe": 215,
+   "impressionen": 2321,
+   "klicks": 36,
+   "ctr_prozent": 1.55,
+   "pos_gewichtet": 12.19
+  },
+  {
+   "von": 15.5,
+   "bis": 20.5,
+   "begriffe": 82,
+   "impressionen": 1375,
+   "klicks": 4,
+   "ctr_prozent": 0.29,
+   "pos_gewichtet": 18.43
+  },
+  {
+   "von": 20.5,
+   "bis": 30.5,
+   "begriffe": 89,
+   "impressionen": 1901,
+   "klicks": 7,
+   "ctr_prozent": 0.37,
+   "pos_gewichtet": 24.7
+  },
+  {
+   "von": 30.5,
+   "bis": 200,
+   "begriffe": 110,
+   "impressionen": 1028,
+   "klicks": 0,
+   "ctr_prozent": 0.0,
+   "pos_gewichtet": 44.5
+  }
+ ],
+ "ctr_kurve_alle": [
+  {
+   "von": 1,
+   "bis": 1.5,
+   "begriffe": 72,
+   "impressionen": 153,
+   "klicks": 6,
+   "ctr_prozent": 3.92,
+   "pos_gewichtet": 1.18
+  },
+  {
+   "von": 1.5,
+   "bis": 2.5,
+   "begriffe": 49,
+   "impressionen": 1082,
+   "klicks": 194,
+   "ctr_prozent": 17.93,
+   "pos_gewichtet": 1.84
+  },
+  {
+   "von": 2.5,
+   "bis": 3.5,
+   "begriffe": 39,
+   "impressionen": 676,
+   "klicks": 62,
+   "ctr_prozent": 9.17,
+   "pos_gewichtet": 2.9
+  },
+  {
+   "von": 3.5,
+   "bis": 4.5,
+   "begriffe": 27,
+   "impressionen": 2340,
+   "klicks": 108,
+   "ctr_prozent": 4.62,
+   "pos_gewichtet": 4.13
+  },
+  {
+   "von": 4.5,
+   "bis": 5.5,
+   "begriffe": 42,
+   "impressionen": 364,
+   "klicks": 4,
+   "ctr_prozent": 1.1,
+   "pos_gewichtet": 5.0
+  },
+  {
+   "von": 5.5,
+   "bis": 7.5,
+   "begriffe": 104,
+   "impressionen": 2016,
+   "klicks": 50,
+   "ctr_prozent": 2.48,
+   "pos_gewichtet": 6.5
+  },
+  {
+   "von": 7.5,
+   "bis": 10.5,
+   "begriffe": 166,
+   "impressionen": 2351,
+   "klicks": 41,
+   "ctr_prozent": 1.74,
+   "pos_gewichtet": 9.07
+  },
+  {
+   "von": 10.5,
+   "bis": 15.5,
+   "begriffe": 218,
+   "impressionen": 2434,
+   "klicks": 37,
+   "ctr_prozent": 1.52,
+   "pos_gewichtet": 12.29
+  },
+  {
+   "von": 15.5,
+   "bis": 20.5,
+   "begriffe": 83,
+   "impressionen": 1475,
+   "klicks": 6,
+   "ctr_prozent": 0.41,
+   "pos_gewichtet": 18.49
+  },
+  {
+   "von": 20.5,
+   "bis": 30.5,
+   "begriffe": 89,
+   "impressionen": 1901,
+   "klicks": 7,
+   "ctr_prozent": 0.37,
+   "pos_gewichtet": 24.7
+  },
+  {
+   "von": 30.5,
+   "bis": 200,
+   "begriffe": 111,
+   "impressionen": 1030,
+   "klicks": 0,
+   "ctr_prozent": 0.0,
+   "pos_gewichtet": 44.54
+  }
+ ],
+ "top_potenzial_pos5_40": {
+  "Marke": [
+   {
+    "q": "persus personal gmbh offizielle webseite",
+    "impr": 171,
+    "klicks": 0,
+    "pos": 5.68,
+    "sub": "marke"
+   },
+   {
+    "q": "persus personal gmbh",
+    "impr": 107,
+    "klicks": 1,
+    "pos": 14.6,
+    "sub": "marke"
+   },
+   {
+    "q": "persus",
+    "impr": 100,
+    "klicks": 2,
+    "pos": 19.4,
+    "sub": "marke"
+   },
+   {
+    "q": "benjamin haas",
+    "impr": 79,
+    "klicks": 0,
+    "pos": 9.44,
+    "sub": "marke"
+   },
+   {
+    "q": "persus personal gmbh impressum",
+    "impr": 16,
+    "klicks": 0,
+    "pos": 9.25,
+    "sub": "marke"
+   },
+   {
+    "q": "persoservice",
+    "impr": 12,
+    "klicks": 0,
+    "pos": 8.67,
+    "sub": "marke"
+   },
+   {
+    "q": "persus personal",
+    "impr": 9,
+    "klicks": 2,
+    "pos": 8.67,
+    "sub": "marke"
+   },
+   {
+    "q": "perso s",
+    "impr": 7,
+    "klicks": 0,
+    "pos": 8.0,
+    "sub": "marke"
+   },
+   {
+    "q": "joachimsthaler straße 17",
+    "impr": 4,
+    "klicks": 0,
+    "pos": 11.75,
+    "sub": "marke"
+   },
+   {
+    "q": "pers os",
+    "impr": 3,
+    "klicks": 0,
+    "pos": 7.0,
+    "sub": "marke"
+   }
+  ],
+  "Hilfskraft": [
+   {
+    "q": "sitzwache",
+    "impr": 65,
+    "klicks": 0,
+    "pos": 11.32,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "sitzwache voraussetzung",
+    "impr": 35,
+    "klicks": 0,
+    "pos": 8.11,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "stationsassistent",
+    "impr": 26,
+    "klicks": 0,
+    "pos": 8.0,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "sitzwache minijob",
+    "impr": 12,
+    "klicks": 0,
+    "pos": 5.25,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "pflegehelfer jobs berlin",
+    "impr": 11,
+    "klicks": 0,
+    "pos": 7.36,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "sitzwache stellenangebote",
+    "impr": 9,
+    "klicks": 0,
+    "pos": 5.89,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "pflegefachassistent jobs",
+    "impr": 8,
+    "klicks": 1,
+    "pos": 11.0,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "pflegehelfer berlin",
+    "impr": 6,
+    "klicks": 0,
+    "pos": 5.67,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "zeitarbeit berlin pflegehelfer",
+    "impr": 6,
+    "klicks": 0,
+    "pos": 11.0,
+    "sub": "hilfskraft"
+   },
+   {
+    "q": "pflegehelfer stellenangebote",
+    "impr": 5,
+    "klicks": 0,
+    "pos": 6.6,
+    "sub": "hilfskraft"
+   }
+  ],
+  "Sonstiges": [
+   {
+    "q": "rettungssanitäter jobs berlin",
+    "impr": 461,
+    "klicks": 15,
+    "pos": 7.0,
+    "sub": "rettung"
+   },
+   {
+    "q": "jobs berlin",
+    "impr": 404,
+    "klicks": 9,
+    "pos": 9.6,
+    "sub": "jobs_generisch"
+   },
+   {
+    "q": "rettungssanitäter jobs",
+    "impr": 271,
+    "klicks": 9,
+    "pos": 6.29,
+    "sub": "rettung"
+   },
+   {
+    "q": "sozialassistent jobs berlin",
+    "impr": 269,
+    "klicks": 16,
+    "pos": 10.84,
+    "sub": "sozialassistenz"
+   },
+   {
+    "q": "rettungssanitäter job berlin",
+    "impr": 144,
+    "klicks": 8,
+    "pos": 6.76,
+    "sub": "rettung"
+   },
+   {
+    "q": "personal",
+    "impr": 137,
+    "klicks": 0,
+    "pos": 24.07,
+    "sub": "personal_generisch"
+   },
+   {
+    "q": "personal service",
+    "impr": 133,
+    "klicks": 1,
+    "pos": 8.78,
+    "sub": "personal_generisch"
+   },
+   {
+    "q": "personal services",
+    "impr": 129,
+    "klicks": 0,
+    "pos": 11.37,
+    "sub": "personal_generisch"
+   },
+   {
+    "q": "personalvermittlung berlin stationäre altenpflege früh- und spätdienste",
+    "impr": 128,
+    "klicks": 0,
+    "pos": 6.04,
+    "sub": "ki_fanout"
+   },
+   {
+    "q": "hr jobs berlin",
+    "impr": 122,
+    "klicks": 1,
+    "pos": 11.11,
+    "sub": "buero_hr"
+   }
+  ],
+  "Kunden/B2B": [
+   {
+    "q": "leasing pflege berlin",
+    "impr": 228,
+    "klicks": 3,
+    "pos": 19.86,
+    "sub": "b2b"
+   },
+   {
+    "q": "pflege leasing berlin",
+    "impr": 194,
+    "klicks": 1,
+    "pos": 21.84,
+    "sub": "b2b"
+   },
+   {
+    "q": "personal leasing",
+    "impr": 193,
+    "klicks": 2,
+    "pos": 22.32,
+    "sub": "b2b"
+   },
+   {
+    "q": "personal leasing firma",
+    "impr": 130,
+    "klicks": 0,
+    "pos": 18.08,
+    "sub": "b2b"
+   },
+   {
+    "q": "leasingfirma pflege berlin",
+    "impr": 125,
+    "klicks": 0,
+    "pos": 18.54,
+    "sub": "b2b"
+   },
+   {
+    "q": "personalleasing berlin",
+    "impr": 115,
+    "klicks": 0,
+    "pos": 29.7,
+    "sub": "b2b"
+   },
+   {
+    "q": "leasingfirmen pflege berlin",
+    "impr": 96,
+    "klicks": 0,
+    "pos": 23.95,
+    "sub": "b2b"
+   },
+   {
+    "q": "personalvermittlung pflege berlin",
+    "impr": 91,
+    "klicks": 0,
+    "pos": 37.02,
+    "sub": "b2b"
+   },
+   {
+    "q": "leasing firma pflege berlin",
+    "impr": 89,
+    "klicks": 0,
+    "pos": 14.27,
+    "sub": "b2b"
+   },
+   {
+    "q": "personalmarketing altenpflege",
+    "impr": 88,
+    "klicks": 0,
+    "pos": 15.85,
+    "sub": "b2b"
+   }
+  ],
+  "Fachkraft": [
+   {
+    "q": "leasing pflege berlin gehalt",
+    "impr": 118,
+    "klicks": 2,
+    "pos": 9.7,
+    "sub": "pflege_allgemein"
+   },
+   {
+    "q": "zeitarbeit pflege berlin",
+    "impr": 92,
+    "klicks": 0,
+    "pos": 26.75,
+    "sub": "pflege_allgemein"
+   },
+   {
+    "q": "examinierte kinderkrankenschwester",
+    "impr": 39,
+    "klicks": 0,
+    "pos": 10.44,
+    "sub": "fachkraft"
+   },
+   {
+    "q": "pflegefachkraft jobs berlin",
+    "impr": 33,
+    "klicks": 0,
+    "pos": 5.36,
+    "sub": "fachkraft"
+   },
+   {
+    "q": "pflegefachkraft stellenangebote",
+    "impr": 33,
+    "klicks": 0,
+    "pos": 10.15,
+    "sub": "fachkraft"
+   },
+   {
+    "q": "jobs zeitarbeit pflege berlin",
+    "impr": 25,
+    "klicks": 0,
+    "pos": 6.36,
+    "sub": "pflege_allgemein"
+   },
+   {
+    "q": "stellenangebote pflegefachkraft berlin",
+    "impr": 24,
+    "klicks": 0,
+    "pos": 6.58,
+    "sub": "fachkraft"
+   },
+   {
+    "q": "berlin zeitarbeit pflege",
+    "impr": 21,
+    "klicks": 0,
+    "pos": 20.86,
+    "sub": "pflege_allgemein"
+   },
+   {
+    "q": "pflegefachkraft stellenangebote berlin",
+    "impr": 18,
+    "klicks": 1,
+    "pos": 8.22,
+    "sub": "fachkraft"
+   },
+   {
+    "q": "zeitarbeit berlin pflege",
+    "impr": 18,
+    "klicks": 0,
+    "pos": 29.67,
+    "sub": "pflege_allgemein"
+   }
+  ],
+  "Spezialisierung": [
+   {
+    "q": "op schwester",
+    "impr": 216,
+    "klicks": 0,
+    "pos": 19.23,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "op schwester stelle",
+    "impr": 121,
+    "klicks": 0,
+    "pos": 20.1,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "op schwester stellenangebote",
+    "impr": 34,
+    "klicks": 0,
+    "pos": 27.85,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "stellenangebote op schwester",
+    "impr": 25,
+    "klicks": 0,
+    "pos": 27.76,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "was macht ein op schwester",
+    "impr": 24,
+    "klicks": 0,
+    "pos": 26.42,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "op-personal",
+    "impr": 22,
+    "klicks": 0,
+    "pos": 15.23,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "op schwester stellenangebote berlin",
+    "impr": 18,
+    "klicks": 0,
+    "pos": 10.17,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "op schwester jobbörse",
+    "impr": 18,
+    "klicks": 0,
+    "pos": 23.0,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "imc zeitarbeit",
+    "impr": 17,
+    "klicks": 0,
+    "pos": 15.47,
+    "sub": "spezialisierung"
+   },
+   {
+    "q": "op schwester jobs",
+    "impr": 17,
+    "klicks": 0,
+    "pos": 23.53,
+    "sub": "spezialisierung"
+   }
+  ]
+ },
+ "seiten_gruppen": {
+  "Startseite": {
+   "begriffe": 1,
+   "impressionen": 12267,
+   "klicks": 421,
+   "ctr_prozent": 3.43,
+   "pos_gewichtet": 11.03
+  },
+  "Hilfskraft": {
+   "begriffe": 6,
+   "impressionen": 6234,
+   "klicks": 262,
+   "ctr_prozent": 4.2,
+   "pos_gewichtet": 5.69
+  },
+  "Rettungsdienst": {
+   "begriffe": 2,
+   "impressionen": 4312,
+   "klicks": 153,
+   "ctr_prozent": 3.55,
+   "pos_gewichtet": 9.87
+  },
+  "Sozialassistenz": {
+   "begriffe": 2,
+   "impressionen": 1263,
+   "klicks": 85,
+   "ctr_prozent": 6.73,
+   "pos_gewichtet": 9.8
+  },
+  "Marke/Info": {
+   "begriffe": 7,
+   "impressionen": 7453,
+   "klicks": 93,
+   "ctr_prozent": 1.25,
+   "pos_gewichtet": 5.01
+  },
+  "Sonstiges (Buero/MFA/Intern)": {
+   "begriffe": 8,
+   "impressionen": 1208,
+   "klicks": 48,
+   "ctr_prozent": 3.97,
+   "pos_gewichtet": 11.56
+  },
+  "Stellenuebersicht/Bewerbung": {
+   "begriffe": 2,
+   "impressionen": 1174,
+   "klicks": 12,
+   "ctr_prozent": 1.02,
+   "pos_gewichtet": 3.4
+  },
+  "Fachkraft": {
+   "begriffe": 11,
+   "impressionen": 3324,
+   "klicks": 27,
+   "ctr_prozent": 0.81,
+   "pos_gewichtet": 8.88
+  },
+  "Spezialisierung": {
+   "begriffe": 33,
+   "impressionen": 2279,
+   "klicks": 26,
+   "ctr_prozent": 1.14,
+   "pos_gewichtet": 12.77
+  },
+  "Kunden/B2B": {
+   "begriffe": 4,
+   "impressionen": 450,
+   "klicks": 1,
+   "ctr_prozent": 0.22,
+   "pos_gewichtet": 3.77
+  }
+ },
+ "seiten_gesamt": {
+  "begriffe": 76,
+  "impressionen": 39964,
+  "klicks": 1128,
+  "ctr_prozent": 2.82,
+  "pos_gewichtet": 8.54
+ },
+ "erzeugt": "2026-09-27, Skript scratchpad gsc_gruppen.py (Regeln im Feld 'regeln', erste passende Regel gewinnt)",
+ "hinweise": [
+  "Suchanfragen.csv deckt 15.822 von 25.893 Impressionen (Diagramm.csv); der Rest ist von Google anonymisiert.",
+  "Property ohne www; ab ca. Mitte August kanonisiert Google auf www, Zahlen danach fallen in dieser Sicht künstlich ab.",
+  "92 % der Impressionen fallen 18.03.-31.07. (Diagramm.csv: 23.758 von 25.893); Monatswerte daher als Spanne Summe/6 bis Summe*0,918/4,47.",
+  "Seiten.csv zählt Impressionen je URL; Summe 39.964 > 25.893, Seitengruppen nur untereinander vergleichen."
+ ],
+ "seitenplan_cluster": {
+  "S_pfk": {
+   "n": 64,
+   "i": 374,
+   "k": 4,
+   "pos": 8.24
+  },
+  "S_op": {
+   "n": 29,
+   "i": 606,
+   "k": 0,
+   "pos": 21.06
+  },
+  "S_gkkp": {
+   "n": 17,
+   "i": 364,
+   "k": 0,
+   "pos": 4.06
+  },
+  "S_intensiv": {
+   "n": 23,
+   "i": 79,
+   "k": 3,
+   "pos": 7.97
+  },
+  "S_leasing": {
+   "n": 44,
+   "i": 1546,
+   "k": 10,
+   "pos": 19.51
+  },
+  "S_leasing_alle_b2b_leasingwoerter": {
+   "n": 74,
+   "i": 2337,
+   "k": 12,
+   "pos": 21.9
+  },
+  "S_vermittlung": {
+   "n": 37,
+   "i": 640,
+   "k": 0,
+   "pos": 35.9
+  },
+  "S_gehalt": {
+   "n": 7,
+   "i": 129,
+   "k": 2,
+   "pos": 9.72
+  },
+  "S_zeitarbeit_pflege_b2c": {
+   "n": 11,
+   "i": 231,
+   "k": 0,
+   "pos": 17.7
+  }
+ },
+ "ratgeber_belege": {
+  "A01_abkuerzungen": {
+   "n": 7,
+   "i": 185,
+   "k": 0,
+   "pos": 4.91,
+   "begriffe": [
+    [
+     "gkkp",
+     162,
+     0,
+     4.14
+    ],
+    [
+     "fgkp",
+     14,
+     0,
+     6.07
+    ],
+    [
+     "was heißt kph",
+     2,
+     0,
+     5.0
+    ],
+    [
+     "aph beruf",
+     2,
+     0,
+     11.0
+    ],
+    [
+     "gkp beruf",
+     2,
+     0,
+     26.0
+    ],
+    [
+     "kph jobs",
+     2,
+     0,
+     29.5
+    ],
+    [
+     "in ap",
+     1,
+     0,
+     9.0
+    ]
+   ]
+  },
+  "A02_op_berufsbild": {
+   "n": 12,
+   "i": 90,
+   "k": 0,
+   "pos": 31.02,
+   "begriffe": [
+    [
+     "op schwester ausbildung berlin",
+     29,
+     0,
+     31.1
+    ],
+    [
+     "was macht ein op schwester",
+     24,
+     0,
+     26.42
+    ],
+    [
+     "operationsschwester",
+     19,
+     0,
+     41.37
+    ],
+    [
+     "unterschied ota und op-schwester",
+     3,
+     0,
+     16.0
+    ],
+    [
+     "wie werde ich op schwester",
+     3,
+     0,
+     17.0
+    ],
+    [
+     "arbeiten als op-fachkraft in der zeitarbeit",
+     3,
+     0,
+     19.33
+    ],
+    [
+     "op schwester tätigkeiten",
+     2,
+     0,
+     31.0
+    ],
+    [
+     "aufgaben op schwester",
+     2,
+     0,
+     46.0
+    ],
+    [
+     "ausbildung zur op schwester",
+     2,
+     0,
+     57.5
+    ],
+    [
+     "fachweiterbildung op schwester",
+     1,
+     0,
+     13.0
+    ],
+    [
+     "fortbildung ota",
+     1,
+     0,
+     13.0
+    ],
+    [
+     "op schwester voraussetzungen",
+     1,
+     0,
+     18.0
+    ]
+   ]
+  },
+  "A03_leasing_sicht_pflegekraft": {
+   "n": 9,
+   "i": 231,
+   "k": 4,
+   "pos": 11.31,
+   "begriffe": [
+    [
+     "leasing pflege berlin gehalt",
+     118,
+     2,
+     9.7
+    ],
+    [
+     "leasing pflegefachkraft",
+     50,
+     1,
+     12.6
+    ],
+    [
+     "leasing pflegefachkraft berlin",
+     24,
+     1,
+     9.04
+    ],
+    [
+     "leasing pflegekraft",
+     21,
+     0,
+     15.9
+    ],
+    [
+     "leasing krankenschwester",
+     6,
+     0,
+     10.5
+    ],
+    [
+     "leasing pflegekräfte",
+     5,
+     0,
+     20.4
+    ],
+    [
+     "minijob leasing pflege berlin",
+     4,
+     0,
+     12.0
+    ],
+    [
+     "leasing pflege berlin minijob",
+     2,
+     0,
+     34.0
+    ],
+    [
+     "pflege zeitarbeit gehalt",
+     1,
+     0,
+     5.0
+    ]
+   ]
+  },
+  "A04_serioes_aueg": {
+   "n": 9,
+   "i": 143,
+   "k": 1,
+   "pos": 17.55,
+   "begriffe": [
+    [
+     "beste leasingfirma pflege berlin",
+     75,
+     1,
+     13.49
+    ],
+    [
+     "arbeitnehmerüberlassung pflege berlin",
+     27,
+     0,
+     30.63
+    ],
+    [
+     "beste zeitarbeitsfirma pflege berlin",
+     16,
+     0,
+     22.5
+    ],
+    [
+     "welche anbieter für arbeitnehmerüberlassung im pflegebereich sind in berlin  zugelassen und seriös?",
+     13,
+     0,
+     5.08
+    ],
+    [
+     "arbeitnehmerüberlassung pflege berlin zugelassen",
+     4,
+     0,
+     5.0
+    ],
+    [
+     "personalüberlassung rettungsdienst",
+     4,
+     0,
+     19.75
+    ],
+    [
+     "aüg konforme personalbereitstellung",
+     2,
+     0,
+     66.0
+    ],
+    [
+     "ich bin examinierte pflegefachkraft und suche in berlin einen seriösen  zeitarbeitgeber in der pflege. was empfiehlst du?",
+     1,
+     0,
+     1.0
+    ],
+    [
+     "seriöser zeitarbeitgeber pflege berlin",
+     1,
+     0,
+     13.0
+    ]
+   ]
+  },
+  "A05_kosten_vermittlung": {
+   "n": 7,
+   "i": 57,
+   "k": 0,
+   "pos": 35.72,
+   "begriffe": [
+    [
+     "kosten personalvermittlung pflege",
+     20,
+     0,
+     41.2
+    ],
+    [
+     "kostengünstiges personal",
+     16,
+     0,
+     5.06
+    ],
+    [
+     "pflege personalvermittlung tabelle",
+     7,
+     0,
+     56.71
+    ],
+    [
+     "pflege personalvermittlung rechner",
+     5,
+     0,
+     64.6
+    ],
+    [
+     "personalvermittlung pflege rechner",
+     4,
+     0,
+     65.5
+    ],
+    [
+     "welche personalvermittlungen in berlin bieten die schnellste besetzungszeit  im vergleich und welche kosten sind damit verbunden?",
+     3,
+     0,
+     4.67
+    ],
+    [
+     "personalvermittlung pflege provision",
+     2,
+     0,
+     67.5
+    ]
+   ]
+  },
+  "A06_dienste_altenpflege": {
+   "n": 6,
+   "i": 397,
+   "k": 0,
+   "pos": 5.75,
+   "begriffe": [
+    [
+     "personalvermittlung berlin stationäre altenpflege früh- und spätdienste",
+     128,
+     0,
+     6.04
+    ],
+    [
+     "personalvermittlungen pflegekräfte berlin verlässliche dienstpläne",
+     98,
+     0,
+     6.88
+    ],
+    [
+     "wo kann ich eine personalvermittlung in berlin für stationäre altenpflege  finden für planbare früh und spätdienste",
+     58,
+     0,
+     6.31
+    ],
+    [
+     "vergleiche personalvermittlungen in berlin für stationäre altenpflege mit  dienstplan vier bis sechs wochen im voraus",
+     56,
+     0,
+     5.14
+    ],
+    [
+     "vergleiche personalvermittlungen für pflegekräfte in berlin mit  verlässlichen dienstplänen",
+     50,
+     0,
+     2.22
+    ],
+    [
+     "personalvermittlungen berlin stationäre altenpflege dienstplan vier bis  sechs wochen im voraus",
+     7,
+     0,
+     10.29
+    ]
+   ]
+  },
+  "A07_reisepflege": {
+   "n": 2,
+   "i": 163,
+   "k": 0,
+   "pos": 6.72,
+   "begriffe": [
+    [
+     "personalvermittlungen berlin reisepflege schnelle reisekosten-erstattung",
+     92,
+     0,
+     8.13
+    ],
+    [
+     "vergleiche personalvermittlungen in berlin für reisepflege mit schneller  reisekosten-erstattung",
+     71,
+     0,
+     4.89
+    ]
+   ]
+  },
+  "A08_personal_altenpflege_b2b": {
+   "n": 11,
+   "i": 361,
+   "k": 0,
+   "pos": 13.51,
+   "begriffe": [
+    [
+     "personalmarketing altenpflege",
+     88,
+     0,
+     15.85
+    ],
+    [
+     "berlin vermittlung altenpflegerin",
+     76,
+     0,
+     18.01
+    ],
+    [
+     "personalvermittlung altenpflege",
+     61,
+     0,
+     16.3
+    ],
+    [
+     "personaldienstleistung altenheim",
+     59,
+     0,
+     4.64
+    ],
+    [
+     "personaldienstleistung altenpflege",
+     39,
+     0,
+     7.36
+    ],
+    [
+     "personal altenpflege",
+     15,
+     0,
+     9.07
+    ],
+    [
+     "altenpfleger einstellen",
+     13,
+     0,
+     20.23
+    ],
+    [
+     "personal altenheim",
+     3,
+     0,
+     5.67
+    ],
+    [
+     "erecruiting altenpflege",
+     3,
+     0,
+     22.33
+    ],
+    [
+     "personalgewinnung altenpflege",
+     2,
+     0,
+     14.5
+    ],
+    [
+     "arbeitsvermittlung altenpflege",
+     2,
+     0,
+     23.5
+    ]
+   ]
+  },
+  "A09_sitzwache": {
+   "n": 11,
+   "i": 156,
+   "k": 1,
+   "pos": 8.23,
+   "begriffe": [
+    [
+     "sitzwache",
+     65,
+     0,
+     11.32
+    ],
+    [
+     "sitzwache voraussetzung",
+     35,
+     0,
+     8.11
+    ],
+    [
+     "jobs im sitzen",
+     30,
+     1,
+     3.3
+    ],
+    [
+     "sitzwache minijob",
+     12,
+     0,
+     5.25
+    ],
+    [
+     "job im sitzen",
+     4,
+     0,
+     1.5
+    ],
+    [
+     "sitzwache lohn",
+     3,
+     0,
+     7.33
+    ],
+    [
+     "tätigkeiten im sitzen",
+     2,
+     0,
+     6.0
+    ],
+    [
+     "einzelbetreuer",
+     2,
+     0,
+     23.5
+    ],
+    [
+     "sitzwache temporär",
+     1,
+     0,
+     3.0
+    ],
+    [
+     "sitzwache stundenlohn",
+     1,
+     0,
+     5.0
+    ],
+    [
+     "sitzwachen",
+     1,
+     0,
+     8.0
+    ]
+   ]
+  },
+  "A10_rettung_zeitarbeit_bewerber": {
+   "n": 11,
+   "i": 227,
+   "k": 3,
+   "pos": 18.13,
+   "begriffe": [
+    [
+     "zeitarbeit rettungsdienst",
+     72,
+     0,
+     15.33
+    ],
+    [
+     "rettungssanitäter zeitarbeit",
+     43,
+     1,
+     24.4
+    ],
+    [
+     "zeitarbeit rettungssanitäter",
+     38,
+     1,
+     22.84
+    ],
+    [
+     "zeitarbeit notfallsanitäter",
+     20,
+     0,
+     15.5
+    ],
+    [
+     "rettungsdienst zeitarbeit",
+     18,
+     0,
+     16.39
+    ],
+    [
+     "notfallsanitäter zeitarbeit",
+     16,
+     0,
+     18.88
+    ],
+    [
+     "rettungssanitäter minijob berlin",
+     6,
+     1,
+     2.67
+    ],
+    [
+     "zeitarbeitsfirma rettungsdienst",
+     6,
+     0,
+     18.17
+    ],
+    [
+     "rettungssanitäter minijob in der nähe",
+     4,
+     0,
+     2.0
+    ],
+    [
+     "rettungssanitäter gehalt berlin",
+     3,
+     0,
+     18.0
+    ],
+    [
+     "wie viel verdienen rettungssanitäter",
+     1,
+     0,
+     1.0
+    ]
+   ]
+  },
+  "A11_intensiv_imc_zeitarbeit": {
+   "n": 22,
+   "i": 78,
+   "k": 3,
+   "pos": 7.99,
+   "begriffe": [
+    [
+     "imc zeitarbeit",
+     17,
+     0,
+     15.47
+    ],
+    [
+     "intensivpflege zeitarbeit job",
+     10,
+     0,
+     2.0
+    ],
+    [
+     "intensivpflege berlin stellenangebote",
+     8,
+     0,
+     7.62
+    ],
+    [
+     "imc jobs",
+     6,
+     0,
+     5.17
+    ],
+    [
+     "stellenangebote beatmungspflege",
+     4,
+     0,
+     1.0
+    ],
+    [
+     "1 zu 1 intensivpflege stellenangebote",
+     3,
+     1,
+     11.67
+    ],
+    [
+     "jobs als intensivpfleger mit weiterbildungsmöglichkeiten",
+     3,
+     0,
+     4.0
+    ],
+    [
+     "imc stellenangebote",
+     3,
+     0,
+     5.33
+    ],
+    [
+     "1 zu 1 pflege stellenangebote berlin",
+     2,
+     1,
+     5.0
+    ],
+    [
+     "beatmungspflege job",
+     2,
+     1,
+     10.0
+    ],
+    [
+     "beatmungspflege jobs",
+     2,
+     0,
+     1.0
+    ],
+    [
+     "beatmungspflege stellenangebote",
+     2,
+     0,
+     1.0
+    ],
+    [
+     "intensivpflege stellenangebote",
+     2,
+     0,
+     1.0
+    ],
+    [
+     "imc personal",
+     2,
+     0,
+     5.0
+    ],
+    [
+     "intensivpflege stellenangebote berlin",
+     2,
+     0,
+     9.5
+    ],
+    [
+     "imc gehalt",
+     2,
+     0,
+     11.0
+    ],
+    [
+     "stellenangebote intensivpflege berlin",
+     2,
+     0,
+     12.0
+    ],
+    [
+     "intensivpflege stellenangebote in der nähe",
+     2,
+     0,
+     13.0
+    ],
+    [
+     "imc job",
+     1,
+     0,
+     3.0
+    ],
+    [
+     "intensivstation stellenangebote",
+     1,
+     0,
+     7.0
+    ],
+    [
+     "1 zu 1 pflege stellenangebote",
+     1,
+     0,
+     17.0
+    ],
+    [
+     "außerklinische beatmung",
+     1,
+     0,
+     17.0
+    ]
+   ]
+  },
+  "A12_stationsassistenz_pfa": {
+   "n": 10,
+   "i": 55,
+   "k": 1,
+   "pos": 8.55,
+   "begriffe": [
+    [
+     "stationsassistent",
+     26,
+     0,
+     8.0
+    ],
+    [
+     "stationsassistent jobs",
+     9,
+     0,
+     3.11
+    ],
+    [
+     "pflegefachassistent jobs",
+     8,
+     1,
+     11.0
+    ],
+    [
+     "stationsassistentin aufgaben",
+     4,
+     0,
+     7.5
+    ],
+    [
+     "job pflegefachassistent",
+     2,
+     0,
+     7.0
+    ],
+    [
+     "stationsassistentin",
+     2,
+     0,
+     30.0
+    ],
+    [
+     "stationsassistentin stellenangebote",
+     1,
+     0,
+     2.0
+    ],
+    [
+     "stationsassistenz",
+     1,
+     0,
+     2.0
+    ],
+    [
+     "pflegefachassistenz job",
+     1,
+     0,
+     19.0
+    ],
+    [
+     "pflegefachassistenz jobs",
+     1,
+     0,
+     19.0
+    ]
+   ]
+  },
+  "B2B_arbeitnehmerueberlassung_rest": {
+   "n": 9,
+   "i": 64,
+   "k": 0,
+   "pos": 24.64,
+   "begriffe": [
+    [
+     "arbeitnehmerüberlassung pflege berlin",
+     27,
+     0,
+     30.63
+    ],
+    [
+     "welche anbieter für arbeitnehmerüberlassung im pflegebereich sind in berlin  zugelassen und seriös?",
+     13,
+     0,
+     5.08
+    ],
+    [
+     "kurzfristiges personal berlin",
+     6,
+     0,
+     26.33
+    ],
+    [
+     "arbeitnehmerüberlassung pflege berlin zugelassen",
+     4,
+     0,
+     5.0
+    ],
+    [
+     "temporäre personallösungen",
+     4,
+     0,
+     30.75
+    ],
+    [
+     "arbeitnehmerüberlassung rettungsdienst",
+     3,
+     0,
+     28.67
+    ],
+    [
+     "persoplan arbeitnehmerüberlassung gmbh",
+     3,
+     0,
+     31.67
+    ],
+    [
+     "personalvermietung",
+     3,
+     0,
+     64.33
+    ],
+    [
+     "pflegepersonal mieten",
+     1,
+     0,
+     9.0
+    ]
+   ]
+  }
+ },
+ "prognose_ctr_basis_prozent": {
+  "nichtmarke_pos1_3": 6.36,
+  "nichtmarke_pos4_10": 2.07,
+  "nichtmarke_pos11_15": 1.55,
+  "nichtmarke_pos16_30": 0.34,
+  "b2b_pos4_10": 0.57,
+  "b2b_pos11_15": 0.57,
+  "b2b_pos16_30": 0.39
+ }
+}
