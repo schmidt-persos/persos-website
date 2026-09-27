@@ -246,7 +246,17 @@ function tabelleAufwand() {
   auf.monate.forEach((m, i) => console.log(`   ${m.name.padEnd(11)} ${spanne(summen[i])} h`));
   return kopf + zeilen + summe;
 }
+// Bisherige Werkzeugkosten (Owner-Angabe, eingaben.json kosten_bisher).
+const euro = (n) => `${n.toLocaleString('de-DE')} €`;
+function tabelleKostenBisher() {
+  const posten = (ein.kosten_bisher ?? []).map((k) => ({ ...k, summe: k.betrag ?? k.je_monat * k.monate }));
+  const nicht = posten.filter((k) => k.berechnet === false).reduce((a, k) => a + k.summe, 0);
+  console.log(`   Werkzeugkosten: ${posten.length} Posten, ${euro(posten.reduce((a, k) => a + k.summe, 0))}, davon ${euro(nicht)} nicht berechnet`);
+  return posten.map((k) => `<tr><td>${k.zeitraum}</td><td>${k.posten}${k.je_monat ? ` <span class="klein">(${k.monate} × ${euro(k.je_monat)})</span>` : ''}</td><td class="n">${euro(k.summe)}</td><td>${k.berechnet === false ? 'nicht in Rechnung gestellt' : ''}</td></tr>`).join('')
+    + `<tr class="summe"><td colspan="2">Summe</td><td class="n">${euro(posten.reduce((a, k) => a + k.summe, 0))}</td><td>${nicht ? `davon ${euro(nicht)} nicht in Rechnung gestellt` : ''}</td></tr>`;
+}
 const AUFWERTE = {
+  T_KOSTEN_BISHER: tabelleKostenBisher(),
   AUFWAND_STAND: auf.stand,
   T_AUFWAND: tabelleAufwand(),
   T_TAETIGKEITEN: auf.taetigkeiten.map((t) => `<tr><td><b>${t.name}</b></td><td>${t.erklaerung}</td></tr>`).join(''),
@@ -260,3 +270,4 @@ anlage = anlage.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_, k) => (k in AUFWERTE ? Stri
 if (fehlendA.size) { console.error('❌ Anlage, Platzhalter ohne Wert: ' + [...fehlendA].join(', ')); process.exit(2); }
 writeFileSync(join(ROOT, 'docs/praesentation/aufwand.html'), anlage);
 console.log('✅ docs/praesentation/aufwand.html');
+
