@@ -1,0 +1,9 @@
+---
+/** S03 Nachrichtenanlass. Lesespalte, Wortlaut Copy S03. */
+import { STREIT } from '@/data/ratgeber-pflegereform';
+import RgText from './RgText.astro';
+---
+<section id="streit" class="rg-spalte rg-prosa" aria-labelledby="rg-streit-h2">
+  <h2 id="rg-streit-h2" class="rg-h2">{STREIT.h2}</h2>
+  {STREIT.absaetze.map((a) => <p><RgText {...a} /></p>)}
+</section>

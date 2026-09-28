@@ -1,0 +1,118 @@
+---
+/**
+ * S04 "Weg des Geldes" — die Hauptbuehne (Konzept Abschnitt 3, S04).
+ *
+ * Idee: Geld fliesst als orange Linie von links nach rechts durch vier
+ * Stationen. Der Entwurf setzt an EINER Stelle an (Ventil zwischen
+ * Pflegeversicherung und Einrichtung), dein Vertrag ist ein eigenes Schloss
+ * am Ende. Das ist der Merksatz der Copy als Bild.
+ *
+ * Aufbau:
+ *   .rg-gw__lauf    hoch (Scrollweg), enthaelt den klebenden Rahmen
+ *   .rg-gw__rahmen  klebt (100svh unter dem Kopf): oben die Buehne, unten der Satz
+ *   .rg-gw__spur    die Kette; seitwaerts.ts verschiebt und skaliert sie (Kamera)
+ *   .rg-gw__satz    ein Satz je Takt, echter Text in DOM-Reihenfolge
+ *   .rg-gw__weg     leere Punkte, die nur den Scrollweg liefern (aria-hidden)
+ *
+ * Ohne JS oder mit reduzierter Bewegung: nichts klebt, die Kette steht als
+ * Gesamtbild, alle Saetze stehen untereinander, der Merksatz am Ende.
+ * Die Stationen stehen zusaetzlich als sr-only-Liste (Buehne ist aria-hidden).
+ */
+import { GELDWEG } from '@/data/ratgeber-pflegereform';
+import RgText from './RgText.astro';
+
+const ICON: Record<string, string> = {
+  // Owner-Icons ~/Downloads/persos-icon-{care-team,facilities,pay}.svg, Strich 1.8
+  team: '<circle cx="12.5" cy="11" r="4"/><circle cx="27.5" cy="11" r="4"/><path d="M5.5 33v-8a7 7 0 0 1 14 0v8M20.5 33v-8a7 7 0 0 1 14 0v8"/><path d="m9 19 3.5 4 3.5-4m8 0 3.5 4 3.5-4M17 28q3-3 6 0"/>',
+  haus: '<rect x="5.5" y="12" width="11" height="21" rx="1.7"/><rect x="23.5" y="6" width="11" height="27" rx="1.7"/><path d="M9.5 17h3m-3 5h3m-3 5h3m15-15h3m-3 5h3m-3 5h3m-3 5h3M16.5 28h7"/>',
+  lohn: '<path d="M22 34H8.5A2.5 2.5 0 0 1 6 31.5v-23A2.5 2.5 0 0 1 8.5 6H24l6 6v6M24 6v7h6M11 16h8m-8 5h5"/><path d="M34 24.5c-1.1-1.4-2.5-2-4.1-2-3.2 0-5.4 2.6-5.4 6s2.2 6 5.4 6c1.6 0 3-.6 4.1-2M22 27h9m-9 3.2h8"/>',
+  // eigenes Icon im selben Strich: Schild mit Kreuz (Pflegeversicherung)
+  kasse: '<path d="M20 5.5 32.5 10v9.5c0 7.6-5.2 13.2-12.5 15-7.3-1.8-12.5-7.4-12.5-15V10z"/><path d="M20 14v11m-5.5-5.5h11"/>',
+};
+const T = GELDWEG.takte;
+---
+<section id="tarifregeln" class="rg-gw" style={`--n:${T.length + 2};`} data-rg-geldweg data-takt="-1" data-kameras={JSON.stringify(T.map((t) => t.kamera))} aria-labelledby="rg-gw-h2">
+  <div class="rg-gw__kopf">
+    <h2 id="rg-gw-h2" class="rg-h2 rg-gw__h2">{GELDWEG.h2}</h2>
+  </div>
+
+  <div class="rg-gw__lauf">
+    <div class="rg-gw__rahmen">
+      <div class="rg-gw__buehne" aria-hidden="true">
+        <div class="rg-gw__spur">
+          {GELDWEG.strecken.map((s, i) => (
+            <div class={`rg-gw__strecke rg-gw__strecke--${i}`} style={`--a:${i};`}>
+              <span class="rg-gw__fuellung"></span>
+              {i === 1 && <span class="rg-gw__fuellung rg-gw__fuellung--nach"></span>}
+              <span class="rg-gw__strecke-name">{s}</span>
+            </div>
+          ))}
+
+          <div class="rg-gw__ventil" style="--a:1.5;">
+            <svg class="rg-gw__ventil-rad" viewBox="0 0 48 48" width="48" height="48">
+              <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M24 7v34M7 24h34M12 12l24 24M36 12 12 36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="5" fill="currentColor"/>
+            </svg>
+            <span class="rg-gw__ventil-titel">{GELDWEG.ventil.titel}</span>
+            <div class="rg-gw__fristen">
+              <div class="rg-gw__frist rg-gw__frist--lang">
+                <span class="rg-gw__balken" style="--jahre:4;"></span>
+                <span class="rg-gw__frist-text"><b>{GELDWEG.ventil.lang.von} – {GELDWEG.ventil.lang.bis}</b>{GELDWEG.ventil.lang.was}</span>
+              </div>
+              <div class="rg-gw__frist rg-gw__frist--kurz">
+                <span class="rg-gw__balken" style="--jahre:3;"></span>
+                <span class="rg-gw__frist-text"><b>{GELDWEG.ventil.kurz.von} – {GELDWEG.ventil.kurz.bis}</b>{GELDWEG.ventil.kurz.was}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rg-gw__schloss" style="--a:2.6;">
+            <svg viewBox="0 0 40 40" width="40" height="40">
+              <rect x="8" y="17" width="24" height="17" rx="3.5" fill="currentColor"/>
+              <path class="rg-gw__buegel" d="M13 17v-4.5a7 7 0 0 1 14 0V17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="20" cy="25" r="2.4" fill="hsl(217 50% 13%)"/>
+            </svg>
+            <span class="rg-gw__schloss-titel">{GELDWEG.schloss.titel}</span>
+            <span class="rg-gw__schloss-unter">{GELDWEG.schloss.unter}</span>
+          </div>
+
+          {GELDWEG.stationen.map((st, i) => (
+            <div class={`rg-gw__station rg-gw__station--${i}`} style={`--a:${i};`}>
+              <span class="rg-gw__kreis">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={ICON[st.icon]} />
+              </span>
+              <span class="rg-gw__titel">{st.titel}</span>
+              <span class="rg-gw__unter">{st.unter}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="rg-gw__saetze">
+        {T.map((t, i) => (
+          <div class="rg-gw__satz" data-satz={i}>
+            {t.h3 && <h3 class="rg-gw__h3">{t.h3}</h3>}
+            <p><RgText text={t.text} q={t.q} /></p>
+          </div>
+        ))}
+        <div class="rg-gw__satz rg-gw__satz--merk" data-satz={T.length}>
+          <p><span class="rg-gw__merk-label">{GELDWEG.merksatz.label}</span> {GELDWEG.merksatz.text}</p>
+        </div>
+      </div>
+
+      <ol class="rg-gw__punkte" aria-hidden="true">
+        {[...T, null].map((_, i) => <li data-punkt={i}></li>)}
+      </ol>
+    </div>
+
+    <div class="rg-gw__weg" aria-hidden="true"></div>
+  </div>
+
+  <ul class="sr-only">
+    {GELDWEG.stationen.map((st, i) => (
+      <li>{st.titel}: {st.unter}{i < GELDWEG.strecken.length ? `, weiter über „${GELDWEG.strecken[i]}“` : ''}</li>
+    ))}
+    <li>Der Entwurf setzt bei der Vergütung zwischen Pflegeversicherung und Einrichtung an. Dein Vertrag ist davon getrennt.</li>
+  </ul>
+</section>

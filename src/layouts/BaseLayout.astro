@@ -81,6 +81,8 @@ const OHNE_LOADER = [
   '/krankenpfleger-berlin',
   // Funnel-Seite Pflegefachkraft Berlin (26.09.2026): Hero und CTA sofort bedienbar.
   '/pflegekraefte/pflegefachkraft/berlin',
+  // Ratgeber Pflegereform (28.09.2026): kein Loader vor der Kernantwort (Dossier).
+  '/blog/pflegereform-pflegekraefte',
 ];
 const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 
@@ -88,7 +90,8 @@ const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 // Der Besucher HAT gerade beworben. Dieselbe Pfad-Mechanik wie beim Loader.
 // Funnel-Seite Pflegefachkraft Berlin: der sticky Landing-Kopf traegt den CTA, der
 // schwebende Knopf wuerde doppeln und Inhalt verdecken (Owner 26.09.2026).
-const OHNE_FLOATING_CTA = ['/bewerbung_gesendet', '/pflegekraefte/pflegefachkraft/berlin'];
+// Ratgeber Pflegereform: eigene untere Leiste ab dem Angebotscheck (Konzept 28.09.2026).
+const OHNE_FLOATING_CTA = ['/bewerbung_gesendet', '/pflegekraefte/pflegefachkraft/berlin', '/blog/pflegereform-pflegekraefte'];
 const showFloatingCTA = !OHNE_FLOATING_CTA.some((p) => Astro.url.pathname.startsWith(p));
 
 // Die Danke-Seite bringt Kopf und Fussleiste selbst mit — reduziert, ohne

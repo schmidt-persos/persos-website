@@ -1,0 +1,28 @@
+---
+/**
+ * S02 Das Wichtigste + Status-Leiste. Die Leiste ist eine echte <ol>, auf dem
+ * Handy seitwaerts wischbar (scroll-snap), auf dem Computer eine Zeile.
+ * Kein Kleben, kein Skript noetig.
+ */
+import { WICHTIG, STATUS_LEISTE } from '@/data/ratgeber-pflegereform';
+import RgText from './RgText.astro';
+---
+<section class="rg-wichtig rg-spalte" aria-labelledby="rg-wichtig-h2">
+  <div class="rg-wichtig__kasten">
+    <h2 id="rg-wichtig-h2" class="rg-h3">{WICHTIG.h2}</h2>
+    <p class="rg-wichtig__antwort"><RgText {...WICHTIG.antwort} /></p>
+    <p class="rg-wichtig__status"><strong>{WICHTIG.status.label}</strong> <RgText text={WICHTIG.status.text} q={WICHTIG.status.q} /></p>
+    <ol class="rg-leiste" aria-label="Stand der Pflegereform">
+      {STATUS_LEISTE.map((s) => (
+        <li class={`rg-leiste__punkt rg-leiste__punkt--${s.art}`}>
+          <span class="rg-leiste__wann">{s.wann}</span>
+          <span class="rg-leiste__was">{s.was}{s.q && <RgText text="" q={s.q} />}</span>
+        </li>
+      ))}
+    </ol>
+    <nav class="rg-wichtig__inhalt" aria-label="Inhalt dieses Artikels">
+      <strong>{WICHTIG.inhaltLabel}</strong>
+      {WICHTIG.inhalt.map((l, i) => (<>{i > 0 && <span aria-hidden="true"> · </span>}<a href={l.href}>{l.text}</a></>))}
+    </nav>
+  </div>
+</section>

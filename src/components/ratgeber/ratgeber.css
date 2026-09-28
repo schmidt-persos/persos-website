@@ -1,0 +1,271 @@
+/*
+ * Ratgeber /blog/pflegereform-pflegekraefte. Konzept: docs/KONZEPT-2026-09-28-ratgeber-pflegereform.md
+ * Tokens aus src/styles/global.css, Schriften Plus Jakarta Sans (Ueberschriften) und DM Sans (Text).
+ * Bewusst NICHT: Pills, Riesenziffern, Stapelkarten mit Schatten, Wort-fuer-Wort-Aufhellen.
+ * Bewegt wird nur transform und opacity. Kein animation-timeline (Safari/Firefox).
+ */
+
+.rg-seite {
+  --kopf: 65px;
+  --orange: hsl(var(--orange-400));
+  --navy-1: hsl(217 50% 13%);
+  color: hsl(var(--slate-900));
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: #fff;
+  overflow-x: clip;
+}
+
+/* ── Grundbausteine ────────────────────────────────────────────────────── */
+.rg-spalte { max-width: 792px; margin: 0 auto; padding: 0 16px; }
+.rg-h2 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
+.rg-h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.3; }
+@media (min-width: 768px) { .rg-h2 { font-size: 32px; } .rg-h3 { font-size: 23px; } }
+.rg-eyebrow { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: hsl(var(--sky-700)); }
+.rg-prosa { margin-top: 64px; }
+.rg-prosa p { margin-top: 1em; font-size: 17px; line-height: 1.7; color: hsl(var(--slate-800)); }
+@media (min-width: 768px) { .rg-prosa p { font-size: 18px; } }
+.rg-prosa .rg-h2 + p { margin-top: .8em; }
+.rg-q { font-size: .62em; margin-left: 2px; white-space: nowrap; vertical-align: super; line-height: 0; }
+.rg-q a { color: hsl(var(--sky-700)); text-decoration: none; font-weight: 600; }
+.rg-q a:hover, .rg-q a:focus-visible { text-decoration: underline; }
+.rg-knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border-radius: 16px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 15px;
+  text-decoration: none; transition: transform .2s var(--ease-out, ease), box-shadow .2s;
+}
+.rg-knopf--orange { color: #fff; background: linear-gradient(90deg, hsl(var(--orange-500)), hsl(var(--orange-400))); box-shadow: 0 8px 24px -10px hsl(var(--orange-500) / .7); }
+.rg-knopf:hover { transform: translateY(-1px); }
+.rg-knopf:focus-visible, .rg-seite a:focus-visible { outline: 3px solid hsl(var(--sky-400)); outline-offset: 3px; }
+
+/* ── S01 Hero ──────────────────────────────────────────────────────────── */
+.rg-hero__kasten { display: grid; }
+.rg-hero__bild, .rg-hero__text { grid-area: 1 / 1; }
+.rg-hero__bild { position: relative; overflow: hidden; height: clamp(460px, calc(100svh - var(--kopf) - 8px), 680px); }
+.rg-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 20%; }
+.rg-hero__verlauf { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,18,36,0) 30%, rgba(8,18,36,.55) 58%, rgba(8,18,36,.9) 100%); }
+/* Spezifitaet .rg-hero .x: global.css (.ki-hinweis, bottom-2 right-2) laedt NACH diesem Blatt */
+.rg-hero .rg-hero__ki { top: .75rem; bottom: auto; right: .75rem; left: auto; }
+.rg-hero__text { position: relative; z-index: 2; align-self: end; padding: 0 16px 24px; color: #fff; }
+.rg-hero__eyebrow { color: rgba(255,255,255,.85); margin-bottom: 12px; }
+.rg-hero__h1 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+.rg-hero__sprung { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+.rg-hero__sprung .rg-knopf { width: 100%; }
+.rg-hero__link { color: rgba(255,255,255,.9); font-weight: 500; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-align: center; }
+.rg-hero__unter { padding: 20px 16px 0; }
+.rg-hero__lead { font-size: 17px; line-height: 1.65; color: hsl(var(--slate-800)); }
+.rg-hero__meta { margin-top: 12px; font-size: 13px; color: hsl(var(--slate-500)); }
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .rg-hero__text { padding: 0 32px 32px; max-width: 640px; }
+  .rg-hero__sprung { flex-direction: row; align-items: center; }
+  .rg-hero__sprung .rg-knopf { width: auto; }
+  .rg-hero__unter { padding: 24px 32px 0; max-width: 792px; }
+}
+@media (min-width: 768px) { .rg-hero__h1 { font-size: 44px; } }
+@media (min-width: 1024px) {
+  .rg-hero { padding: 24px 2rem 0; }
+  .rg-hero__kasten {
+    max-width: 1336px; margin: 0 auto; border-radius: 28px; overflow: hidden;
+    grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto;
+    background: linear-gradient(135deg, hsl(var(--sky-50)) 0%, #fff 70%);
+    box-shadow: 0 0 0 1px hsl(var(--slate-200));
+  }
+  .rg-hero__bild { grid-area: 1 / 2 / 3 / 3; height: auto; min-height: 560px; }
+  .rg-hero__img { object-position: 62% 30%; }
+  .rg-hero__verlauf { display: none; }
+  .rg-hero .rg-hero__ki { left: .75rem; right: auto; bottom: .75rem; top: auto; }
+  .rg-hero__text { grid-area: 1 / 1; color: hsl(var(--slate-900)); padding: 64px 40px 0 56px; }
+  .rg-hero__eyebrow { color: hsl(var(--sky-700)); }
+  .rg-hero__h1 { font-size: 52px; }
+  .rg-hero__sprung { flex-direction: row; align-items: center; gap: 24px; margin-top: 28px; }
+  .rg-hero__sprung .rg-knopf { width: auto; }
+  .rg-hero__link { color: hsl(var(--sky-700)); text-align: left; }
+  .rg-hero__unter { grid-area: 2 / 1; padding: 24px 40px 48px 56px; }
+  .rg-hero__lead { font-size: 18px; max-width: 56ch; }
+}
+
+/* ── S02 Das Wichtigste + Status-Leiste ─────────────────────────────────── */
+.rg-wichtig { margin-top: 40px; }
+.rg-wichtig__kasten { position: relative; padding: 24px 20px; border-radius: 20px; background: hsl(var(--sky-50)); box-shadow: inset 4px 0 0 hsl(var(--sky-400)); }
+@media (min-width: 768px) { .rg-wichtig__kasten { padding: 32px 36px; } }
+.rg-wichtig__antwort { margin-top: 10px; font-size: 18px; line-height: 1.6; font-weight: 500; color: hsl(var(--slate-900)); }
+.rg-wichtig__status { margin-top: 14px; font-size: 15px; line-height: 1.6; color: hsl(var(--slate-700)); }
+.rg-wichtig__inhalt { margin-top: 22px; font-size: 14px; line-height: 1.9; color: hsl(var(--slate-500)); }
+.rg-wichtig__inhalt strong { color: hsl(var(--slate-700)); margin-right: 6px; }
+.rg-wichtig__inhalt a { color: hsl(var(--sky-700)); text-decoration: none; }
+.rg-wichtig__inhalt a:hover { text-decoration: underline; }
+
+.rg-leiste {
+  margin: 22px -20px 0; padding: 4px 20px 8px; display: flex; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+          mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.rg-leiste::-webkit-scrollbar { display: none; }
+.rg-leiste__punkt { position: relative; flex: 0 0 132px; scroll-snap-align: start; padding: 24px 12px 0 0; }
+.rg-leiste__punkt::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: hsl(var(--sky-200)); }
+.rg-leiste__punkt:last-child::before { right: 50%; }
+.rg-leiste__punkt::after { content: ""; position: absolute; top: 2px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: hsl(var(--sky-500)); }
+.rg-leiste__punkt--jetzt::after { background: var(--orange); box-shadow: 0 0 0 4px hsl(var(--orange-400) / .25); }
+.rg-leiste__punkt--geplant::after { background: hsl(var(--sky-50)); border: 2px dashed hsl(var(--sky-400)); }
+.rg-leiste__punkt--geplant::before { background: repeating-linear-gradient(90deg, hsl(var(--sky-200)) 0 6px, transparent 6px 11px); }
+.rg-leiste__wann { display: block; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 14px; color: hsl(var(--slate-900)); }
+.rg-leiste__punkt--jetzt .rg-leiste__wann { color: hsl(var(--orange-700)); }
+.rg-leiste__was { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: hsl(var(--slate-700)); }
+@media (min-width: 768px) {
+  .rg-leiste { margin-inline: 0; padding-inline: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .rg-leiste__punkt { flex: 1 1 0; }
+}
+
+/* ── S04 Weg des Geldes ────────────────────────────────────────────────── */
+.rg-gw {
+  --S: 70vw;           /* Abstand zweier Stationen */
+  --kreis: 72px;
+  margin-top: 88px; padding-top: 72px; color: #fff;
+  background:
+    radial-gradient(60% 40% at 50% 0%, hsl(213 72% 38% / .45) 0%, transparent 70%),
+    linear-gradient(180deg, hsl(217 52% 15%) 0%, var(--navy-1) 100%);
+}
+@media (min-width: 768px) { .rg-gw { --S: min(44vw, 520px); --kreis: 96px; padding-top: 96px; } }
+.rg-gw__kopf { max-width: 792px; margin: 0 auto; padding: 0 16px; }
+.rg-gw__h2 { color: #fff; }
+
+.rg-gw__buehne { position: relative; overflow: hidden; height: 380px; }
+.rg-gw__spur { position: absolute; left: 50%; top: 62%; width: calc(3 * var(--S)); height: 0; transform-origin: 0 0; will-change: transform; }
+
+/* Strecken: graue Schiene, darueber die Fuellung (seitwaerts.ts skaliert sie) */
+.rg-gw__strecke { position: absolute; left: calc(var(--a) * var(--S)); width: var(--S); top: -2px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); }
+.rg-gw__fuellung { position: absolute; inset: 0; border-radius: 2px; background: var(--orange); transform-origin: 0 50%; overflow: hidden; }
+.rg-gw__strecke--1 .rg-gw__fuellung:first-child { right: 50%; }
+.rg-gw__fuellung--nach { left: 50%; background: repeating-linear-gradient(90deg, var(--orange) 0 12px, transparent 12px 20px); }
+.rg-gw__strecke--2 .rg-gw__fuellung { background: hsl(199 90% 70%); }
+.rg-gw__fuellung::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0 42%, rgba(255,255,255,.85) 50%, transparent 58% 100%);
+  background-size: 180px 100%; animation: rg-fluss 1.8s linear infinite;
+}
+@keyframes rg-fluss { from { background-position: -180px 0; } to { background-position: 180px 0; } }
+.rg-gw__strecke-name {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%); white-space: nowrap;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55);
+}
+/* "Verguetung" steht mittig UNTER dem Ventil, "Dein Lohn" unter dem Schloss */
+.rg-gw__strecke--1 .rg-gw__strecke-name { top: 34px; }
+.rg-gw__strecke--2 .rg-gw__strecke-name { left: 30%; }
+
+/* Stationen: Kreis auf der Linie, Name darunter */
+.rg-gw__station {
+  position: absolute; left: calc(var(--a) * var(--S)); top: 0; width: 180px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  transform: translate(-50%, calc(var(--kreis) / -2));
+}
+.rg-gw__kreis {
+  display: grid; place-items: center; width: var(--kreis); height: var(--kreis); border-radius: 50%;
+  background: hsl(217 45% 18%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.22);
+  color: rgba(255,255,255,.55); transition: box-shadow .4s, color .4s, background .4s;
+}
+.rg-gw__kreis svg { width: 46%; height: 46%; }
+.rg-gw__titel { margin-top: 12px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 15px; transition: opacity .4s; }
+.rg-gw__unter { margin-top: 2px; font-size: 12.5px; color: rgba(255,255,255,.62); }
+@media (min-width: 768px) { .rg-gw__titel { font-size: 18px; } .rg-gw__unter { font-size: 14px; } }
+
+/* Ventil (Entwurf) und Schloss (Vertrag) stehen UEBER der Linie */
+.rg-gw__ventil, .rg-gw__schloss {
+  position: absolute; left: calc(var(--a) * var(--S)); top: 0;
+  display: flex; flex-direction: column-reverse; align-items: center; text-align: center;
+  transform: translate(-50%, calc(-100% + 24px));
+}
+.rg-gw__ventil-rad { color: var(--orange); filter: drop-shadow(0 0 14px hsl(var(--orange-400) / .55)); transition: transform .6s var(--ease-out, ease), opacity .4s; }
+.rg-gw__ventil-titel, .rg-gw__schloss-titel { margin-bottom: 8px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.rg-gw__ventil-titel { color: var(--orange); }
+.rg-gw__fristen { display: grid; gap: 8px; margin-bottom: 14px; width: 250px; text-align: left; transition: opacity .4s, transform .4s; }
+.rg-gw__frist { display: grid; gap: 4px; }
+.rg-gw__balken { display: block; height: 6px; width: calc(var(--jahre) * 44px); border-radius: 3px; background: #fff; }
+.rg-gw__frist--kurz .rg-gw__balken { background: rgba(255,255,255,.38); }
+.rg-gw__frist-text { font-size: 12px; line-height: 1.35; color: rgba(255,255,255,.75); }
+.rg-gw__frist-text b { display: block; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px; color: #fff; }
+@media (min-width: 768px) { .rg-gw__fristen { width: 300px; } .rg-gw__frist-text { font-size: 13px; } }
+
+.rg-gw__schloss { color: hsl(199 90% 70%); }
+.rg-gw__schloss svg { filter: drop-shadow(0 0 14px hsl(199 90% 60% / .5)); }
+.rg-gw__buegel { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+/* column-reverse: von unten nach oben Schloss, Unterzeile, Titel */
+.rg-gw__schloss svg { order: -3; }
+.rg-gw__schloss-unter { order: -2; margin-bottom: 8px; font-size: 12px; color: rgba(255,255,255,.7); }
+.rg-gw__schloss-titel { order: -1; margin-bottom: 2px; }
+
+/* Saetze */
+.rg-gw__saetze { max-width: 792px; margin: 0 auto; padding: 8px 16px 72px; }
+.rg-gw__satz p { font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.92); }
+.rg-gw__satz + .rg-gw__satz { margin-top: 20px; }
+.rg-gw__satz strong { color: #fff; }
+.rg-gw__satz .rg-q a { color: hsl(199 90% 76%); }
+.rg-gw__h3 { margin-bottom: 8px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.rg-gw__satz--merk p { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.35; color: #fff; }
+.rg-gw__merk-label { display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+@media (min-width: 768px) { .rg-gw__satz p { font-size: 21px; line-height: 1.6; } .rg-gw__satz--merk p { font-size: 34px; } }
+.rg-gw__punkte, .rg-gw__weg { display: none; }
+
+/* Ohne Treiber: Gesamtbild, alles sichtbar, nichts klebt */
+.rg-gw:not(.ist-js) .rg-gw__spur { transform: translateX(calc(-1.5 * var(--S) * var(--g, .42))) scale(var(--g, .42)); }
+@media (min-width: 768px) { .rg-gw:not(.ist-js) .rg-gw__spur { --g: .62; } }
+.rg-gw:not(.ist-js) .rg-gw__fuellung::after { animation: none; }
+
+/* ── Mit Treiber: klebender Rahmen, ein Satz je Takt ───────────────────── */
+.rg-gw.ist-js .rg-gw__weg { display: block; height: calc(var(--n, 8) * 72svh); }
+.rg-gw.ist-js .rg-gw__rahmen { position: sticky; top: var(--kopf); height: calc(100svh - var(--kopf)); overflow: hidden; }
+.rg-gw.ist-js .rg-gw__buehne { position: absolute; inset: 0 0 auto; height: 64%; transition: opacity .5s; }
+@media (min-width: 768px) { .rg-gw.ist-js .rg-gw__buehne { height: 70%; } .rg-gw__spur { top: 60%; } }
+.rg-gw.ist-js .rg-gw__saetze { padding: 0; }
+.rg-gw.ist-js .rg-gw__satz {
+  position: absolute; left: 50%; bottom: 52px; width: min(760px, calc(100% - 32px));
+  margin: 0; opacity: 0; transform: translate(-50%, 14px); transition: opacity .35s, transform .35s; pointer-events: none;
+}
+.rg-gw.ist-js .rg-gw__satz--merk { bottom: 50%; transform: translate(-50%, calc(50% + 20px)); text-align: center; }
+.rg-gw.ist-js .rg-gw__punkte { display: flex; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); gap: 10px; list-style: none; }
+.rg-gw__punkte li { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.25); transition: background .3s, transform .3s; }
+
+/* Welcher Satz sichtbar ist: Takt -1 zeigt den ersten */
+.rg-gw.ist-js:is([data-takt="-1"], [data-takt="0"]) [data-satz="0"],
+.rg-gw.ist-js[data-takt="1"] [data-satz="1"],
+.rg-gw.ist-js[data-takt="2"] [data-satz="2"],
+.rg-gw.ist-js[data-takt="3"] [data-satz="3"],
+.rg-gw.ist-js[data-takt="4"] [data-satz="4"],
+.rg-gw.ist-js[data-takt="5"] [data-satz="5"] { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.rg-gw.ist-js[data-takt="6"] [data-satz="6"] { opacity: 1; transform: translate(-50%, 50%); pointer-events: auto; }
+.rg-gw.ist-js:is([data-takt="-1"], [data-takt="0"]) [data-punkt="0"],
+.rg-gw.ist-js[data-takt="1"] [data-punkt="1"], .rg-gw.ist-js[data-takt="2"] [data-punkt="2"],
+.rg-gw.ist-js[data-takt="3"] [data-punkt="3"], .rg-gw.ist-js[data-takt="4"] [data-punkt="4"],
+.rg-gw.ist-js[data-takt="5"] [data-punkt="5"], .rg-gw.ist-js[data-takt="6"] [data-punkt="6"] { background: var(--orange); transform: scale(1.3); }
+
+/* Ventil erst ab Takt 0, Fristen im Vordergrund in Takt 1 */
+.rg-gw.ist-js[data-takt="-1"] .rg-gw__ventil { opacity: 0; }
+.rg-gw.ist-js[data-takt="-1"] .rg-gw__ventil-rad { transform: scale(.4) rotate(-120deg); }
+.rg-gw__ventil { transition: opacity .4s; }
+.rg-gw.ist-js[data-takt="0"] .rg-gw__fristen { opacity: .55; }
+.rg-gw.ist-js[data-takt="1"] .rg-gw__ventil-rad { transform: rotate(90deg); }
+.rg-gw.ist-js[data-takt="1"] .rg-gw__frist--kurz .rg-gw__balken { background: rgba(255,255,255,.7); }
+.rg-gw.ist-js[data-takt="1"] .rg-gw__fristen { transform: scale(1.04); }
+
+/* Schloss: offen bis Takt 3, dann rastet es ein */
+.rg-gw.ist-js:is([data-takt="-1"], [data-takt="0"], [data-takt="1"], [data-takt="2"]) .rg-gw__buegel { transform: translateY(-6px); }
+.rg-gw.ist-js:is([data-takt="-1"], [data-takt="0"], [data-takt="1"], [data-takt="2"]) .rg-gw__schloss { opacity: .35; }
+.rg-gw__schloss { transition: opacity .4s; }
+
+/* Stationen leuchten, sobald das Geld sie erreicht */
+.rg-gw__station--0 .rg-gw__kreis,
+.rg-gw.ist-js:not([data-takt="-1"]) .rg-gw__station--1 .rg-gw__kreis,
+.rg-gw.ist-js:not(:is([data-takt="-1"], [data-takt="0"], [data-takt="1"])) .rg-gw__station--2 .rg-gw__kreis { color: #fff; background: hsl(217 45% 22%); box-shadow: 0 0 0 2px var(--orange), 0 0 32px -6px hsl(var(--orange-400) / .6); }
+.rg-gw.ist-js:not(:is([data-takt="-1"], [data-takt="0"], [data-takt="1"], [data-takt="2"])) .rg-gw__station--3 .rg-gw__kreis,
+.rg-gw:not(.ist-js) .rg-gw__station--3 .rg-gw__kreis { color: #fff; background: hsl(217 45% 22%); box-shadow: 0 0 0 2px hsl(199 90% 70%), 0 0 32px -6px hsl(199 90% 60% / .6); }
+.rg-gw:not(.ist-js) .rg-gw__station--1 .rg-gw__kreis,
+.rg-gw:not(.ist-js) .rg-gw__station--2 .rg-gw__kreis { color: #fff; box-shadow: 0 0 0 2px var(--orange); }
+
+/* Finale: Buehne tritt zurueck, der Merksatz steht allein */
+.rg-gw.ist-js[data-takt="6"] .rg-gw__buehne { opacity: .12; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-gw__fuellung::after { animation: none; }
+  .rg-knopf { transition: none; }
+}

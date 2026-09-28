@@ -1,0 +1,12 @@
+---
+/**
+ * Ein Absatz aus src/data/ratgeber-pflegereform.ts: **fett** wird <strong>,
+ * Quellenkuerzel werden hochgestellte Verweise auf den Quellenteil (#q-Q04).
+ */
+interface Props { text: string; q?: string[] }
+const { text, q = [] } = Astro.props;
+const teile = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+---
+{teile.map((t) => (t.startsWith('**') ? <strong>{t.slice(2, -2)}</strong> : t))}{q.length > 0 && (
+  <sup class="rg-q">{q.map((k, i) => (<>{i > 0 && ' '}<a href={`#q-${k}`} aria-label={`Quelle ${k}`}>{k}</a></>))}</sup>
+)}
