@@ -87,6 +87,18 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standar
       setValue("berufsgruppe", defaultBerufsgruppe);
     }
   }, [defaultBerufsgruppe, setValue]);
+
+  // Ratgeber-Artikel (Konzept 28.09.2026): Die Person waehlt ihre Qualifikation vor dem Formular per Knopf.
+  // Das ist eine ausdrueckliche Wahl, keine Vorbelegung. Nur Werte aus BERUFSGRUPPEN werden uebernommen,
+  // ein unbekannter Wert wuerde von HubSpot still verworfen (Form C, feste Auswahlliste).
+  useEffect(() => {
+    const uebernehmen = (e: Event) => {
+      const wert = (e as CustomEvent<string>).detail;
+      if ((BERUFSGRUPPEN as readonly string[]).includes(wert)) setValue("berufsgruppe", wert, { shouldValidate: true });
+    };
+    window.addEventListener("persos:berufsgruppe", uebernehmen);
+    return () => window.removeEventListener("persos:berufsgruppe", uebernehmen);
+  }, [setValue]);
   const datenschutz = watch("datenschutz");
 
   const onSubmit = async (data: KarriereBewerbungData) => {

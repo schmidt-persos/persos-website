@@ -7,6 +7,8 @@ import BlogTableOfContents from '../../components/blog/BlogTableOfContents.tsx';
 import BlogSidebarCTA from '../../components/blog/BlogSidebarCTA.tsx';
 import BlogCard from '../../components/blog/BlogCard.tsx';
 import BjoernSection from '../../components/shared/BjoernSection.tsx';
+import EditorialArtikel from '../../components/blog/editorial/EditorialArtikel.astro';
+import { getImage } from 'astro:assets';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -15,6 +17,10 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
+// Editorial-Beitraege (Frontmatter presentation: editorial) rendern ihren eigenen Rahmen, siehe unten.
+const editorial = post.data.presentation === 'editorial';
+// Vorschaubild je Artikel statt des Standardbilds (Dossier Pflegereform, Umsetzung §4), 1200 x 630.
+const ogBild = post.data.heroImage ? (await getImage({ src: post.data.heroImage, width: 1200, height: 630, format: 'jpg', quality: 80 })).src : undefined;
 
 // Related posts
 const allPosts = await getCollection('blog');
@@ -28,6 +34,7 @@ const articleSchema = {
   "headline": post.data.title,
   "description": post.data.description,
   "datePublished": post.data.pubDate,
+  "dateModified": post.data.updatedDate ?? post.data.pubDate,
   "author": { "@type": "Organization", "name": "PERSOS Personal Services GmbH", "url": "https://www.persos-personal.de" },
   "publisher": { "@type": "Organization", "name": "PERSOS Personal Services GmbH", "logo": { "@type": "ImageObject", "url": "https://www.persos-personal.de/logo-persos.png" } },
   "image": post.data.heroImage ? new URL(post.data.heroImage.src, Astro.site).href : new URL("/og-persos.png", Astro.site).href,
@@ -45,8 +52,12 @@ const breadcrumbSchema = {
 };
 ---
 
+{editorial ? <EditorialArtikel post={post} /> : (
 <BaseLayout
   title={clamp(post.data.seoTitle ?? post.data.title, TITLE_MAX - 9) + ' | PERSOS'}
+  ogImage={ogBild}
+  ogType="article"
+  articleTimes={{ published: post.data.pubDate, modified: post.data.updatedDate ?? post.data.pubDate }}
   description={clamp(post.data.description, DESCRIPTION_MAX)}
   ogTitle={`${post.data.title} | PERSOS Pflege-Ratgeber`}
   structuredData={[articleSchema, breadcrumbSchema] as any}
@@ -62,7 +73,7 @@ const breadcrumbSchema = {
 
     <div class="container mx-auto px-4 relative z-10 max-w-5xl">
       <!-- Breadcrumb -->
-      <nav class="flex items-center gap-2 text-[12px] text-white/50 mb-8 font-heading">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[12px] text-white/50 mb-8 font-heading">
         <a href="/" class="hover:text-white transition-colors">Start</a>
         <span>/</span>
         <a href="/blog" class="hover:text-white transition-colors">Ratgeber</a>
@@ -75,9 +86,9 @@ const breadcrumbSchema = {
         <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-heading font-bold uppercase tracking-widest bg-white/20 text-white backdrop-blur-sm border border-white/20">
           {post.data.category}
         </span>
-        <span class="text-[13px] text-white/50 font-heading">
+        <time datetime={post.data.pubDate} class="text-[13px] text-white/50 font-heading">
           {new Date(post.data.pubDate).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}
-        </span>
+        </time>
         {post.data.readingTime && (
           <span class="text-[13px] text-white/50 font-heading">· {post.data.readingTime} Lesezeit</span>
         )}
@@ -164,6 +175,7 @@ const breadcrumbSchema = {
   <BjoernSection client:visible variant="secondary" />
 
 </BaseLayout>
+)}
 
 <style is:global>
 /* ── Blog Prose Styles ── */

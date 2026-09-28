@@ -34,7 +34,12 @@ type EventName =
   | "navigation"
   | "quiz_complete"
   | "modal_open"
-  | "modal_close";
+  | "modal_close"
+  // Ratgeber-Artikel (Konzept 28.09.2026, Dossier §8): Klick zum Bewerbungsweg mit Position,
+  // Stundenlohn-Check (nur Ergebnis ueber/unter, nie der Betrag), Gespraechszettel.
+  | "article_cta_click"
+  | "rg_check"
+  | "rg_zettel";
 
 interface EventData {
   category?: string;

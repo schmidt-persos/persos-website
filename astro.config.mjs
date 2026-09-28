@@ -20,8 +20,6 @@ const SITEMAP_EXCLUDE = [
   '/krankenpfleger-berlin',
   // Bis zur Owner-Freigabe (Konzept 26.09.2026, O1) nicht im Index.
   '/pflegekraefte/pflegefachkraft',
-  // Ratgeber Pflegereform: bis zur Owner-Freigabe nicht im Index (Konzept 28.09.2026).
-  '/blog/pflegereform-pflegekraefte',
 ];
 
 export default defineConfig({

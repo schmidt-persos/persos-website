@@ -1,0 +1,182 @@
+---
+/**
+ * Editorial-Variante des Blogbeitrags (Frontmatter `presentation: editorial`).
+ * Vorgabe: Owner-Dossier Pflegereform, "Design & Sektionen" §1-§9 und "Umsetzung & QA" §1-§10.
+ * Konzept: docs/KONZEPT-2026-09-28-ratgeber-pflegereform.md
+ *
+ * Eine Quelle je Artikel: Text, Quellen und FAQ stehen in der Markdown-Datei (erzeugt von
+ * docs/ratgeber/copy-zu-artikel.py aus der Owner-Copy). Diese Komponente liefert nur den Rahmen:
+ * S01 Hero mit sichtbarer Breadcrumb und <time>, Lesespalte + Seitenleiste mit serverseitigem
+ * Inhaltsverzeichnis, das Formular unter dem Abschluss, strukturierte Daten.
+ * Ohne JavaScript ist der Artikel vollstaendig (Dossier §7). Module (Buehne, Check, Zettel) haengen
+ * sich spaeter per Skript in die [data-modul]-Platzhalter und sind reine Verbesserung.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PfkBild from '@/components/pflegefachkraft/PfkBild.astro';
+import KarriereBewerbung from '@/components/karriere/KarriereBewerbung.tsx';
+import { BERUFSGRUPPEN } from '@/lib/berufsgruppen';
+import '@/styles/persos-editorial.css';
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await post.render();
+
+const SITE = 'https://www.persos-personal.de';
+const url = `${SITE}/blog/${post.slug}/`;
+const veroeffentlicht = d.pubDate;
+const geaendert = d.updatedDate ?? d.pubDate;
+const datum = (iso: string) => new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Social-Vorschau und Schema-Bild: dasselbe Motiv wie der Hero, 1200 x 630 (Dossier §4: kein Widerspruch).
+const og = d.heroImage ? await getImage({ src: d.heroImage, width: 1200, height: 630, format: 'jpg', quality: 80 }) : null;
+const ogAbsolut = og ? new URL(og.src, SITE).href : `${SITE}/og-persos.png`;
+
+// Inhaltsverzeichnis aus den H2 der Markdown-Datei (rohe <h2 id>-Bloecke), serverseitig (Dossier §7).
+const inhalt = [...post.body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)]
+  .map((m) => ({ id: m[1], text: m[2] }))
+  .filter((h) => !['wichtig', 'weiter', 'kontakt'].includes(h.id));
+
+// FAQPage aus denselben <details>-Bloecken, die sichtbar sind (Schema = sichtbarer Inhalt, SEO_SEMANTIK_INTERN.md:66).
+const klartext = (t: string) => t.replace(/<sup[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+const faq = [...post.body.matchAll(/<summary><h3>([\s\S]*?)<\/h3><\/summary>([\s\S]*?)<\/details>/g)]
+  .map((m) => ({ frage: klartext(m[1]), antwort: klartext(m[2]) }));
+
+const woerter = klartext(post.body).split(' ').length;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    image: [ogAbsolut],
+    datePublished: veroeffentlicht,
+    dateModified: geaendert,
+    inLanguage: 'de-DE',
+    wordCount: woerter,
+    articleSection: d.category,
+    keywords: d.keywords?.join(', '),
+    author: { '@type': 'Organization', name: 'PERSOS Personal Services GmbH', url: SITE },
+    publisher: { '@type': 'Organization', name: 'PERSOS Personal Services GmbH', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/logo-persos.png` } },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    citation: d.sources.map((q) => q.url),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Ratgeber', item: `${SITE}/blog/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+  ...(faq.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
+  }] : []),
+];
+
+// Qualifikation zuerst (Konzept 28.09.2026): exakt die Werte aus BERUFSGRUPPEN, keine Vorbelegung.
+const QUALI_HAUPT = BERUFSGRUPPEN.slice(0, 4);
+const QUALI_WEITERE = BERUFSGRUPPEN.slice(4);
+---
+<BaseLayout
+  title={`${d.seoTitle ?? d.title} | PERSOS`}
+  description={d.description}
+  ogTitle={d.ogTitle}
+  ogDescription={d.ogDescription}
+  ogImage={ogAbsolut}
+  ogType="article"
+  articleTimes={{ published: veroeffentlicht, modified: geaendert }}
+  canonical={url}
+  structuredData={schema}
+  skipIntro
+  hideFloatingCTA
+>
+  <div class="pe-artikel">
+    <header class="pe-hero">
+      <div class="pe-hero__kasten">
+        <div class="pe-hero__bild">
+          {d.heroImage && (
+            <PfkBild src={d.heroImage} alt={d.heroAlt ?? d.title} sizes="(min-width: 1024px) 50vw, 100vw"
+              breiten={[640, 960, 1280]} class="pe-hero__img" prioritaet hinweisKlasse="pe-hero__ki" />
+          )}
+          <div class="pe-hero__verlauf" aria-hidden="true"></div>
+        </div>
+        <div class="pe-hero__text">
+          <nav class="pe-brotkrumen" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Startseite</a></li>
+              <li><a href="/blog/">Ratgeber</a></li>
+              <li aria-current="page">Pflegereform für Pflegekräfte</li>
+            </ol>
+          </nav>
+          <p class="pe-eyebrow pe-hero__eyebrow">PERSOS Pflege-Ratgeber</p>
+          <h1 class="pe-hero__h1">{d.title}</h1>
+        </div>
+        <div class="pe-hero__unter">
+          {d.intro && <p class="pe-hero__intro">{d.intro}</p>}
+          <p class="pe-hero__meta">
+            Recherchestand: <time datetime={geaendert}>{datum(geaendert)}</time>
+            {geaendert !== veroeffentlicht && <> · veröffentlicht <time datetime={veroeffentlicht}>{datum(veroeffentlicht)}</time></>}
+            {' · '}{d.category}{d.readingTime && <> · {d.readingTime} Lesezeit</>}
+            {' · '}Herausgeber: PERSOS Personal Services GmbH
+          </p>
+          <p class="pe-hero__sprung">
+            <a class="pe-knopf" href="#gehalt">Was gilt für mein Gehalt?</a>
+            <a class="pe-hero__link" href="#angebotscheck">Arbeitsangebot prüfen →</a>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="pe-raster">
+      <details class="pe-toc-mobil">
+        <summary>Inhalt dieses Artikels</summary>
+        <ol>{inhalt.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+      </details>
+
+      <div class="pe-spalte">
+      <article class="pe-text" id="article-content">
+        <Content />
+      </article>
+        <!-- Formular ist kein Artikelinhalt: nach </article>, optisch Teil des Navy-Abschlusses -->
+        <section id="bewerbung" class="pe-bewerbung" aria-label="Bewerbung">
+          <div class="pe-quali" data-quali hidden>
+            <p class="pe-quali__frage">Welche Qualifikation hast du?</p>
+            <div class="pe-quali__wahl">
+              {QUALI_HAUPT.map((q) => <button type="button" class="pe-quali__knopf" data-wert={q}>{q}</button>)}
+            </div>
+            <details class="pe-quali__mehr">
+              <summary>Andere Qualifikation</summary>
+              <div class="pe-quali__wahl">
+                {QUALI_WEITERE.map((q) => <button type="button" class="pe-quali__knopf" data-wert={q}>{q}</button>)}
+              </div>
+            </details>
+          </div>
+          <KarriereBewerbung client:visible variante="landing" />
+        </section>
+      </div>
+
+      <aside class="pe-seite" aria-label="Seitenleiste">
+        <nav class="pe-toc" aria-label="Direkt zu deiner Frage">
+          <p class="pe-toc__titel">Direkt zu deiner Frage</p>
+          <ol>{inhalt.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+        </nav>
+        <div class="pe-seite__hinweis">
+          <p><a href="#gehalt">Mein Gehalt und meine Ansprüche</a></p>
+          <p><a href="#angebotscheck">Ein Arbeitsangebot vergleichen</a></p>
+          <p><a class="pe-seite__cta" href="/pflegekraefte/" data-cta="sidebar">Pflegejobs bei PERSOS ansehen</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import './editorial.ts';
+</script>

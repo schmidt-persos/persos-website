@@ -36,6 +36,14 @@ interface Props {
     imagesizes?: string;
     media?: string;
   };
+  /** Intro-Loader auslassen (Dossier Ratgeber §7: kein Loader vor der Kernantwort). Standard: Pfadliste unten. */
+  skipIntro?: boolean;
+  /** Schwebenden "Jetzt bewerben"-Knopf auslassen, wenn die Seite eine eigene CTA-Leiste hat. */
+  hideFloatingCTA?: boolean;
+  /** og:type; Blogbeitraege sind "article". */
+  ogType?: 'website' | 'article';
+  /** Nur bei ogType "article": ISO-Datum der Erstveroeffentlichung und der letzten inhaltlichen Aenderung. */
+  articleTimes?: { published: string; modified?: string };
 }
 
 const {
@@ -48,6 +56,10 @@ const {
   noIndex = false,
   structuredData,
   preloadImage,
+  skipIntro = false,
+  hideFloatingCTA = false,
+  ogType = 'website',
+  articleTimes,
 } = Astro.props;
 
 const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
@@ -81,18 +93,15 @@ const OHNE_LOADER = [
   '/krankenpfleger-berlin',
   // Funnel-Seite Pflegefachkraft Berlin (26.09.2026): Hero und CTA sofort bedienbar.
   '/pflegekraefte/pflegefachkraft/berlin',
-  // Ratgeber Pflegereform (28.09.2026): kein Loader vor der Kernantwort (Dossier).
-  '/blog/pflegereform-pflegekraefte',
 ];
-const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
+const showLoader = !skipIntro && !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 
 // Der schwebende "Jetzt bewerben"-Knopf ist auf der Danke-Seite eine Sackgasse:
 // Der Besucher HAT gerade beworben. Dieselbe Pfad-Mechanik wie beim Loader.
 // Funnel-Seite Pflegefachkraft Berlin: der sticky Landing-Kopf traegt den CTA, der
 // schwebende Knopf wuerde doppeln und Inhalt verdecken (Owner 26.09.2026).
-// Ratgeber Pflegereform: eigene untere Leiste ab dem Angebotscheck (Konzept 28.09.2026).
-const OHNE_FLOATING_CTA = ['/bewerbung_gesendet', '/pflegekraefte/pflegefachkraft/berlin', '/blog/pflegereform-pflegekraefte'];
-const showFloatingCTA = !OHNE_FLOATING_CTA.some((p) => Astro.url.pathname.startsWith(p));
+const OHNE_FLOATING_CTA = ['/bewerbung_gesendet', '/pflegekraefte/pflegefachkraft/berlin'];
+const showFloatingCTA = !hideFloatingCTA && !OHNE_FLOATING_CTA.some((p) => Astro.url.pathname.startsWith(p));
 
 // Die Danke-Seite bringt Kopf und Fussleiste selbst mit — reduziert, ohne
 // Navigation. Wer gerade beworben hat, braucht kein Menue und schon gar keinen
@@ -221,7 +230,9 @@ const orgSchema = {
     <!-- Fonts lokal via @fontsource – kein Google-Request, DSGVO-konform -->
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {ogType === 'article' && articleTimes && <meta property="article:published_time" content={articleTimes.published} />}
+    {ogType === 'article' && articleTimes?.modified && <meta property="article:modified_time" content={articleTimes.modified} />}
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content="PERSOS Personal Services" />
     <meta property="og:title" content={ogTitle ?? title} />
