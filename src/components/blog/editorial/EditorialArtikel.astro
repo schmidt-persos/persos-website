@@ -17,6 +17,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PfkBild from '@/components/pflegefachkraft/PfkBild.astro';
 import KarriereBewerbung from '@/components/karriere/KarriereBewerbung.tsx';
 import { BERUFSGRUPPEN } from '@/lib/berufsgruppen';
+import PfkIcon from '@/components/pflegefachkraft/PfkIcon.astro';
+import PfkHandschrift from '@/components/pflegefachkraft/PfkHandschrift.astro';
+import RAHMEN from '@/data/ratgeber-pflegereform-rahmen.json';
+import bildJobs from '@/assets/jobs/altenpflege.webp';
+import bildSkyline from '@/assets/pflegefachkraft/pfk-skyline-quer.webp';
+import bildSkylineMobil from '@/assets/pflegefachkraft/pfk-skyline-mobil.webp';
 import '@/styles/persos-editorial.css';
 
 interface Props { post: CollectionEntry<'blog'> }
@@ -107,7 +113,7 @@ const QUALI_WEITERE = BERUFSGRUPPEN.slice(4);
           )}
           <div class="pe-hero__verlauf" aria-hidden="true"></div>
         </div>
-        <div class="pe-hero__text">
+        <div class="pe-hero__text pe-ueber-foto">
           <nav class="pe-brotkrumen" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Startseite</a></li>
@@ -127,39 +133,19 @@ const QUALI_WEITERE = BERUFSGRUPPEN.slice(4);
             {' · '}Herausgeber: PERSOS Personal Services GmbH
           </p>
           <p class="pe-hero__sprung">
-            <a class="pe-knopf" href="#gehalt">Was gilt für mein Gehalt?</a>
-            <a class="pe-hero__link" href="#angebotscheck">Arbeitsangebot prüfen →</a>
+            <a class="pe-knopf" href="#gehalt">Was gilt für mein Gehalt?<span class="pe-knopf__kreis" aria-hidden="true"><PfkIcon name="arrow" size={16} /></span></a>
+            <a class="pe-pfeil" href="#angebotscheck">Arbeitsangebot prüfen<span class="pe-pfeil__kreis" aria-hidden="true"><PfkIcon name="arrow" size={14} /></span></a>
           </p>
         </div>
       </div>
     </header>
 
     <div class="pe-raster">
-      <details class="pe-toc-mobil">
-        <summary>Inhalt dieses Artikels</summary>
-        <ol>{inhalt.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
-      </details>
-
       <div class="pe-spalte">
-      <article class="pe-text" id="article-content">
-        <Content />
-      </article>
-        <!-- Formular ist kein Artikelinhalt: nach </article>, optisch Teil des Navy-Abschlusses -->
-        <section id="bewerbung" class="pe-bewerbung" aria-label="Bewerbung">
-          <div class="pe-quali" data-quali hidden>
-            <p class="pe-quali__frage">Welche Qualifikation hast du?</p>
-            <div class="pe-quali__wahl">
-              {QUALI_HAUPT.map((q) => <button type="button" class="pe-quali__knopf" data-wert={q}>{q}</button>)}
-            </div>
-            <details class="pe-quali__mehr">
-              <summary>Andere Qualifikation</summary>
-              <div class="pe-quali__wahl">
-                {QUALI_WEITERE.map((q) => <button type="button" class="pe-quali__knopf" data-wert={q}>{q}</button>)}
-              </div>
-            </details>
-          </div>
-          <KarriereBewerbung client:visible variante="landing" />
-        </section>
+        <article class="pe-text" id="article-content">
+          <Content />
+        </article>
+
       </div>
 
       <aside class="pe-seite" aria-label="Seitenleiste">
@@ -173,6 +159,60 @@ const QUALI_WEITERE = BERUFSGRUPPEN.slice(4);
           <p><a class="pe-seite__cta" href="/pflegekraefte/" data-cta="sidebar">Pflegejobs bei PERSOS ansehen</a></p>
         </div>
       </aside>
+    </div>
+
+    <!-- Volle Inhaltsbreite unter Lesespalte und Seitenleiste -->
+    <div class="pe-breit">
+        <!-- S11 Dein naechster Schritt: zwei Bildkarten (Text aus der Copy, erzeugt von copy-zu-artikel.py) -->
+        <section class="pe-abschnitt" data-abschnitt="S11" aria-labelledby="weiter">
+          <h2 id="weiter" class="pe-h2">{RAHMEN.weiter.h2}</h2>
+          <div class="pe-weiter">
+            {RAHMEN.weiter.karten.map((k, i) => (
+              <a class="pe-weiter__karte" href={k.ziel} data-cta={`weiter-${i + 1}`}>
+                <span class="pe-weiter__bild">
+                  <PfkBild src={i === 0 ? bildJobs : bildSkyline} alt="" sizes="(min-width: 768px) 360px, 100vw" breiten={[480, 720]} class="pe-weiter__img" />
+                </span>
+                <span class="pe-weiter__text">
+                  <span class="pe-weiter__titel">{k.titel}</span>
+                  <span class="pe-weiter__satz">{k.text}</span>
+                  <span class="pe-pfeil">{k.link}<span class="pe-pfeil__kreis" aria-hidden="true"><PfkIcon name="arrow" size={14} /></span></span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <!-- S12 Finale: Navy-Banner mit Skyline (Muster PfkSchluss), darin Text + Formular (Muster PfkBewerbung) -->
+        <section id="bewerbung" class="pe-abschnitt pe-finale" data-abschnitt="S12" aria-labelledby="kontakt">
+          <div class="pe-finale__bild" aria-hidden="true">
+            <PfkBild src={bildSkyline} mobil={bildSkylineMobil} alt="" sizes="100vw" breiten={[960, 1600]} class="pe-finale__img" hinweisKlasse="pe-finale__ki" />
+          </div>
+          <div class="pe-finale__raster">
+            <div class="pe-finale__text">
+              <p class="pe-eyebrow pe-eyebrow--hell">{RAHMEN.abschluss.eyebrow}</p>
+              <h2 id="kontakt" class="pe-h2">{RAHMEN.abschluss.h2}</h2>
+              <p class="pe-finale__satz">{RAHMEN.abschluss.text}</p>
+              <p class="pe-finale__kontakt"><span class="pe-icon-kachel pe-icon-kachel--hell" aria-hidden="true"><PfkIcon name="headset" size={22} /></span>{RAHMEN.abschluss.kontaktkarte}</p>
+              <p class="pe-finale__mikro"><PfkIcon name="check" size={18} />{RAHMEN.abschluss.mikro}</p>
+              <PfkHandschrift zeilen={['Pflege bewegt.', 'Wir auch.']} ton="orange" neigung={-5} class="pe-finale__hand" />
+            </div>
+            <div class="pe-finale__formular">
+              <div class="pe-quali" data-quali hidden>
+                <p class="pe-quali__frage">Welche Qualifikation hast du?</p>
+                <div class="pe-quali__wahl">
+                  {QUALI_HAUPT.map((q) => <button type="button" class="pe-quali__knopf" data-wert={q}>{q}</button>)}
+                </div>
+                <details class="pe-quali__mehr">
+                  <summary>Andere Qualifikation</summary>
+                  <div class="pe-quali__wahl">
+                    {QUALI_WEITERE.map((q) => <button type="button" class="pe-quali__knopf" data-wert={q}>{q}</button>)}
+                  </div>
+                </details>
+              </div>
+              <KarriereBewerbung client:visible variante="landing" />
+            </div>
+          </div>
+        </section>
     </div>
   </div>
 </BaseLayout>

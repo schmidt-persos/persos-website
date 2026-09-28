@@ -42,6 +42,47 @@ for (const l of laeufe) {
   });
   unsichtbar += r.unsichtbar.length;
   console.log(`${l.name}: ${r.gesamt} Textelemente im <article>, ${r.unsichtbar.length} per CSS unsichtbar${r.unsichtbar.length ? ': ' + r.unsichtbar.slice(0, 3).join(' | ') : ''}`);
+
+  // Owner-Beanstandungen 28.09.2026 (Runde 3): unlesbarer Knopf, Striche an Kaesten, zufaellige Abstaende.
+  if (l.name !== 'ohne-js') {
+    const g = await page.evaluate((handy) => {
+      const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number);
+      const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
+        .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+      // Hintergrund bestimmen. NICHT berechenbar (und deshalb gezaehlt statt geraten): Verlauf oder Bild
+      // als Hintergrund, Text ueber einem Foto (<img> hinter dem Text, z. B. Hero mobil).
+      const grund = (el) => {
+        if (el.closest('.pe-ueber-foto')) return null;
+        for (let n = el; n; n = n.parentElement) {
+          const c = getComputedStyle(n);
+          if (c.backgroundImage !== 'none') return null;
+          const f = rgb(c.backgroundColor); if (f.length >= 3 && (f[3] ?? 1) > 0.5) return f;
+        }
+        return [255, 255, 255];
+      };
+      let nichtBerechenbar = 0;
+      const kontrast = [...document.querySelectorAll('.pe-artikel a, .pe-artikel button')].filter((e) => e.offsetParent && e.textContent.trim())
+        .map((e) => { const bg = grund(e); if (!bg) { nichtBerechenbar++; return null; } const fg = rgb(getComputedStyle(e).color);
+          const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x); return { t: e.textContent.trim().slice(0, 30), k: (a + 0.05) / (b + 0.05) }; })
+        .filter((x) => x && x.k < 4.5);
+      const striche = [...document.querySelectorAll('.pe-artikel *')].filter((e) => {
+        const c = getComputedStyle(e);
+        const inset = /inset/.test(c.boxShadow) && /(^|\s)[2-9]px 0px 0px/.test(c.boxShadow.replace(/rgba?\([^)]*\)/g, ''));
+        const links = parseFloat(c.borderLeftWidth) > 2 && parseFloat(c.borderLeftWidth) !== parseFloat(c.borderRightWidth);
+        return inset || links;
+      }).map((e) => e.className || e.tagName);
+      const soll = handy ? 72 : 112;
+      const abs = [...document.querySelectorAll('[data-abschnitt]')];
+      const luecken = abs.slice(1).map((e, i) => Math.round(e.getBoundingClientRect().top - abs[i].getBoundingClientRect().bottom));
+      const falsch = luecken.filter((x) => Math.abs(x - soll) > 4);
+      return { kontrast, nichtBerechenbar, striche: [...new Set(striche)], abschnitte: abs.length, luecken, falsch, soll };
+    }, l.name === 'handy');
+    const probleme = g.kontrast.length + g.striche.length + g.falsch.length + (g.abschnitte < 8 ? 1 : 0);
+    unsichtbar += probleme;
+    console.log(`${l.name}: Kontrast < 4,5 : ${g.kontrast.length}${g.kontrast.length ? ' (' + g.kontrast.map((k) => `${k.t} ${k.k.toFixed(2)}`).join('; ') + ')' : ''} · nicht berechenbar (Verlauf/Foto, per Augenschein): ${g.nichtBerechenbar}`);
+    console.log(`${l.name}: Striche an Kaesten: ${g.striche.length}${g.striche.length ? ' (' + g.striche.slice(0, 6).join(', ') + ')' : ''}`);
+    console.log(`${l.name}: Abschnitte ${g.abschnitte} (mind. 8), Abstaende ${g.luecken.join('/') || '-'} px, Soll ${g.soll} ±4, falsch ${g.falsch.length}`);
+  }
   await browser.close();
 }
 process.exit(unsichtbar ? 1 : 0);

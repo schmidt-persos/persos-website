@@ -1,0 +1,27 @@
+{
+  "weiter": {
+    "h2": "Dein nächster Schritt",
+    "karten": [
+      {
+        "titel": "Pflegejobs in Berlin",
+        "text": "Lerne die Berufsgruppen und Bewerbungsmöglichkeiten bei PERSOS kennen.",
+        "ziel": "/pflegekraefte/",
+        "link": "Zu den Pflegejobs"
+      },
+      {
+        "titel": "PERSOS kennenlernen",
+        "text": "Erfahre mehr über das Unternehmen hinter diesem Ratgeber.",
+        "ziel": "/ueber-uns/",
+        "link": "Über PERSOS"
+      }
+    ]
+  },
+  "abschluss": {
+    "eyebrow": "Dein Kontakt bei PERSOS",
+    "h2": "Welche Bedingungen wünschst du dir für deinen nächsten Pflegejob?",
+    "text": "Sprich mit Lara über deine Qualifikation, deine Einsatzwünsche und die Vergütung. Im persönlichen Gespräch lässt sich klären, welche Möglichkeiten für dich infrage kommen.",
+    "kontaktkarte": "Lara · Recruiting-Beraterin",
+    "mikro": "Kostenlos und unverbindlich; für den ersten Kontakt sind kein Lebenslauf und kein Anschreiben erforderlich.",
+    "cta": "Als Pflegefachkraft bewerben"
+  }
+}

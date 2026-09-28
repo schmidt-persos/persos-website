@@ -26,3 +26,16 @@ document.addEventListener('click', (e) => {
   const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-cta]');
   if (link) trackEvent('article_cta_click', { position: link.dataset.cta });
 });
+
+// Quellenverweis [Q04] im Text: Gesamtliste aufklappen, dann zur Quelle springen (Owner 28.09.2026: Quellen kompakt).
+// Ohne Skript springt der Anker zum zugeklappten Aufklapper, die Quelle bleibt einen Klick entfernt.
+document.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#q-"]');
+  if (!a) return;
+  const liste = document.getElementById('alle-quellen') as HTMLDetailsElement | null;
+  if (liste && !liste.open) liste.open = true;
+});
+if (location.hash.startsWith('#q-')) {
+  const liste = document.getElementById('alle-quellen') as HTMLDetailsElement | null;
+  if (liste) { liste.open = true; document.querySelector(location.hash)?.scrollIntoView(); }
+}

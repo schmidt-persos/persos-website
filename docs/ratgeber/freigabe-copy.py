@@ -135,6 +135,8 @@ C = [  # neue Texte fuer Buehne und Werkzeuge
  ("Stundenlohn-Check, Ergebnis darunter", "Dein Stundenlohn liegt {x} € unter dem Pflegemindestlohn für {Qualifikation}. Der Pflegemindestlohn gilt nur in Pflegebetrieben, nicht in Krankenhäusern. Lass deine Abrechnung prüfen, etwa bei deiner Gewerkschaft oder einer Beratungsstelle. Denk an die Frist: Ansprüche verfallen nach zwölf Monaten, wenn du sie nicht in Textform geltend machst.", "Hinweis auf die Frist aus § 5 der Verordnung (Q10)."),
  ("Gesprächszettel", "Titel „Dein Gesprächszettel“ · Knöpfe „Geklärt“ / „Frage ich nach“ · Zähler „3 von 7 offen“ · „Fragen für dein Gespräch ausdrucken“ (aus deiner Copy) · „Teilen“ · alle geklärt: „Du kennst die wichtigsten Punkte für dein Gespräch.“", ""),
  ("Gesprächszettel im PERSOS-Teil", "Darüber sprechen wir gern mit dir.", "Steht neben den offenen Fragen, die zu den vier Karten passen. Wird bei B1 entsprechend angepasst."),
+ ("Handschrift im Bento „Ein einfacher erster Schritt“", "Ohne Lebenslauf. Ohne Anschreiben.", "Neu in Runde 3 (28.09.). Inhalt steht in deiner Copy („weder Lebenslauf noch Anschreiben“), die Kurzform ist neu."),
+ ("Handschrift im Abschluss „Dein Kontakt bei PERSOS“", "Pflege bewegt. Wir auch.", "Neu in Runde 3. Dieselbe Zeile steht schon auf der Pflegefachkraft-Seite (Skyline-Banner)."),
  ("Teiltext (WhatsApp/Link)", "Pflegereform: Was gilt für dein Gehalt? 7 Fragen für dein nächstes Jobgespräch.", ""),
  ("Interne Links (Ankertexte)", "„Pflege-Zeitarbeit in Berlin“ → /berlin/pflege-zeitarbeit/ · „Jobs in der Altenpflege“ → /recruiting/altenpfleger/ · auf /pflegekraefte ein Link „Was die Pflegereform für Pflegekräfte bedeutet“ (Wortlaut aus dem Dossier)", "Vorgaben PERSOS_STANDARD.md:302 und SEO_WAR_ROOM.md:88."),
 ]
