@@ -1,445 +1,180 @@
-# KONZEPT 28.09.2026 — PERSOS Ratgeber „Pflegereform 2026“ · dazu Search-Console-Befund und offene Punkte
+# PLAN 28.09.2026 (Neufassung 2) — Ratgeber „Pflegereform 2026“: echter Blogbeitrag, der rankt
 
-Owner-Entscheidungen 28.09.: Hauptbühne = **„Weg des Geldes“** (seitwärts, links → rechts) · Bewerbung = **Formular direkt im Artikel**.
-Deploy-Sperre gilt: kein Push, kein Deploy ohne Owner-Wort. Alles per **du**.
+## 0. Context
 
----
+**Warum neu:** Der Prototyp vom Vormittag (`1c07a71`, `1dc3af1`, Worktree `~/dev/persos-ratgeber`) ist eine eigene Landingpage mit
+Blog-URL, kein Blogbeitrag. Ich bin vom Owner-Dossier (`~/Downloads/PERSOS_Pflegereform_Masterdossier.html`, „Umsetzung & QA“) abgewichen,
+ohne es vorzulegen. Gemessen: nicht in Collection/Übersicht, kein `<article>`, keine sichtbare Breadcrumb, kein `<time>`, Text mit
+`opacity:0`, 14 tote Anker, keine FAQ/Quellen, Schema ohne `image`/`author`, `noindex`, keine interne Verlinkung.
 
-## 0. Context — warum diese Seite, warum jetzt
+**Owner-Auftrag (28.09.):** Das Ding muss ranken. Semantisch vollständig, alle SEO/AEO-Regeln, Wording auf Experten-Niveau
+(SEO + Marketing), **keine einzige Annahme über PERSOS**. Dossier ist verbindlich; Abweichungen nur offen vorgelegt.
 
-- **Traffic-Problem ist ein Inhaltsproblem, kein Technikproblem** (Teil B unten): Auch im besten Monat (Juni) kamen nur 250 Klicks aus Google.
-  Die Website ist technisch sauber auf www zusammengeführt. Es fehlen Seiten, nach denen Pflegekräfte wirklich suchen.
-- **Anlass mit Ablaufdatum:** Kabinettsbefassung zum PNOG (Pflegereform) ist für den **30.09.2026** angestrebt. Die Suchnachfrage
-  „Pflegereform Gehalt / Tariftreue Pflege“ steigt um diesen Termin. Wer zuerst eine verständliche, belegte Antwort hat, bekommt Links und Klicks.
-- **Conversion-Problem der Seite heute** (gemessen, `docs/bericht/research/conversion-fachkraefte.md`): Stellen für Fachkräfte bekommen
-  **3 Bewerbungen je 100 Aufrufe**, Stellen für Hilfskräfte **16 je 100**. Fachkräfte vergleichen länger und stärker. Sie brauchen Belege und
-  Zahlen, keinen „Bereit durchzustarten?“-Ton.
-- **Material liegt vor:** vollständige Copy `~/Downloads/03_Seiten_Copy.md` (S01–S12, Wortlaut gesperrt) + Dossier
-  `~/Downloads/PERSOS_Pflegereform_Masterdossier.html` (21 Quellen, Sektionsplan, Design-Vorgaben) + 5 Fotos `~/Downloads/PERSOS_Fotos`
-  + Owner-Icons `~/Downloads/persos-icon-*.svg` + fünf U-Bausteine `~/Downloads/U01–U05_*.html`.
+**Owner-Entscheidungen:** Bühne bleibt **nur als Grafik neben immer sichtbarem Text** · Zusätze freigegeben: Stundenlohn-Check,
+Fragen abhaken + Gesprächszettel, Formular im Artikel · alles andere exakt nach Dossier. Deploy-Sperre. Alles per du.
 
-**Ergebnis, das wir wollen:** Eine Pflegefachkraft, die wegen der Reform-Schlagzeile googelt, versteht in 90 Sekunden, dass ihr Vertrag
-nicht betroffen ist. Danach prüft sie ihren eigenen Lohn und nimmt einen Gesprächszettel mit. Sie bewirbt sich auf derselben Seite, ohne
-Lebenslauf.
+**Arbeitsgrundlage (Skills + Regeln):** Es gibt keinen eigenen SEO-Skill (weder global noch im Projekt). Verbindlich sind deshalb:
+Skills `copywriting`, `copy-editing`, `cro`, `marketing-psychology` + Projektregeln `docs/SEO_STRATEGY.md`, `docs/SEO_SEMANTIK_INTERN.md`,
+`docs/SEO_WAR_ROOM.md`, `docs/CONTENT_STRATEGY.md`, `PERSOS_STANDARD.md` + Dossier. Die 59-Punkte-Checkliste daraus (mit Fundstellen)
+wird als `docs/ratgeber/SEO-CHECKLISTE-ratgeber.md` ins Repo gerettet und ist Abnahmekriterium.
 
 ---
 
-## 1. Marketing-Konzept
+## 1. SEO-Strategie (gemessen, nicht angenommen)
 
-### 1.1 Zielgruppe (Persona aus eigenen Daten, nicht erfunden)
-| | |
-|---|---|
-| Wer | Examinierte Pflegefachkraft oder Altenpflegefachkraft in Berlin, angestellt in Langzeitpflege oder Klinik, nicht aktiv auf Jobsuche |
-| Gerät | Handy (GA4: rund 1,8 Tsd. von 2.558 Besuchern) — liest in der Pause, nach der Schicht, im Bus |
-| Auslöser | Schlagzeile „Tariftreue ausgesetzt“ / „Pflegegehälter eingefroren“ → Sorge ums eigene Geld |
-| Job-to-be-done | 1. „Betrifft mich das?“ → 2. „Verdiene ich genug?“ → 3. „Worauf achte ich bei einem neuen Angebot?“ → 4. „Mit wem rede ich?“ |
-| Einwände | „Zeitarbeit = unsicher“ · „Die wollen nur meine Daten“ · „Wieder so ein Werbeartikel“ · „Keine Zeit für Bewerbung“ |
-| Antwort der Seite | Quellen + Datum sichtbar · Werkzeug ohne Anmeldung · Redaktion und Angebot getrennt · Bewerbung ohne Lebenslauf, 2 Min |
+**SERP-Befund 28.09.** (Websuche, Näherung an google.de, keine Suchvolumina verfügbar → keine genannt):
+- „Pflegereform 2026“, „Pflegeneuordnungsgesetz“: Angehörigen-Ratgeber, Kassen, BMG → Absicht passt nicht zu PERSOS, kein Primärziel.
+- **Realistische Ziele:** „PNOG Tariftreue (ausgesetzt)“, „Tariftreue Pflege 2027“, „Pflegereform Pflegekräfte / Gehalt“.
+  Dort gibt es genau einen Ratgeber aus Pflegekräfte-Sicht (pflegia.de, Stand 08.08., ohne Ministerwechsel, ohne Kabinettsstand).
+  Kein Ergebnis erklärt die zwei Fristen korrekt (AOK schreibt „bis 2029“) → unser Differenzierungsmerkmal.
+- Mitlaufend: „Pflegemindestlohn 2026/2027 Pflegefachkraft“ (Spezialseiten dominieren).
 
-### 1.2 Suchabsicht und SEO
-- Hauptabsicht (informativ): *Pflegereform 2026 Gehalt*, *Tariftreue Pflege ausgesetzt*, *PNOG Tariftreue*.
-- Nebenfragen (FAQ S09 deckt sie ab): *Pflegemindestlohn 2026*, *Pflegemindestlohn Pflegefachkraft*, *darf Arbeitgeber Gehalt kürzen*,
-  *übertariflich Pflege*, *Nachtzuschlag steuerfrei Pflege*.
-- Keine Suchvolumina oder Rankingchancen erfunden (keine Quelle vorhanden). Gemessen wird nach Veröffentlichung in der Search Console (Teil B).
-- Technik: URL `/blog/pflegereform-pflegekraefte/` (Canonical www mit `/`, wie alle Seiten) · SEO-Titel „Pflegereform 2026: Gehalt & Tariftreue“
-  · Meta aus Copy · BlogPosting + BreadcrumbList mit `datePublished`/`dateModified` · FAQ als sichtbares HTML, **kein** Versprechen von Rich
-  Results · in Sitemap · Owner beantragt nach Livegang „URL prüfen → Indexierung beantragen“ in der **www**-Property.
-- Aktualisierungsstrategie: Die Adresse bleibt ohne Jahreszahl. Nach Kabinett (30.09.), Bundestag und Inkrafttreten wird die
-  **Status-Leiste** aktualisiert und `dateModified` gesetzt. Das Änderungsprotokoll „Was wurde aktualisiert?“ steht in S10. So wächst eine
-  Adresse mit dem Thema, statt dass drei dünne Seiten entstehen.
+**Keyword-Karte** (Primär → Platz):
+| Begriff | Title | H1 | 1. Absatz | H2 | Meta | Alt/OG |
+|---|---|---|---|---|---|---|
+| Pflegereform 2026 | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| PNOG / Pflegeneuordnungsgesetz | ✓ (PNOG) | ✓ (PNOG) | ✓ (ausgeschrieben) | S04 | ✓ | – |
+| Tariftreue (Pflege) / ab 2027 | ✓ | ✓ | ✓ | S04 | ✓ | – |
+| Gehalt / Pflegekräfte | ✓ | ✓ | ✓ | S05 | ✓ | – |
+| Pflegemindestlohn 2026/2027 | – | – | – | S05 (H2-Frage) | – | – |
+Entitäten (je einmal erklärt, dann konsistent): Pflegeneuordnungsgesetz (PNOG), Referentenentwurf 05.06.2026, § 72 Abs. 3g SGB XI (Entwurf),
+§ 72 Abs. 3a/3b SGB XI, § 82c SGB XI, GVWG/Tariftreue seit 2022, regional übliches Entlohnungsniveau, Veränderungsrate § 71 Abs. 3 SGB V,
+7. PflegeArbbV, Pflegekommission, § 611a BGB, TVG, § 3b EStG, BMG, Carsten Linnemann (Minister seit 29.07.2026), Nina Warken (Entwurf),
+DBfK, Strukturkommission. Jede mit Quelle.
 
-### 1.3 Conversion-Pfad (Psychologie, ohne Druck)
-```
- ANGST          ORIENTIERUNG         SELBST-CHECK            WERKZEUG             ANGEBOT             HANDLUNG
- Schlagzeile ─▶ „Weg des Geldes“ ─▶ „Der Boden“ +         ─▶ Gesprächszettel ─▶ PERSOS beantwortet ─▶ Formular im
- (Hero, S02)    (S04: dein Vertrag   Stundenlohn-Check       (S07: 7 Fragen      deine offenen        Artikel (S12)
-                ist nicht der         (S05: wo stehst du?)     abhaken, druckbar)  Fragen (S08)         Qualifikation zuerst
-                Ansatzpunkt)
- Prinzip:       Klarheit statt       Selbstwirksamkeit       Gegenseitigkeit +    Konsistenz: „die    Kleiner erster
-                Panik (Dossier)      (eigene Zahl)           Commitment (Haken)   Fragen, die du      Schritt, ohne CV
-                                                                                  offen hast“
-```
-- **Kein künstlicher Druck:** keine Countdowns, keine „nur noch X Plätze“, keine Angst vor Gehaltsverlust (Dossier-Vorgabe, zugleich UWG-sicher).
-- **Brücke Artikel → Angebot:** Der Gesprächszettel aus S07 erscheint in S08 wieder. Jede offene Frage bekommt dort ihren Platz:
-  „Darüber sprechen wir mit dir.“ Die Seite fordert also nicht plötzlich zur Bewerbung auf. Sie greift die Fragen auf, die der Leser
-  gerade selbst markiert hat.
-- **Qualifikation zuerst im Formular:** Die erste Handlung ist ein großer Tipp auf die eigene Qualifikation, nicht die Eingabe von Name und
-  Telefon (Fuß-in-der-Tür). Das ist die **ausdrückliche Wahl** der Person, keine Vorbelegung. Die Fachkraft-Zählung bleibt deshalb ehrlich.
-  Vorbelegung hat sie laut `conversion-fachkraefte.md` verfälscht.
+**Title / H1 / Meta — Vorschläge (Copy des Owners wird geändert → Freigabe):**
+- Title (≤ 60 inkl. „ | PERSOS“): **„Pflegereform 2026 (PNOG): Tariftreue & Gehalt | PERSOS“** (55)
+- H1: **„Pflegereform 2026 (PNOG): Was die Tariftreue-Aussetzung für dein Gehalt bedeutet“**
+  (bisher „Was der Streit für deinen Pflegejob bedeutet“ — „Streit“ trägt keine Suchabsicht; alte H1 bleibt als OG-Titel-Variante)
+- Meta (150–155, mit Handlungsaufruf): „PNOG-Entwurf: Tariftreue ab 2027 ausgesetzt? Was für dein Gehalt gilt, welche Fristen wirklich
+  drinstehen und welche 7 Fragen du Arbeitgebern stellst.“ (Länge beim Bau gemessen)
+- Erster Absatz nennt „Pflegeneuordnungsgesetz (PNOG)“, „Tariftreue“, „ab 2027“ und die Kernantwort (≤ 100 Wörter, SEO_STRATEGY.md:60).
 
-### 1.4 Verbreitung (was die Seite zu Besuchern bringt)
-| Kanal | Maßnahme | Wer |
-|---|---|---|
-| Google organisch | Veröffentlichen, Indexierung in www-Property beantragen, nach Kabinett aktualisieren | Claude baut, Owner beantragt |
-| Interne Links | Aus `/pflegekraefte`, Blog-Übersicht, den 3 alten Artikeln, der Pflegefachkraft-Seite (sobald live) | Claude |
-| Teilen | „Link kopieren“ + WhatsApp-Teilen am Gesprächszettel (Pflegekräfte teilen in Stationsgruppen). Teiltext: „Pflegereform: Was gilt für dein Gehalt? 7 Fragen für dein nächstes Jobgespräch.“ | Claude baut, Text zur Freigabe |
-| Social (Owner) | 3 Beitragstexte + 3 Bildformate (1:1, 4:5, 9:16) aus der Geldweg-Grafik als Paket in `docs/ratgeber/social/` | Claude liefert, Owner postet |
-| Google Ads (optional) | Kleine Suchkampagne auf Reform-Begriffe → diese Seite. **Owner-Entscheidung**, erst wenn gclid in HubSpot ankommt (Paket 1) | Owner |
-
-### 1.5 Messplan (KPIs, keine erfundenen Zielwerte)
-| Stufe | Messgröße | Quelle | Vergleichsmaßstab |
-|---|---|---|---|
-| Nordstern | Bewerbungen **von Fachkräften** mit Absendeseite = Artikel | HubSpot Form C (`pageUri` + `berufsgruppe`) über `scripts/bericht-leads.mjs` | Fachkraft-Stellen: 3 je 100 Aufrufe |
-| Mikro 1 | Stundenlohn-Check benutzt (`rg_check`, Ergebnis `ueber`/`unter`/`ohne_angabe`) | GA4 | — erste 4 Wochen = Basis |
-| Mikro 2 | Gesprächszettel: gedruckt / geteilt / CTA (`rg_zettel`, `aktion`, `offen`) | GA4 | — |
-| Mikro 3 | CTA-Klick (`article_cta_click`, `position` = checklist · persos · final · leiste) | GA4 | — |
-| Reichweite | Klicks/Impressionen der URL | Search Console **www**-Property | — |
-| Schutz | LCP ≤ 2,5 s · CLS ≤ 0,1 · INP ≤ 200 ms (Handy, gedrosselt) | Lighthouse | Dossier-Ziel |
-Auswertung nach 4 Wochen als Nachtrag zum Leistungsbericht. Es werden nur Zahlen aus Dateien verwendet, nie welche von Hand.
-
----
-
-## 2. Gestaltungsidee
-
-**Leitmotiv „Drei Ebenen, sauber getrennt“** (Dossier): *Entwurf* (orange Linie = Geld, das fließt) · *geltendes Recht* (navy, fester Boden)
-· *dein Arbeitsangebot* (Primärblau, dein Vertrag). Jede Ebene trägt immer auch ein **Textlabel**, nicht nur eine Farbe (Barrierefreiheit).
-
-- Tokens aus `src/styles/global.css`: `--primary 213 72% 46%`, `--accent 24 94% 60%`, `--persos-navy*`, `--card-radius 20px`, Plus Jakarta Sans
-  800/700 (Überschriften), DM Sans 400/500 (Text). Keine neuen Schriften und keine neue Markenwelt.
-- Lesespalte 760 px, Fließtext 18/17 px, Zeilenhöhe 1,7. Sidebar 288 px ab 1200 px (Inhaltsverzeichnis + ein PERSOS-Hinweis). Darunter eine
-  Spalte, 16 px Rand.
-- **Bewusst NICHT** (Owner-Ablehnungen): Pills/Badges, Riesenziffern 01–07, Stapelkarten mit Schatten, Registerkreuze/„ABB.“, Wort-für-Wort-
-  Aufhellen, leere Pin-Bildschirme, schwebende CTA-Karten mit Avatar. **Kein „60 %“, keine proportionalen Balken ohne Beleg.** Maßstabs-
-  treue Balken gibt es nur für die amtlichen Mindestlöhne.
-- Bilder: A01 „Team mit Tablet“ (Hero), A06 „Nachtdienst“ (S06). Beide sind KI-Bilder, bekommen den Hinweis „KI-generiert“ und einen Eintrag in
-  `bildherkunft.ts`. **Lara nur mit ihrem echten Foto**, nie ein KI-Foto neben einem Zitat.
-
----
-
-## 3. Seite Sektion für Sektion (Wireframe Computer + Handy, Wortlaut am Platz, Zustände)
-
-Seitenfluss und Scroll-Zeitachse:
-```
- Scrolltiefe ▼          Was passiert                                        Klebt?   Höhe (Computer)
- ─────────────────────────────────────────────────────────────────────────────────────────────────
- S01 Hero               Foto + Titel, 2 Sprunglinks                          nein     100svh max
- S02 Das Wichtigste     Antwort + Status-Leiste (wischbar)                   nein     ~70svh
- S03 Anlass             Lesespalte                                          nein     Text
- S04 ███ WEG DES GELDES Bühne klebt, fährt 5 Takte seitwärts + Finale       JA       6 × 80svh
- S05 ███ DER BODEN      Leselinie: 4 Schichten + Stundenlohn-Check          JA       5 × 70svh
- S06 Arbeitsalltag      Lesespalte + Foto Nachtdienst                        nein     Text
- S07 ███ GESPRÄCHSZETTEL 7 Fragen abhaken, Zettel wächst mit                 Zettel   Text
- S08 PERSOS-Angebot     Zettel kommt zurück, Fragen finden ihren Platz       JA       4 × 70svh
- S09 FAQ                <details>                                           nein
- S10 Quellen            Links, Herausgeber, Änderungsprotokoll               nein
- S11 Nächste Seiten     2 Links                                             nein
- S12 Lara + FORMULAR    Qualifikation zuerst → 3 Felder → Danke-Seite        nein
- Handy: untere Leiste „Als Pflegefachkraft bewerben“ sichtbar von S07 bis Formular im Bild.
-```
-
-### S01 Hero
-```
-COMPUTER 1440                                                HANDY 375×553 (Safari-Leisten)
-┌──────────────────────────────┬────────────────────────┐   ┌───────────────────────┐
-│ Startseite / Ratgeber / …    │                        │   │ [Foto A02 hoch,       │
-│ PERSOS Pflege-Ratgeber       │   [Foto A01            │   │  vollflächig]         │
-│ Pflegereform 2026: Was der   │    Team mit Tablet,    │   │                       │
-│ Streit für deinen Pflegejob  │    organisch           │   │▓▓ Verlauf dunkel ▓▓▓▓│
-│ bedeutet                     │    beschnitten]        │   │ PERSOS Pflege-Ratgeber│
-│ Lead (Copy S01)              │                        │   │ Pflegereform 2026: …  │
-│ [Was gilt für mein Gehalt? ▸]│              KI-gen.   │   │ [Was gilt für mein   ▸]│ ← Unterkante < 553
-│  Arbeitsangebot prüfen →     │                        │   │  Arbeitsangebot prüfen│
-│ Recherchestand 28.09. · PERSOS│                       │   └───────────────────────┘
-└──────────────────────────────┴────────────────────────┘   Lead + Metazeile direkt unter dem Foto
-```
-Wortlaut: Copy S01 unverändert. Primärknopf springt zu `#gehalt` (S05), Textlink zu `#angebotscheck` (S07).
-Zustände: kein Loader, kein Einblenden im ersten Bildschirm (Dossier). Nur das Foto ist `fetchpriority="high"`.
-
-### S02 Das Wichtigste + Status-Leiste
-```
-COMPUTER: Antwortkasten (hell, Primär-Linie links)       HANDY: gleich, Leiste wischbar (scroll-snap)
-┌───────────────────────────────────────────────────┐   ┌──────────────────────┐
-│ Das Wichtigste für dich                            │   │ Das Wichtigste …     │
-│ Die aktuelle Reformdebatte ändert deinen            │   │ Text                 │
-│ Arbeitsvertrag nicht. …  [Q03][Q06][Q07]           │   │──────────────────────│
-│───────────────────────────────────────────────────│   │ 04.06 ─ 10.06 ─ 23.09 ─▶ (wischen)
-│ 04.06 ── 10.06 ── 23.09 ── ●28.09 ── 30.09 ── 2027–2030│ Entwurf Anhörung …   │
-│ Entwurf  Anhörung Bundestag  Stand   Kabinett  Fristen │ └──────────────────────┘
-│                            dieses    angestrebt        │
-│                            Artikels                    │
-│ In diesem Artikel: Aktueller Streit · Tarifregeln · …  │
-└───────────────────────────────────────────────────┘
-```
-Die Leiste ist echtes HTML (`<ol>`) und kein Bild, sie bleibt ohne JS lesbar. Termine mit Quelle: Q21 (AOK-Chronologie), Q02, Q01.
-**Pflicht vor Veröffentlichung:** Status an der Primärquelle neu prüfen (Kabinett 30.09. kann stattgefunden haben oder verschoben sein).
-
-### S03 Anlass — Lesespalte, Copy S03 unverändert, Quellenkürzel als hochgestellte Links zu S10.
-
-### S04 ███ MOMENT 1 „Weg des Geldes“ (Hauptbühne, seitwärts)
-Idee: Geld fließt als **orange Linie von links nach rechts** durch vier Stationen der Pflege. Die Reform greift an genau **einer** Stelle ein
-(Ventil). Dein Vertrag ist ein eigenes Schloss am Ende. Das ist der Merksatz der Copy als Bild: *„Die Finanzierung einer Einrichtung und dein
-persönlicher Vergütungsanspruch hängen zusammen, sind aber nicht dieselbe rechtliche Frage.“*
-
-```
-COMPUTER ≥1100 — Sektion 6×80svh hoch, innen klebt ein 100svh-Rahmen; Scrollen schiebt die Spur nach links
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│ Soll die Tariftreue in der Pflege ausgesetzt werden?                        Takt 2/5 ── │
-│                                                                                        │
-│   ╭─────────╮          ╭─────────╮     ┃▼┃     ╭─────────╮          ╭─────────╮          │
-│   │ [Icon]  │══════════│ [Icon]  │═════┃ ┃═════│ [Icon]  │══════════│ [Icon]  │ 🔒       │
-│   │Pflege-  │  Beiträge│Pflege-  │ Ver-┃V┃gütung│Arbeit-  │  Lohn    │  DU     │ Dein     │
-│   │versich. │          │heim/    │     ┃E┃     │geber    │          │         │ Vertrag  │
-│   ╰─────────╯          │Dienst   │     ┃N┃     ╰─────────╯          ╰─────────╯          │
-│                        ╰─────────╯   Entwurf: Entlohnungs- und Refinanzierungsregeln   │
-│                                      02.01.2027 – 31.12.2030 nicht angewendet          │
-│                                      (Verfahrensregeln: bis 31.12.2029)                 │
-│ ────────────────────────────────────────────────────────────────────────────────────── │
-│ Satz des Takts (klebt unten, 2 Zeilen, 20 px):                                          │
-│ „Der veröffentlichte Entwurf sieht eine befristete Nichtanwendung zentraler …“ [Q04]    │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-
-HANDY 375×553 — Rahmen klebt, oben Bühne 55svh (eine Station zentriert, Nachbarn angeschnitten), unten Satz
-┌───────────────────────┐
-│ ◀ Heim ═══┃V┃═══ Arb ▶ │   ← Spur gleitet seitwärts, aktive Station in der Mitte
-│    Ventil 2027–2030    │
-│───────────────────────│
-│ Satz des Takts         │
-│ ● ● ◉ ○ ○  (Takt)      │   ← Fortschritt als 5 kleine Punkte, KEINE Pills
-└───────────────────────┘
-```
-| Takt | Spur-Position | Bühne zeigt | Satz (Copy S04, Wortlaut gesperrt) |
-|---|---|---|---|
-| −1 (Eintritt) | Station 1 | Alles grau, Linie leer | H2 „Soll die Tariftreue in der Pflege ausgesetzt werden?“ |
-| 0 | Station 1 | Linie läuft orange bis Pflegeheim, Label „Beiträge“ | „Einrichtungen müssen ihre Ausgaben finanzieren können.“ |
-| 1 | Station 2 | Ventil fährt ein, zwei Datumsbänder getrennt (2029 grau / 2030 navy) | „Der veröffentlichte Entwurf … vom 2. Januar 2027 bis zum 31. Dezember 2030 … Beide Zeiträume … nicht verwechselt werden.“ |
-| 2 | Station 2→3 | Linie hinter dem Ventil wird dünner (gestrichelt), Label „Vergütung“ | „Gemeint sind Vorgaben im Zulassungs- und Vergütungsrecht … keine allgemeine Abschaffung von Tarifverträgen …“ |
-| 3 | Station 3→4 | Linie erreicht „Du“, Schloss rastet ein, Label „Dein Vertrag“ | „Bestehende arbeits- und tarifvertragliche Ansprüche sind davon zu unterscheiden.“ |
-| 4 | Station 4 | DBfK-Hinweis als Zitat-Linie am Ventil | „Der DBfK warnt vor einer Schwächung … verlangt eine verlässliche Finanzierung …“ [Q12] |
-| Finale | Spur blendet aus | **Merksatz allein, zentriert**, 32 px | Merksatz S04 |
-Bewegung: Spur-Verschiebung = Scrollfortschritt (direkt, kein Nachlauf). Stationen und Ventil blenden in 300 ms mit `--ease-out` über.
-Orange Linie per `stroke-dashoffset` **ohne** `pathLength`/`non-scaling-stroke`-Mischung (Memory: Linie reißt sonst ab).
-Ohne JS / `prefers-reduced-motion`: kein Kleben. Die vier Stationen stehen untereinander als statische Grafik im Endzustand, die Sätze
-darunter als normaler Text. Der Merksatz steht am Ende.
-Barrierefreiheit: Die Bühne ist `aria-hidden`, die Sätze sind echter Text in DOM-Reihenfolge, die Stationen stehen zusätzlich als `sr-only`-Liste.
-Pflege-Elemente: Owner-Icons `persos-icon-facilities.svg` (Heim), `persos-icon-pay.svg` (Lohn), `persos-icon-care-team.svg` (Du),
-`persos-icon-placement.svg` (Arbeitgeber) plus ein eigenes Icon für die Pflegeversicherung im selben Strich.
-
-### S05 ███ MOMENT 2 „Der Boden“ (Leselinie) + Stundenlohn-Check
-```
-COMPUTER: Text links (Copy S05), Bühne klebt rechts          HANDY: Bühne oben 42svh, Text darunter
-┌──────────────────────────┬─────────────────────────────┐   ┌──────────────────────┐
-│ Was gilt heute für dein  │  ┌─ Deine vereinbarte ─────┐│   │ [Querschnitt klein]  │
-│ Gehalt?                  │  │   Vergütung (Vertrag)   ││   │──────────────────────│
-│ Dein Arbeitgeber ist zur │  ├─ Tariftreue SGB XI ─────┤│   │ Absatz „Tariflohn“   │
-│ Zahlung … verpflichtet.  │  ├─ Tariflohn ─────────────┤│   │ …                    │
-│                          │  ╞═ BODEN: Pflegemindestlohn═╡│   └──────────────────────┘
-│ ▸ Pflegemindestlohn  ◀── │  │ Hilfskraft   ████ 16,52 ││
-│ ▸ Tariflohn              │  │ 1-jährig     █████ 17,80││
-│ ▸ Tariftreue nach SGB XI │  │ Fachkraft    ██████ 21,03││
-│ ▸ Deine Vergütung        │  └ gilt nicht in Krankenhäusern┘
-└──────────────────────────┴─────────────────────────────┘
-```
-Die Begriffstabelle der Copy wird zu vier Absätzen. Jeder Absatz schaltet „seine“ Schicht im Querschnitt: flach, als Linien, ohne
-Schattenkarten. Die Mindestlohn-Tabelle bleibt zusätzlich als echte `<table>` im Text (Barrierefreiheit, AEO).
-
-| Takt | Schicht aktiv | Bühne |
-|---|---|---|
-| 0 | Boden | drei Balken wachsen maßstabsgetreu (Basis 0 €, keine abgeschnittene Achse) |
-| 1 | Tariflohn | Schicht über dem Boden, ohne Zahl (es gibt keine allgemeingültige) |
-| 2 | Tariftreue SGB XI | Schicht in Orange gerahmt + kleines Ventil-Symbol → Rückbezug auf S04 |
-| 3 | Deine Vergütung | oberste Schicht blau, Schloss-Symbol → Rückbezug auf S04 |
-| 4 | **Check** | Eingabefeld erscheint (siehe unten) |
-
-**Stundenlohn-Check (neu, Ratgeber-Werkzeug 1)** — direkt unter „Wichtig: Ein Mindestlohn ist eine Untergrenze“:
-```
-┌ Wo stehst du? ─────────────────────────────────────────────┐
-│ Deine Qualifikation   (•) Pflegefachkraft ( ) 1-jährig ( ) Hilfskraft │
-│ Brutto im Monat [ 3.450 ] €   Stunden pro Woche [ 38,5 ]    │
-│   oder Stundenlohn direkt [       ] €                        │
-│ ─────────────────────────────────────────────────────────── │
-│ ≈ 20,68 € pro Stunde  →  Marker erscheint auf dem Balken     │
-│ „Dein Stundenlohn liegt 0,35 € unter dem Pflegemindestlohn   │
-│  für Pflegefachkräfte (21,03 €) …“                           │
-└──────────────────────────────────────────────────────────────┘
-```
-Rechnung: Stundenlohn = Monatsbrutto ÷ (Wochenstunden × 13 ÷ 3). 13/3 = 4,333 Wochen je Monat ist die übliche arbeitsrechtliche
-Umrechnung. Ergebnistexte (**neue Copy → Owner-Freigabe nötig**):
-- darüber: „Dein Stundenlohn liegt {x} € über dem Pflegemindestlohn für {Qualifikation}. Der Mindestlohn ist eine Untergrenze. Ob ein Angebot zu dir passt, zeigt der Vergleich weiter unten.“ → Link `#angebotscheck`
-- darunter: „Dein Stundenlohn liegt {x} € unter dem Pflegemindestlohn für {Qualifikation}. Der Pflegemindestlohn gilt nur im Geltungsbereich der Pflegearbeitsbedingungenverordnung, zum Beispiel nicht in Krankenhäusern. Lass deine Abrechnung prüfen, etwa bei deiner Gewerkschaft oder Beratungsstelle.“ Kein PERSOS-Versprechen an dieser Stelle.
-- Nichts wird gespeichert oder gesendet. GA4 bekommt nur `rg_check` mit `ergebnis` = ueber | unter, **nie den Betrag**.
-
-### S06 Arbeitsalltag
-Computer: Text links, Foto A06 „Nachtdienst“ rechts (KI-Hinweis). Handy: Titel → Text → Foto. Copy S06 unverändert. Der Satz
-„Eine politische Ankündigung ist allerdings noch keine verabschiedete Neuregelung“ steht als warmer Hinweiskasten (Orange-50) im Text.
-
-### S07 ███ MOMENT 3 „Dein Gesprächszettel“ (Ratgeber-Werkzeug 2, Anker `#angebotscheck`)
-```
-COMPUTER: Fragen links (Lesespalte), Zettel klebt rechts          HANDY: Fragen untereinander; Zettel als
-┌────────────────────────────────┬───────────────────────────┐    einklappbare Leiste unten
-│ Sieben Fragen, mit denen du ein│  DEIN GESPRÄCHSZETTEL      │   ┌──────────────────────┐
-│ Arbeitsangebot besser beurteilst│  ─────────────────────── │   │ 1 Welcher Grundlohn …│
-│                                │  ☐ Grundlohn + Stunden    │   │ Text                 │
-│ 1  Welcher Grundlohn ist für   │  ☐ Tarifmaßstab benannt?  │   │ [✓ Geklärt][? Frage  │
-│    meine Arbeitszeit vereinbart?│  ☐ Feste vs. erarbeitete │   │           ich nach] │
-│    Text (Copy)                 │    Bestandteile            │   │ …                    │
-│    [✓ Geklärt] [? Frage ich    │  …                        │   ├──────────────────────┤
-│                   nach]        │  3 von 7 offen            │   │▣ Zettel · 3 offen  ▴│ ← tippen öffnet
-│ 2  …                           │  [Ausdrucken] [Teilen]    │   └──────────────────────┘
-│ …                              │  [Diese Fragen mit Lara   │
-│ Dein Vergleichsmaßstab (Copy)  │   klären →]               │
-└────────────────────────────────┴───────────────────────────┘
-```
-Zahlen 1–7 sind klein und inline (16 px, Primärblau), **keine Riesenziffern**. Knöpfe mindestens 48 px hoch.
-
-| Zustand | Zettel zeigt | CTA |
-|---|---|---|
-| nichts gewählt | alle 7 als ☐, „7 Fragen für dein Gespräch“ | „Fragen für dein Gespräch ausdrucken“ |
-| teils „Geklärt“ | geklärte durchgestrichen, grau | — |
-| mind. 1 „Frage ich nach“ | offene Fragen fett, Zähler „n von 7 offen“ | „Diese Fragen mit Lara klären →“ (Anker `#bewerbung`), Event `article_cta_click{position:checklist}` |
-| alle geklärt | „Du weißt, worauf es ankommt.“ (**neue Copy → Freigabe**) | Textlink „Pflegejobs bei PERSOS ansehen“ (Copy „Dezenter Link“) |
-| Druck | Druck-CSS: nur Zettel + PERSOS-Logo + URL + Recherchestand | `rg_zettel{aktion:druck, offen:n}` |
-| Teilen | Web Share API, sonst WhatsApp-Link + „Link kopieren“ | `rg_zettel{aktion:teilen}` |
-Die Auswahl bleibt nur im Browser (`sessionStorage`, in `try/catch`) und wird **nie an HubSpot gesendet**. Form C kennt kein Freitextfeld;
-ein unbekanntes Feld würde still verworfen. Ohne JS: nummerierte Liste mit Text, der Zettel ist ausgeblendet.
-
-### S08 PERSOS-Angebot (Anker `#persos`) — der Zettel kommt zurück
-Klar als Arbeitgeberangebot gekennzeichnet (Eyebrow „Arbeiten bei PERSOS“, getrennte Fläche Sky-50, Transparenz laut Copy).
-Mechanik der Vergütungs-Bühne (Leselinie), **Inhalt neu**:
-```
-COMPUTER: Text links (4 Absätze Copy S08), rechts klebt der Zettel      HANDY: Zettel oben 40svh, Text darunter
-┌─────────────────────────────┬──────────────────────────────┐
-│ Lass uns über die Bedingungen│  DEIN GESPRÄCHSZETTEL        │
-│ sprechen, die dir wichtig sind│  ☐ Grundlohn + Stunden  ─┐  │
-│                              │  ☐ Tarifmaßstab          ─┼─▶ „Vergütung mit
-│ ▸ Vergütung mit außer-  ◀──  │  ☐ Feste/erarbeitete     ─┘   außertariflichen
-│   tariflichen Bestandteilen  │  ☐ Dienstplanwünsche  ──────▶ „Deine Wünsche …“
-│ ▸ Deine Wünsche …            │  ☐ Mehrarbeit                  
-│ ▸ Ein persönlicher Kontakt   │  ☐ Einsatzorte                 
-│ ▸ Ein einfacher erster Schritt│ ☐ Wer klärt Unstimmigkeiten ─▶ „Lara …“
-│ Hinweis zur Vergütung (Copy) │  „Darüber sprechen wir mit dir.“
-│ [Als Pflegefachkraft bewerben]│                              │
-└─────────────────────────────┴──────────────────────────────┘
-```
-| Takt | Absatz | Zettel |
-|---|---|---|
-| 0 | Vergütung | Fragen 1–3 bekommen eine blaue Klammer + „Darüber sprechen wir mit dir.“ (**neue Copy → Freigabe**) |
-| 1 | Wünsche | Fragen 4–6 Klammer |
-| 2 | Kontakt | Frage 7 Klammer + Lara-Foto klein (echtes Foto) |
-| 3 | Erster Schritt | Zettel faltet sich zu „Bewerbung ohne Lebenslauf“, Knopf erscheint |
-Hat der Leser in S07 nichts markiert, zeigt der Zettel alle 7 Fragen. Hat er markiert, zeigt er **seine** offenen Fragen: Personalisierung
-ohne Daten. Keine Zahl, kein Prozent, keine Balken (Dossier S08/U01). Ohne JS: vier Absätze + Knopf.
-Haupt-CTA „Als Pflegefachkraft bewerben“ → `#bewerbung` (auf derselben Seite), `article_cta_click{position:persos}`.
-
-### S09 FAQ — Copy S09, 6 Fragen als `<details>`, alle Antworten im HTML. Erste Frage offen.
-### S10 Quellen — Copy S10. Q01–Q21 als Liste mit Link „Quelle und Dokument öffnen“. Dazu „Was wurde aktualisiert?“ (Änderungsprotokoll) und „Hinweis zum Artikel geben“ → `/kontakt`.
-### S11 Nächste Seiten — Copy S11, 2 schlichte Links mit Pfeil, keine Karten mit Schatten.
-
-### S12 Lara + Formular im Artikel (Anker `#bewerbung`)
-```
-COMPUTER (Navy-Fläche)                                        HANDY
-┌───────────────────────┬──────────────────────────────────┐ ┌──────────────────────┐
-│ Dein Kontakt bei PERSOS│ SCHRITT 1: Welche Qualifikation   │ │ Eyebrow + H2         │
-│ Welche Bedingungen     │ hast du?                          │ │ Text (Copy S12)      │
-│ wünschst du dir für    │ [Pflegefachkraft (3-jährig)     ] │ │ Schritt 1: 4 große   │
-│ deinen nächsten        │ [Altenpflegefachkraft           ] │ │ Knöpfe + „Andere …“  │
-│ Pflegejob?             │ [Fachpflegekraft (ITS, OP …)    ] │ │ Schritt 2: Formular  │
-│ Text (Copy S12)        │ [OTA / ATA                      ] │ │ Lara-Karte           │
-│ [Lara, echtes Foto]    │  Andere Qualifikation ▾           │ │ Mikrotext            │
-│ Lara · Recruiting-     │ ───────────────────────────────── │ └──────────────────────┘
-│ Beraterin              │ SCHRITT 2 (nach Tipp): bestehendes│
-│                        │ Formular, Berufsgruppe übernommen │
-│                        │ Vorname · Nachname · Telefon · …  │
-│                        │ Kostenlos und unverbindlich …     │
-└───────────────────────┴──────────────────────────────────┘
-```
-Die vier Knöpfe tragen **exakt** die Werte aus `src/lib/berufsgruppen.ts` (Typ `Berufsgruppe`). HubSpot verwirft jeden anderen Wert still.
-„Andere Qualifikation“ klappt die übrigen Werte auf. Hilfskräfte sind also nicht ausgeschlossen, bekommen aber nicht die Bühne.
-Danach das bestehende `KarriereBewerbung` (`variante="landing"`), Absendeweg unverändert → `/bewerbung_gesendet` → GTM-Conversion.
-Ohne JS: Schritt 1 entfällt, das Formular steht direkt da. Mikrotext aus Copy S12.
-Kein BjoernSection (B2B), kein Quiz-Hinweis, kein zweiter FloatingCTA.
-
-### Untere Leiste (nur Handy)
-Erscheint, sobald S07 den Bildschirm erreicht. Verschwindet, sobald `#bewerbung` im Bild ist. Inhalt: „Als Pflegefachkraft bewerben“ ·
-„ohne Lebenslauf“. 56 px hoch, `env(safe-area-inset-bottom)`. `article_cta_click{position:leiste}`. Während S04/S05 kleben, ist sie
-ausgeblendet, damit die Bühne frei bleibt.
-
----
-
-## 4. Technik (senior-tauglich: leicht, robust, überall lauffähig)
-
-- **Keine neue Bibliothek.** Kein GSAP/Lenis, keine CSS scroll-timeline (Firefox/Safari). Alle Bühnen laufen mit `position: sticky` +
-  IntersectionObserver als Wecker + rAF-gedrosselter Rechnung **aus der Lage** (Skill stacking-scroll, `LESELINIE.md`). So stimmt der
-  Zustand auch nach einem Sprung oder Neuladen.
-- Seite ist **statisches Astro**. Einziges React-Island ist das Formular (`client:visible`, bestehend, rund 160 kB gzip, lädt erst beim
-  Hinscrollen). Budget für das Seiten-Skript: **≤ 5 kB gzip**, Seiten-CSS ≤ 14 kB gzip.
-- Bilder: A01/A02 als `<picture>` (AVIF + WebP, `astro:assets`), echte width/height, nur das Hero-Bild priorisiert.
-- Aufbau: Eigene Seite `src/pages/blog/pflegereform-pflegekraefte.astro` (statische Route), Texte in `src/data/ratgeber-pflegereform.ts`.
-  Das ist dasselbe Muster wie bei `pflegefachkraft-berlin.ts`. Der Collection-Eintrag in `src/content/blog/pflegereform-pflegekraefte.md`
-  trägt nur Titel, Beschreibung und Bild für die Blog-Übersicht. `[slug].astro` filtert Einträge mit `presentation: 'editorial'` aus
-  `getStaticPaths`, sonst gäbe es zwei Routen.
-
-### Bauplan (Datei · Einhängepunkt · Signatur · Prüfpunkt · Fehlerfall)
-Arbeitsort: neuer Worktree `~/dev/persos-ratgeber`, Branch `feat/ratgeber-pflegereform` von `feat/pflegefachkraft-berlin`
-(dort liegen `leselinie.ts`, `PfkBewerbung.astro`, `KarriereBewerbung variante`, BaseLayout-Schalter). Danach `git rebase origin/main`
-(4 Commits). Vorschau per `build` + `preview` auf freiem Port, Port aus der Ausgabe lesen, am Ende stoppen (Dev liefert dort 500).
-
-| # | Datei | Was | Prüfpunkt (erwartet) | Fehlerfall |
+**Inhaltslücken, priorisiert (jeder Satz mit Primärquelle, als Copy-Vorschlag zur Freigabe):**
+| # | Ergänzung | Sektion | ≈ Wörter | Quelle |
 |---|---|---|---|---|
-| T1 | `src/content/config.ts` | Blog-Schema um `presentation: z.enum(['standard','editorial']).default('standard')` erweitern | `astro check` 0 Fehler; alte 3 Artikel bauen unverändert (HTML-Diff leer) | Diff nicht leer → Default falsch, zurück |
-| T2 | `src/pages/blog/[slug].astro` `getStaticPaths` | `.filter(p => p.data.presentation !== 'editorial')` | `dist/blog/` hat genau 1 Verzeichnis `pflegereform-pflegekraefte` | 2 Routen/Build-Warnung → Filter fehlt |
-| T3 | `src/data/ratgeber-pflegereform.ts` | alle Texte S01–S12 aus der Copy, `export const S01 = {…}` … + `QUELLEN: {id,titel,url}[]` + `MINDESTLOHN = [{q:'Pflegehilfskräfte',eur:16.52},…]` | Gegenprobe: Skript vergleicht jeden Satz mit `03_Seiten_Copy.md` → 0 Abweichungen außer den als NEU markierten | Abweichung → Copy gewinnt |
-| T4 | `src/scripts/seitwaerts.ts` | `export function seitwaerts(s: HTMLElement, o: { spur: string; takte: number; wechsel?: (takt: number) => void }): void` — Fortschritt p = clamp(−rect.top / (rect.height − innerHeight)); `translateX(-p·(spurBreite − rahmenBreite))`; `data-takt = floor(p·takte)` | Playwright: Scroll auf 0/25/50/75/100 % → takt −1…Finale, in Chromium **und** WebKit **und** Firefox | Takt springt/stockt → IO nur Wecker prüfen |
-| T5 | `src/scripts/leselinie.ts` | aus Worktree übernehmen, unverändert | — | — |
-| T6 | `src/components/ratgeber/RgGeldweg.astro` + `ratgeber.css` | S04 Bühne (SVG-Spur, 4 Stationen, Ventil, Schloss), `data-rg-geldweg` | Screenshot je Takt bei 1440 und 375×553; ohne JS: Endzustand statisch | Linie reißt → dashoffset-Rechnung |
-| T7 | `RgBoden.astro` | S05 Querschnitt + Balken (Breite = eur/21,03·100 %, Basis 0) + Check-Formular | Balkenbreiten gemessen 78,6 % / 84,6 % / 100 % ±1 px | Abweichung → Achse falsch |
-| T8 | `src/scripts/ratgeber-seite.ts` → `stundenlohn(brutto: number, std: number): number` = `brutto / (std * 13 / 3)` | Unit-Test: 3450 / 38,5 → 20,68 (auf 2 Stellen); leere Eingabe → kein Ergebnis | falsche Zahl → Test rot |
-| T9 | `RgZettel.astro` + Logik | S07 Zettel, Zustände laut Tabelle, `@media print` | Druck-PDF ansehen: nur Zettel, 1 Seite | 2 Seiten → Druck-CSS |
-| T10 | `RgAngebot.astro` | S08 Leselinie, Klammern aus Zettel-Zustand | Screenshot mit 0 und mit 3 markierten Fragen | — |
-| T11 | `RgBewerbung.astro` + `KarriereBewerbung.tsx` | Schritt 1 Knöpfe; `window.dispatchEvent(new CustomEvent('persos:berufsgruppe',{detail: wert}))`; im Formular `useEffect` → `setValue('berufsgruppe', detail)` nur wenn `BERUFSGRUPPEN.includes(detail)` | `npm run vorflug`: 41 Formular-Wege grün + neuer Weg „Ratgeber“ in `verify-quiz-flows.mjs`; `gate:hubspot` grün | ein Weg rot → Listener zurück, Formular unverändert |
-| T12 | `src/lib/analytics.ts:27-37` | `EventName` += `'article_cta_click' \| 'rg_check' \| 'rg_zettel'` | GTM-Vorschau/dataLayer-Log zeigt Events, **kein Betrag** in Parametern | Betrag im Event → entfernen |
-| T13 | `src/pages/blog/pflegereform-pflegekraefte.astro` | Komposition S01–S12, BaseLayout mit `canonical`, `ogImage`, JSON-LD BlogPosting + BreadcrumbList | `gate-seo` grün; genau 1 H1; Sitemap enthält URL mit www + `/` | — |
-| T14 | `src/data/bildherkunft.ts` | A01, A02, A06 als KI | `gate-bildherkunft` grün | — |
-| T15 | interne Links | Blog-Übersicht, `/pflegekraefte`, 3 alte Artikel | Link-Inventar: 0 tote Links | — |
+| 1 | **Gehaltsschutz:** Entwurf verbietet, die am 1.1.2027 gezahlte Entlohnung wegen der Nichtanwendung zu unterschreiten (§ 72 Abs. 3g S. 5 Entwurf) + neue FAQ „Kann mein Gehalt ab 2027 sinken?“ | S04, S09 | 140 | RefE S. 48, Begründung S. 192 f. |
+| 2 | Deckel für Vergütungssteigerungen (Veränderungsrate § 71 Abs. 3 SGB V), Bericht an den Bundestag bis 31.12.2029, Wiederanwendung ab 2031 bzw. 2030 je Regel | S04 | 110 | RefE |
+| 3 | Hintergrund Tariftreue: seit 2022 (GVWG), Zulassung nur mit Tarifbindung oder Tarifniveau (§ 72 Abs. 3a/3b), Refinanzierung § 82c, „regional übliches Entlohnungsniveau“ | S05 Begriffstabelle | 110 | Q05, gesetze-im-internet |
+| 4 | Stand & Akteure: Entwurf unter Warken, Minister Linnemann seit 29.07., mehrfach verschobene Kabinettstermine, SPD-Position; geplantes Inkrafttreten 01.01.2027 | S03 | 110 | BMG, Ärzteblatt, Reuters/onvista 28.09., AOK |
+| 5 | Pflegemindestlohn ab 01.07.2027 (16,95 / 18,26 / 21,58 €), Verordnung bis 30.09.2028, zusätzliche Urlaubstage, Pflegekommission; H2 „Wie hoch ist der Pflegemindestlohn 2026 und 2027?“ | S05 | 80 | BMG-PM 25.11.2025, BGBl. 2026 Nr. 58 |
+| 6 | Begründung BMG vs. Gegenpositionen (DBfK, Diakonie, AOK), Zusammenhang GKV-Beitragssatzstabilisierungsgesetz | S03/S04 | 90 | BMG-FAQ, Verbände |
+| 7 | FAQ neu: „Wann tritt die Pflegereform in Kraft?“, „Gilt die Tariftreue ab 2031 wieder?“, „Wie hoch ist der Pflegemindestlohn 2027?“, „Gilt der Pflegemindestlohn im Krankenhaus?“ | S09 | 180 | wie oben |
+| – | **Nicht aufgenommen** (nicht belegt): Wirkung auf Leiharbeitskräfte (§ 72 Abs. 3a), allgemeiner Mindestlohn 13,90 € (ungeprüft), Gehaltsspannen Berlin (keine belastbare Quelle) | | | |
+Umfang: Copy 1.630 Wörter + ≈ 820 → **≈ 2.450 Wörter** (Wettbewerber 2.500–3.000). Kein Füllen: jede Ergänzung beantwortet eine gesammelte Suchfrage.
+
+**Stilregeln aus CONTENT_STRATEGY.md, die Copy-Stellen betreffen (Vorschlag zur Freigabe):** „Kein X, sondern Y“ verboten (CS:48) →
+Copy-Zeilen 55, 69, 152, 174, 222 umformulieren; Weichmacher „mögliche/möglicher“ (158, 222) prüfen; § 3b EStG bleibt (Copy ist richtig,
+PERSOS_STANDARD.md:337 „§ 3 Nr. 31“ ist falsch → als Defekt der alten Artikel gemeldet, nicht hier übernommen).
+
+**Aktualität als Rankingvorteil:** Kabinett 30.09. war am 28.09. geplant, nicht gesichert. Nach dem Termin Status-Block + betroffene
+Absätze aktualisieren, `updatedDate` setzen, Änderungsprotokoll füllen, Indexierung in der www-Property neu beantragen (Owner).
 
 ---
 
-## 5. Verifikation (Definition of Done)
-- Maschine prüfen (Load/CPU/Swap), dann **einmal** `npm run vorflug` auf dem auszuliefernden Stand (alle Prüfer in einem Befehl).
-- Screenshots der **echten Route** bei 1440, 1024, 768, 390×844, **375×553**: je Bühne **jeder Takt**, plus ohne JS und mit reduzierter
-  Bewegung. Hell (die Seite hat keinen Dunkelmodus, wird geprüft). Ablage `docs/screenshots/ratgeber/`.
-- Firefox + WebKit per Playwright für S04/S05/S08 (Chromium allein beweist nichts).
-- Lighthouse mobil gedrosselt: LCP ≤ 2,5 s, CLS ≤ 0,1 (Hydration-Shift gedrosselt messen), INP ≤ 200 ms.
-- Formular: nur Absendeweg; Echt-Sendung nur mit freigegebenen Testdaten (`--echt`).
-- Zettel-Druck als PDF → als Bild ansehen.
-- Fakten: Q01–Q04, Q08–Q10 an der Primärquelle am Tag der Veröffentlichung neu öffnen.
+## 2. Keine Annahme über PERSOS — Beleg-Register
 
-## 6. Reihenfolge
-1. Nach Freigabe dieses Konzepts: als `docs/KONZEPT-2026-09-28-ratgeber-pflegereform.md` + ansehbare HTML-Fassung ins Repo retten.
-2. **Klickbarer Prototyp der Hauptbühne S04 zuerst** (Computer + Handy), Owner schaut an. Die Hauptbühne trägt die Seite; wenn sie nicht
-   „wow“ ist, bauen wir den Rest nicht darauf.
-3. T1–T3, dann T4–T6 (Geldweg), T7–T8 (Boden + Check), T9–T10 (Zettel + Angebot), T11–T15. Nach jedem Moment rendern, ansehen, zeigen.
-4. Owner-Vorschau lokal (open + Link), Korrekturrunde.
-5. Erst auf Owner-Wort: Rebase, vorflug, Push → live. Danach Owner beantragt Indexierung in der www-Property.
-
-## 7. Offene Owner-Punkte (werden in EINER Nachricht gestellt, mit Bild am Platz)
-1. **Neue Copy freigeben** (in der gelieferten Copy nicht enthalten): Ergebnistexte Stundenlohn-Check, „Du weißt, worauf es ankommt.“,
-   „Darüber sprechen wir mit dir.“, Teiltext WhatsApp.
-2. Hero-Foto A01 „Team mit Tablet“ + A06 „Nachtdienst“ (KI, gekennzeichnet) ok?
-3. Lara-Text ohne „innerhalb von 24 Stunden“ (ungeprüft) ok?
-4. Vergütungsaussage S08 („Grundlohn und außertarifliche Bestandteile“) von Ben bestätigt?
-5. Google Ads auf Reform-Begriffe: ja/nein (erst nach gclid in HubSpot).
+Alle 23 PERSOS-Aussagen der Copy sind im Repo geprüft (Datei:Zeile). Ergebnis:
+- **Belegt (bleibt):** Pflegejob in Berlin · Qualifikation · Wünsche/Schichten/Einsatzplanung · Lara Recruiting-Beraterin · ohne Lebenslauf/
+  Anschreiben (auch am Formular belegt) · kostenlos und unverbindlich · Herausgeber-Name · Personaldienstleistungen · Linkziele.
+- **Geht über den Beleg hinaus → Owner/GF (Ben) bestätigt oder der Satz wird entschärft:**
+  1. „…und die Vergütung persönlich besprechen“ (Copy 170) und „mit Lara … über die Vergütung“ (280) — steht nirgends.
+     Fallback ohne Bestätigung: „…deine Einsatzwünsche und deine Arbeitszeiten persönlich besprechen“.
+  2. „Weitere Leistungen richten sich nach Qualifikation, Berufserfahrung, Einsatzbereich und persönlicher Situation“ (174) — R06
+     trennt: Zusatzleistungen „je nach Einsatz und persönlicher Situation“, Höhe der Gesamtvergütung „nach Qualifikation, Einsatzbereich
+     und Berufserfahrung“. Fallback: beide Sätze getrennt, wörtlich nach `PayDisclaimerProvider.tsx:21`.
+  3. Vergütungsmodell „Grundlohn und außertarifliche Bestandteile“ — Dossier verlangt ohnehin GF-Freigabe; gilt es für alle Berufsgruppen?
+  4. Lara: noch zuständig? Foto für einen redaktionellen Artikel freigegeben (`bildherkunft.ts` sagt nur „eigenes Foto“)?
+- **Nie übernehmen:** 24 h, 24/7, 48 h, 100 % vertraulich, bis 5.200 €, bis 60 %, „Persos Personal GmbH“ (falscher Name in LaraSection.tsx:46).
+- **Bühne korrigiert** (meine Annahme war falsch; Repo: „Persos bleibt dein Arbeitgeber“, 5 Fundstellen). Neue Stationen, alle sachlich
+  neutral, **NEU → Freigabe**: „Pflegekassen · Versorgungsvertrag und Vergütung“ → Ventil „Entwurf 2027–2030 / –2029“ →
+  „Pflegeeinrichtung · Langzeitpflege“ → „Dein Arbeitgeber · die Einrichtung oder ein Personaldienstleister“ → Schloss „Dein Vertrag“ → „Du“.
+  „Versicherte zahlen Beiträge“ entfällt (keine Quelle).
 
 ---
 
-## Teil A — Was aus dem letzten Chat offen ist
-Bericht (nicht blockierend): `ads_kosten_je_conversion_eur` (einzige sichtbare Lücke, Kap. 6) · `absender`/`empfaenger` in `eingaben.json`
-· www-Search-Console-Export für Kap. 4 · optional GA4-Monatsverlauf · Wort „Reststunden/Restschulden“ bestätigen.
-Umsetzung (erst nach Beauftragung): Paket 1 „Fachkräfte zuerst“: Gehaltsspannen je Qualifikation · Freigabe Seite „Pflegefachkraft Berlin“
-· HubSpot-Felder gclid/utm · Hilfskräfte weiter bewerben? Dazu: `docs/STATUS.html` fehlt; SEO-Forensik Phase 0 wartet auf dieselben GSC-Exporte.
+## 3. Aufbau (Dossier S01–S12) — technisch
 
-## Teil B — Search-Console-Test (gemessen 28.09., nur lesend)
-**Die Website ist sauber auf www zusammengeführt.** http und ohne-www → 308 → https://www. Die Sitemap hat 51 Adressen, alle mit www.
-Canonical und og:url zeigen auf www. Es gibt kein ungewolltes noindex und keinen x-robots-tag. Kleiner Schönheitsfehler:
-Weiterleitungsziele in `vercel.json:107-129` stehen ohne `/`, das Canonical mit `/`. Das ist ein weiches Signal, kein globales `trailingSlash`.
+Artikel = `src/content/blog/pflegereform-pflegekraefte.md` (Frontmatter + Markdown mit HTML-Blöcken), gerendert von
+`src/pages/blog/[slug].astro` → Zweig `presentation: 'editorial'` → `src/components/blog/editorial/EditorialArtikel.astro`.
 
-**Warum die Zahlen „nicht stimmen“:** Alle deine Exporte in ~/Downloads stammen aus der Property **ohne www** (`https://persos-personal.de/`).
-Seit dem Wechsel der Canonicals auf www (06.08.) bucht Google die Zugriffe schrittweise in die www-Property um. In der Property ohne www
-fallen die Impressionen deshalb ab 14.08. von 100–190 auf 40–57 pro Tag; im September sind es 8 Klicks. **Keine der beiden Properties zeigt
-das Ganze.** Nur eine **Domain-Property** fasst beide zusammen. GA4 zeigt einen gleichmäßigen Verlauf. Das spricht für eine Umbuchung, nicht
-für einen Absturz. Beweisbar ist es erst mit den www-Daten.
+| ID | Wo | Inhalt |
+|---|---|---|
+| S01 | Layout | sichtbare Breadcrumb (`<nav aria-label="Breadcrumb">`), Eyebrow, H1, Intro, Meta: `<time datetime>` veröffentlicht/aktualisiert, Kategorie, Lesezeit (aus Wortzahl), Herausgeber, 2 Sprunglinks. Foto mobil ~52svh mit H1 darauf (Owner-Regel), Intro direkt darunter |
+| S02 | MD `<div class="pe-status">` | Kernantwort + Status „Entwurf – noch nicht beschlossen“ + Inhaltsverzeichnis-Zeile |
+| S03 | MD | H2 `#streit` + Ergänzung 4, 6 |
+| S04 | MD + Bühne | H2 `#tarifregeln`, Absätze immer sichtbar, Bühne klebt darüber; Tabelle „geplant im Entwurf / heute“; Ergänzung 1, 2 |
+| S05 | MD + Check | H2 `#gehalt`, Begriffstabelle (+3), Mindestlohn-Tabelle 2026 **und** 2027 (+5), Stundenlohn-Check |
+| S06 | MD | H2 `#arbeitsalltag`, warmer Hinweis, Minister namentlich |
+| S07 | MD + Zettel | H2 `#angebotscheck`, 7 × H3, Abhaken + Gesprächszettel, Druckansicht, weicher Link |
+| S08 | MD `<div class="pe-angebot">` | „Arbeiten bei PERSOS“, H2 `#persos`, 4 Karten (nur belegte Sätze, §2), Zettel kehrt wieder |
+| S09 | MD | H2 `#fragen`, 6 + 5 neue `<details>`; FAQPage-JSON-LD aus denselben Daten (kein Rich-Result-Versprechen) |
+| S10 | MD + Layout | H2 `#quellen`, Copy-Text, Register Q01–Qnn aus Frontmatter `sources` (Anker `q-Q01`…), Änderungsprotokoll, Transparenzhinweis |
+| S11 | Layout | 2 Karten + Themenlinks |
+| S12 | Layout | Lara (nach Freigabe §2.4) + Qualifikation zuerst + `KarriereBewerbung` `client:visible` |
+Sidebar ≥ 1200 px: serverseitiges Inhaltsverzeichnis aus `headings` + Sidebar-Mikrocopy der Copy. 768–1199: TOC vor dem Artikel.
+< 768: `<details>` „Inhalt dieses Artikels“. Quellenkürzel → `<sup class="pe-q"><a href="#q-Q04">`, jedes Ziel existiert.
 
-**Von dir gebraucht:** 1. Screenshot des Property-Menüs oben links (alle Einträge) · 2. Export „Leistung → Suchergebnisse → Letzte 6 Monate“ aus
-der www-Property (bzw. Domain-Property) · 3. Export „Indexierung → Seiten“ · 4. Screenshot Sitemaps-Status · 5. Gibt es keine Domain-Property,
-empfehle ich sie anzulegen (DNS-Eintrag beim Domain-Anbieter). Die Anleitung schreibe ich erst anhand deines Screenshots, ohne zu raten.
-Danach: Export nach `research/healthcheck/data/gsc-export-www-<datum>/`, `scripts/bericht-gsc-qualifikationen.mjs` darauf laufen lassen (zwei
-Gegenproben), beide Properties als Verlauf übereinanderlegen, Kapitel 4 neu drucken.
+**Interne Verlinkung (Dossier §6 + PERSOS_STANDARD.md:302 + SEO_WAR_ROOM.md:88), Ziele mit `/` am Ende:**
+raus: `/pflegekraefte/` („Pflegejobs bei PERSOS ansehen“), `/pflegekraefte/#bewerbung` nur als Ausweich (Formular steht im Artikel),
+`/berlin/pflege-zeitarbeit/` (Pflicht laut Standard), `/recruiting/altenpfleger/` („Jobs in der Altenpflege“, Langzeitpflege = SGB XI),
+`/jobs/job-als-examinierte-altenpfleger-in-ap/`, `/ueber-uns/`, `/kontakt/`. Nicht: noindex-Seiten, alte Artikel mit „60 %“/„§ 3 Nr. 31“.
+rein: Blog-Übersicht (automatisch über Collection), Abschnitt auf `/pflegekraefte` mit Anker „Was die Pflegereform für Pflegekräfte
+bedeutet“ (Dossier §6), Berlin-Seite.
+
+**Strukturierte Daten:** Organization (global) · BlogPosting (headline, description, image ≥ 1200 px, author = Organization,
+publisher mit Logo, datePublished = echtes Datum, dateModified, mainEntityOfPage, about/mentions für PNOG, SGB XI, PflegeArbbV) ·
+BreadcrumbList · FAQPage. Kein JobPosting, kein Rating, kein erfundener Autor (Widerspruch SEO_SEMANTIK_INTERN „namentlicher Autor“
+vs. Dossier → Dossier gilt: Organisation, Person erst nach realer Mitwirkung).
+Meta: `og:type=article`, `article:published_time/modified_time`, eigenes `og:image` 1200×630, `max-image-preview:large`, Canonical www mit `/`,
+Title mit „ | PERSOS“, in Sitemap, indexierbar beim Livegang.
+
+**Bühne, Check, Zettel, Formular:** wie Neufassung 1 — Module in `<template>`, per Skript in Platzhalter unterhalb des ersten Bildschirms;
+ohne JS ist der Artikel vollständig; Bühne `aria-hidden`, Text nie versteckt; Treiber `leselinie.ts`; Check ohne Senden, GA4 ohne Beträge;
+Zettel `sessionStorage`; Formular `variante="landing"` + `persos:berufsgruppe` nur mit Werten aus `BERUFSGRUPPEN`; eine mobile Leiste ab S07;
+FloatingCTA aus über Prop `hideFloatingCTA`.
+
+**Dateien:** `src/content/config.ts` (presentation, heroAlt, relatedSlugs, sources nach Dossier §2; + `intro` optional — gemeldet) ·
+`src/content/blog/pflegereform-pflegekraefte.md` · `src/pages/blog/[slug].astro` (Zweig + ogImage/dateModified für alle) ·
+`src/components/blog/editorial/*` · `src/styles/persos-editorial.css` (Dossier-Datei liegt nicht vor → nach Spezifikation §2–§4) ·
+`src/layouts/BaseLayout.astro` (Props `skipIntro`, `hideFloatingCTA`, `ogType`; Pfadlisten-Einträge zurücknehmen) · `src/lib/analytics.ts`
+(`article_cta_click`, `rg_check`, `rg_zettel`) · `KarriereBewerbung.tsx` (Listener) · `src/pages/pflegekraefte.astro`-Linkabschnitt ·
+`astro.config.mjs` (Sitemap-Ausschluss raus) · `scripts/gate-blog-semantik.mjs` (neu).
+**Verworfen/gelöscht:** eigene Route `src/pages/blog/pflegereform-pflegekraefte.astro`, `src/data/ratgeber-pflegereform.ts`, `RgHero/RgWichtig/
+RgStreit/RgText`, Status-Zeitleiste (war erfunden), Station „Versicherte“.
+
+---
+
+## 4. Reihenfolge
+
+1. **Retten:** Plan → `docs/KONZEPT-2026-09-28-ratgeber-pflegereform.md` (ersetzt v1), Checkliste → `docs/ratgeber/SEO-CHECKLISTE-ratgeber.md`,
+   SERP-/Beleg-Befunde → `docs/ratgeber/RESEARCH-2026-09-28-serp-und-belege.md`. Memory-Feedback „Owner-Plan hat Vorrang, Abweichungen
+   vorab als Abweichung vorlegen; keine Annahmen über den Kunden“.
+2. **Copy-Freigabeseite (vor dem Text-Bau):** `docs/ratgeber/FREIGABE-2026-09-28-copy.html` — je Änderung: Sektion, bisheriger Wortlaut,
+   Vorschlag, Grund (Keyword/Frage/Regel), Quelle; dazu die 4 GF-Fragen aus §2 mit Fallback-Wortlaut und die neuen Bühnen-Beschriftungen.
+   Per `open` zeigen. **Bau des Textes erst nach Owner-Antwort.**
+3. Parallel (hängt nicht am Wortlaut): Gate zuerst (`gate-blog-semantik.mjs` muss auf `1dc3af1` **rot** sein), Aufräumen, Schema,
+   Editorial-Layout, Quellenregister, Schema-Ausgabe, BaseLayout-Props.
+4. Nach Freigabe: Markdown-Artikel → Gate grün, Aufnahmen → Module (Bühne, Check, Zettel, Formular) → Aufnahmen je Modul.
+5. Owner-Vorschau. Push/Deploy nur auf Owner-Wort; davor Fakten an Primärquellen neu (Kabinett 30.09.), `pubDate` = echtes Datum.
+
+## 5. Verifikation
+- `gate-blog-semantik.mjs` gegen `dist/`: in `/blog/`-Übersicht · genau ein `<h1>` · `<article>` · sichtbare Breadcrumb · `<time datetime>` ·
+  keine Überschriftensprünge · jeder `#anker` existiert · BlogPosting mit image/author/datePublished/dateModified · FAQPage = sichtbare FAQ ·
+  Canonical www mit `/` · `og:image` ≠ Standard · `og:type=article` · robots index · in Sitemap · Title ≤ 60 mit Marke · Meta 150–160 ·
+  Primärbegriffe in Title/H1/erstem Absatz · kein Artikeltext `hidden`/`opacity:0` im Ausgangs-HTML · keine verbotenen Aussagen
+  (60 %, 24 h, 24/7, 5.200 €, „§ 3 Nr. 31“, „Persos Personal GmbH“) · keine „Kein X, sondern Y“-Muster · keine Em-Dashes.
+  Strikt für editorial, alte Artikel als „Altlast“ gezählt. **Gegenprobe:** rot auf `1dc3af1`, grün nach dem Bau.
+- `curl` Gliederung + Wortzahl (≈ 2.450) + JSON-LD durch den Rich-Results-Test-Validator des Projekts, falls vorhanden, sonst schema.org-Prüfung.
+- Playwright Chrome + WebKit + Firefox: 1440 / 1024 / 768 / 390×844 / 375×553; Bühne je Takt; ohne JS; reduzierte Bewegung; Druck-PDF ansehen.
+- `npm run vorflug` einmal auf dem Auslieferungsstand. Lighthouse erst bei gesunder Maschine.
+
+## 6. Offene Owner-Punkte (EINE Nachricht, als Freigabeseite §4.2)
+1. Copy-Änderungen (Title, H1, Meta, erster Absatz, Ergänzungen 1–7, Stil-Umformulierungen).
+2. Ben bestätigt: Vergütung im Gespräch/mit Lara · Leistungssatz · Vergütungsmodell für alle Berufsgruppen · Lara zuständig + Foto freigegeben.
+3. Neue Bühnen-Beschriftungen, Tabelle „geplant / heute“, Check-/Zettel-Texte.
+4. `persos-editorial.css` vorhanden? · Search Console: Property-Menü + www-Exporte (Teil B).
+
+---
+Teil A (offen aus letztem Chat): Bericht `ads_kosten_je_conversion_eur`, `absender`/`empfaenger`, www-GSC-Export; Paket 1 erst nach Beauftragung.
+Teil B (Search Console, gemessen): Website sauber auf www; Exporte stammen aus der Property ohne www; nur www/Domain-Export zeigt echte Zahlen.
