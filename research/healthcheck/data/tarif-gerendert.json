@@ -1,0 +1,634 @@
+{
+  "gemessen": "2026-09-30T14:06:38.031Z",
+  "basis": "https://www.persos-personal.de",
+  "seiten": [
+    {
+      "pfad": "/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif",
+          "umfeld": "Pflege-Jobs in Berlin – bis zu 60% über Tarif Mehr Lohn und mehr Lebensqualität!"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "60% über Tarif",
+          "umfeld": "€ 60% über Tarif Top-Bezahlung"
+        }
+      ]
+    },
+    {
+      "pfad": "/berlin/pflege-zeitarbeit/",
+      "fundstellen": [
+        {
+          "zahl": "+38%",
+          "zeile": "= +38%",
+          "umfeld": "+1.300€ mehr / Monat = +38% *Inkl. steuerfreier Zuschläge nach TV GVP. Individuell je nach Qualifikation."
+        },
+        {
+          "zahl": "+38%",
+          "zeile": "Außertariflich +38% über Tarif",
+          "umfeld": "brutto/Monat* inkl. steuerfreier Zuschläge Außertariflich +38% über Tarif ✓"
+        },
+        {
+          "zahl": "38%",
+          "zeile": "Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet",
+          "umfeld": "Was verdiene ich als GKP in der Berliner Zeitarbeit? Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich n"
+        }
+      ],
+      "tabs": [
+        {
+          "tab": "GKP",
+          "zahl": "+38%",
+          "zeile": "= +38%",
+          "umfeld": "+1.300€ mehr / Monat = +38% *Inkl. steuerfreier Zuschläge nach TV GVP. Individuell je nach Qualifikation."
+        },
+        {
+          "tab": "GKP",
+          "zahl": "+38%",
+          "zeile": "Außertariflich +38% über Tarif",
+          "umfeld": "brutto/Monat* inkl. steuerfreier Zuschläge Außertariflich +38% über Tarif ✓"
+        },
+        {
+          "tab": "GKP",
+          "zahl": "38%",
+          "zeile": "Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet",
+          "umfeld": "Was verdiene ich als GKP in der Berliner Zeitarbeit? Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich n"
+        },
+        {
+          "tab": "AP",
+          "zahl": "+35%",
+          "zeile": "= +35%",
+          "umfeld": "+1.100€ mehr / Monat = +35% *Inkl. steuerfreier Zuschläge nach TV GVP. Individuell je nach Qualifikation."
+        },
+        {
+          "tab": "AP",
+          "zahl": "+38%",
+          "zeile": "Außertariflich +38% über Tarif",
+          "umfeld": "brutto/Monat* inkl. steuerfreier Zuschläge Außertariflich +38% über Tarif ✓"
+        },
+        {
+          "tab": "AP",
+          "zahl": "38%",
+          "zeile": "Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet",
+          "umfeld": "Was verdiene ich als GKP in der Berliner Zeitarbeit? Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich n"
+        },
+        {
+          "tab": "OTA",
+          "zahl": "+42%",
+          "zeile": "= +42%",
+          "umfeld": "+1.200€ mehr / Monat = +42% *Inkl. steuerfreier Zuschläge nach TV GVP. Individuell je nach Qualifikation."
+        },
+        {
+          "tab": "OTA",
+          "zahl": "+38%",
+          "zeile": "Außertariflich +38% über Tarif",
+          "umfeld": "brutto/Monat* inkl. steuerfreier Zuschläge Außertariflich +38% über Tarif ✓"
+        },
+        {
+          "tab": "OTA",
+          "zahl": "38%",
+          "zeile": "Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet",
+          "umfeld": "Was verdiene ich als GKP in der Berliner Zeitarbeit? Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich n"
+        },
+        {
+          "tab": "Rettung",
+          "zahl": "+32%",
+          "zeile": "= +32%",
+          "umfeld": "+900€ mehr / Monat = +32% *Inkl. steuerfreier Zuschläge nach TV GVP. Individuell je nach Qualifikation."
+        },
+        {
+          "tab": "Rettung",
+          "zahl": "+38%",
+          "zeile": "Außertariflich +38% über Tarif",
+          "umfeld": "brutto/Monat* inkl. steuerfreier Zuschläge Außertariflich +38% über Tarif ✓"
+        },
+        {
+          "tab": "Rettung",
+          "zahl": "38%",
+          "zeile": "Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet",
+          "umfeld": "Was verdiene ich als GKP in der Berliner Zeitarbeit? Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich n"
+        },
+        {
+          "tab": "Hilfskraft",
+          "zahl": "+28%",
+          "zeile": "= +28%",
+          "umfeld": "+900€ mehr / Monat = +28% *Inkl. steuerfreier Zuschläge nach TV GVP. Individuell je nach Qualifikation."
+        },
+        {
+          "tab": "Hilfskraft",
+          "zahl": "+38%",
+          "zeile": "Außertariflich +38% über Tarif",
+          "umfeld": "brutto/Monat* inkl. steuerfreier Zuschläge Außertariflich +38% über Tarif ✓"
+        },
+        {
+          "tab": "Hilfskraft",
+          "zahl": "38%",
+          "zeile": "Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet",
+          "umfeld": "Was verdiene ich als GKP in der Berliner Zeitarbeit? Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich n"
+        },
+        {
+          "tab": "FGKP ITS",
+          "zahl": "+48%",
+          "zeile": "= +48%",
+          "umfeld": "+1.300€ mehr / Monat = +48% *Inkl. steuerfreier Zuschläge nach TV GVP. Individuell je nach Qualifikation."
+        },
+        {
+          "tab": "FGKP ITS",
+          "zahl": "+38%",
+          "zeile": "Außertariflich +38% über Tarif",
+          "umfeld": "brutto/Monat* inkl. steuerfreier Zuschläge Außertariflich +38% über Tarif ✓"
+        },
+        {
+          "tab": "FGKP ITS",
+          "zahl": "38%",
+          "zeile": "Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet",
+          "umfeld": "Was verdiene ich als GKP in der Berliner Zeitarbeit? Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat* erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich n"
+        }
+      ]
+    },
+    {
+      "pfad": "/bewerbung_gesendet",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/bildnachweis/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/blog/",
+      "fundstellen": [
+        {
+          "zahl": "30-60%",
+          "zeile": "Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst.",
+          "umfeld": "Gehalt als Gesundheits- und Krankenpfleger/in in Berlin 2025 Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst. Lesen"
+        }
+      ]
+    },
+    {
+      "pfad": "/blog/gehalt-gesundheits-krankenpfleger-berlin/",
+      "fundstellen": [
+        {
+          "zahl": "30-60%",
+          "zeile": "Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst.",
+          "umfeld": "Gehalt als Gesundheits- und Krankenpfleger/in in Berlin 2025 Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst. Was verdient ein GKP in Berlin wirk"
+        }
+      ]
+    },
+    {
+      "pfad": "/blog/gkp-gehalt-berlin-2025/",
+      "fundstellen": [
+        {
+          "zahl": "30%",
+          "zeile": "4 Nachtdienste (30% steuerfrei)\t+ 320 € netto",
+          "umfeld": "Grundgehalt TV GVP\t3.400 € brutto 4 Nachtdienste (30% steuerfrei)\t+ 320 € netto 2 Sonntagsdienste (35% steuerfrei)\t+ 190 € netto"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "💡 Du arbeitest als GKP in Berlin? Bei Persos bekommst du bis zu 60% über Tarif* – plus Wunschdienstplan. Jetzt kostenlos bewerben → oder ruf an: 030 208 475 040",
+          "umfeld": "Wer keine Nacht- und Wochenenddienste macht, verzichtet auf echtes Geld. Wer die Schichten selbst wählen kann, wählt gezielt die lukrativen – wenn er das will. 💡 Du arbeitest als GKP in Berlin? Bei Persos bekommst du bis zu 60% über Tarif* – plus Wunschdienst"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Grundgehalt\tTV GVP / TVöD\tAußertariflich – bis 60% über Tarif*",
+          "umfeld": "FESTANSTELLUNG\tZEITARBEIT (PERSOS) Grundgehalt\tTV GVP / TVöD\tAußertariflich – bis 60% über Tarif* Nachtschicht\t+25–30%\t+30% steuerfrei (§3 Nr.31 EStG)"
+        },
+        {
+          "zahl": "+25–30%",
+          "zeile": "Nachtschicht\t+25–30%\t+30% steuerfrei (§3 Nr.31 EStG)",
+          "umfeld": "Grundgehalt\tTV GVP / TVöD\tAußertariflich – bis 60% über Tarif* Nachtschicht\t+25–30%\t+30% steuerfrei (§3 Nr.31 EStG) Sonntagszuschlag\t+35%\t+35% steuerfrei"
+        },
+        {
+          "zahl": "+30%",
+          "zeile": "Nachtschicht\t+25–30%\t+30% steuerfrei (§3 Nr.31 EStG)",
+          "umfeld": "Grundgehalt\tTV GVP / TVöD\tAußertariflich – bis 60% über Tarif* Nachtschicht\t+25–30%\t+30% steuerfrei (§3 Nr.31 EStG) Sonntagszuschlag\t+35%\t+35% steuerfrei"
+        },
+        {
+          "zahl": "+100%",
+          "zeile": "Feiertagszuschlag\t+100%\t+100% steuerfrei",
+          "umfeld": "Sonntagszuschlag\t+35%\t+35% steuerfrei Feiertagszuschlag\t+100%\t+100% steuerfrei Urlaubstage\t28–30 Tage\t30+ Tage (TV GVP Mindest)"
+        },
+        {
+          "zahl": "+100%",
+          "zeile": "Feiertagszuschlag\t+100%\t+100% steuerfrei",
+          "umfeld": "Sonntagszuschlag\t+35%\t+35% steuerfrei Feiertagszuschlag\t+100%\t+100% steuerfrei Urlaubstage\t28–30 Tage\t30+ Tage (TV GVP Mindest)"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Ja – wenn der Zeitarbeitgeber seriös ist und TV GVP plus außertarifliche Anteile zahlt. Bei Persos verdienen GKP bis zu 60% über dem Tariflohn*, weil wir außertarifliche Vergütungsbestandteile draufle",
+          "umfeld": "Ist Zeitarbeit in der Pflege wirklich besser bezahlt als Festanstellung? Ja – wenn der Zeitarbeitgeber seriös ist und TV GVP plus außertarifliche Anteile zahlt. Bei Persos verdienen GKP bis zu 60% über dem Tariflohn*, weil wir außertarifliche Vergütungsbestand"
+        },
+        {
+          "zahl": "30-60%",
+          "zeile": "Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst.",
+          "umfeld": "Gehalt als Gesundheits- und Krankenpfleger/in in Berlin 2025 Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst. Lesen"
+        }
+      ]
+    },
+    {
+      "pfad": "/blog/wunschdienstplan-pflege-zeitarbeit/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "Wunschdienstplan + 60% über Tarif = Lebensqualität die du kennst, aber nie hattest",
+          "umfeld": "Wir sind dein Arbeitgeber – nicht die Klinik. Das ist der entscheidende Unterschied der AÜG. Wunschdienstplan + 60% über Tarif = Lebensqualität die du kennst, aber nie hattest Das klingt übertrieben. Ist es nicht."
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Der Wunschdienstplan alleine wäre schon ein Upgrade. Die außertarifliche Bezahlung bis 60% über Tarif* ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.",
+          "umfeld": "Stell dir vor: Du arbeitest vier Tage pro Woche, verdienst dabei mehr als in deiner aktuellen Vollzeitstelle und weißt vier Wochen im Voraus wann du arbeitest. Das ist keine Fantasie – das sind Pflegekräfte bei Persos. Der Wunschdienstplan alleine wäre schon e"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Wunschdienstplan + 60% über Tarif = Lebensqualität die du kennst, aber nie hattest",
+          "umfeld": "Was passiert wenn du mal absagen musst? Wunschdienstplan + 60% über Tarif = Lebensqualität die du kennst, aber nie hattest Für wen funktioniert das – und für wen nicht"
+        }
+      ]
+    },
+    {
+      "pfad": "/datenschutz",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/einrichtungen/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/einrichtungen/arbeitnehmerueberlassung/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/einrichtungen/personalvermittlung/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/einrichtungen/team-coaching/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/impressum/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/buchhaltung-sachbearbeitung/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/fgkp-geriatrie/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-gerontopsychiatrie/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/fgkp-imc/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/fgkp-its/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-neurologie-rehabilitation/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge €"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-notfallpflege/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-onkologie/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-op-pflege/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-palliativ-hospiz/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-psychiatrie/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-rehabilitation-langzeit/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-stroke-unit/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge €"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/gkkp-anaesthesie/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/gkkp-imc/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/gkkp-its-erwachsene/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/intern-bei-persos-personalmanagement/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-alten-und-krankenpflegehelfer-in-aph-kph/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-einzelbetreuer-in-sitzwache/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-examinierte-altenpfleger-in-ap/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60% über Tarif Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60% über Tarif Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60% über Tarif Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60% über Tarif Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/job-als-imc-intensiv-kraft/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-krankenschwester-und-krankenpfleger/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60% über Tarif Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60% über Tarif",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60% über Tarif Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/job-als-ota-op-schwester/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-pflegefachassistent-in/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-pflegehelfer-in-ph/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-rettungsassistent-in-bzw-notfallsanitaeter-in/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-rettungssanitaeter-in/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-sozialassistent-in/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-stationsassistent-in-stat/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-in-wachkoma-beatmung/",
+      "fundstellen": [
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        },
+        {
+          "zahl": "60%",
+          "zeile": "bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge",
+          "umfeld": "Außertarifliche Bezahlung* bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/medizinische-fachangestellte-mfa/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/kontakt/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/krankenpfleger-berlin",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/krankenschwester-berlin",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/links",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/pflege-jobs-berlin",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/pflegekraefte-v2",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/pflegekraefte/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/pflegeleasing-berlin",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/prop-ed-med",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/quiz",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/quiz/einrichtung",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/recruiting/altenpfleger/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/recruiting/gesundheits-und-krankenpfleger/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/recruiting/rettungssanitaeter/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/ueber-uns/",
+      "fundstellen": []
+    },
+    {
+      "pfad": "/zeitarbeit-pflege-berlin",
+      "fundstellen": []
+    }
+  ]
+}

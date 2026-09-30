@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Tarif-Zahlen auf persos-personal.de</title>
+<style>
+/*SCHRIFTEN*/
+@page { size: A4; margin: 16mm 15mm 18mm; }
+:root { --ink:#0f1f33; --mute:#5b6b80; --line:#dbe3ec; --blau:#1d5fbf; --orange:#e8742a; --rot:#b42318; --gruen:#1f7a4d; --gelb:#9a6700; }
+* { box-sizing: border-box; }
+body { margin:0; font: 9.6pt/1.5 "DM Sans", Helvetica, Arial, sans-serif; color: var(--ink); background:#fff; }
+h1,h2,h3 { font-family:"Plus Jakarta Sans", Helvetica, Arial, sans-serif; line-height:1.2; margin:0; }
+h1 { font-size: 24pt; font-weight:800; letter-spacing:-.01em; }
+h2 { font-size: 14pt; font-weight:800; margin: 0 0 8px; }
+h3 { font-size: 10.5pt; font-weight:700; margin: 12px 0 4px; }
+p { margin: 0 0 7px; }
+.kicker { font-size:8pt; letter-spacing:.14em; text-transform:uppercase; color:var(--blau); font-weight:700; margin-bottom:6px; }
+.stand { color:var(--mute); margin-top:6px; }
+.antwort { border-left:4px solid var(--orange); background:#fff7f0; padding:12px 16px; margin:16px 0; font-size:10.4pt; }
+.antwort p:last-child { margin:0; }
+.band { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin: 14px 0 18px; }
+.kz { border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+.kz b { display:block; font:800 17pt/1.1 "Plus Jakarta Sans", sans-serif; }
+.kz span { font-size:8pt; color:var(--mute); }
+section { margin-top: 18px; }
+.neu { break-before: page; }
+table { width:100%; border-collapse:collapse; font-size:8pt; }
+table.fund { table-layout:fixed; }
+table.fund td, table.fund th { overflow-wrap:anywhere; }
+th { text-align:left; font-weight:700; color:var(--mute); border-bottom:1.5px solid var(--ink); padding:4px 5px; font-size:7.4pt; text-transform:uppercase; letter-spacing:.05em; }
+td { border-bottom:1px solid var(--line); padding:4px 5px; vertical-align:top; }
+tr { break-inside: avoid; }
+td.pfad { font-weight:700; font-size:7.6pt; }
+td.zahl { font-weight:800; white-space:nowrap; }
+td.q { font-family: ui-monospace, Menlo, monospace; font-size:6.8pt; color:var(--mute); }
+.chip { display:inline-block; border-radius:4px; padding:0 5px; font-size:7pt; font-weight:700; white-space:nowrap; }
+.chip.tarif { background:#fde7d8; color:#8a3b0c; } .chip.fest { background:#dcebfb; color:#123f7a; } .chip.ohne { background:#eef1f5; color:var(--mute); }
+.wo { font-size:7.2pt; } .wo.still { color:var(--mute); font-style:italic; } .wo.klick { color:var(--gelb); } .wo.google { color:var(--blau); }
+figure { margin: 10px 0 14px; break-inside: avoid; }
+figure img { width:100%; border:1px solid var(--line); border-radius:6px; display:block; }
+figcaption { font-size:8pt; color:var(--mute); margin-top:4px; }
+.zwei { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.entscheidung { border:2px solid var(--rot); border-radius:8px; padding:12px 14px; margin-top:12px; break-inside: avoid; }
+.entscheidung .kicker { color:var(--rot); }
+.hinweis { color:var(--mute); font-size:8.4pt; }
+ol, ul { margin: 0 0 8px; padding-left: 18px; } li { margin-bottom: 3px; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 8pt; background:#f2f5f9; padding:0 3px; border-radius:3px; }
+</style></head><body>
+
+<div class="kicker">Persos Personal Services · Website-Prüfung</div>
+<h1>Tarif-Zahlen auf der Website:<br>wo 38 % steht, wo 60 % steht und warum</h1>
+<p class="stand">Gemessen am 30. September 2026 um 16:01 an der Live-Seite www.persos-personal.de (64 Seiten), abgeglichen mit dem Quellcode.</p>
+
+<div class="antwort">
+<p><b>Kurz: Die beiden Zahlen messen verschiedene Dinge, heißen aber beide „über Tarif“.</b></p>
+<p><b>60 %</b> ist die Standardaussage der ganzen Website: Startseite, Google-Titel, alle Fachpflege-Jobseiten, Quiz, Blog. Eine Rechnung dazu steht nirgends auf der Seite.</p>
+<p><b>38 %</b> steht nur auf der Seite <b>/berlin/pflege-zeitarbeit</b>. Dort vergleicht ein Gehaltsrechner Persos mit dem <b>Durchschnitt Berliner Festanstellungen</b> (laut Fußnote „aus Stellenanzeigen“), nicht mit dem Tarif. Ein Reiter weiter oben übernimmt dieselbe Zahl und schreibt „Außertariflich +38 % über Tarif“ daneben. Das ist falsch beschriftet. Dieselbe Seite nennt in ihrer Google-Beschreibung außerdem „bis zu 60 % über Tarif“.</p>
+</div>
+
+<div class="band">
+  <div class="kz"><b>18</b><span>Seiten zeigen „60 %“ sichtbar</span></div>
+  <div class="kz"><b>26</b><span>Seiten/Stellen mit „60 %“ inkl. Google-Daten, Quiz, Quelltext</span></div>
+  <div class="kz"><b>1</b><span>Seite mit „38 %“ (3 Stellen)</span></div>
+  <div class="kz"><b>47</b><span>einzelne Fundstellen mit „60 %“</span></div>
+</div>
+
+<section>
+<h2>Warum zwei Zahlen?</h2>
+<div class="zwei">
+<figure><img src="../tarif-inventur/startseite-hero-60-ueber-tarif.png"><figcaption>Startseite, erster Bildschirm: „bis zu 60 % über Tarif“.</figcaption></figure>
+<figure><img src="../tarif-inventur/startseite-badges-60-ueber-tarif.png"><figcaption>Startseite, Benefits: hier <b>ohne</b> „bis zu“, also „60 % über Tarif“ als feste Aussage.</figcaption></figure>
+</div>
+<div class="zwei">
+<figure><img src="../tarif-inventur/berlin-gehaltsvergleich-festanstellung.png"><figcaption>/berlin/pflege-zeitarbeit, Gehaltsvergleich: „+38 %“ gegenüber <b>Festanstellung (Berlin Ø)</b>. Der Bezug ist hier richtig benannt.</figcaption></figure>
+<figure><img src="../tarif-inventur/berlin-berufe-tabs-38-ueber-tarif.png"><figcaption>Dieselbe Seite, Berufe-Reiter: dieselben 38 %, jetzt beschriftet als <b>„Außertariflich +38 % über Tarif“</b>. Hier entsteht der Widerspruch.</figcaption></figure>
+</div>
+
+<h3>Die Prozentwerte im Gehaltsvergleich lassen sich nicht nachrechnen</h3>
+<p>Die Prozentzahlen sind von Hand in den Code eingetragen (<code>GehaltsSplit.tsx:7-12</code>) und nicht aus den gezeigten Euro-Beträgen berechnet. Nachgerechnet:</p>
+<table><thead><tr><th>Beruf</th><th>Festanstellung Ø</th><th>Persos</th><th>angezeigt</th><th>oben / oben</th><th>unten / unten</th><th>Persos max. / Festanst. min.</th></tr></thead><tbody>
+<tr><td>GKP</td><td>3.100 €–3.900 €</td><td>4.200 €–5.200 €</td><td class="zahl">+38 %</td><td>+33 %</td><td>+35 %</td><td>+68 %</td></tr>
+<tr><td>AP</td><td>2.900 €–3.700 €</td><td>3.800 €–4.800 €</td><td class="zahl">+35 %</td><td>+30 %</td><td>+31 %</td><td>+66 %</td></tr>
+<tr><td>FGKP ITS</td><td>3.800 €–4.500 €</td><td>5.200 €–5.800 €</td><td class="zahl">+48 %</td><td>+29 %</td><td>+37 %</td><td>+53 %</td></tr>
+<tr><td>OTA</td><td>3.400 €–4.200 €</td><td>4.600 €–5.400 €</td><td class="zahl">+42 %</td><td>+29 %</td><td>+35 %</td><td>+59 %</td></tr>
+<tr><td>Rettung</td><td>2.800 €–3.600 €</td><td>3.600 €–4.500 €</td><td class="zahl">+32 %</td><td>+25 %</td><td>+29 %</td><td>+61 %</td></tr>
+<tr><td>Hilfskraft</td><td>2.000 €–2.700 €</td><td>2.800 €–3.600 €</td><td class="zahl">+28 %</td><td>+33 %</td><td>+40 %</td><td>+80 %</td></tr>
+</tbody></table>
+<p class="hinweis">Keine Rechenweise ergibt die angezeigten Werte durchgehend. Am nächsten an „bis zu 60 %“ kommt nur der Vergleich „höchstes Persos-Gehalt gegen niedrigstes Festanstellungs-Gehalt“ (letzte Spalte). Das ist eine Vermutung, woher die 60 % stammen könnten, kein Beleg. Eine Rechnung gegen den <b>Tarif</b> (TV GVP) steht nirgends im Code.</p>
+
+<h3>Wie es dazu kam (Git-Geschichte)</h3>
+<ul>
+<li><b>60 %</b> stand schon im ersten Stand der Website (Commit <code>e92471d</code>, 06.04.2026) und wurde am 08.04. in zwei Blogartikel übernommen (<code>ab42a4c</code>).</li>
+<li><b>38 %</b> kam am 11.04.2026 mit der neuen Seite /berlin/pflege-zeitarbeit (<code>2ac192d</code>). Dieselbe Änderung setzte in deren Google-Beschreibung „bis zu 60 % über Tarif“, und damit stehen seitdem beide Zahlen auf einer Seite.</li>
+<li>Am 12.04. hieß eine Änderung „Quiz komplett ohne Gehaltsversprechen“ (<code>1c76b18</code>). Die Quiz-Ergebnisse für GKP und Altenpflege sagen trotzdem weiter „bis zu 60 % über Tariflohn“.</li>
+</ul>
+</section>
+
+<section class="neu">
+<h2>Alle Fundstellen, Seite für Seite</h2>
+<p class="hinweis">Spalte „Wo sichtbar“: <span class="wo sicht">auf der Seite</span> = im Browser gesehen · <span class="wo google">Seitentitel / Google-Beschreibung</span> = erscheint in der Google-Suche und im Browser-Tab · <span class="wo klick">nach Klick / nach dem Quiz</span> = erst nach einer Aktion · <span class="wo still">unsichtbar</span> = steht im Seitencode (Google liest es, Besucher nicht). „Bezug“ = womit die Zahl laut Text verglichen wird.</p>
+<table class="fund"><colgroup><col style="width:19%"><col style="width:33%"><col style="width:7%"><col style="width:11%"><col style="width:12%"><col style="width:18%"></colgroup><thead><tr><th>Seite</th><th>Wortlaut (Ausschnitt)</th><th>Zahl</th><th>Bezug</th><th>Wo sichtbar</th><th>Quelle im Code</th></tr></thead><tbody>
+<tr><td class="pfad">/</td><td>Pflegejobs Berlin | Bis zu 60% über Tarif – PERSOS Personal</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo google">Seitentitel (Google, Browser-Tab)</span></td><td class="q">pages/index.astro:61</td></tr>
+<tr><td class="pfad">/</td><td>Pflegejobs Berlin: bis zu 60% über Tarif, Wunschdienstplan, kein Einspringen. GKP, Altenpflege, FGKP. Jetzt b</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo google">Google-Beschreibung</span></td><td class="q">pages/index.astro:62</td></tr>
+<tr><td class="pfad">/</td><td>bis zu 60% über Tarif</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">sections/home/HeroSection.tsx:25</td></tr>
+<tr><td class="pfad">/</td><td>60% über Tarif</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">sections/home/TrustBadges.tsx:13</td></tr>
+<tr><td class="pfad">/pflegeleasing-berlin</td><td>Kennzahl „60% – Über Tariflohn möglich“ wird übergeben, aber von der Komponente nicht angezeigt</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">pages/pflegeleasing-berlin.astro:23 → Ads…Section.tsx:41</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Pflege-Zeitarbeit Berlin: bis zu 60% über Tarif, Wunschdienstplan, 200+ Einrichtungen. GKP, AP, FGKP – jetzt kostenl</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo google">Google-Beschreibung</span></td><td class="q">pages/berlin/pflege-zeitarbeit.astro:62</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Außertariflich +38% über Tarif</td><td class="zahl">+38%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">berlin/BerlinBerufeTabs.tsx:11 (+ Z. 131)</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>…Die Höhe richtet sich nach Qualifikation und Erfahrung. Das sind bis zu 38% mehr als im Berliner Festanstellungs-Durchschnitt.</td><td class="zahl">38%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span></td><td class="q">berlin/BerlinFAQ.tsx:13</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Gehaltsvergleich, Reiter „GKP“: +1.300€ mehr / Monat = +38%</td><td class="zahl">+38%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/GehaltsSplit.tsx:7-12</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Gehaltsvergleich, Reiter „AP“: +1.100€ mehr / Monat = +35%</td><td class="zahl">+35%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/GehaltsSplit.tsx:7-12</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Gehaltsvergleich, Reiter „OTA“: +1.200€ mehr / Monat = +42%</td><td class="zahl">+42%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/GehaltsSplit.tsx:7-12</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Gehaltsvergleich, Reiter „Rettung“: +900€ mehr / Monat = +32%</td><td class="zahl">+32%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/GehaltsSplit.tsx:7-12</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Gehaltsvergleich, Reiter „Hilfskraft“: +900€ mehr / Monat = +28%</td><td class="zahl">+28%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/GehaltsSplit.tsx:7-12</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Gehaltsvergleich, Reiter „FGKP ITS“: +1.300€ mehr / Monat = +48%</td><td class="zahl">+48%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/GehaltsSplit.tsx:7-12</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Berufe-Reiter „AP“: Außertariflich +35% über Tarif</td><td class="zahl">+35%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/BerlinBerufeTabs.tsx:20</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Berufe-Reiter „FGKP“: Außertariflich +48% über Tarif</td><td class="zahl">+48%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/BerlinBerufeTabs.tsx:29</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Berufe-Reiter „OTA“: Außertariflich +42% über Tarif</td><td class="zahl">+42%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/BerlinBerufeTabs.tsx:38</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Berufe-Reiter „Rettung“: Außertariflich +32% über Tarif</td><td class="zahl">+32%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/BerlinBerufeTabs.tsx:47</td></tr>
+<tr><td class="pfad">/berlin/pflege-zeitarbeit/</td><td>Berufe-Reiter „Hilfskräfte“: Außertariflich +28% über Tarif</td><td class="zahl">+28%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach Klick auf Reiter</span></td><td class="q">berlin/BerlinBerufeTabs.tsx:56</td></tr>
+<tr><td class="pfad">/jobs/fgkp-geriatrie/</td><td>bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:848</td></tr>
+<tr><td class="pfad">/jobs/fgkp-geriatrie/</td><td>Geriatrie-Fachkräfte bei Persos besonders gefragt • Bis zu 60% über Tarif • Wunschdienstplan</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:845</td></tr>
+<tr><td class="pfad">/jobs/fgkp-gerontopsychiatrie/</td><td>Seltene Fachkompetenz – hohe Nachfrage • Bis zu 60% über Tarif • Wunschdienstplan</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:886</td></tr>
+<tr><td class="pfad">/jobs/fgkp-imc/</td><td>IMC-Fachkräfte in Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:927</td></tr>
+<tr><td class="pfad">/jobs/fgkp-its/</td><td>ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:971</td></tr>
+<tr><td class="pfad">/jobs/fgkp-its/</td><td>ITS-Fachkräfte dringend gesucht • Bis zu 60% über Tarif • Top-Berliner Kliniken</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:968</td></tr>
+<tr><td class="pfad">/jobs/fgkp-neurologie-rehabilitation/</td><td>Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1012</td></tr>
+<tr><td class="pfad">/jobs/fgkp-neurologie-rehabilitation/</td><td>Neurologie-Fachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1009</td></tr>
+<tr><td class="pfad">/jobs/fgkp-notfallpflege/</td><td>Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1053</td></tr>
+<tr><td class="pfad">/jobs/fgkp-notfallpflege/</td><td>ZNA-Fachkräfte in Berlin sehr gesucht • Bis zu 60% über Tarif • Top-Kliniken</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1050</td></tr>
+<tr><td class="pfad">/jobs/fgkp-onkologie/</td><td>onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1094</td></tr>
+<tr><td class="pfad">/jobs/fgkp-onkologie/</td><td>Onkologie-Fachkräfte Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1091</td></tr>
+<tr><td class="pfad">/jobs/fgkp-op-pflege/</td><td>OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1135</td></tr>
+<tr><td class="pfad">/jobs/fgkp-op-pflege/</td><td>OP-Pflegefachkräfte Berlin dringend gesucht • Bis zu 60% über Tarif • Top-OPs</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1132</td></tr>
+<tr><td class="pfad">/jobs/fgkp-palliativ-hospiz/</td><td>Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1176</td></tr>
+<tr><td class="pfad">/jobs/fgkp-palliativ-hospiz/</td><td>Palliativfachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Sinnvolle Arbeit</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1173</td></tr>
+<tr><td class="pfad">/jobs/fgkp-psychiatrie/</td><td>psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1217</td></tr>
+<tr><td class="pfad">/jobs/fgkp-psychiatrie/</td><td>Psychiatrie-Fachkräfte in Berlin stark nachgefragt • Bis zu 60% über Tarif • Wunschdienstplan</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1214</td></tr>
+<tr><td class="pfad">/jobs/fgkp-rehabilitation-langzeit/</td><td>Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1258</td></tr>
+<tr><td class="pfad">/jobs/fgkp-rehabilitation-langzeit/</td><td>Reha-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Wunschdienstplan</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1255</td></tr>
+<tr><td class="pfad">/jobs/fgkp-stroke-unit/</td><td>Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1299</td></tr>
+<tr><td class="pfad">/jobs/fgkp-stroke-unit/</td><td>Stroke-Unit-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Top-Kliniken</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1296</td></tr>
+<tr><td class="pfad">/jobs/gkkp-anaesthesie/</td><td>GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1341</td></tr>
+<tr><td class="pfad">/jobs/gkkp-anaesthesie/</td><td>GKKP Anästhesie in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1338</td></tr>
+<tr><td class="pfad">/jobs/gkkp-imc/</td><td>GKKP IMC in Berliner Kinderkliniken sehr gesucht • Bis zu 60% über Tarif</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1379</td></tr>
+<tr><td class="pfad">/jobs/gkkp-its-erwachsene/</td><td>Seltenes Profil – hohe Nachfrage • Bis zu 60% über Tarif • Top-Berliner Kliniken</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:1420</td></tr>
+<tr><td class="pfad">/jobs/job-als-examinierte-altenpfleger-in-ap/</td><td>bis zu 60% über Tarif</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:450</td></tr>
+<tr><td class="pfad">/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/</td><td>bis zu 60% über Tarif</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:490</td></tr>
+<tr><td class="pfad">/jobs/job-als-krankenschwester-und-krankenpfleger/</td><td>bis zu 60% über Tarif</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:530</td></tr>
+<tr><td class="pfad">/jobs/job-in-wachkoma-beatmung/</td><td>bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span><br><span class="wo still">nur Quelltext (unsichtbar)</span></td><td class="q">data/jobsData.ts:650</td></tr>
+<tr><td class="pfad">/quiz</td><td>Als GKP bei Persos erhältst du außertarifliche Vergütung bis zu 60% über Tariflohn, einen echten Wunschdienstplan, kein ungeplantes Einspringen und</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo still">nur Google-Daten (unsichtbar)</span></td><td class="q">pages/quiz.astro:11</td></tr>
+<tr><td class="pfad">/quiz (Ergebnis GKP / AP)</td><td>Bis zu 60% über Tariflohn*</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach dem Quiz</span></td><td class="q">lib/quizProfil.ts:130</td></tr>
+<tr><td class="pfad">/quiz (Ergebnis GKP / AP)</td><td>Außertariflich. Bis zu 60% über Tarif.*</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach dem Quiz</span></td><td class="q">lib/quizProfil.ts:131</td></tr>
+<tr><td class="pfad">/quiz (Ergebnis GKP / AP)</td><td>Außertariflich – bis zu 60% über TV GVP Wunschdienstplan: du entscheidest Kein ungeplantes Einspringen Nachtdienste brut</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach dem Quiz</span></td><td class="q">lib/quizProfil.ts:133</td></tr>
+<tr><td class="pfad">/quiz (Ergebnis GKP / AP)</td><td>Bis zu 60% über Tariflohn*</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach dem Quiz</span></td><td class="q">lib/quizProfil.ts:138</td></tr>
+<tr><td class="pfad">/quiz (Ergebnis GKP / AP)</td><td>Außertariflich – bis zu 60% über TV GVP Pflegeheime &amp; ambulant: deine Wahl Wunschdienstplan – du entscheidest Kein ungep</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo klick">nach dem Quiz</span></td><td class="q">lib/quizProfil.ts:141</td></tr>
+<tr><td class="pfad">/blog/</td><td>…vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst.</td><td class="zahl">30-60%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">content/blog/gehalt-gesundheits-krankenpfleger-berlin.md:4</td></tr>
+<tr><td class="pfad">/blog/gehalt-gesundheits-krankenpfleger-berlin/</td><td>…vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst.</td><td class="zahl">30-60%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo google">Google-Beschreibung</span><br><span class="wo sicht">auf der Seite</span><br><span class="wo still">nur Google-Daten (unsichtbar)</span></td><td class="q">content/blog/gehalt-gesundheits-krankenpfleger-berlin.md:4</td></tr>
+<tr><td class="pfad">/blog/gkp-gehalt-berlin-2025/</td><td>Bei Persos bekommst du bis zu 60% über Tarif* – plus Wunschdienstplan.</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">content/blog/gkp-gehalt-berlin-2025.md:50</td></tr>
+<tr><td class="pfad">/blog/gkp-gehalt-berlin-2025/</td><td>Außertariflich – bis 60% über Tarif*</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">content/blog/gkp-gehalt-berlin-2025.md:59</td></tr>
+<tr><td class="pfad">/blog/gkp-gehalt-berlin-2025/</td><td>…plus außertarifliche Anteile zahlt. Bei Persos verdienen GKP bis zu 60% über dem Tariflohn*, weil wir außertarifliche Vergütungsbestandteile draufle…</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">content/blog/gkp-gehalt-berlin-2025.md:112</td></tr>
+<tr><td class="pfad">/blog/gkp-gehalt-berlin-2025/</td><td>…vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst.</td><td class="zahl">30-60%</td><td><span class="chip fest">Festanst. Ø</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">content/blog/gehalt-gesundheits-krankenpfleger-berlin.md:4</td></tr>
+<tr><td class="pfad">/blog/wunschdienstplan-pflege-zeitarbeit/</td><td>Wunschdienstplan + 60% über Tarif = Lebensqualität die du kennst, aber nie hattest</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">content/blog/wunschdienstplan-pflege-zeitarbeit.md:55</td></tr>
+<tr><td class="pfad">/blog/wunschdienstplan-pflege-zeitarbeit/</td><td>…alleine wäre schon ein Upgrade. Die außertarifliche Bezahlung bis 60% über Tarif* ist das zweite. Beides zusammen verändert wie du deinen Beruf er…</td><td class="zahl">60%</td><td><span class="chip tarif">Tarif</span></td><td><span class="wo sicht">auf der Seite</span></td><td class="q">content/blog/wunschdienstplan-pflege-zeitarbeit.md:61</td></tr>
+</tbody></table>
+<p class="hinweis">Weitere Prozentwerte mit Gehaltsbezug: 35% · 42% · 32% · 28% · 48% · 30-60%. Das sind Zuschlagssätze und Spannen im Blog („30–60 % mehr“ = Vergleich mit Festanstellung) und die Werte der anderen Berufe im Berliner Gehaltsvergleich.
+Jede Fundstelle ist einer Quellzeile zugeordnet.</p>
+<figure style="max-width:80%"><img src="../tarif-inventur/job-fgkp-its-60-ueber-tarif.png"><figcaption>Beispiel Jobseite /jobs/fgkp-its: „bis zu 60 % über Tarif“ in „Was wir bieten“. Gleich aufgebaut auf 15 Jobseiten.</figcaption></figure>
+</section>
+
+<section class="neu">
+<h2>Nebenfrage: „leistungsgerechte Entlohnung mit freier Dienstwahlmöglichkeiten“</h2>
+<p><b>Dieser Satz steht nicht auf der Website und auch nirgends im Code.</b> Durchsucht wurden:</p>
+<ul>
+<li>alle 64 Live-Seiten (Text, Google-Titel und -Beschreibung, Google-Daten, Quelltext): <b>0 Treffer</b> für „leistungsgerecht“, „Entlohnung“ oder „Dienstwahlmöglichkeit“;</li>
+<li>der Quellcode auf <b>allen</b> Branches und die gesamte Git-Geschichte: 0 Treffer. Auf der Seite gibt es nur „Bezahlung nicht leistungsgerecht“ als Antwort im Quiz und „100 % frei – Dienstwahl“ als Benefit-Kachel;</li>
+<li>die Projektunterlagen und die Websuche nach dem genauen Wortlaut: 0 Treffer.</li>
+</ul>
+<p><b>Wo er dann herkommt:</b> Der Satz ist eine Formulierung in der Sie-Form, und die Website duzt durchgehend. Er stammt also sehr wahrscheinlich aus einer Quelle, die ich nicht einsehen kann:</p>
+<ol>
+<li><b>Google-Ads-Konto</b>: Anzeigentext, Beschreibung oder Asset (am wahrscheinlichsten, da er als „Anzeigentext“ gemeldet wurde);</li>
+<li>Stellenanzeigen auf Portalen (Indeed, StepStone, Arbeitsagentur) oder das Google-Unternehmensprofil;</li>
+<li>automatisch erzeugte Anzeigentexte von Google Ads.</li>
+</ol>
+<p><b>Der Grammatikfehler ist echt:</b> „mit freier Dienstwahlmöglichkeiten“ passt nicht zusammen, weil Einzahl und Mehrzahl gemischt sind. Richtig wäre einer dieser Vorschläge:</p>
+<ul>
+<li>„Wir bieten Ihnen eine leistungsgerechte Entlohnung mit <b>freier Dienstwahl</b>.“ (kürzeste Fassung)</li>
+<li>„… mit <b>freien Dienstwahlmöglichkeiten</b>.“ / „… mit <b>freier Wahl Ihrer Dienste</b>.“</li>
+</ul>
+<p class="hinweis">Zur Einordnung im Ads-Konto: Unter Kampagnen → Anzeigen und Assets nach „leistungsgerecht“ filtern. Bei automatisch erzeugten Assets steht „Automatisch erstellt“ in der Quelle.</p>
+</section>
+
+<section>
+<div class="entscheidung">
+<div class="kicker">Offene Entscheidung des Inhabers</div>
+<h2 style="font-size:12pt">Welche Zahl gilt, und gegenüber was?</h2>
+<p>Eine Werbeaussage „bis zu X % über Tarif“ muss belegbar sein. Das gilt besonders für eine Zahl, die im Google-Titel und in jeder Anzeige steht. Aktuell stehen zwei Zahlen mit zwei verschiedenen Bezügen nebeneinander, und für keine liegt im Projekt eine Rechnung vor.</p>
+<p><b>Empfehlung:</b> Eine Zahl, ein Bezug, eine Fußnote mit Rechenweg. Etwa: „bis zu X % über dem TV-GVP-Tariflohn (Beispiel: GKP, Entgeltgruppe …, inkl. …)“. Dafür wird nur <b>ein Beispiel-Gehalt aus der Lohnabrechnung</b> gebraucht, das die Höchstzahl belegt. Danach passen wir alle 50 Stellen in einem Zug an, auch das falsch beschriftete „+38 % über Tarif“ auf der Berlin-Seite.</p>
+</div>
+<p class="hinweis" style="margin-top:14px">Messwerkzeuge im Repo: <code>scripts/tarif-inventur.mjs</code> (HTML aller Seiten) · <code>scripts/tarif-gerendert.mjs</code> (echter Browser, Reiter durchgeklickt) · <code>scripts/tarif-bericht.mjs</code> (dieser Bericht). Rohdaten: <code>research/healthcheck/data/tarif-*.json</code>. An der Website selbst wurde nichts geändert.</p>
+</section>
+</body></html>

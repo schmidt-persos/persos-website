@@ -1,0 +1,1146 @@
+{
+  "gemessen": "2026-09-30T14:01:38.883Z",
+  "basis": "https://www.persos-personal.de",
+  "seitenGesamt": 64,
+  "ausSitemap": 51,
+  "nurAusQuelle": [
+    "/404",
+    "/bewerbung_gesendet",
+    "/datenschutz",
+    "/krankenpfleger-berlin",
+    "/krankenschwester-berlin",
+    "/links",
+    "/pflege-jobs-berlin",
+    "/pflegekraefte-v2",
+    "/pflegeleasing-berlin",
+    "/prop-ed-med",
+    "/quiz/einrichtung",
+    "/quiz",
+    "/zeitarbeit-pflege-berlin"
+  ],
+  "fetchFehler": 0,
+  "seitenMitFundstelle": 26,
+  "seitenMit60": [
+    "/",
+    "/berlin/pflege-zeitarbeit/",
+    "/blog/gkp-gehalt-berlin-2025/",
+    "/blog/wunschdienstplan-pflege-zeitarbeit/",
+    "/jobs/fgkp-geriatrie/",
+    "/jobs/fgkp-gerontopsychiatrie/",
+    "/jobs/fgkp-imc/",
+    "/jobs/fgkp-its/",
+    "/jobs/fgkp-neurologie-rehabilitation/",
+    "/jobs/fgkp-notfallpflege/",
+    "/jobs/fgkp-onkologie/",
+    "/jobs/fgkp-op-pflege/",
+    "/jobs/fgkp-palliativ-hospiz/",
+    "/jobs/fgkp-psychiatrie/",
+    "/jobs/fgkp-rehabilitation-langzeit/",
+    "/jobs/fgkp-stroke-unit/",
+    "/jobs/gkkp-anaesthesie/",
+    "/jobs/gkkp-imc/",
+    "/jobs/gkkp-its-erwachsene/",
+    "/jobs/job-als-examinierte-altenpfleger-in-ap/",
+    "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/",
+    "/jobs/job-als-krankenschwester-und-krankenpfleger/",
+    "/jobs/job-in-wachkoma-beatmung/",
+    "/quiz"
+  ],
+  "seitenMit38": [
+    "/berlin/pflege-zeitarbeit/"
+  ],
+  "seiten": [
+    {
+      "pfad": "/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Pflegejobs Berlin | Bis zu 60% über Tarif – PERSOS Personal"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "60% über Tarif"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[title] Pflegejobs Berlin | Bis zu 60% über Tarif – PERSOS Personal"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[description] Pflegejobs Berlin: bis zu 60% über Tarif, Wunschdienstplan, kein Einspringen. GKP, Altenpflege, FGKP. Jetzt b…"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[og:title] Pflegejobs Berlin | Bis zu 60% über Tarif – PERSOS Personal"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[og:description] Pflegejobs Berlin: bis zu 60% über Tarif, Wunschdienstplan, kein Einspringen. GKP, Altenpflege, FGKP. Jetzt b…"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[twitter:title] Pflegejobs Berlin | Bis zu 60% über Tarif – PERSOS Personal"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[twitter:description] Pflegejobs Berlin: bis zu 60% über Tarif, Wunschdienstplan, kein Einspringen. GKP, Altenpflege, FGKP. Jetzt b…"
+        }
+      ]
+    },
+    {
+      "pfad": "/404",
+      "status": 404,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/berlin/pflege-zeitarbeit/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "+38%",
+          "bezug": "Tarif",
+          "kontext": "Außertariflich +38% über Tarif"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "38%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…ienste. Die Höhe richtet sich nach Qualifikation und Erfahrung. Das sind bis zu 38% mehr als im Berliner Festanstellungs-Durchschnitt."
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[description] Pflege-Zeitarbeit Berlin: bis zu 60% über Tarif, Wunschdienstplan, 200+ Einrichtungen. GKP, AP, FGKP – jetzt kostenl…"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[og:description] Pflege-Zeitarbeit Berlin: bis zu 60% über Tarif, Wunschdienstplan, 200+ Einrichtungen. GKP, AP, FGKP – jetzt kostenl…"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "[twitter:description] Pflege-Zeitarbeit Berlin: bis zu 60% über Tarif, Wunschdienstplan, 200+ Einrichtungen. GKP, AP, FGKP – jetzt kostenl…"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "38%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…l. steuerfreier Zuschläge, je nach Qualifikation und Erfahrung. Das sind bis zu 38% mehr als im Berliner Festanstellungs-Durchschnitt."
+        }
+      ]
+    },
+    {
+      "pfad": "/bewerbung_gesendet",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/bildnachweis/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/blog/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "30-60%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…rbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst."
+        }
+      ]
+    },
+    {
+      "pfad": "/blog/gehalt-gesundheits-krankenpfleger-berlin/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "30-60%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…rbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst."
+        },
+        {
+          "schicht": "meta",
+          "zahl": "30-60%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…rbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr…"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "30-60%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…rbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr…"
+        },
+        {
+          "schicht": "meta",
+          "zahl": "30-60%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…rbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr…"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "30-60%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…rbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst."
+        }
+      ]
+    },
+    {
+      "pfad": "/blog/gkp-gehalt-berlin-2025/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Bei Persos bekommst du bis zu 60% über Tarif* – plus Wunschdienstplan."
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Außertariflich – bis 60% über Tarif*"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…und TV GVP plus außertarifliche Anteile zahlt. Bei Persos verdienen GKP bis zu 60% über dem Tariflohn*, weil wir außertarifliche Vergütungsbestandteile drauflegen…"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "30-60%",
+          "bezug": "Festanstellung/Durchschnitt",
+          "kontext": "…rbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst."
+        }
+      ]
+    },
+    {
+      "pfad": "/blog/wunschdienstplan-pflege-zeitarbeit/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Wunschdienstplan + 60% über Tarif = Lebensqualität die du kennst, aber nie hattest"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…schdienstplan alleine wäre schon ein Upgrade. Die außertarifliche Bezahlung bis 60% über Tarif* ist das zweite. Beides zusammen verändert wie du deinen Beruf erleb…"
+        }
+      ]
+    },
+    {
+      "pfad": "/datenschutz",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/einrichtungen/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/einrichtungen/arbeitnehmerueberlassung/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/einrichtungen/personalvermittlung/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/einrichtungen/team-coaching/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/impressum/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/buchhaltung-sachbearbeitung/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/fgkp-geriatrie/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…h</li></ul><h3>Was wir bieten</h3><ul><li>💰 Außertarifliche Bezahlung – bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge<…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Geriatrie-Fachkräfte bei Persos besonders gefragt • Bis zu 60% über Tarif • Wunschdienstplan"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif für deine Fachweiterbildung Geriatrie, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-gerontopsychiatrie/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Seltene Fachkompetenz – hohe Nachfrage • Bis zu 60% über Tarif • Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-imc/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "IMC-Fachkräfte in Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-its/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…en</h3><ul><li>💰 Außertarifliche Bezahlung – ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan –…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "ITS-Fachkräfte dringend gesucht • Bis zu 60% über Tarif • Top-Berliner Kliniken"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – ITS-Weiterbildung wird mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-neurologie-rehabilitation/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…eten</h3><ul><li>💰 Außertarifliche Bezahlung – Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan –…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Neurologie-Fachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – Neurologie-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-notfallpflege/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…n</h3><ul><li>💰 Außertarifliche Bezahlung – Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan – ZNA-Dien…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "ZNA-Fachkräfte in Berlin sehr gesucht • Bis zu 60% über Tarif • Top-Kliniken"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – Notfallpflege-Expertise mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-onkologie/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…h3><ul><li>💰 Außertarifliche Bezahlung – onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan –…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Onkologie-Fachkräfte Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – onkologische Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-op-pflege/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…bieten</h3><ul><li>💰 Außertarifliche Bezahlung – OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan – OP-Diens…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "OP-Pflegefachkräfte Berlin dringend gesucht • Bis zu 60% über Tarif • Top-OPs"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – OP-Pflegekompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-palliativ-hospiz/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…/h3><ul><li>💰 Außertarifliche Bezahlung – Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan –…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Palliativfachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Sinnvolle Arbeit"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – Palliativpflege-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-psychiatrie/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…><ul><li>💰 Außertarifliche Bezahlung – psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan – psychiat…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Psychiatrie-Fachkräfte in Berlin stark nachgefragt • Bis zu 60% über Tarif • Wunschdienstplan"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – psychiatrische Fachkompetenz mit bis zu 60% über Tarif, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-rehabilitation-langzeit/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…bieten</h3><ul><li>💰 Außertarifliche Bezahlung – Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan –…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Reha-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Wunschdienstplan"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – Reha-Fachkompetenz mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/fgkp-stroke-unit/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…ten</h3><ul><li>💰 Außertarifliche Bezahlung – Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan –…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Stroke-Unit-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Top-Kliniken"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – Stroke-Unit-Expertise mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/gkkp-anaesthesie/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…<ul><li>💰 Außertarifliche Bezahlung – GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan –…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "GKKP Anästhesie in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – GKKP mit Anästhesie-Erfahrung mit bis zu 60% über Tarif vergütet, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/gkkp-imc/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "GKKP IMC in Berliner Kinderkliniken sehr gesucht • Bis zu 60% über Tarif"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/gkkp-its-erwachsene/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Seltenes Profil – hohe Nachfrage • Bis zu 60% über Tarif • Top-Berliner Kliniken"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/intern-bei-persos-personalmanagement/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-alten-und-krankenpflegehelfer-in-aph-kph/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-einzelbetreuer-in-sitzwache/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-examinierte-altenpfleger-in-ap/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…r</li></ul><h3>Was wir bieten</h3><ul><li>💰 Außertarifliche Bezahlung – bis zu 60% über Tarif</li><li>📅 Wunschdienstplan – du bestimmst, wann du arbeitest</li><l…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…r</li></ul><h3>Was wir bieten</h3><ul><li>💰 Außertarifliche Bezahlung – bis zu 60% über Tarif</li><li>📅 Wunschdienstplan – du bestimmst, wann du arbeitest</li><l…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/job-als-imc-intensiv-kraft/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-krankenschwester-und-krankenpfleger/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60% über Tarif"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…e</li></ul><h3>Was wir bieten</h3><ul><li>💰 Außertarifliche Bezahlung – bis zu 60% über Tarif</li><li>📅 Wunschdienstplan – du bestimmst, wann du arbeitest</li><l…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – bis zu 60% über Tarif"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/job-als-ota-op-schwester/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-pflegefachassistent-in/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-pflegehelfer-in-ph/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-rettungsassistent-in-bzw-notfallsanitaeter-in/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-rettungssanitaeter-in/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-sozialassistent-in/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-als-stationsassistent-in-stat/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/jobs/job-in-wachkoma-beatmung/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": [
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "sichtbar",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge"
+        },
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "…l</li></ul><h3>Was wir bieten</h3><ul><li>💰 Außertarifliche Bezahlung – bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge</li><li>📅 Wunschdienstplan – auch…"
+        },
+        {
+          "schicht": "insel",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "💰 Außertarifliche Bezahlung – bis zu 60 % über Tariflohn, inkl. steuerfreier Zuschläge"
+        }
+      ]
+    },
+    {
+      "pfad": "/jobs/medizinische-fachangestellte-mfa/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/kontakt/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/krankenpfleger-berlin",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/krankenschwester-berlin",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/links",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/pflege-jobs-berlin",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/pflegekraefte-v2",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/pflegekraefte/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/pflegeleasing-berlin",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/prop-ed-med",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/quiz",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": [
+        {
+          "schicht": "json-ld",
+          "zahl": "60%",
+          "bezug": "Tarif",
+          "kontext": "Als GKP bei Persos erhältst du außertarifliche Vergütung bis zu 60% über Tariflohn, einen echten Wunschdienstplan, kein ungeplantes Einspringen und…"
+        }
+      ]
+    },
+    {
+      "pfad": "/quiz/einrichtung",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/recruiting/altenpfleger/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/recruiting/gesundheits-und-krankenpfleger/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/recruiting/rettungssanitaeter/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/ueber-uns/",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": true,
+      "fundstellen": []
+    },
+    {
+      "pfad": "/zeitarbeit-pflege-berlin",
+      "status": 200,
+      "weiterleitung": null,
+      "inSitemap": false,
+      "fundstellen": []
+    }
+  ]
+}
