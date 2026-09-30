@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Persos · Entwicklungsumgebung — Vorschlag</title>
+<style>
+/*SCHRIFTEN*/
+
+/* ── Seitengeometrie ───────────────────────────────────────────────────────── */
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+
+:root{
+  --blau:#1b5fad; --blau-hell:#2e86d6; --blau-blass:#eaf2fb;
+  --orange:#fa6e10; --orange-blass:#fff2e8;
+  --tinte:#0d1826; --tinte-weich:#3f5570; --tinte-blass:#6b819b;
+  --papier:#ffffff; --karte:#f7f9fc; --linie:#d7e3f0;
+  --rot:#b3261e; --rot-blass:#fdecea;
+  --gruen:#0f7a4d; --gruen-blass:#eaf7f0;
+}
+
+*{ box-sizing:border-box; }
+html{ font-size:10.5pt; }
+body{
+  margin:0; background:var(--papier); color:var(--tinte);
+  font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  font-weight:400; line-height:1.5;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+h1,h2,h3,h4{ font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif; margin:0; }
+
+/* ── Bausteine ─────────────────────────────────────────────────────────────── */
+.blatt{ max-width:180mm; margin:0 auto; }
+.bruch{ break-before:page; }
+.zusammen{ break-inside:avoid; }
+
+/* Kopf */
+.kopf{ border-bottom:3px solid var(--blau); padding-bottom:7mm; margin-bottom:7mm; }
+.marke{ font-size:8.5pt; letter-spacing:.16em; text-transform:uppercase;
+        color:var(--blau); font-weight:700; font-family:"Plus Jakarta Sans",sans-serif; }
+h1{ font-size:23pt; font-weight:800; line-height:1.15; margin:2mm 0 3mm; letter-spacing:-.015em; }
+.unterzeile{ font-size:11.5pt; color:var(--tinte-weich); line-height:1.45; max-width:150mm; }
+.stand{ margin-top:4mm; font-size:9pt; color:var(--tinte-blass); }
+.stand b{ color:var(--tinte-weich); font-weight:500; }
+
+/* Abschnittsüberschrift */
+h2{ font-size:15pt; font-weight:800; margin:7mm 0 1mm; letter-spacing:-.01em;
+    break-after:avoid; }
+h2 .nr{ color:var(--blau); }
+/* Eine Ueberschrift darf nie allein am Seitenfuss stehen. */
+.h2sub{ font-size:9.5pt; color:var(--tinte-blass); margin-bottom:4mm; break-after:avoid; }
+h3{ font-size:11pt; font-weight:700; margin:5mm 0 1.5mm; break-after:avoid; }
+
+p{ margin:0 0 3mm; }
+.lead{ font-size:11pt; color:var(--tinte-weich); }
+strong{ font-weight:700; color:var(--tinte); }
+em{ font-style:normal; background:var(--orange-blass); padding:0 .25em;
+    border-radius:2px; font-weight:500; }
+
+/* Risikokarten */
+.risiko{ break-inside:avoid; border:1px solid var(--linie); border-left:4px solid var(--rot);
+         background:var(--karte); border-radius:0 4px 4px 0; padding:4.5mm 6mm; margin-bottom:3.5mm; }
+.risiko .rtitel{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:800;
+                 font-size:12pt; margin-bottom:2mm; display:flex; gap:3mm; align-items:baseline; }
+.risiko .rnum{ color:var(--rot); font-size:10pt; }
+.risiko p{ margin-bottom:2.5mm; }
+.risiko p:last-child{ margin-bottom:0; }
+.beleg{ font-size:8.5pt; color:var(--tinte-blass); border-top:1px dashed var(--linie);
+        padding-top:2mm; margin-top:3mm; }
+.beleg b{ color:var(--tinte-weich); font-weight:500; }
+
+/* Positivkasten */
+.gut{ break-inside:avoid; background:var(--gruen-blass); border:1px solid #bde3ce;
+      border-radius:4px; padding:5mm 6mm; margin:4mm 0; }
+.gut h3{ margin-top:0; color:var(--gruen); }
+.gut ul{ margin:0; padding-left:5mm; }
+.gut li{ margin-bottom:1.2mm; }
+
+/* Merkkasten */
+.merk{ break-inside:avoid; background:var(--blau-blass); border:1px solid #c3d9ef;
+       border-radius:4px; padding:4.5mm 6mm; margin:4mm 0; font-size:10pt; }
+.merk .mtitel{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:700;
+               color:var(--blau); margin-bottom:1.5mm; }
+.merk p:last-child{ margin-bottom:0; }
+
+.achtung{ break-inside:avoid; background:var(--orange-blass); border:1px solid #f8cfae;
+          border-left:4px solid var(--orange); border-radius:0 4px 4px 0;
+          padding:4.5mm 6mm; margin:4mm 0; font-size:10pt; }
+.achtung .mtitel{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:800;
+                  color:#b8520a; margin-bottom:1.5mm; }
+.achtung p:last-child{ margin-bottom:0; }
+
+/* Tabellen */
+table{ width:100%; border-collapse:collapse; font-size:9.5pt; margin:3mm 0 5mm;
+       break-inside:avoid; }
+/* Lange Tabellen duerfen umbrechen — sonst springt der ganze Block auf die
+   naechste Seite und laesst eine fast leere zurueck. Zeilen bleiben ganz. */
+table.fliess{ break-inside:auto; }
+table.fliess tr{ break-inside:avoid; }
+thead{ display:table-header-group; }
+th{ text-align:left; font-family:"Plus Jakarta Sans",sans-serif; font-weight:700;
+    font-size:8.5pt; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--blau); border-bottom:2px solid var(--blau); padding:2mm 3mm 1.8mm; }
+td{ padding:2.2mm 3mm; border-bottom:1px solid var(--linie); vertical-align:top; }
+tbody tr:nth-child(even){ background:var(--karte); }
+td.n{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+th.n{ text-align:right; }
+.welle{ background:var(--blau)!important; color:#fff; font-family:"Plus Jakarta Sans",sans-serif;
+        font-weight:700; font-size:9pt; }
+.welle td{ padding:1.8mm 3mm; border-bottom:none; color:#fff; }
+.summe td{ font-weight:700; border-top:2px solid var(--blau); border-bottom:none;
+           background:var(--blau-blass)!important; }
+
+/* Entscheidungsliste */
+.entscheid{ break-inside:avoid; display:flex; gap:4mm; padding:3.2mm 0;
+            border-bottom:1px solid var(--linie); }
+.entscheid:last-child{ border-bottom:none; }
+.enum{ flex:0 0 8mm; height:8mm; border-radius:50%; background:var(--blau); color:#fff;
+       font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:11pt;
+       display:flex; align-items:center; justify-content:center; }
+.etext{ flex:1; }
+.efrage{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:700; font-size:10.5pt;
+         margin-bottom:1.2mm; }
+.eempf{ font-size:9.5pt; color:var(--tinte-weich); }
+.eempf b{ color:var(--gruen); font-weight:700; }
+
+/* Fuß */
+.fuss{ margin-top:9mm; padding-top:4mm; border-top:1px solid var(--linie);
+       font-size:8.5pt; color:var(--tinte-blass); line-height:1.45; }
+.fuss b{ color:var(--tinte-weich); font-weight:500; }
+
+ul.klar{ margin:0 0 4mm; padding-left:5mm; }
+ul.klar li{ margin-bottom:1.5mm; }
+</style>
+</head>
+<body>
+<div class="blatt">
+
+<!-- ══════════════════════════════ SEITE 1 ══════════════════════════════ -->
+<div class="kopf">
+  <div class="marke">Persos Personal Services · Website</div>
+  <h1>Wie wir die Website so aufstellen,<br>dass mehrere daran arbeiten können</h1>
+  <div class="unterzeile">
+    Ein Vorschlag mit Kosten, Nutzen und Reihenfolge — und drei Risiken, die heute
+    unbemerkt Geld kosten.
+  </div>
+  <div class="stand">
+    <b>Stand: 8. September 2026</b> &nbsp;·&nbsp; Erstellt von Shawn &nbsp;·&nbsp;
+    Alle Angaben an der Quelle geprüft
+  </div>
+</div>
+
+<h2>Worum es geht</h2>
+<p class="lead">
+  An der Website arbeitet heute faktisch eine Person. Das funktioniert — aber es ist ein
+  Klumpenrisiko, und es lässt sich nicht erweitern. Dieses Papier beantwortet eine einzige
+  Frage: <strong>Was muss gegeben sein, damit ein zweiter Mensch an der Website arbeiten kann,
+  ohne etwas kaputt zu machen?</strong>
+</p>
+<p>
+  Bei der Prüfung sind drei Dinge aufgefallen, die unabhängig davon gelöst gehören — eines
+  davon kostet heute bereits Geld, ohne dass es jemand sieht.
+</p>
+
+<div class="gut">
+  <h3>Vorab, damit das Bild stimmt: Der Zustand ist gut</h3>
+  <p style="margin-bottom:2.5mm">
+    Die Website hat eine automatische Prüfmaschinerie, die deutlich über dem liegt, was in
+    Projekten dieser Größe üblich ist:
+  </p>
+  <ul>
+    <li><strong>Zehn eigene Prüfprogramme</strong>, die vor jeder Veröffentlichung mit einem
+        Befehl durchlaufen und eine Ergebnistabelle drucken.</li>
+    <li>Sie unterscheiden sauber zwischen <em>geprüft und in Ordnung</em>, <em>Mangel
+        gefunden</em> und <em>konnte nicht prüfen</em> — Letzteres gilt ausdrücklich nicht
+        als „in Ordnung".</li>
+    <li>Ein <strong>nächtlicher Wächter</strong> prüft die Live-Seite automatisch.</li>
+    <li><strong>Keine Zugangsdaten im Quellcode</strong> — forensisch über die gesamte
+        Projekthistorie geprüft, null Fundstellen.</li>
+    <li>Sicherheitseinstellungen des Servers auf einem Niveau, das viele Firmenseiten
+        nicht erreichen.</li>
+  </ul>
+  <p style="margin:2.5mm 0 0">
+    <strong>Der Vorschlag reißt davon nichts ein.</strong> Er schließt Lücken, die erst
+    entstehen, wenn mehr als eine Person beteiligt ist.
+  </p>
+</div>
+
+<!-- ══════════════════════════════ SEITE 2 ══════════════════════════════ -->
+<h2 class="bruch"><span class="nr">Die drei Risiken</span></h2>
+<div class="h2sub">Nach Wirkung geordnet, nicht nach technischem Aufwand.</div>
+
+<div class="risiko">
+  <div class="rtitel"><span class="rnum">01</span><span>Testläufe erzeugen echte Bewerber
+    und echte Werbeklicks</span></div>
+  <p>
+    Die Website macht <strong>keinen Unterschied</strong> zwischen der echten Seite, einer
+    Testversion und dem Rechner eines Entwicklers. In jeder dieser Fassungen sind dieselben
+    Zugänge eingebaut: das Kundenverwaltungssystem und die Google-Werbemessung.
+  </p>
+  <p>
+    Wer beim Entwickeln ein Formular ausfüllt, erzeugt damit <strong>einen echten Kontakt im
+    CRM</strong> und meldet <strong>eine echte Conversion an Google Ads</strong>. Google lernt
+    daraus, welche Anzeigen sich lohnen — und lernt es falsch.
+  </p>
+  <p>
+    Das ist nicht theoretisch: <strong>45 solcher Testkontakte</strong> liegen derzeit im
+    System und müssen von Hand aussortiert werden.
+  </p>
+  <p>
+    Entscheidend ist die Folge für den eigentlichen Plan: Damit mehrere Menschen arbeiten
+    können, braucht jede Änderung eine eigene Testadresse, bevor sie live geht. Genau dieser
+    Schutzmechanismus würde heute <em>laufend</em> die Daten verfälschen, nach denen das
+    Werbebudget gesteuert wird.
+  </p>
+  <div class="beleg"><b>Geprüft:</b> In 63 von 65 gebauten Seiten steckt die Werbemessung,
+    in 8 Programmdateien die CRM-Zugänge — identisch in jeder Fassung.</div>
+</div>
+
+<div class="risiko">
+  <div class="rtitel"><span class="rnum">02</span><span>Zwischen Tippfehler und Live-Seite
+    liegt kein einziger Halt</span></div>
+  <p>
+    Wer Schreibrechte hat, kann Änderungen direkt in die Live-Seite schreiben. Sie geht
+    automatisch online — <strong>ohne dass jemand sie vorher ansieht</strong>, ohne Freigabe,
+    ohne Rückfrage.
+  </p>
+  <p>
+    Der übliche Schutz dagegen — „Änderungen müssen erst geprüft und freigegeben werden" —
+    lässt sich derzeit <strong>technisch nicht einschalten</strong>. Er ist im kostenlosen
+    Tarif für nicht-öffentliche Projekte nicht enthalten.
+  </p>
+  <p>
+    Solange eine Person allein und sorgfältig arbeitet, geht das gut. Mit einer zweiten
+    Person ist es eine Frage der Zeit.
+  </p>
+  <div class="beleg"><b>Geprüft:</b> Die Anfrage nach Zweigschutz wird abgewiesen —
+    <b>„Upgrade to GitHub Pro or make this repository public"</b>.</div>
+</div>
+
+<div class="risiko">
+  <div class="rtitel"><span class="rnum">03</span><span>Fällt Shawn aus, kommt niemand an
+    die Website</span></div>
+  <p>
+    Zugriff auf den Quellcode hat <strong>genau ein Zugang</strong>. Der Inhaber der Website
+    hat keinen Zugang zum eigenen Quellcode.
+  </p>
+  <p>
+    Auch nicht geklärt ist, welchem Konto die Veröffentlichung tatsächlich gehört: Zwei
+    Projektunterlagen nennen <strong>zwei verschiedene Besitzer</strong>. Und die
+    Störungsmeldungen des nächtlichen Wächters gehen ebenfalls nur an diesen einen Zugang —
+    er kann also fehlerfrei Alarm schlagen, <em>ohne dass es jemand liest</em>.
+  </p>
+  <div class="beleg"><b>Nebenbefund:</b> Das Veröffentlichungswerkzeug auf dem Arbeitsrechner
+    ist derzeit bei einem <b>fremden Kundenkonto</b> angemeldet. Ein
+    Veröffentlichungsbefehl würde dort ein neues Projekt anlegen — und dabei „Erfolg"
+    melden, während sich an der Persos-Seite nichts ändert.</div>
+</div>
+
+<!-- ══════════════════════════════ SEITE 3 ══════════════════════════════ -->
+<h2><span class="nr">Der Vorschlag</span></h2>
+<div class="h2sub">Elf Bausteine in drei Wellen — geordnet nach Wirkung je Aufwand.</div>
+
+<div class="merk">
+  <div class="mtitel">Die Reihenfolge ist nicht beliebig</div>
+  <p>
+    Welle&nbsp;1 muss vor Welle&nbsp;3 kommen. Testadressen für mehrere Mitarbeitende
+    <strong>ohne</strong> die Trennung von Echt- und Testbetrieb wären eine
+    Verschlechterung, keine Verbesserung: Jede Testadresse würde dann laufend echte
+    Kontakte und echte Werbeklicks erzeugen.
+  </p>
+</div>
+
+<table class="fliess">
+  <thead>
+    <tr><th style="width:7mm">#</th><th>Baustein</th><th>Was er verhindert</th>
+        <th class="n" style="width:22mm">Aufwand</th></tr>
+  </thead>
+  <tbody>
+    <tr class="welle"><td colspan="4">Welle 1 — Sicherheitsnetz &nbsp;·&nbsp; kostet nichts
+        &nbsp;·&nbsp; kann sofort beginnen</td></tr>
+    <tr><td>1</td><td><strong>Trennung von Echt- und Testbetrieb</strong><br>
+        <span style="font-size:8.5pt;color:#6b819b">Ein Schalter entscheidet, ob eine Fassung
+        die echten Zugänge trägt. Dazu ein Prüfprogramm, das beide Richtungen absichert.</span></td>
+        <td>Risiko 01 — verfälschte Werbedaten, Testkontakte im CRM</td><td class="n">3 h.&nbsp;T.</td></tr>
+    <tr><td>2</td><td>Scharfe Kanten schließen</td>
+        <td>Versehentlich veröffentlichte Zugangsdateien; ungesicherte lokale Arbeit</td><td class="n">1 h.&nbsp;T.</td></tr>
+    <tr><td>3</td><td>Automatische Schlüsselkontrolle</td>
+        <td>Zugangsdaten, die versehentlich in den Quellcode geraten</td><td class="n">1 h.&nbsp;T.</td></tr>
+
+    <tr class="welle"><td colspan="4">Welle 2 — Anschlussfähigkeit &nbsp;·&nbsp; kostet
+        nichts</td></tr>
+    <tr><td>4</td><td>Einstiegsanleitung und Regelwerk im Projekt</td>
+        <td>Dass ein Neuer Tage braucht, bis er arbeiten kann</td><td class="n">2 h.&nbsp;T.</td></tr>
+    <tr><td>5</td><td>Einheitliche Arbeitsumgebung + Selbsttest</td>
+        <td>Fehler, die nur auf einem Rechner auftreten und nicht erklärbar sind</td><td class="n">1 h.&nbsp;T.</td></tr>
+    <tr><td>6</td><td>Prüfmaschinerie vom Einzelrechner lösen</td>
+        <td>Dass nur ein einziger Rechner die Website prüfen kann</td><td class="n">2 h.&nbsp;T.</td></tr>
+    <tr><td>7</td><td>Gemeinsame Schreibregeln für Code</td>
+        <td>Konflikte beim Zusammenführen, die rein aus Formatierung stammen</td><td class="n">1,5 h.&nbsp;T.</td></tr>
+    <tr><td>8</td><td>Lebende Statusseite</td>
+        <td>Dass niemand ohne Nachfrage weiß, was gerade wirklich funktioniert</td><td class="n">2 h.&nbsp;T.</td></tr>
+
+    <tr class="welle"><td colspan="4">Welle 3 — Zusammenarbeit &nbsp;·&nbsp; hier fallen
+        Kosten an</td></tr>
+    <tr><td>9</td><td><strong>Freigabepflicht vor Veröffentlichung</strong><br>
+        <span style="font-size:8.5pt;color:#6b819b">Firmenkonto statt Privatkonto; Änderungen
+        müssen geprüft werden; Rechte pro Person; Protokoll.</span></td>
+        <td>Risiko 02 und 03 — ungeprüfte Änderungen, Abhängigkeit von einer Person</td><td class="n">1 h.&nbsp;T.</td></tr>
+    <tr><td>10</td><td>Veröffentlichung ordnen + Testadressen je Änderung</td>
+        <td>Unklare Besitzverhältnisse; Änderungen, die niemand vorher gesehen hat</td><td class="n">1 h.&nbsp;T.</td></tr>
+    <tr><td>11</td><td>Gestaltungsprüfer, Unterlagen aufräumen, Notfallplan</td>
+        <td>Schleichenden Qualitätsverlust; veraltete Anleitungen</td><td class="n">3 h.&nbsp;T.</td></tr>
+    <tr class="summe"><td colspan="3">Gesamter Arbeitsaufwand (Schätzung)</td>
+        <td class="n">≈ 17,5 h.&nbsp;T.</td></tr>
+  </tbody>
+</table>
+<p style="font-size:8.5pt;color:#6b819b;margin-top:-2mm">
+  „h.&nbsp;T." = halbe Tage. Schätzwerte, keine Messwerte. Welle&nbsp;1 allein sind rund
+  fünf halbe Tage und beseitigt das teuerste Risiko.
+</p>
+
+<!-- ══════════════════════════════ SEITE 4 ══════════════════════════════ -->
+<h2><span class="nr">Was es kostet</span></h2>
+<div class="h2sub">Alle Preise am 8. September 2026 an der Quelle geprüft. Netto, ohne
+  Umsatzsteuer.</div>
+
+<table>
+  <thead>
+    <tr><th>Posten</th><th>Wofür</th><th class="n" style="width:36mm">Preis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>GitHub Team</strong></td>
+        <td>Freigabepflicht vor Veröffentlichung, Rechte pro Person, Protokoll, Firmenbesitz
+            statt Privatkonto</td>
+        <td class="n"><strong>4 $</strong><br><span style="font-size:8.5pt;color:#6b819b">pro Person / Monat</span></td></tr>
+    <tr><td>GitHub — heutiger Stand</td>
+        <td>Kostenlos, aber <strong>ohne</strong> Freigabepflicht</td>
+        <td class="n">0 $</td></tr>
+    <tr><td><strong>Vercel Pro</strong><br>
+        <span style="font-size:8.5pt;color:#6b819b">— sofern noch nicht vorhanden</span></td>
+        <td>Betrieb der Website. Reine Betrachterzugänge sind kostenlos; 20 $
+            Nutzungsguthaben sind enthalten</td>
+        <td class="n"><strong>20 $</strong><br><span style="font-size:8.5pt;color:#6b819b">pro Entwickler / Monat</span></td></tr>
+    <tr><td>Schutz der Testadressen</td>
+        <td>Damit Testfassungen nicht öffentlich erreichbar sind</td>
+        <td class="n"><strong>0 $</strong><br><span style="font-size:8.5pt;color:#6b819b">in allen Tarifen enthalten</span></td></tr>
+    <tr><td>Prüfwerkzeuge, Sicherheitsupdates</td>
+        <td>Automatische Kontrolle von Code und Fremdbibliotheken</td>
+        <td class="n">0 $<br><span style="font-size:8.5pt;color:#6b819b">quelloffen</span></td></tr>
+  </tbody>
+</table>
+
+<h3>Die Rechnung im Überblick</h3>
+<table>
+  <thead>
+    <tr><th>Fall</th><th class="n" style="width:24mm">GitHub</th>
+        <th class="n" style="width:24mm">Vercel</th><th class="n" style="width:30mm">Summe</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Weiterhin nur Shawn, Vercel bereits im Pro-Tarif</td>
+        <td class="n">4 $</td><td class="n">— </td><td class="n"><strong>4 $ / Monat</strong></td></tr>
+    <tr><td>Weiterhin nur Shawn, Vercel muss auf Pro wechseln</td>
+        <td class="n">4 $</td><td class="n">20 $</td><td class="n"><strong>24 $ / Monat</strong></td></tr>
+    <tr><td>Shawn und zwei weitere Mitwirkende</td>
+        <td class="n">12 $</td><td class="n">20 $</td><td class="n"><strong>32 $ / Monat</strong></td></tr>
+  </tbody>
+</table>
+
+<div class="merk">
+  <div class="mtitel">Zur Einordnung der Beträge</div>
+  <p>
+    Ein einziger Tag Fehlersuche an verfälschten Conversion-Daten kostet mehr als ein
+    ganzes Jahr dieser Beiträge. Der teuerste Posten in diesem Papier ist nicht die
+    Software — es ist die Zeit, die man verliert, wenn ein Fehler unbemerkt läuft.
+  </p>
+</div>
+
+<div class="achtung">
+  <div class="mtitel">Eine Frage, die am Konto geklärt werden muss</div>
+  <p>
+    <strong>Auf welchem Tarif läuft die Website derzeit bei Vercel?</strong> Das ließ sich
+    von hier aus nicht feststellen, weil das Werkzeug auf dem Arbeitsrechner bei einem
+    fremden Kundenkonto angemeldet ist.
+  </p>
+  <p>
+    Die Frage ist trotzdem wichtig: Der <strong>kostenlose Tarif ist laut Vercels eigenen
+    Nutzungsbedingungen ausschließlich für private, nicht-kommerzielle Projekte
+    vorgesehen.</strong> Eine Website, die Bewerbungen und Kundenanfragen einsammelt und
+    über bezahlte Anzeigen beworben wird, fällt nicht darunter.
+  </p>
+  <p>
+    Läuft sie heute auf dem kostenlosen Tarif, besteht ein Verstoß gegen die
+    Nutzungsbedingungen — mit dem Risiko einer Abschaltung ohne Vorlauf. Das ist
+    <em>keine Behauptung über den Ist-Zustand</em>, sondern eine Frage, die beantwortet
+    gehört. Unabhängig von allem anderen in diesem Papier.
+  </p>
+</div>
+
+<!-- ══════════════════════════════ SEITE 5 ══════════════════════════════ -->
+<h2 class="bruch"><span class="nr">Was zu entscheiden ist</span></h2>
+<div class="h2sub">Sechs Punkte. Zu jedem eine Empfehlung — nichts davon ist eine
+  Verlegenheitsfrage.</div>
+
+<div class="entscheid">
+  <div class="enum">1</div>
+  <div class="etext">
+    <div class="efrage">GitHub Team für 4 $ pro Person und Monat?</div>
+    <div class="eempf"><b>Empfehlung: ja.</b> Ohne diesen Schritt bleibt „niemand macht etwas
+      kaputt" eine Absprache statt eines Riegels. Es ist der günstigste wirksame Schutz im
+      ganzen Vorschlag — und er bringt den Quellcode zugleich in Firmenbesitz.</div>
+  </div>
+</div>
+
+<div class="entscheid">
+  <div class="enum">2</div>
+  <div class="etext">
+    <div class="efrage">Auf welchem Vercel-Tarif läuft die Website?</div>
+    <div class="eempf"><b>Empfehlung: am Konto nachsehen.</b> Läuft sie auf dem kostenlosen
+      Tarif, gehört sie auf Pro — nicht aus technischen Gründen, sondern weil der kostenlose
+      Tarif kommerzielle Nutzung ausschließt.</div>
+  </div>
+</div>
+
+<div class="entscheid">
+  <div class="enum">3</div>
+  <div class="etext">
+    <div class="efrage">Wem gehören die Konten? (Quellcode, Betrieb, CRM, Google Ads)</div>
+    <div class="eempf"><b>Empfehlung: der Firma, nicht einer Person.</b> Heute hat der
+      Inhaber keinen Zugang zum eigenen Quellcode. Das ist unabhängig von jeder
+      Zusammenarbeit ein Zustand, den man nicht lassen sollte.</div>
+  </div>
+</div>
+
+<div class="entscheid">
+  <div class="enum">4</div>
+  <div class="etext">
+    <div class="efrage">Firmen-Mailadresse für Störungsmeldungen?</div>
+    <div class="eempf"><b>Empfehlung: ja, eine feste Adresse.</b> Der nächtliche Wächter kann
+      heute fehlerfrei Alarm schlagen, ohne dass jemand die Meldung liest.</div>
+  </div>
+</div>
+
+<div class="entscheid">
+  <div class="enum">5</div>
+  <div class="etext">
+    <div class="efrage">Wie soll ein Formular in der Testumgebung reagieren?</div>
+    <div class="eempf"><b>Empfehlung: gar nicht senden, aber Erfolg anzeigen.</b> Der
+      Entwickler sieht den vollständigen Ablauf, es geht nur nichts hinaus. Ein zweites
+      Testformular im CRM würde eine neue, ungeprüfte Anbindung schaffen, um eine geprüfte
+      zu schützen.</div>
+  </div>
+</div>
+
+<div class="entscheid">
+  <div class="enum">6</div>
+  <div class="etext">
+    <div class="efrage">Die 45 Testkontakte im CRM</div>
+    <div class="eempf"><b>Empfehlung: löschen.</b> Zu finden über den Vornamen
+      <span style="font-family:monospace;font-size:9pt">ZZTEST</span>,
+      <span style="font-family:monospace;font-size:9pt">PROBE</span> und
+      <span style="font-family:monospace;font-size:9pt">Pflichtfeld-*</span>. Danach
+      verhindert Baustein 1, dass neue entstehen.</div>
+  </div>
+</div>
+
+<h2 style="margin-top:10mm">Wie es weitergehen könnte</h2>
+<ul class="klar">
+  <li><strong>Welle 1</strong> braucht keine Freigabe und kostet nichts. Sie kann sofort
+      beginnen und beseitigt das teuerste Risiko.</li>
+  <li><strong>Welle 2</strong> macht das Projekt anschlussfähig — ebenfalls ohne Kosten.</li>
+  <li><strong>Welle 3</strong> braucht die Entscheidungen 1 bis 3.</li>
+</ul>
+
+<div class="fuss">
+  <p style="margin-bottom:2mm">
+    <b>Zur Verlässlichkeit dieser Angaben.</b> Erhoben am 7. und 8. September 2026 durch
+    vollständige Durchsicht des Projekts, Auszählung der veröffentlichten Dateien und
+    Abfragen bei den beteiligten Diensten. Preise an den Anbieterseiten geprüft.
+    Was nicht geprüft werden konnte, ist im Text ausdrücklich als solches gekennzeichnet —
+    das betrifft im Wesentlichen den Vercel-Tarif.
+  </p>
+  <p style="margin-bottom:0">
+    <b>Dieses Papier ist eine datierte Momentaufnahme, keine laufend aktualisierte Übersicht.</b>
+    Die Zahlen stimmen zum genannten Stand. Eine Seite, die sich selbst aktuell hält, ist
+    Baustein 8 des Vorschlags. Die technische Langfassung mit allen Belegstellen liegt im
+    Projekt unter <span style="font-family:monospace">docs/KONZEPT-2026-09-08-entwicklungsumgebung.md</span>.
+  </p>
+</div>
+
+</div>
+</body>
+</html>
