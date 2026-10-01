@@ -6,6 +6,19 @@
 > Nach Freigabe wird dieses Konzept 1:1 ins Repo gerettet: `docs/KONZEPT-2026-10-01-sichtbarkeit.md`
 > plus eine ansehbare Fassung `docs/KONZEPT-2026-10-01-sichtbarkeit.html`.
 
+> ## ⚠ Korrekturen bei der Umsetzung (01.10.2026, spät) — gehen dem Text unten vor
+> 1. **`validThrough` NICHT setzen** (S0-5, Teil 4.1). Google wörtlich: *„If a job posting never expires, or you do not know
+>    when the job will expire, do not include this property."* PERSOS schreibt die Berufsbilder dauerhaft aus, der alte
+>    Code-Kommentar (`jobsData.ts`) hatte recht. Umgesetzt wird nur das Feld `offen` (bei `false` entfällt das JobPosting).
+>    Der Prüfer meldet stattdessen ein **abgelaufenes** `validThrough`.
+> 2. **Unsichtbares FAQ-Schema der Stellen bleibt vorerst** (S0-3). Es trägt den Arbeitsvertrags-Satz „ist möglich", den der
+>    Owner am 19.09. bewusst stehen ließ. Entfernen erst nach Owner-Wort. Der Prüfer führt es als bekannten Hinweis.
+> 3. **Berlin-Reiter nicht angefasst** (S0-2): Sie tragen je nur einen Stellenlink, und das Menü verlinkt nach Welle 1 ohnehin
+>    30 Stellen von jeder Seite aus.
+> 4. Neuer Fund für die Abklärung (Stufe 2): **OTA / OP-Schwester fehlt im sichtbaren Menü**. `headerJobs.ts` führt sie unter
+>    dem Kategorie-Schlüssel `fachkraefte-wb` statt unter ihrem Stellen-Slug, der Filter wirft sie heraus. Ebenso fehlen
+>    Buchhaltung und Intern (gewollt?).
+
 ---
 
 ## TEIL 0 — Was ändert sich SICHTBAR? (Vorgabe des Auftraggebers: nichts ohne Abklärung)
