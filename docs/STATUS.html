@@ -53,7 +53,7 @@
   <header class="kopf">
     <h1>PERSOS Personal — Website</h1>
     <p class="unter">www.persos-personal.de · Pflege-Zeitarbeit Berlin · Astro statisch auf Vercel, Push auf main = live</p>
-    <p class="stand">Stand: <strong>02.10.2026, 00:06 Uhr</strong> · erzeugt aus gemessenen Daten,
+    <p class="stand">Stand: <strong>02.10.2026, 00:10 Uhr</strong> · erzeugt aus gemessenen Daten,
       nicht aus Erinnerung · <code>node docs/status/build.mjs</code></p>
     <nav class="sprung">
       <a href="#lage">Wie es gerade steht</a><a href="#nutzerwege">Kann ein Nutzer …?</a><a href="#features">Feature-Matrix</a><a href="#defekte">Defekte</a><a href="#entscheidungen">Offene Entscheidungen</a><a href="#naechstes">Was als Nächstes zählt</a>
@@ -93,15 +93,15 @@
 <li><span class="ampel">🟡</span> Büro-Stellen ohne internen Link (siehe Kennzahlen).</li>
 </ul></section>
 <section id="entscheidungen"><h2>Offene Entscheidungen</h2><ul>
-<li><strong>E0 — Push Welle 1</strong> (nur unsichtbare Änderungen, Pixelvergleich belegt). Empfehlung: freigeben.</li>
+<li><strong>E0 — Push Welle 1</strong> (nur unsichtbare Änderungen, Layout-Fingerabdruck belegt): <strong>vom Owner am 02.10. zurückgestellt</strong> — erst kommen die Gehälter, dann gemeinsam.</li>
 <li><strong>E4 — Welche Stellen sind wirklich offen?</strong> Geschlossene bekommen <code>offen: false</code>.</li>
-<li><strong>E4b — Stimmt 2.800–6.200 € für jede Stelle?</strong> Wenn nein: <code>baseSalary</code> weglassen, bis echte Spannen da sind.</li>
+<li><strong>E4b/E3 — Gehälter je Stelle:</strong> Owner liefert sie (angekündigt für 03.10.). Dann <code>baseSalary</code> je Stelle statt Einheitsspanne.</li>
 <li><strong>FAQ-Schema der Stellen entfernen?</strong> Es bringt PERSOS nichts (FAQ-Rich-Results nur für Behörden/Gesundheit) und widerspricht Googles Regeln, trägt aber den Arbeitsvertrags-Satz. Empfehlung: entfernen.</li>
 <li><strong>G1 — Search Console www-/Domain-Property:</strong> Zugang oder Exporte. Ohne sie ist kein Nutzen messbar.</li>
 <li><strong>G2 — Screenshot „Sitzwache Jobs Berlin“:</strong> steht PERSOS im Jobs-Kasten?</li>
 <li><strong>Abklärung mit dem Auftraggeber:</strong> alle sichtbaren Maßnahmen (Stufen 1–3) aus dem Konzept.</li>
 </ul></section>
-<section id="naechstes"><h2>Was als Nächstes zählt</h2><p>1. Owner-Wort zu E0 → Push → <code>gate-seo --live</code> → Indexierung der früher verwaisten Stellen in der Search Console beantragen. 2. G1/G2 einholen; 4 Wochen messen (Konzept Teil 0.4). 3. Freigabe-Seite für den Auftraggeber: Stufe-2-Fixes zuerst (toter Knopf, OTA im Menü), dann Snippets und <code>/jobs/</code>. 4. Liegengebliebene Branches (Pflegefachkraft-Seite, Ratgeber) nach Freigabe live bringen.</p></section>
+<section id="naechstes"><h2>Was als Nächstes zählt</h2><p>1. Gehälter vom Owner einpflegen (<code>baseSalary</code> je Stelle, <code>vorflug</code>), dann Owner-Wort zu E0 → Push → <code>gate-seo --live</code> → Indexierung der früher verwaisten Stellen in der Search Console beantragen. 2. G1/G2 einholen; 4 Wochen messen (Konzept Teil 0.4). 3. Freigabe-Seite für den Auftraggeber: Stufe-2-Fixes zuerst (toter Knopf, OTA im Menü), dann Snippets und <code>/jobs/</code>. 4. Liegengebliebene Branches (Pflegefachkraft-Seite, Ratgeber) nach Freigabe live bringen.</p></section>
 
   <section id="seo">
     <h2>SEO-Messung — automatisch</h2>
@@ -118,7 +118,11 @@
 
   <section id="verlauf">
     <h2>Verlauf</h2>
-    <h4>01.10.2026 — Welle 1 „unsichtbar“ gebaut (nicht gepusht)</h4>
+    <h4>02.10.2026 — Push zurückgestellt</h4>
+<ul>
+<li>Owner: Welle 1 noch nicht auf <code>main</code>; die genauen Gehälter kommen zuerst. Branch bleibt lokal, ohne Upstream.</li>
+</ul>
+<h4>01.10.2026 — Welle 1 „unsichtbar“ gebaut (nicht gepusht)</h4>
 <ul>
 <li><strong>Befund:</strong> Im ausgelieferten HTML verlinkte die Startseite 0 Stellen; 13 Stellen hatten keinen einzigen internen Link. Ursache: Menü und Reiter entstehen erst durch Hover/Klick, Google interagiert nicht mit Seiten.</li>
 <li><strong>Gebaut:</strong> Pflege-Menü und Reiter stehen jetzt vollständig im HTML (zugeklappt wie bisher); Brotkrumen in Canonical-Schreibweise; Feld <code>offen</code> für Stellen; SEO-Prüfer um Stellen-, JobPosting-, FAQ- und Brotkrumen-Regeln erweitert (zuerst rot auf dem alten Stand, lokal und live identisch; Gegenprobe mit eingebauten Defekten rot).</li>

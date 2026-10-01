@@ -48,16 +48,16 @@ Grundlage: `docs/KONZEPT-2026-10-01-sichtbarkeit.md` (Stufen 0–3, Belegregiste
 - 🟡 Büro-Stellen ohne internen Link (siehe Kennzahlen).
 
 ## Entscheidungen
-- **E0 — Push Welle 1** (nur unsichtbare Änderungen, Pixelvergleich belegt). Empfehlung: freigeben.
+- **E0 — Push Welle 1** (nur unsichtbare Änderungen, Layout-Fingerabdruck belegt): **vom Owner am 02.10. zurückgestellt** — erst kommen die Gehälter, dann gemeinsam.
 - **E4 — Welche Stellen sind wirklich offen?** Geschlossene bekommen `offen: false`.
-- **E4b — Stimmt 2.800–6.200 € für jede Stelle?** Wenn nein: `baseSalary` weglassen, bis echte Spannen da sind.
+- **E4b/E3 — Gehälter je Stelle:** Owner liefert sie (angekündigt für 03.10.). Dann `baseSalary` je Stelle statt Einheitsspanne.
 - **FAQ-Schema der Stellen entfernen?** Es bringt PERSOS nichts (FAQ-Rich-Results nur für Behörden/Gesundheit) und widerspricht Googles Regeln, trägt aber den Arbeitsvertrags-Satz. Empfehlung: entfernen.
 - **G1 — Search Console www-/Domain-Property:** Zugang oder Exporte. Ohne sie ist kein Nutzen messbar.
 - **G2 — Screenshot „Sitzwache Jobs Berlin“:** steht PERSOS im Jobs-Kasten?
 - **Abklärung mit dem Auftraggeber:** alle sichtbaren Maßnahmen (Stufen 1–3) aus dem Konzept.
 
 ## Naechstes
-1. Owner-Wort zu E0 → Push → `gate-seo --live` → Indexierung der früher verwaisten Stellen in der Search Console beantragen.
+1. Gehälter vom Owner einpflegen (`baseSalary` je Stelle, `vorflug`), dann Owner-Wort zu E0 → Push → `gate-seo --live` → Indexierung der früher verwaisten Stellen in der Search Console beantragen.
 2. G1/G2 einholen; 4 Wochen messen (Konzept Teil 0.4).
 3. Freigabe-Seite für den Auftraggeber: Stufe-2-Fixes zuerst (toter Knopf, OTA im Menü), dann Snippets und `/jobs/`.
 4. Liegengebliebene Branches (Pflegefachkraft-Seite, Ratgeber) nach Freigabe live bringen.
