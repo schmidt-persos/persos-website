@@ -103,12 +103,19 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.persos-personal.de" },
-    { "@type": "ListItem", "position": 2, "name": "Pflegekräfte", "item": "https://www.persos-personal.de/pflegekraefte" },
-    { "@type": "ListItem", "position": 3, "name": job.title, "item": `https://www.persos-personal.de/jobs/${job.slug}` }
+    // Schreibweise wie die Canonical (mit Schraegstrich), sonst nennt die Seite
+    // Google zwei Adressen fuer sich selbst.
+    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.persos-personal.de/" },
+    { "@type": "ListItem", "position": 2, "name": "Pflegekräfte", "item": "https://www.persos-personal.de/pflegekraefte/" },
+    { "@type": "ListItem", "position": 3, "name": job.title, "item": `https://www.persos-personal.de/jobs/${job.slug}/` }
   ]
 };
 
+// OFFEN (Owner): Dieses FAQ steht nur im Schema, nie sichtbar auf der Seite — Google
+// verlangt sichtbaren Inhalt, und FAQ-Rich-Results zeigt Google seit 2023 nur noch
+// fuer Behoerden- und Gesundheitsseiten. Es bleibt trotzdem stehen, weil es den
+// Arbeitsvertrags-Satz („ist möglich") traegt, den der Owner am 19.09. bewusst
+// stehen liess. Entfernen erst nach Owner-Wort (Konzept 2026-10-01, Teil 0).
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -147,13 +154,17 @@ const faqSchema = {
     }
   ]
 };
+
+// Nicht mehr offene Stelle: Seite bleibt (nie 404), aber ohne JobPosting — einer der
+// drei Wege, die Google zum Entfernen einer Stelle vorsieht.
+const structuredData = job.offen === false ? [breadcrumbSchema, faqSchema] : [jobSchema, breadcrumbSchema, faqSchema];
 ---
 
 <BaseLayout
   title={jobSeoTitle(job.title)}
   description={jobSeoDescription(job.heroTagline, job.introText)}
   ogTitle={`${job.title} in Berlin – PERSOS Personal`}
-  structuredData={[jobSchema, breadcrumbSchema, faqSchema] as any}
+  structuredData={structuredData as any}
 >
   <JobDetailPage job={job} client:load />
 </BaseLayout>

@@ -49,6 +49,13 @@ export type JobData = {
    * dauerhaft aus. Ein rollierendes validThrough waere schlicht falsch.
    */
   validThrough?: string;
+  /**
+   * false = Stelle ist besetzt oder pausiert. Die Seite bleibt erreichbar (nie 404,
+   * sonst gehen Links und Rankings verloren), traegt aber kein JobPosting mehr.
+   * Google verlangt, dass nicht mehr offene Stellen so verschwinden, sonst droht
+   * eine manuelle Massnahme. Fehlt das Feld, gilt die Stelle als offen.
+   */
+  offen?: boolean;
 };
 
 export type JobCategory = {
