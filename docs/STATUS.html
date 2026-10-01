@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERSOS Personal — Website — Status</title>
+<style>
+  :root{--bg:#fff;--fg:#14161a;--fg2:#5c6470;--linie:#e3e6ea;--flaeche:#f7f8fa;
+        --akzent:#1d4ed8;--gruen:#0f7b3d;--gelb:#9a6700;--rot:#b42318;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+        --bg:#0e1013;--fg:#eef1f5;--fg2:#9aa3b0;--linie:#242a32;--flaeche:#161a20;
+        --akzent:#7ea2ff;--gruen:#4ade80;--gelb:#fbbf24;--rot:#f87171;}}
+  :root[data-theme="dark"]{--bg:#0e1013;--fg:#eef1f5;--fg2:#9aa3b0;--linie:#242a32;
+        --flaeche:#161a20;--akzent:#7ea2ff;--gruen:#4ade80;--gelb:#fbbf24;--rot:#f87171;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:44px 22px 100px}
+  header.kopf{border-bottom:2px solid var(--linie);padding-bottom:26px;margin-bottom:34px}
+  h1{font-size:2.5rem;line-height:1.1;margin:0 0 8px;letter-spacing:-.025em}
+  .unter{color:var(--fg2);margin:0}
+  .stand{color:var(--fg2);font-size:.85rem;margin-top:14px}
+  h2{font-size:1.45rem;margin:52px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--linie)}
+  h4{font-size:1.02rem;margin:26px 0 8px}
+  p{margin:0 0 12px}
+  p,li,td,th,blockquote{overflow-wrap:anywhere}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  a{color:var(--akzent)}
+  code{font:500 .87em ui-monospace,SFMono-Regular,Menlo,monospace;
+       background:var(--flaeche);padding:1px 5px;border-radius:4px}
+  ul{margin:0 0 14px;padding-left:22px} li{margin:4px 0}
+  blockquote{margin:16px 0;padding:12px 18px;background:var(--flaeche);
+             border-left:3px solid var(--akzent);border-radius:0 8px 8px 0}
+  blockquote p{margin:0}
+  .kzband{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:28px 0}
+  .kz{background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;padding:16px}
+  .kz b{display:block;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .kz span{color:var(--fg2);font-size:.83rem}
+  .tabellenrahmen{overflow-x:auto;margin:0 0 18px;border:1px solid var(--linie);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  table.kompakt{font-size:.85rem}
+  th{text-align:left;background:var(--flaeche);font-weight:600;white-space:nowrap}
+  th,td{padding:8px 12px;border-bottom:1px solid var(--linie);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ampel{font-size:1.05em}
+  .leer{color:var(--fg2);font-style:italic}
+  nav.sprung{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav.sprung a{display:inline-block;padding:6px 13px;background:var(--flaeche);
+    border:1px solid var(--linie);border-radius:99px;text-decoration:none;
+    font-size:.85rem;color:var(--fg)}
+  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--linie);
+         color:var(--fg2);font-size:.85rem}
+</style>
+<div class="wrap">
+  <header class="kopf">
+    <h1>PERSOS Personal — Website</h1>
+    <p class="unter">www.persos-personal.de · Pflege-Zeitarbeit Berlin · Astro statisch auf Vercel, Push auf main = live</p>
+    <p class="stand">Stand: <strong>02.10.2026, 00:06 Uhr</strong> · erzeugt aus gemessenen Daten,
+      nicht aus Erinnerung · <code>node docs/status/build.mjs</code></p>
+    <nav class="sprung">
+      <a href="#lage">Wie es gerade steht</a><a href="#nutzerwege">Kann ein Nutzer …?</a><a href="#features">Feature-Matrix</a><a href="#defekte">Defekte</a><a href="#entscheidungen">Offene Entscheidungen</a><a href="#naechstes">Was als Nächstes zählt</a>
+      <a href="#seo">SEO-Messung</a><a href="#routen">Routen</a><a href="#verlauf">Verlauf</a>
+    </nav>
+  </header>
+
+  <div class="kzband"><div class="kz"><b>30</b><span>Stellenlinks im HTML der Startseite (vorher 0)</span></div><div class="kz"><b>50</b><span>eingehende Links je Stelle, Median (vorher 2)</span></div><div class="kz"><b>2</b><span>Stellen ohne internen Link (vorher 13)</span></div><div class="kz"><b>33</b><span>Stellenseiten mit JobPosting</span></div><div class="kz"><b>0</b><span>Befunde SEO-Prüfer lokal (vorher 92)</span></div><div class="kz"><b>27.922</b><span>Zeilen eigener Code (175 Dateien)</span></div><div class="kz"><b>2.057.603</b><span>Zeilen Code gesamt inkl. Bibliotheken</span></div><div class="kz"><b>6.213</b><span>Zeilen Projektdokumentation (44 Dateien)</span></div></div>
+
+  <section id="lage"><h2>Wie es gerade steht</h2><p><strong>Was gerade wahr ist:</strong> Die Website ist technisch gesund, aber Google sah die Wege zu den Stellen nicht — das Menü und die Reiter entstanden erst beim Darüberfahren bzw. Klicken, und Google klickt nicht. Welle 1 (Branch <code>feat/sichtbarkeit-welle-1</code>, <strong>nicht gepusht</strong>) schreibt diese Wege ins HTML, <strong>ohne dass sich für Besucher ein Pixel ändert</strong>. Live ist weiterhin der alte Stand.</p>
+<p>Grundlage: <code>docs/KONZEPT-2026-10-01-sichtbarkeit.md</code> (Stufen 0–3, Belegregister mit Google-Zitaten, Wortlaut-Nachweis). Wie groß der Traffic-Verlust wirklich ist, weiß niemand, solange die Search-Console-Daten der <strong>www</strong>-Property fehlen.</p></section>
+<section id="nutzerwege"><h2>Kann ein Nutzer …?</h2><div class="tabellenrahmen"><table><thead><tr><th>Ampel</th><th>Kann …</th><th>Stand</th></tr></thead><tbody>
+<tr><td><span class="ampel">🟡</span></td><td>… Google von jeder Seite aus die Pflege-Stellen finden?</td><td>lokal ja (Menü im HTML), <strong>live noch nein</strong> — wartet auf Push</td></tr>
+<tr><td><span class="ampel">🟡</span></td><td>… Google die Büro-Stellen (Buchhaltung, Intern) finden?</td><td>nein, kein Link irgendwo; nur sichtbar lösbar (Abklärung)</td></tr>
+<tr><td><span class="ampel">🟢</span></td><td>… eine Pflegekraft über das Menü eine Stelle öffnen?</td><td>ja, unverändert (Pixelvergleich, siehe Verlauf)</td></tr>
+<tr><td><span class="ampel">🟡</span></td><td>… eine Pflegekraft über das Menü die OTA-/OP-Stelle finden?</td><td>nein — fehlt im Menü (Datenfehler <code>headerJobs.ts</code>), sichtbar lösbar</td></tr>
+<tr><td><span class="ampel">🟢</span></td><td>… sich bewerben (alle Formularwege)?</td><td>ja, laut <code>vorflug</code></td></tr>
+<tr><td><span class="ampel">⚪</span></td><td>… eine Pflegekraft PERSOS im Google-Jobs-Kasten sehen?</td><td><strong>ungeprüft</strong> — Owner-Screenshot fehlt</td></tr>
+<tr><td><span class="ampel">⚪</span></td><td>… eine Klinik PERSOS bei „Pflegeleasing Berlin“ finden?</td><td><strong>ungeprüft</strong> — www-Property-Daten fehlen</td></tr>
+<tr><td><span class="ampel">🔴</span></td><td>… eine Klinik auf <code>/einrichtungen</code> „Unsere Services“ benutzen?</td><td>nein, der Knopf springt ins Leere (<code>KlinikenHero.tsx:89-93</code>)</td></tr>
+</tbody></table></div></section>
+<section id="features"><h2>Feature-Matrix</h2><div class="tabellenrahmen"><table><thead><tr><th>Funktion</th><th>gebaut</th><th>verdrahtet</th><th>befüllt</th><th>sichtbar (live)</th></tr></thead><tbody>
+<tr><td>Pflege-Menü im HTML (Stufe 0)</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟡</span> nach Push</td></tr>
+<tr><td>Reiter <code>/pflegekraefte</code> im HTML (Stufe 0)</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟡</span> nach Push</td></tr>
+<tr><td>Brotkrumen in Canonical-Schreibweise</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟡</span> nach Push</td></tr>
+<tr><td>Feld <code>offen</code> (geschlossene Stelle ohne JobPosting)</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">⚪</span> alle offen, Owner-Bestätigung fehlt</td><td><span class="ampel">🟡</span></td></tr>
+<tr><td>SEO-Prüfer Stellen/Schema</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span> in <code>vorflug</code></td><td><span class="ampel">🟢</span></td><td>—</td></tr>
+<tr><td>Stellenübersicht <code>/jobs/</code> (Stufe 3)</td><td><span class="ampel">🔴</span></td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Seite Pflegefachkraft Berlin</td><td><span class="ampel">🟢</span> Branch</td><td><span class="ampel">🟡</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🔴</span> nicht live</td></tr>
+<tr><td>Ratgeber Pflegereform</td><td><span class="ampel">🟢</span> Branch</td><td><span class="ampel">🟡</span></td><td><span class="ampel">🟡</span> Textfreigabe</td><td><span class="ampel">🔴</span> nicht live</td></tr>
+</tbody></table></div></section>
+<section id="defekte"><h2>Defekte</h2><ul>
+<li><span class="ampel">🔴</span> <code>/einrichtungen</code>: Knopf „Unsere Services“ zielt auf <code>#services</code>, die Marke gibt es nicht (<code>src/components/kliniken/KlinikenHero.tsx:89-93</code>) — sichtbare Korrektur, Abklärung.</li>
+<li><span class="ampel">🟡</span> OTA / OP-Schwester fehlt im Pflege-Menü: <code>src/data/headerJobs.ts</code> führt sie unter <code>fachkraefte-wb</code> statt <code>job-als-ota-op-schwester</code>.</li>
+<li><span class="ampel">🟡</span> Stellenseiten tragen ein FAQ-Schema, dessen Fragen nirgends auf der Seite stehen (<code>src/pages/jobs/[slug].astro</code>, <code>faqSchema</code>) — bewusst stehen gelassen, Owner-Entscheidung (Arbeitsvertrags-Satz).</li>
+<li><span class="ampel">🟡</span> Alle Stellen tragen dasselbe Gehalt 2.800–6.200 €/Monat im JobPosting (<code>[slug].astro</code>, <code>baseSalary</code>) — Google verlangt das tatsächliche Gehalt, keine Schätzung.</li>
+<li><span class="ampel">🟡</span> Büro-Stellen ohne internen Link (siehe Kennzahlen).</li>
+</ul></section>
+<section id="entscheidungen"><h2>Offene Entscheidungen</h2><ul>
+<li><strong>E0 — Push Welle 1</strong> (nur unsichtbare Änderungen, Pixelvergleich belegt). Empfehlung: freigeben.</li>
+<li><strong>E4 — Welche Stellen sind wirklich offen?</strong> Geschlossene bekommen <code>offen: false</code>.</li>
+<li><strong>E4b — Stimmt 2.800–6.200 € für jede Stelle?</strong> Wenn nein: <code>baseSalary</code> weglassen, bis echte Spannen da sind.</li>
+<li><strong>FAQ-Schema der Stellen entfernen?</strong> Es bringt PERSOS nichts (FAQ-Rich-Results nur für Behörden/Gesundheit) und widerspricht Googles Regeln, trägt aber den Arbeitsvertrags-Satz. Empfehlung: entfernen.</li>
+<li><strong>G1 — Search Console www-/Domain-Property:</strong> Zugang oder Exporte. Ohne sie ist kein Nutzen messbar.</li>
+<li><strong>G2 — Screenshot „Sitzwache Jobs Berlin“:</strong> steht PERSOS im Jobs-Kasten?</li>
+<li><strong>Abklärung mit dem Auftraggeber:</strong> alle sichtbaren Maßnahmen (Stufen 1–3) aus dem Konzept.</li>
+</ul></section>
+<section id="naechstes"><h2>Was als Nächstes zählt</h2><p>1. Owner-Wort zu E0 → Push → <code>gate-seo --live</code> → Indexierung der früher verwaisten Stellen in der Search Console beantragen. 2. G1/G2 einholen; 4 Wochen messen (Konzept Teil 0.4). 3. Freigabe-Seite für den Auftraggeber: Stufe-2-Fixes zuerst (toter Knopf, OTA im Menü), dann Snippets und <code>/jobs/</code>. 4. Liegengebliebene Branches (Pflegefachkraft-Seite, Ratgeber) nach Freigabe live bringen.</p></section>
+
+  <section id="seo">
+    <h2>SEO-Messung — automatisch</h2>
+    <p class="unter">Aus <code>scripts/gate-seo.mjs</code>: gezählt wird nur, was im ausgelieferten HTML steht —
+      genau das, was Google ohne Klick sieht. ⚪ = in dieser Umgebung noch nicht gemessen.</p>
+    <div class="tabellenrahmen"><table class="kompakt"><thead><tr><th>Messgröße</th><th>vorher (Build 01.10.)</th><th>jetzt lokal</th><th>live</th></tr></thead><tbody><tr><td>Stellenlinks im HTML der Startseite</td><td class="num">0</td><td class="num">30</td><td class="num">0</td></tr><tr><td>eingehende Links je Stelle (Median)</td><td class="num">2</td><td class="num">50</td><td class="num">2</td></tr><tr><td>Stellen ohne jeden internen Link</td><td class="num">13</td><td class="num">2</td><td class="num">13</td></tr><tr><td>Seiten mit JobPosting</td><td class="num">33</td><td class="num">33</td><td class="num">33</td></tr><tr><td>JobPosting abgelaufen</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>Brotkrumen ohne Schrägstrich</td><td class="num">75</td><td class="num">0</td><td class="num">75</td></tr><tr><td>Seiten mit unsichtbarem FAQ-Schema</td><td class="num">33</td><td class="num">33</td><td class="num">33</td></tr><tr><td>Befunde des Prüfers</td><td class="num">92</td><td class="num">0</td><td class="num">92</td></tr><tr><td>gemessen am</td><td class="num">2026-10-01 21:49 UTC</td><td class="num">2026-10-01 21:59 UTC</td><td class="num">2026-10-01 21:54 UTC</td></tr></tbody></table></div>
+  </section>
+
+  <section id="routen">
+    <h2>Routen</h2>
+    <p class="leer">⚪ Ungeprüft: Eine automatische Routenmessung (Status, Zeichen, Konsolenfehler, lokal gegen live)
+      gibt es in diesem Repo noch nicht. Die Sitemap-Adressen prüft <code>gate-seo --live</code> auf HTTP 200 und noindex.</p>
+  </section>
+
+  <section id="verlauf">
+    <h2>Verlauf</h2>
+    <h4>01.10.2026 — Welle 1 „unsichtbar“ gebaut (nicht gepusht)</h4>
+<ul>
+<li><strong>Befund:</strong> Im ausgelieferten HTML verlinkte die Startseite 0 Stellen; 13 Stellen hatten keinen einzigen internen Link. Ursache: Menü und Reiter entstehen erst durch Hover/Klick, Google interagiert nicht mit Seiten.</li>
+<li><strong>Gebaut:</strong> Pflege-Menü und Reiter stehen jetzt vollständig im HTML (zugeklappt wie bisher); Brotkrumen in Canonical-Schreibweise; Feld <code>offen</code> für Stellen; SEO-Prüfer um Stellen-, JobPosting-, FAQ- und Brotkrumen-Regeln erweitert (zuerst rot auf dem alten Stand, lokal und live identisch; Gegenprobe mit eingebauten Defekten rot).</li>
+<li><strong>Ergebnis lokal:</strong> Startseite 30 Stellenlinks, Median 50 eingehende Links je Stelle, 2 Stellen ohne Link (die zwei Büro-Stellen, nur sichtbar lösbar).</li>
+<li><strong>Korrigiert gegenüber dem Konzeptentwurf:</strong> kein <code>validThrough</code> (Google: bei unbefristet ausgeschriebenen Stellen weglassen); FAQ-Schema bleibt bis zur Owner-Entscheidung.</li>
+<li><strong>Was das bedeutet:</strong> Der Mechanismus ist behoben, sobald es live ist. Ob daraus Klicks werden, zeigt erst die Search Console nach 2–6 Wochen.</li>
+</ul>
+  </section>
+
+  <footer>
+    Diese Seite wird bei jeder Änderung am Projekt neu gebaut und liegt immer unter
+    <code>docs/STATUS.html</code>. Urteil und Entscheidungen stehen in
+    <code>docs/status/lage.md</code>, der Verlauf in <code>docs/status/verlauf.md</code>,
+    die Messwerte in <code>research/healthcheck/data/</code> (<code>seo-*.json</code> aus
+    <code>scripts/gate-seo.mjs</code>, <code>zeilen.json</code> aus <code>docs/status/zeilen.mjs</code>).
+  </footer>
+</div>
