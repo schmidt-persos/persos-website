@@ -2,6 +2,7 @@
 //
 //   node scripts/gate-seo.mjs          lokal: vercel.json + dist/ (nach dem Build)
 //   node scripts/gate-seo.mjs --live   gegen www.persos-personal.de (echte Antworten)
+//   node scripts/gate-seo.mjs --dist <ordner> --label vorher   anderen Build messen
 //
 // WARUM ES DIESES GATE GIBT: Bei der Umstellung von WordPress auf Astro wurden
 // die Weiterleitungen ohne Schraegstrich geschrieben (`/jobs`). WordPress fuehrt
@@ -20,12 +21,16 @@
 //   --live — misst die Wirkung: echte Statuscodes, echter Apex, echtes Robots-Meta.
 //
 // Drei Zustaende: 0 sauber · 1 konnte nicht laufen · 2 Befund.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
+const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
+// --dist <ordner>: einen anderen Build messen (z. B. den gesicherten Vorher-Stand).
+// --label <name>: Messdatei seo-<modus>-<name>.json statt seo-<modus>.json.
+const DIST = arg('--dist') ?? join(ROOT, 'dist');
+const LABEL = arg('--label');
 const WWW = 'https://www.persos-personal.de';
 const APEX = 'https://persos-personal.de';
 const LIVE = process.argv.includes('--live');
@@ -54,6 +59,9 @@ const BEWUSST_404 = ['/author/benjamin-haas/', '/category/uncategorized/', '/hel
 const SITEMAP_ERWARTET_MIN = 45; // live 52 am 20.09.; weniger heisst: der Filter frisst Seiten
 
 const befunde = [];
+// Messwerte fuer docs/STATUS.html (research/healthcheck/data/seo-<lokal|live>.json) —
+// die Statusseite setzt nur ein, was hier gemessen wurde, nie eine getippte Zahl.
+const messung = {};
 const hinweise = [];
 const zeile = (ok, text) => console.log(`  ${ok ? '✅' : '❌'} ${text}`);
 
@@ -112,6 +120,8 @@ function lokal() {
   if (geprueft !== locs.length) hinweise.push(`${locs.length - geprueft} Sitemap-Adressen ohne Datei`);
   console.log(`  ${locs.length} Adressen in der Sitemap, ${geprueft} Seiten gelesen.`);
 
+  stellenUndSchema(locs.filter((p) => seiteImBuild(p)).map((p) => ({ pfad: p, html: readFileSync(seiteImBuild(p), 'utf8') })));
+
   console.log('\n3) Apex 308');
   hinweise.push('Apex (307/308) ist eine Vercel-Domain-Einstellung — nur mit --live pruefbar, hier UEBERSPRUNGEN.');
   console.log('  ⊘  nur live pruefbar (--live)');
@@ -160,14 +170,19 @@ async function live() {
   const locs = [...(await sm.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (locs.length < SITEMAP_ERWARTET_MIN) nichtGelaufen(`Sitemap hat nur ${locs.length} Adressen (erwartet ≥ ${SITEMAP_ERWARTET_MIN}).`);
   let gelesen = 0;
+  const seiten = [];
   for (const loc of locs) {
     const r = await hole(loc); pruefe403(r, loc);
     if (r.status !== 200) { befunde.push(`Sitemap ${loc}: HTTP ${r.status}`); zeile(false, `${loc}: HTTP ${r.status}`); continue; }
     gelesen++;
-    const robots = (await r.text()).match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? '';
+    const html = await r.text();
+    seiten.push({ pfad: new URL(loc).pathname, html });
+    const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? '';
     if (/noindex/i.test(robots)) { befunde.push(`Sitemap ${new URL(loc).pathname}: ${robots}`); zeile(false, `${new URL(loc).pathname}: ${robots}`); }
   }
   console.log(`  ${locs.length} Adressen in der Sitemap, ${gelesen} mit HTTP 200 gelesen.`);
+
+  stellenUndSchema(seiten);
 
   console.log('\n3) Apex dauerhaft auf www');
   const a = await hole(`${APEX}/`); pruefe403(a, APEX);
@@ -177,6 +192,121 @@ async function live() {
   zeile(apexOk, `${APEX}/ → ${a.status} ${zielApex}`);
 }
 
+// ---------------------------------------------------------------- Stellen + Schema
+//
+// WARUM (Konzept docs/KONZEPT-2026-10-01-sichtbarkeit.md, Teil 1.4 + 5):
+// Google klickt nicht und faehrt nicht ueber Menues — „Google Search does not
+// interact with your page" (Search Central, Lazy loading). Am 01.10.2026 stand
+// im ausgelieferten HTML der Startseite KEIN einziger Stellenlink, obwohl das
+// Menue ~30 zeigt: es entsteht erst beim Darueberfahren. 13 von 33 Stellen hatten
+// null eingehende Links. Gezaehlt wird deshalb nur, was im HTML steht — genau
+// das, was ein Crawler ohne Klick sieht. Beide Wege (lokal/live) lesen dieselben
+// Sitemap-Seiten, damit lokal gruen auch live gruen bedeutet.
+
+const MIN_EINGEHEND = 3;       // jede Stelle: Uebersicht/Menue + 2 Geschwister
+const MIN_STELLEN_START = 30;  // Startseite: das Pflege-Menue traegt 30 Stellen
+// Bueroberufe, die in keinem Menue stehen. Ohne SICHTBARE Aenderung nicht anzubinden
+// (Stufe 2, Abklaerung mit dem Auftraggeber). Benannt statt verschwiegen; jede
+// weitere Stelle ohne Links bleibt ein Befund.
+const BEKANNT_OHNE_LINKS = ['/jobs/buchhaltung-sachbearbeitung', '/jobs/intern-bei-persos-personalmanagement'];
+const ohneEnde = (h) => h.replace(/[#?].*$/, '').replace(/\/$/, '');
+
+function jsonLd(html) {
+  const bloecke = [];
+  for (const m of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const d = JSON.parse(m[1]);
+      for (const x of [d].flat()) bloecke.push(...(x['@graph'] ?? [x]));
+    } catch { bloecke.push({ '@type': 'UNLESBAR' }); }
+  }
+  return bloecke;
+}
+
+// Was ein Mensch auf der Seite lesen kann: ohne Skripte, Styles und Tags.
+function sichtbarerText(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'")
+    .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+}
+
+function stellenUndSchema(seiten) {
+  console.log('\n4) Wege zu den Stellen (Links im ausgelieferten HTML, ohne Klick)');
+  const stellen = seiten.map((s) => ohneEnde(s.pfad)).filter((p) => /^\/jobs\/[^/]+$/.test(p));
+  const eingehend = new Map(stellen.map((p) => [p, new Set()]));
+  const jeSeite = new Map();
+  for (const s of seiten) {
+    const quelle = ohneEnde(s.pfad);
+    const ziele = new Set();
+    for (const m of s.html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
+      const z = ohneEnde(m[1].startsWith(WWW) ? m[1].slice(WWW.length) : m[1]);
+      if (eingehend.has(z) && z !== quelle) { eingehend.get(z).add(quelle); ziele.add(z); }
+    }
+    jeSeite.set(quelle, ziele.size);
+  }
+  const start = jeSeite.get('') ?? 0;
+  const startOk = start >= MIN_STELLEN_START;
+  if (!startOk) befunde.push(`Startseite verlinkt im HTML ${start} Stellen (erwartet ≥ ${MIN_STELLEN_START})`);
+  zeile(startOk, `Startseite: ${start} Stellen im HTML verlinkt`);
+  Object.assign(messung, { stellen: stellen.length, startseiteStellen: start,
+    seitenGelesen: seiten.length });
+  const alleSchwach = [...eingehend].filter(([, q]) => q.size < MIN_EINGEHEND).sort((a, b) => a[1].size - b[1].size);
+  const schwach = alleSchwach.filter(([p]) => !BEKANNT_OHNE_LINKS.includes(p));
+  const bekannt = alleSchwach.filter(([p]) => BEKANNT_OHNE_LINKS.includes(p));
+  if (bekannt.length) hinweise.push(`${bekannt.length} Bueroberufe ohne interne Links — BEKANNT, nur sichtbar loesbar: ${bekannt.map(([p]) => p).join(' · ')}`);
+  const zahlen = [...eingehend].map(([, q]) => q.size).sort((a, b) => a - b);
+  console.log(`  eingehende Links je Stelle: min ${zahlen[0]} · Median ${zahlen[Math.floor(zahlen.length / 2)]} · max ${zahlen.at(-1)}`);
+  Object.assign(messung, { eingehendMin: zahlen[0], eingehendMedian: zahlen[Math.floor(zahlen.length / 2)],
+    stellenOhneLinks: alleSchwach.filter(([, q]) => q.size === 0).map(([p]) => p),
+    stellenUnterMinimum: alleSchwach.map(([p]) => p) });
+  for (const [p, q] of schwach) befunde.push(`${p}: ${q.size} eingehende Links im HTML (erwartet ≥ ${MIN_EINGEHEND})`);
+  zeile(!schwach.length, `${stellen.length} Stellen, davon ${schwach.length} mit < ${MIN_EINGEHEND} eingehenden Links` +
+    (schwach.length ? ` (${schwach.filter(([, q]) => q.size === 0).length} mit 0)` : ''));
+
+  console.log('\n5) Strukturierte Daten (JobPosting · FAQ · Brotkrume)');
+  const heute = new Date().toISOString().slice(0, 10);
+  let ohneAblauf = 0, faqUnsichtbar = 0, faqBekannt = 0, krumeOhneEnde = 0;
+  for (const s of seiten) {
+    const ld = jsonLd(s.html);
+    const text = ld.some((x) => x['@type'] === 'FAQPage') ? sichtbarerText(s.html) : '';
+    for (const x of ld) {
+      if (x['@type'] === 'UNLESBAR') befunde.push(`${s.pfad}: JSON-LD nicht lesbar`);
+      // Google: validThrough nur, wenn die Stelle ein Ablaufdatum hat („If a job posting
+      // never expires … do not include this property"). Ein Datum in der Vergangenheit
+      // heisst aber: Stelle abgelaufen und trotzdem ausgezeichnet — das darf nie live gehen.
+      if (x['@type'] === 'JobPosting' && x.validThrough && x.validThrough.slice(0, 10) <= heute) {
+        ohneAblauf++; befunde.push(`${s.pfad}: JobPosting abgelaufen (validThrough ${x.validThrough})`);
+      }
+      // Schema-Inhalt muss auf der Seite stehen; FAQ-Rich-Results gibt es fuer PERSOS ohnehin nicht.
+      if (x['@type'] === 'FAQPage') {
+        const fehlt = (x.mainEntity ?? []).filter((q) => !text.includes(String(q.name).replace(/\s+/g, ' ').trim()));
+        if (fehlt.length) {
+          faqUnsichtbar++;
+          // Stellenseiten: bekannt und bewusst offen (Arbeitsvertrags-Satz, Owner 19.09.) —
+          // benannt statt verschwiegen, aber kein Befund, solange der Owner nicht entschieden hat.
+          if (/^\/jobs\//.test(s.pfad)) faqBekannt++;
+          else befunde.push(`${s.pfad}: FAQ-Schema mit ${fehlt.length} Frage(n), die nicht auf der Seite stehen`);
+        }
+      }
+      // Brotkrume in derselben Schreibweise wie die Canonical (mit Schraegstrich).
+      if (x['@type'] === 'BreadcrumbList') {
+        for (const e of x.itemListElement ?? []) {
+          const u = typeof e.item === 'string' ? e.item : e.item?.['@id'];
+          if (u && u.startsWith(WWW) && !new URL(u).pathname.endsWith('/')) {
+            krumeOhneEnde++; befunde.push(`${s.pfad}: Brotkrume ${new URL(u).pathname} ohne Schraegstrich`);
+          }
+        }
+      }
+    }
+  }
+  Object.assign(messung, { jobPostingAbgelaufen: ohneAblauf, faqUnsichtbarSeiten: faqUnsichtbar,
+    brotkrumenOhneSchraegstrich: krumeOhneEnde,
+    jobPostingSeiten: seiten.filter((x) => jsonLd(x.html).some((y) => y['@type'] === 'JobPosting')).length });
+  zeile(!ohneAblauf, `Kein JobPosting mit abgelaufenem validThrough (${ohneAblauf} abgelaufen)`);
+  zeile(faqUnsichtbar === faqBekannt, `FAQ-Schema nur mit sichtbaren Fragen (${faqUnsichtbar - faqBekannt} unbekannte Abweichungen)`);
+  if (faqBekannt) hinweise.push(`${faqBekannt} Stellenseiten mit unsichtbarem FAQ-Schema — BEKANNT, Owner-Entscheidung offen (Arbeitsvertrags-Satz, Konzept 2026-10-01).`);
+  zeile(!krumeOhneEnde, `Brotkrumen in Canonical-Schreibweise (${krumeOhneEnde} Abweichungen)`);
+}
+
 // ---------------------------------------------------------------- Ausgabe
 
 console.log(`SEO-Gate — ${LIVE ? 'LIVE gegen ' + WWW : 'lokal (vercel.json + dist/)'}`);
@@ -184,6 +314,16 @@ if (LIVE) await live(); else lokal();
 
 console.log(`\n  Bewusst 404, nicht geprueft: ${BEWUSST_404.join(' · ')}`);
 for (const h of hinweise) console.log(`  ⊘  ${h}`);
+messung.erhoben = new Date().toISOString();
+messung.modus = LIVE ? 'live' : 'lokal';
+messung.befunde = befunde.length;
+messung.befundListe = befunde;
+messung.hinweise = hinweise;
+{
+  const ordner = join(ROOT, 'research', 'healthcheck', 'data');
+  mkdirSync(ordner, { recursive: true });
+  writeFileSync(join(ordner, `seo-${messung.modus}${LABEL ? '-' + LABEL : ''}.json`), JSON.stringify(messung, null, 2) + '\n');
+}
 if (befunde.length) {
   console.log(`\n❌ ${befunde.length} Befund(e):`);
   for (const b of befunde) console.log(`   · ${b}`);
