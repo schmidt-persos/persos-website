@@ -136,7 +136,6 @@ const BerufsgruppenTabs = () => {
     document.getElementById("bewerbung")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const jobs = JOBS_BY_KAT[activeKat] || [];
 
   return (
     <section className="relative py-16 md:py-24 bg-white">
@@ -220,10 +219,14 @@ const BerufsgruppenTabs = () => {
           </div>
         </AnimatedSection>
 
-        {/* ── Alle Jobs der aktiven Kategorie ── */}
-        <div key={activeKat}>
+        {/* ── Alle Jobs, jede Kategorie im HTML; sichtbar nur die gewaehlte ──
+            Vorher stand nur die aktive Kategorie im HTML, die uebrigen Stellen
+            existierten fuer Google nicht (Konzept 2026-10-01, Teil 1.4). Der Schluessel
+            wechselt beim Aktivwerden, damit die Liste wie bisher neu eingefuegt wird. */}
+        {KATEGORIEN.map((kat) => (
+        <div key={activeKat === kat.id ? `aktiv-${kat.id}` : kat.id} hidden={activeKat !== kat.id}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {jobs.map((job, i) => (
+            {(JOBS_BY_KAT[kat.id] || []).map((job, i) => (
               <a
                 key={`${job.slug}-${i}`}
                 href={`/jobs/${job.slug}`}
@@ -270,6 +273,7 @@ const BerufsgruppenTabs = () => {
             </button>
           </div>
         </div>
+        ))}
       </div>
     </section>
   );

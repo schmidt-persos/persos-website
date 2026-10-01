@@ -92,7 +92,6 @@ const Header = () => {
       return true;
     });
   };
-  const activeJobs = getJobsForGroup(activeGroup);
 
   const colorMap: Record<string, string> = {
     sky: "bg-sky-50 text-sky-700 border-sky-200",
@@ -132,9 +131,13 @@ const Header = () => {
                 </a>
 
                 {/* ── Pflege Mega-Menu – 2 Stufen ── */}
-                {link.hasDropdown === "pflege" && openDropdown === "pflege" && (
+                {/* Immer im HTML, zugeklappt per `hidden`: Google klickt und faehrt nicht ueber
+                    Menues, ein erst beim Hover eingefuegtes Menue existiert fuer Suchmaschinen
+                    nicht (Konzept 2026-10-01, Teil 1.4). Sichtbar aendert sich nichts — die
+                    Einblend-Animation startet, sobald das Element von display:none sichtbar wird. */}
+                {link.hasDropdown === "pflege" && (
                   <div
-                    className="absolute top-full left-1/2 -translate-x-1/2 pt-2"
+                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-2${openDropdown === "pflege" ? "" : " hidden"}`}
                     onMouseEnter={() => openDrop("pflege")}
                     onMouseLeave={closeDrop}
                   >
@@ -169,8 +172,10 @@ const Header = () => {
 
                       {/* Stufe 2: Spezifische Jobs */}
                       <div className="p-4">
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 transition-all duration-150">
-                          {activeJobs.map((job) => (
+                        {/* Alle Gruppen im HTML, nur die gewaehlte sichtbar (wie bisher). */}
+                        {pflege2Stufen.map((_, gi) => (
+                        <div key={gi} className={`grid grid-cols-2 gap-x-4 gap-y-0.5 transition-all duration-150${gi === activeGroup ? "" : " hidden"}`}>
+                          {getJobsForGroup(gi).map((job) => (
                             <a
                               key={`${job.slug}-${job.shortTitle}`}
                               href={`/jobs/${job.slug}`}
@@ -181,6 +186,7 @@ const Header = () => {
                             </a>
                           ))}
                         </div>
+                        ))}
                         <div className="border-t border-slate-100 pt-3 mt-3 flex items-center justify-between">
                           <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
                             Alle Jobs ansehen <ArrowRight className="w-3 h-3" />
