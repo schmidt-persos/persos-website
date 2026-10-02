@@ -63,16 +63,20 @@ const jobSchema = {
   "datePosted": datePosted,
   // validThrough nur, wenn die Stelle wirklich befristet ausgeschrieben ist.
   ...(job.validThrough ? { "validThrough": job.validThrough } : {}),
-  "baseSalary": {
+  // Nur mit tatsaechlichem Gehalt laut Owner (job.gehalt). Bis 02.10.2026 stand hier
+  // fuer alle 33 Stellen dieselbe Schaetzspanne 2.800–6.200 €/Monat — Google verlangt
+  // aber „the actual base salary … (not an estimate)". Ohne Angabe: Feld weglassen.
+  ...(job.gehalt ? { "baseSalary": {
     "@type": "MonetaryAmount",
     "currency": "EUR",
     "value": {
       "@type": "QuantitativeValue",
-      "minValue": 2800,
-      "maxValue": 6200,
-      "unitText": "MONTH"
+      ...(job.gehalt.wert !== undefined ? { "value": job.gehalt.wert } : {}),
+      ...(job.gehalt.von !== undefined ? { "minValue": job.gehalt.von } : {}),
+      ...(job.gehalt.bis !== undefined ? { "maxValue": job.gehalt.bis } : {}),
+      "unitText": job.gehalt.einheit
     }
-  },
+  } } : {}),
   "hiringOrganization": {
     "@type": "Organization",
     "name": "PERSOS Personal Services GmbH",

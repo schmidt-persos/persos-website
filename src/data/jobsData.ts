@@ -56,6 +56,15 @@ export type JobData = {
    * eine manuelle Massnahme. Fehlt das Feld, gilt die Stelle als offen.
    */
   offen?: boolean;
+  /**
+   * Tatsaechlicher Bruttolohn laut Owner — NIE ein Vergleichswert oder eine Schaetzung.
+   * Google: baseSalary = „The actual base salary for the job, as provided by the
+   * employer (not an estimate)". Fehlt das Feld, entfaellt baseSalary im JobPosting
+   * (erlaubt, das Feld ist nur empfohlen). Entweder `wert` oder `von`/`bis`.
+   * Der rechnerische Bruttovergleichswert (inkl. steuerfreier Leistungen) gehoert
+   * hier ausdruecklich NICHT hinein — er wird nicht ausgezahlt.
+   */
+  gehalt?: { wert?: number; von?: number; bis?: number; einheit: "HOUR" | "MONTH" };
 };
 
 export type JobCategory = {
@@ -487,6 +496,8 @@ export const jobsData: JobData[] = [
   // 9. GKP
   {
     slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
+    // Owner 02.10.2026: „Der tatsaechlich abgerechnete Bruttostundenlohn betraegt 27,75 €."
+    gehalt: { wert: 27.75, einheit: "HOUR" },
     title: "Examinierte/r Gesundheits- und Krankenpfleger/in (m/w/d)",
     category: "Fachkräfte",
     categorySlug: "fachkraefte",
@@ -527,6 +538,8 @@ export const jobsData: JobData[] = [
   // 10. Krankenschwester/-pfleger
   {
     slug: "job-als-krankenschwester-und-krankenpfleger",
+    // Owner 02.10.2026: „Der tatsaechlich abgerechnete Bruttostundenlohn betraegt 27,75 €."
+    gehalt: { wert: 27.75, einheit: "HOUR" },
     title: "Krankenschwester/-pfleger – Pflegefachkraft (m/w/d)",
     category: "Fachkräfte",
     categorySlug: "fachkraefte",
@@ -567,6 +580,8 @@ export const jobsData: JobData[] = [
   // 11. OTA / OP-Schwester
   {
     slug: "job-als-ota-op-schwester",
+    // Owner 02.10.2026: tatsaechlicher Bruttostundenlohn 33,00 € (20,27 € Tarif + 12,73 € OTA-Zulage).
+    gehalt: { wert: 33.0, einheit: "HOUR" },
     title: "OTA / OP-Schwester (m/w/d)",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fachkraefte-wb",
