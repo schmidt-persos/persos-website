@@ -1,3 +1,9 @@
+### 02.10.2026 abends — Ohne Gehaltstabelle weiter, Vorschläge für Ben gebaut (nichts gepusht)
+- **Welle 1** (unsichtbar): Einheitsgehalt raus; `baseSalary` nur noch bei {{seo-lokal.gehaltStellen}} Stellen mit tatsächlichem Owner-Lohn. Prüfregel zuerst rot (33 von 33 gleich), Gegenprobe min > max rot.
+- **Zweig `stufe-1-2`** (sichtbar, Freigabe offen): toter Knopf, OTA im Menü, Vergütungs-Block OTA nach Owner-Text, sichtbare FAQ, klare Google-Texte für 34 Seiten; {{seo-lokal.titelAbgeschnitten}} Titel noch abgeschnitten (vorher 5, Prüfregel neu).
+- `vorflug` 11/11 grün. Zwei Mängel in den Handy-Aufnahmen selbst gefunden und behoben (Euro-Zeichen allein in der Zeile, Naht im FAQ).
+- **Was das bedeutet:** Alles ist fertig gebaut; live geht es erst mit Bens Häkchen und dem Push-Wort.
+
 ### 02.10.2026 — Push zurückgestellt
 - Owner: Welle 1 noch nicht auf `main`; die genauen Gehälter kommen zuerst. Branch bleibt lokal, ohne Upstream.
 
