@@ -89,7 +89,7 @@ const KlinikenHero = () => {
                 <GradientButton variant="accent" onClick={() => scrollTo("anfrage")}>
                   Kostenlose Beratung <ArrowRight className="w-4 h-4" />
                 </GradientButton>
-                <GradientButton variant="outline" onClick={() => scrollTo("services")}>
+                <GradientButton variant="outline" onClick={() => scrollTo("arbeitnehmerueberlassung")}>
                   Unsere Services
                 </GradientButton>
               </div>
