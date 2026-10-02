@@ -13,15 +13,19 @@ const StellenFaq = ({ job }: { job: { title: string } }) => {
           <h2 className="font-heading font-bold text-2xl md:text-3xl text-slate-900 mb-8">Häufige Fragen zur Stelle</h2>
           <div className="space-y-3">
             {eintraege.map((e, i) => (
-              <details key={i} className="group persos-gradient-border">
-                <summary className="persos-gradient-border-inner flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-heading font-bold text-slate-900 [&::-webkit-details-marker]:hidden">
-                  <span>{e.frage}</span>
-                  <ChevronDown className="w-5 h-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
-                </summary>
-                <div className="persos-gradient-border-inner px-5 pb-5 -mt-1">
-                  <p className="text-slate-600 leading-relaxed">{e.antwort}</p>
-                </div>
-              </details>
+              // Rahmen aussen, EINE Innenflaeche fuer Frage + Antwort — sonst entsteht
+              // aufgeklappt eine Naht mit Kerbe zwischen den beiden (Aufnahme 02.10.).
+              <div key={i} className="persos-gradient-border">
+                <details className="group persos-gradient-border-inner !p-0">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-heading font-bold text-slate-900 [&::-webkit-details-marker]:hidden">
+                    <span>{e.frage}</span>
+                    <ChevronDown className="w-5 h-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <div className="px-5 pb-5 -mt-1">
+                    <p className="text-slate-600 leading-relaxed">{e.antwort}</p>
+                  </div>
+                </details>
+              </div>
             ))}
           </div>
         </div>
