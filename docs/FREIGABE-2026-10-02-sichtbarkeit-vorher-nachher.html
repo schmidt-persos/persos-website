@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERSOS · Freigabe Vorher/Nachher</title>
+<style>
+:root{--bg:#f6f7f9;--karte:#fff;--text:#14202e;--leise:#5b6878;--linie:#dfe4ea;--alt:#9a3412;--altbg:#fff1e8;--neu:#166534;--neubg:#e9f8ee;--akzent:#1d5fa8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141a;--karte:#18202a;--text:#e8edf3;--leise:#9aa7b6;--linie:#2b3644;--alt:#fdba74;--altbg:#3a2417;--neu:#86efac;--neubg:#17331f;--akzent:#7fb3ee}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:0}
+.lead{color:var(--leise);margin:0 0 24px;max-width:780px}
+.uebersicht{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:18px 20px;margin-bottom:28px}
+.uebersicht ol{margin:8px 0 0;padding-left:22px}.uebersicht li{margin:4px 0}.uebersicht a{color:var(--akzent)}
+.uebersicht .klein{color:var(--leise);font-size:14px;margin:12px 0 0}
+.massnahme{background:var(--karte);border:1px solid var(--linie);border-radius:16px;padding:22px;margin:0 0 28px}
+.massnahme header{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+.nr{flex:none;width:34px;height:34px;border-radius:50%;background:var(--akzent);color:#fff;display:grid;place-items:center;font-weight:700}
+.meta{margin:2px 0 0;color:var(--leise);font-size:14px}.satz{margin:0 0 10px;max-width:860px}.hinweis{color:var(--leise);font-size:14px;margin:0 0 10px}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.paar.handy{grid-template-columns:repeat(2,minmax(0,300px));justify-content:start}
+figure{margin:0}figcaption{margin-bottom:6px}
+img{display:block;width:100%;height:auto;border:1px solid var(--linie);border-radius:10px;background:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px}
+.tag.alt{color:var(--alt);background:var(--altbg)}.tag.neu{color:var(--neu);background:var(--neubg)}
+.fehlt{padding:30px;border:1px dashed var(--linie);border-radius:10px;color:var(--leise);font-size:14px}
+.entscheidung{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-top:1px solid var(--linie);padding-top:14px;margin-top:6px}
+.entscheidung label{display:flex;gap:6px;align-items:center}.aenderung{flex:1 1 240px;padding:7px 10px;border:1px solid var(--linie);border-radius:8px;background:var(--bg);color:var(--text)}
+details.mehr summary{cursor:pointer;color:var(--akzent);margin:6px 0}
+.tpaar>div,figure{min-width:0}.treffer{overflow-wrap:anywhere}
+.tpaar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--linie)}
+.treffer{margin-top:6px;padding:12px 14px;border:1px solid var(--linie);border-radius:10px;background:var(--bg)}
+.treffer .url{font-size:13px;color:var(--leise)}.treffer .titel{font-size:19px;color:var(--akzent);margin:2px 0}
+.treffer .beschr{font-size:14px}.treffer .mass{font-size:12px;color:var(--leise);margin-top:6px}
+@media (max-width:760px){.paar,.tpaar{grid-template-columns:minmax(0,1fr)}.paar.handy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><main>
+<h1>PERSOS – Vorschläge zur Freigabe</h1>
+<p class="lead">Stand 2. Oktober 2026 um 16:41. Nichts davon ist live. Links steht jeweils, wie es heute auf www.persos-personal.de aussieht, rechts der Vorschlag. Bitte je Punkt ankreuzen – „Nein“ ist genauso hilfreich wie „Ja“.</p>
+<div class="uebersicht"><strong>Auf einen Blick</strong><ol>
+<li><a href="#m1">Knopf „Unsere Services“ funktioniert</a> – klein sichtbar</li>
+<li><a href="#m2">OTA / OP-Schwester im Menü</a> – klein sichtbar</li>
+<li><a href="#m3">Vergütung auf der OTA-Stelle (Ihr Text)</a> – sichtbar, neuer Abschnitt</li>
+<li><a href="#m4">Häufige Fragen sichtbar auf jeder Stelle</a> – sichtbar, neuer Abschnitt</li>
+<li><a href="#m5">Texte im Google-Ergebnis</a> – nur bei Google sichtbar, nicht auf der Seite (6 Titel, 33 Beschreibungen)</li>
+</ol>
+<p class="klein">Bereits erledigt und für Besucher unsichtbar (ohne Bild): Alle Stellen stehen jetzt im Code des Menüs, damit Google sie findet; das geschätzte Einheitsgehalt 2.800–6.200 € für alle Stellen wurde aus den Google-Daten entfernt – Google erlaubt dort nur tatsächliche Gehälter.</p></div>
+
+<section class="massnahme" id="m1">
+  <header><span class="nr">1</span><div><h2>Knopf „Unsere Services“ funktioniert</h2><p class="meta">klein sichtbar · /einrichtungen/</p></div></header>
+  <p class="satz">Heute passiert beim Klick auf „Unsere Services“ nichts – das Sprungziel gibt es nicht. Nachher springt die Seite zu Ihren Leistungen (Arbeitnehmerüberlassung). Text und Aussehen des Knopfs bleiben gleich.</p>
+  <p class="hinweis">Gezeigt ist jeweils der Bildschirm <em>nach</em> dem Klick.</p>
+  
+  <div class="paar computer">
+    <figure><figcaption><span class="tag alt">Vorher · Computer</span></figcaption><a href="screenshots/freigabe-2026-10-02/vorher/c1-computer-nach-klick.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/vorher/c1-computer-nach-klick.webp" alt="Knopf „Unsere Services“ funktioniert vorher" loading="lazy"></a></figure>
+    <figure><figcaption><span class="tag neu">Nachher · Computer</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c1-computer-nach-klick.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c1-computer-nach-klick.webp" alt="Knopf „Unsere Services“ funktioniert nachher" loading="lazy"></a></figure>
+  </div>
+  <div class="paar handy">
+    <figure><figcaption><span class="tag alt">Vorher · Handy</span></figcaption><a href="screenshots/freigabe-2026-10-02/vorher/c1-handy-nach-klick.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/vorher/c1-handy-nach-klick.webp" alt="Knopf „Unsere Services“ funktioniert vorher" loading="lazy"></a></figure>
+    <figure><figcaption><span class="tag neu">Nachher · Handy</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c1-handy-nach-klick.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c1-handy-nach-klick.webp" alt="Knopf „Unsere Services“ funktioniert nachher" loading="lazy"></a></figure>
+  </div>
+  
+  
+  <div class="entscheidung" role="group" aria-label="Entscheidung 1">
+    <strong>Ihre Entscheidung zu 1:</strong>
+    <label><input type="radio" name="e1"> Ja, so umsetzen</label>
+    <label><input type="radio" name="e1"> Nein</label>
+    <label><input type="radio" name="e1"> Ja, mit Änderung:</label>
+    <input type="text" class="aenderung" placeholder="Änderung hier notieren">
+  </div>
+</section>
+
+<section class="massnahme" id="m2">
+  <header><span class="nr">2</span><div><h2>OTA / OP-Schwester im Menü</h2><p class="meta">klein sichtbar · Hauptmenü „Pflegekräfte“ → Fachweiterbildung</p></div></header>
+  <p class="satz">Die Stelle OTA / OP-Schwester war im Menü vorgesehen, fiel aber durch einen Datenfehler heraus. Sie hat bei Google 1.076 Einblendungen (Position 18,8) und ist die meistgesuchte Fachstelle ohne Menüplatz. Nachher steht sie in der Gruppe „Fachweiterbildung“.</p>
+  <p class="hinweis">Nebenbefund, nicht geändert: Die Gruppe zeigt heute schon viele Stellen doppelt (z. B. „IMC“ und „FGKP IMC“ führen auf dieselbe Seite). Wenn Sie möchten, räumen wir die Liste in einem zweiten Schritt auf.</p>
+  
+  <div class="paar computer">
+    <figure><figcaption><span class="tag alt">Vorher · Computer</span></figcaption><a href="screenshots/freigabe-2026-10-02/vorher/c2-computer.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/vorher/c2-computer.webp" alt="OTA / OP-Schwester im Menü vorher" loading="lazy"></a></figure>
+    <figure><figcaption><span class="tag neu">Nachher · Computer</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c2-computer.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c2-computer.webp" alt="OTA / OP-Schwester im Menü nachher" loading="lazy"></a></figure>
+  </div>
+  <div class="paar handy">
+    <figure><figcaption><span class="tag alt">Vorher · Handy</span></figcaption><a href="screenshots/freigabe-2026-10-02/vorher/c2-handy.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/vorher/c2-handy.webp" alt="OTA / OP-Schwester im Menü vorher" loading="lazy"></a></figure>
+    <figure><figcaption><span class="tag neu">Nachher · Handy</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c2-handy.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c2-handy.webp" alt="OTA / OP-Schwester im Menü nachher" loading="lazy"></a></figure>
+  </div>
+  
+  
+  <div class="entscheidung" role="group" aria-label="Entscheidung 2">
+    <strong>Ihre Entscheidung zu 2:</strong>
+    <label><input type="radio" name="e2"> Ja, so umsetzen</label>
+    <label><input type="radio" name="e2"> Nein</label>
+    <label><input type="radio" name="e2"> Ja, mit Änderung:</label>
+    <input type="text" class="aenderung" placeholder="Änderung hier notieren">
+  </div>
+</section>
+
+<section class="massnahme" id="m3">
+  <header><span class="nr">3</span><div><h2>Vergütung auf der OTA-Stelle (Ihr Text)</h2><p class="meta">sichtbar, neuer Abschnitt · /jobs/job-als-ota-op-schwester/</p></div></header>
+  <p class="satz">Direkt unter dem Kopfbereich: „Bis zu ca. 36,66 €*“ als rechnerischer Bruttovergleichswert, das kurze Sternchen (Zuschläge und Urlaubs-/Weihnachtsgeld nach GVP noch nicht enthalten) und ein Aufklapper „Wie setzt sich unsere Vergütung zusammen?“ mit 33,00 € tatsächlichem Lohn und der Rechnung. Einzige Änderung an Ihrem Text: „Rosa“ wurde zu „du“. Das bisherige Sternchen an anderen Stellen bleibt unverändert.</p>
+  
+  
+  <div class="paar computer">
+    <figure><figcaption><span class="tag alt">Vorher · Computer</span></figcaption><a href="screenshots/freigabe-2026-10-02/vorher/c6-computer-unter-hero.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/vorher/c6-computer-unter-hero.webp" alt="Vergütung auf der OTA-Stelle (Ihr Text) vorher" loading="lazy"></a></figure>
+    <figure><figcaption><span class="tag neu">Nachher · Computer</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c6-computer-unter-hero.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c6-computer-unter-hero.webp" alt="Vergütung auf der OTA-Stelle (Ihr Text) nachher" loading="lazy"></a></figure>
+  </div>
+  <div class="paar handy">
+    <figure><figcaption><span class="tag alt">Vorher · Handy</span></figcaption><a href="screenshots/freigabe-2026-10-02/vorher/c6-handy-unter-hero.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/vorher/c6-handy-unter-hero.webp" alt="Vergütung auf der OTA-Stelle (Ihr Text) vorher" loading="lazy"></a></figure>
+    <figure><figcaption><span class="tag neu">Nachher · Handy</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c6-handy-unter-hero.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c6-handy-unter-hero.webp" alt="Vergütung auf der OTA-Stelle (Ihr Text) nachher" loading="lazy"></a></figure>
+  </div>
+  <details class="mehr"><summary>Aufgeklappt ansehen (nur nachher)</summary><div class="paar"><figure><figcaption><span class="tag neu">Nachher</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c6-computer-aufgeklappt.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c6-computer-aufgeklappt.webp" alt="Vergütung auf der OTA-Stelle (Ihr Text)" loading="lazy"></a></figure><figure><figcaption><span class="tag neu">Nachher</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c6-handy-aufgeklappt.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c6-handy-aufgeklappt.webp" alt="Vergütung auf der OTA-Stelle (Ihr Text)" loading="lazy"></a></figure></div></details>
+  
+  <div class="entscheidung" role="group" aria-label="Entscheidung 3">
+    <strong>Ihre Entscheidung zu 3:</strong>
+    <label><input type="radio" name="e3"> Ja, so umsetzen</label>
+    <label><input type="radio" name="e3"> Nein</label>
+    <label><input type="radio" name="e3"> Ja, mit Änderung:</label>
+    <input type="text" class="aenderung" placeholder="Änderung hier notieren">
+  </div>
+</section>
+
+<section class="massnahme" id="m4">
+  <header><span class="nr">4</span><div><h2>Häufige Fragen sichtbar auf jeder Stelle</h2><p class="meta">sichtbar, neuer Abschnitt · alle 33 Stellenseiten, vor „Ähnliche Stellen“</p></div></header>
+  <p class="satz">Die vier Fragen (Verdienst, Start, unbefristeter Vertrag, Dienstplan) stehen heute nur unsichtbar für Google im Code. Google verlangt, dass solche Inhalte auch auf der Seite stehen. Nachher sind sie aufklappbar sichtbar – Wortlaut unverändert, auch der Satz „Ein unbefristeter Vertrag ab Tag 1 ist möglich“.</p>
+  <p class="hinweis">Beispiel: Gesundheits- und Krankenpfleger/in.</p>
+  
+  <div class="paar computer">
+    <figure><figcaption><span class="tag alt">Vorher · Computer</span></figcaption><a href="screenshots/freigabe-2026-10-02/vorher/c7-computer.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/vorher/c7-computer.webp" alt="Häufige Fragen sichtbar auf jeder Stelle vorher" loading="lazy"></a></figure>
+    <figure><figcaption><span class="tag neu">Nachher · Computer</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c7-computer.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c7-computer.webp" alt="Häufige Fragen sichtbar auf jeder Stelle nachher" loading="lazy"></a></figure>
+  </div>
+  <div class="paar handy">
+    <figure><figcaption><span class="tag alt">Vorher · Handy</span></figcaption><a href="screenshots/freigabe-2026-10-02/vorher/c7-handy.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/vorher/c7-handy.webp" alt="Häufige Fragen sichtbar auf jeder Stelle vorher" loading="lazy"></a></figure>
+    <figure><figcaption><span class="tag neu">Nachher · Handy</span></figcaption><a href="screenshots/freigabe-2026-10-02/nachher/c7-handy.webp" target="_blank"><img src="screenshots/freigabe-2026-10-02/nachher/c7-handy.webp" alt="Häufige Fragen sichtbar auf jeder Stelle nachher" loading="lazy"></a></figure>
+  </div>
+  
+  
+  <div class="entscheidung" role="group" aria-label="Entscheidung 4">
+    <strong>Ihre Entscheidung zu 4:</strong>
+    <label><input type="radio" name="e4"> Ja, so umsetzen</label>
+    <label><input type="radio" name="e4"> Nein</label>
+    <label><input type="radio" name="e4"> Ja, mit Änderung:</label>
+    <input type="text" class="aenderung" placeholder="Änderung hier notieren">
+  </div>
+</section>
+<section class="massnahme" id="m5">
+  <header><span class="nr">5</span><div><h2>Texte im Google-Ergebnis</h2><p class="meta">nur bei Google sichtbar · 34 Seiten</p></div></header>
+  <p class="satz">Heute zeigt Google bei den Stellen Werbeslogans mit abgebrochenem Satz („…“), und 5 Titel sind mitten im Wort abgeschnitten (nachher: 0). Vorschlag: ein klarer Satz – Beruf, Berlin, zwei bis drei Vorteile, die schon auf der jeweiligen Seite stehen. Keine neuen Versprechen, keine Zahlen. Die Sitzwache-Seite bleibt, sie läuft bei Google bereits sehr gut. Pflegeleasing: „Leasing“ statt nur „Arbeitnehmerüberlassung“ – danach suchen Einrichtungen rund 24-mal häufiger.</p>
+  <div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/buchhaltung-sachbearbeitung/</div>
+    <div class="titel">Buchhaltung / Sachbearbeitung Jobs Berlin | PERSOS</div>
+    <div class="beschr">Zahlen im Griff · Homeoffice möglich · Familiäres Team. Werde Teil unseres internen Persos-Teams! Als Buchhalter/in oder Sachbearbeiter/in sorgst du…</div>
+    <div class="mass">50 / 149 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/buchhaltung-sachbearbeitung/</div>
+    <div class="titel">Buchhaltung / Sachbearbeitung Jobs Berlin | PERSOS</div>
+    <div class="beschr">Buchhaltung / Sachbearbeitung (m/w/d) in Berlin: Homeoffice möglich, familiäres Team, Urlaubs- und Weihnachtsgeld. Jetzt bewerben.</div>
+    <div class="mass">50 / 130 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-geriatrie/</div>
+    <div class="titel">FGKP Geriatrie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Erfahrung in der Altenpflege · Fachweiterbildung Geriatrie · Top-Gehalt in Berlin. Du hast die Fachweiterbildung Geriatrie abgeschlossen und weißt, dass…</div>
+    <div class="mass">35 / 153 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-geriatrie/</div>
+    <div class="titel">FGKP Geriatrie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Geriatrie in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.</div>
+    <div class="mass">35 / 144 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-gerontopsychiatrie/</div>
+    <div class="titel">FGKP Gerontopsychiatrie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Psychiatrie trifft Geriatrie · Hochspezialisierte Pflege · Top Bezahlung Berlin. Gerontopsychiatrie ist eine der anspruchsvollsten Spezialisierungen in…</div>
+    <div class="mass">44 / 152 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-gerontopsychiatrie/</div>
+    <div class="titel">FGKP Gerontopsychiatrie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Gerontopsychiatrie in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.</div>
+    <div class="mass">44 / 153 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-imc/</div>
+    <div class="titel">FGKP IMC – Intermediate Care Jobs Berlin | PERSOS</div>
+    <div class="beschr">Zwischen Normalstation und Intensiv · Hochkompetente Überwachungspflege · Top-Gehalt. Die Intermediate Care ist der anspruchsvolle Bereich zwischen…</div>
+    <div class="mass">49 / 148 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-imc/</div>
+    <div class="titel">FGKP IMC – Intermediate Care Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in IMC (Intermediate Care) in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan. Jetzt bewerben.</div>
+    <div class="mass">49 / 145 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-its/</div>
+    <div class="titel">FGKP Intensivstation (ITS) Jobs Berlin | PERSOS</div>
+    <div class="beschr">Leben retten auf höchstem Niveau · ITS-Expertise · Premium-Gehalt Berlin. Intensivpflege ist die Königsdisziplin der Pflege. Du pflegst beatmete…</div>
+    <div class="mass">47 / 145 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-its/</div>
+    <div class="titel">FGKP Intensivstation (ITS) Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Intensivpflege (ITS) in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.</div>
+    <div class="mass">47 / 155 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-neurologie-rehabilitation/</div>
+    <div class="titel">FGKP Neurologie und Rehabilitation Jobs Berlin | PERSOS</div>
+    <div class="beschr">Neurologische Pflege · Rehabilitation begleiten · Leben zurückgewinnen. Du pflegst Menschen nach Schlaganfall, Schädel-Hirn-Trauma oder mit chronischen…</div>
+    <div class="mass">55 / 152 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-neurologie-rehabilitation/</div>
+    <div class="titel">FGKP Neurologie und Rehabilitation Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Neurologie und Rehabilitation in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan. Jetzt bewerben.</div>
+    <div class="mass">55 / 151 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-notfallpflege/</div>
+    <div class="titel">FGKP Notfallpflege / ZNA Jobs Berlin | PERSOS</div>
+    <div class="beschr">Zentrale Notaufnahme · Entscheidungen in Sekunden · Höchste Fachkompetenz. Die Zentrale Notaufnahme ist das Herzstück jedes Krankenhauses. Du triagierst…</div>
+    <div class="mass">45 / 153 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-notfallpflege/</div>
+    <div class="titel">FGKP Notfallpflege / ZNA Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Notfallpflege (ZNA) in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.</div>
+    <div class="mass">45 / 154 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-onkologie/</div>
+    <div class="titel">FGKP Onkologie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Onkologische Fachpflege · Menschen in der schwersten Zeit begleiten · Top Bezahlung. Onkologische Pflege ist mehr als medizinische Versorgung – du…</div>
+    <div class="mass">35 / 147 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-onkologie/</div>
+    <div class="titel">FGKP Onkologie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Onkologie in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.</div>
+    <div class="mass">35 / 144 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-op-pflege/</div>
+    <div class="titel">FGKP OP-Pflege Jobs Berlin | PERSOS</div>
+    <div class="beschr">Präzision im OP · Instrumentieren &amp; Circulieren · Top-Gehalt Berlin. OP-Pflege ist Präzisionsarbeit. Als Instrumentier- oder Circulations-Pflegekraft…</div>
+    <div class="mass">35 / 150 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-op-pflege/</div>
+    <div class="titel">FGKP OP-Pflege Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in OP-Pflege in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.</div>
+    <div class="mass">35 / 144 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-palliativ-hospiz/</div>
+    <div class="titel">FGKP Palliativ- und Hospizpflege Jobs Berlin | PERSOS</div>
+    <div class="beschr">Würde am Lebensende · Schmerz lindern · Begleitung mit Herz. Palliativpflege ist eine Berufung. Du begleitest Menschen am Ende ihres Lebens so, dass…</div>
+    <div class="mass">53 / 149 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-palliativ-hospiz/</div>
+    <div class="titel">FGKP Palliativ- und Hospizpflege Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Palliativ- und Hospizpflege in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan. Jetzt bewerben.</div>
+    <div class="mass">53 / 149 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-psychiatrie/</div>
+    <div class="titel">FGKP Psychiatrie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Psychiatrische Fachpflege · Krisen deeskalieren · Menschen stabilisieren. Psychiatrische Pflege ist eine der komplexesten und gesellschaftlich…</div>
+    <div class="mass">37 / 143 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-psychiatrie/</div>
+    <div class="titel">FGKP Psychiatrie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Psychiatrie in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.</div>
+    <div class="mass">37 / 146 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-rehabilitation-langzeit/</div>
+    <div class="titel">FGKP Rehabilitation und Langzeitpflege Jobs Berlin | PERSOS</div>
+    <div class="beschr">Rehabilitation begleiten · Langzeitpflege gestalten · Lebensqualität erhalten. In der Rehabilitation und Langzeitpflege begleitest du Menschen über lange…</div>
+    <div class="mass">59 / 154 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-rehabilitation-langzeit/</div>
+    <div class="titel">FGKP Rehabilitation und Langzeitpflege Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Rehabilitation und Langzeitpflege in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan. Jetzt bewerben.</div>
+    <div class="mass">59 / 155 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/fgkp-stroke-unit/</div>
+    <div class="titel">FGKP Stroke Unit Jobs Berlin | PERSOS</div>
+    <div class="beschr">Schlaganfall-Spezialist · Zeit ist Gehirn · Höchste Fachkompetenz. Auf der Stroke Unit zählt jede Minute. Du erkennst neurologische Verschlechterungen…</div>
+    <div class="mass">37 / 151 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/fgkp-stroke-unit/</div>
+    <div class="titel">FGKP Stroke Unit Jobs Berlin | PERSOS</div>
+    <div class="beschr">Fachkrankenpfleger/in Stroke Unit in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.</div>
+    <div class="mass">37 / 146 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/gkkp-anaesthesie/</div>
+    <div class="titel">GKKP Anästhesie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Kindgerechte Anästhesiepflege · Höchste Verantwortung · Top Bezahlung Berlin. Kinder in der Anästhesie zu begleiten ist eine der verantwortungsvollsten…</div>
+    <div class="mass">36 / 152 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/gkkp-anaesthesie/</div>
+    <div class="titel">GKKP Anästhesie Jobs Berlin | PERSOS</div>
+    <div class="beschr">Kinderkrankenpfleger/in mit Anästhesie-Erfahrung (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, fester Ansprechpartner. Jetzt bewerben.</div>
+    <div class="mass">36 / 152 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/gkkp-imc/</div>
+    <div class="titel">GKKP IMC Jobs Berlin | PERSOS</div>
+    <div class="beschr">Pädiatrische Intermediate Care · Überwachung auf höchstem Niveau · Top-Gehalt. Die pädiatrische IMC ist der Bereich zwischen Kinderstation und…</div>
+    <div class="mass">29 / 143 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/gkkp-imc/</div>
+    <div class="titel">GKKP IMC Jobs Berlin | PERSOS</div>
+    <div class="beschr">Kinderkrankenpfleger/in mit IMC-Erfahrung (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, fester Ansprechpartner. Jetzt bewerben.</div>
+    <div class="mass">29 / 145 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/gkkp-its-erwachsene/</div>
+    <div class="titel">GKKP ITS Erwachsene Jobs Berlin | PERSOS</div>
+    <div class="beschr">Kinderpflege trifft Intensivmedizin · Doppelte Expertise · Premium-Gehalt. Als GKKP mit Erfahrung auf der Erwachsenen-Intensivstation bist du ein sehr…</div>
+    <div class="mass">40 / 151 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/gkkp-its-erwachsene/</div>
+    <div class="titel">GKKP ITS Erwachsene Jobs Berlin | PERSOS</div>
+    <div class="beschr">Kinderkrankenpfleger/in mit ITS-Erfahrung (Erwachsene) (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan. Jetzt bewerben.</div>
+    <div class="mass">40 / 134 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/intern-bei-persos-personalmanagement/</div>
+    <div class="titel">Intern bei Persos – HR &amp;… Jobs Berlin | PERSOS</div>
+    <div class="beschr">People &amp; Culture · Organisation · Wachsendes Unternehmen. Du willst mehr als nur einen Job? Als HR &amp; Officemanager/in bei Persos gestaltest du aktiv mit…</div>
+    <div class="mass">46 / 153 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/intern-bei-persos-personalmanagement/</div>
+    <div class="titel">HR &amp; Office Management Jobs Berlin | PERSOS</div>
+    <div class="beschr">Intern HR &amp; Office Management (m/w/d) in Berlin: echte Verantwortung vom ersten Tag an, Weiterbildungsbudget, Urlaubs- und Weihnachtsgeld. Jetzt bewerben.</div>
+    <div class="mass">43 / 154 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-alten-und-krankenpflegehelfer-in-aph-kph/</div>
+    <div class="titel">Pflegehelfer/in (APH/KPH) Jobs Berlin | PERSOS</div>
+    <div class="beschr">Qualifizierte Assistenz · Fachkräfte entlasten · Mehr als Grundpflege. Als Alten- oder Krankenpflegehelfer/in mit abgeschlossener 1-jähriger Ausbildung…</div>
+    <div class="mass">46 / 152 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-alten-und-krankenpflegehelfer-in-aph-kph/</div>
+    <div class="titel">Pflegehelfer/in (APH/KPH) Jobs Berlin | PERSOS</div>
+    <div class="beschr">Alten- und Krankenpflegehelfer/in (m/w/d) in Berlin: überdurchschnittliche Bezahlung, flexible Schichtplanung, Urlaubs- und Weihnachtsgeld. Jetzt bewerben.</div>
+    <div class="mass">46 / 155 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-examinierte-altenpfleger-in-ap/</div>
+    <div class="titel">Altenpfleger/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Würde im Alter · Professionelle Pflege · Lebensqualität schenken. Als examinierte Altenpflegekraft schenkst du älteren Menschen Würde, Lebensqualität und…</div>
+    <div class="mass">36 / 154 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-examinierte-altenpfleger-in-ap/</div>
+    <div class="titel">Altenpfleger/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Altenpfleger/in (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, Urlaubs- und Weihnachtsgeld, fester Ansprechpartner. Jetzt bewerben.</div>
+    <div class="mass">36 / 148 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp/</div>
+    <div class="titel">GKKP Jobs Berlin | PERSOS</div>
+    <div class="beschr">Kleine Patienten · Große Verantwortung · Herz für Kinder. Kinder zu pflegen erfordert nicht nur medizinisches Fachwissen, sondern auch ein besonderes…</div>
+    <div class="mass">25 / 150 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp/</div>
+    <div class="titel">GKKP Jobs Berlin | PERSOS</div>
+    <div class="beschr">Gesundheits- und Kinderkrankenpfleger/in (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, fester Ansprechpartner. Jetzt bewerben.</div>
+    <div class="mass">25 / 144 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/</div>
+    <div class="titel">GKP Jobs Berlin | PERSOS</div>
+    <div class="beschr">Professionelle Pflege · Medizinische Kompetenz · Menschen helfen. Als examinierte Pflegefachkraft bist du der Fels in der Brandung für Patienten und…</div>
+    <div class="mass">24 / 149 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/</div>
+    <div class="titel">GKP Jobs Berlin | PERSOS</div>
+    <div class="beschr">Gesundheits- und Krankenpfleger/in (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, fester Ansprechpartner rund um die Uhr. Jetzt bewerben.</div>
+    <div class="mass">24 / 154 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-imc-intensiv-kraft/</div>
+    <div class="titel">IMC / Intensivpflege Jobs Berlin | PERSOS</div>
+    <div class="beschr">Höchste Pflegestufe · Komplexe Fälle · Jede Sekunde zählt. Du hast eine Fachweiterbildung oder einschlägige Erfahrung in der Intensivpflege (inkl. A&amp;I…</div>
+    <div class="mass">41 / 151 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-imc-intensiv-kraft/</div>
+    <div class="titel">IMC / Intensivpflege Jobs Berlin | PERSOS</div>
+    <div class="beschr">IMC / Intensivpflege (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, jede gearbeitete Minute wird bezahlt. Jetzt bewerben.</div>
+    <div class="mass">41 / 138 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-krankenschwester-und-krankenpfleger/</div>
+    <div class="titel">Krankenschwester/-pfleger… Jobs Berlin | PERSOS</div>
+    <div class="beschr">Tradition trifft Moderne · Erfahrung zählt · Pflege mit Herz. Du bist staatlich anerkannte Krankenschwester oder Krankenpfleger und suchst einen…</div>
+    <div class="mass">47 / 145 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-krankenschwester-und-krankenpfleger/</div>
+    <div class="titel">Krankenschwester &amp; Krankenpfleger Jobs Berlin | PERSOS</div>
+    <div class="beschr">Krankenschwester &amp; Krankenpfleger (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, fester Ansprechpartner rund um die Uhr. Jetzt bewerben.</div>
+    <div class="mass">54 / 153 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-ota-op-schwester/</div>
+    <div class="titel">OTA / OP-Schwester Jobs Berlin | PERSOS</div>
+    <div class="beschr">Präzision im OP · Elite-Qualifikation · Leben retten täglich. Als Operationstechnische/r Assistent/in bist du das Rückgrat jeder erfolgreichen Operation.…</div>
+    <div class="mass">39 / 154 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-ota-op-schwester/</div>
+    <div class="titel">OTA / OP-Schwester Jobs Berlin | PERSOS</div>
+    <div class="beschr">OTA / OP-Schwester (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, jede gearbeitete Minute wird bezahlt. Jetzt bewerben.</div>
+    <div class="mass">39 / 136 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-pflegefachassistent-in/</div>
+    <div class="titel">Pflegefachassistent/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Qualifizierte Assistenz · Fachkräfte entlasten · Mehr als Grundpflege. Als Pflegefachassistent/in mit abgeschlossener Ausbildung bist du qualifizierte…</div>
+    <div class="mass">43 / 151 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-pflegefachassistent-in/</div>
+    <div class="titel">Pflegefachassistent/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Pflegefachassistent/in (m/w/d) in Berlin: überdurchschnittliche Bezahlung, flexible Schichtplanung, Urlaubs- und Weihnachtsgeld. Jetzt bewerben.</div>
+    <div class="mass">43 / 144 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-pflegehelfer-in-ph/</div>
+    <div class="titel">Pflegehelfer/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Grundpflege mit Herz · Pflegeteam unterstützen · Menschen Würde geben. Als Pflegehelfer/in bist du täglich für Menschen da, die auf Unterstützung…</div>
+    <div class="mass">36 / 146 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-pflegehelfer-in-ph/</div>
+    <div class="titel">Pflegehelfer/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Pflegehelfer/in (m/w/d) in Berlin, mit oder ohne Basiskurs: flexible Schichtplanung, jede gearbeitete Minute wird bezahlt. Jetzt bewerben.</div>
+    <div class="mass">36 / 138 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-rettungsassistent-in-bzw-notfallsanitaeter-in/</div>
+    <div class="titel">Rettungsassistent/in bzw.… Jobs Berlin | PERSOS</div>
+    <div class="beschr">Höchste Qualifikation · Eigenverantwortlich handeln · Leben retten täglich. Als Notfallsanitäter/in bist du die höchste nichtärztliche Qualifikation im…</div>
+    <div class="mass">47 / 152 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-rettungsassistent-in-bzw-notfallsanitaeter-in/</div>
+    <div class="titel">Notfallsanitäter/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Rettungsassistent/in bzw. Notfallsanitäter/in (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, bezahlte Fortbildungen. Jetzt bewerben.</div>
+    <div class="mass">40 / 149 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-rettungssanitaeter-in/</div>
+    <div class="titel">Rettungssanitäter/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Erste Hilfe leisten · Leben retten · Unter Druck funktionieren. Als Rettungssanitäter/in bist du oft die erste professionelle Hilfe am Unfallort. Du…</div>
+    <div class="mass">41 / 149 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-rettungssanitaeter-in/</div>
+    <div class="titel">Rettungssanitäter/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Rettungssanitäter/in (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, Urlaubs- und Weihnachtsgeld. Jetzt bewerben.</div>
+    <div class="mass">41 / 129 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-sozialassistent-in/</div>
+    <div class="titel">Sozialassistent/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Menschen begleiten · Kreativ gestalten · Sinnvoll arbeiten. Als Sozialassistent/in bei Persos bist du mehr als nur Betreuer/in – du bist Ansprechpartner…</div>
+    <div class="mass">39 / 153 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-sozialassistent-in/</div>
+    <div class="titel">Sozialassistent/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Sozialassistent/in (m/w/d) in Berlin: überdurchschnittliche Bezahlung, flexible Schichtplanung, Urlaubs- und Weihnachtsgeld. Jetzt bewerben.</div>
+    <div class="mass">39 / 140 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-als-stationsassistent-in-stat/</div>
+    <div class="titel">Stationsassistent/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Station am Laufen halten · Pflegekräfte entlasten · Unverzichtbar im Team. Als Stationsassistent/in bist du das Rückgrat jeder Station. Du entlastest…</div>
+    <div class="mass">41 / 150 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-als-stationsassistent-in-stat/</div>
+    <div class="titel">Stationsassistent/in Jobs Berlin | PERSOS</div>
+    <div class="beschr">Stationsassistent/in (m/w/d) in Berlin: überdurchschnittliche Bezahlung, flexible Schichtplanung, Urlaubs- und Weihnachtsgeld. Jetzt bewerben.</div>
+    <div class="mass">41 / 142 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/job-in-wachkoma-beatmung/</div>
+    <div class="titel">Wachkoma &amp; Beatmung Jobs Berlin | PERSOS</div>
+    <div class="beschr">Beatmungspflege Berlin · Stationär &amp; Ambulant · Spezialisten gesucht. Beatmungspflege ist das anspruchsvollste was die Pflege zu bieten hat. Du arbeitest…</div>
+    <div class="mass">40 / 154 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/job-in-wachkoma-beatmung/</div>
+    <div class="titel">Wachkoma &amp; Beatmung Jobs Berlin | PERSOS</div>
+    <div class="beschr">Wachkoma &amp; Beatmung (m/w/d) in Berlin: außertarifliche Bezahlung, Wunschdienstplan, kostenlose Fortbildungen. Jetzt bewerben.</div>
+    <div class="mass">40 / 125 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/jobs/medizinische-fachangestellte-mfa/</div>
+    <div class="titel">Medizinische Fachangestellte /… Jobs Berlin | PERSOS</div>
+    <div class="beschr">Patienten betreuen · Arzt unterstützen · Medizin hautnah. Als Medizinische Fachangestellte (MFA) bist du das Herzstück jeder Arztpraxis oder…</div>
+    <div class="mass">52 / 141 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/jobs/medizinische-fachangestellte-mfa/</div>
+    <div class="titel">MFA / Medizinische Fachangestellte Jobs Berlin | PERSOS</div>
+    <div class="beschr">Medizinische Fachangestellte (m/w/d) in Berlin: überdurchschnittliche Bezahlung, flexible Schichtplanung, Urlaubs- und Weihnachtsgeld. Jetzt bewerben.</div>
+    <div class="mass">55 / 150 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/einrichtungen/arbeitnehmerueberlassung/</div>
+    <div class="titel">Arbeitnehmerüberlassung Pflege Berlin – Risikofrei | PERSOS</div>
+    <div class="beschr">Qualifiziertes Pflegepersonal auf Abruf in Berlin. Rechtssicher nach AÜG, taggleich bis 48h einsatzbereit, alle Qualifikationen. Jetzt anfragen.</div>
+    <div class="mass">59 / 144 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/einrichtungen/arbeitnehmerueberlassung/</div>
+    <div class="titel">Pflegeleasing Berlin: Pflegekräfte kurzfristig | PERSOS</div>
+    <div class="beschr">Pflegeleasing in Berlin: examinierte Pflegekräfte, OP- und Intensivpersonal für Kliniken und Altenpflege – kurzfristig und rechtssicher. Jetzt anfragen.</div>
+    <div class="mass">55 / 152 Zeichen</div>
+  </div></div></div>
+<div class="tpaar"><div><span class="tag alt">Heute bei Google</span>
+  <div class="treffer alt">
+    <div class="url">persos-personal.de/blog/wunschdienstplan-pflege-zeitarbeit/</div>
+    <div class="titel">Wunschdienstplan in der Pflege – so geht er… | PERSOS</div>
+    <div class="beschr">Kann man in der Pflege wirklich selbst bestimmen wann man arbeitet? Was Wunschdienstplan bedeutet, was er nicht bedeutet – und wie Persos das umsetzt.</div>
+    <div class="mass">53 / 150 Zeichen</div>
+  </div></div><div><span class="tag neu">Vorschlag</span>
+  <div class="treffer neu">
+    <div class="url">persos-personal.de/blog/wunschdienstplan-pflege-zeitarbeit/</div>
+    <div class="titel">Wunschdienstplan in der Pflege – so geht er | PERSOS</div>
+    <div class="beschr">Kann man in der Pflege wirklich selbst bestimmen wann man arbeitet? Was Wunschdienstplan bedeutet, was er nicht bedeutet – und wie Persos das umsetzt.</div>
+    <div class="mass">52 / 150 Zeichen</div>
+  </div></div></div>
+  
+  <div class="entscheidung" role="group" aria-label="Entscheidung 5">
+    <strong>Ihre Entscheidung zu 5:</strong>
+    <label><input type="radio" name="e5"> Ja, so umsetzen</label>
+    <label><input type="radio" name="e5"> Nein</label>
+    <label><input type="radio" name="e5"> Ja, mit Änderung:</label>
+    <input type="text" class="aenderung" placeholder="Änderung hier notieren">
+  </div>
+</section>
+<section class="massnahme" id="fragen">
+  <header><span class="nr">?</span><div><h2>Zwei kurze Rückfragen</h2><p class="meta">damit wir weitermachen können</p></div></header>
+  <ol>
+    <li>Gilt der Stundenlohn der Pflegefachkraft (27,75 €) auch für <strong>Altenpfleger/innen</strong> und <strong>Gesundheits- und Kinderkrankenpfleger/innen</strong>? Dann melden wir ihn auch für diese Stellen an Google. Heute steht er nur bei Gesundheits- und Krankenpfleger/in und Krankenschwester/-pfleger, OTA mit 33,00 €.</li>
+    <li>Soll der Vergütungs-Block (Punkt 3) später auch auf weiteren Stellen stehen? Dafür bräuchten wir je Beruf dieselben Angaben wie bei OTA.</li>
+  </ol>
+  <div class="entscheidung"><strong>Antwort:</strong><input type="text" class="aenderung" placeholder="Antwort hier notieren"></div>
+</section>
+</main></body></html>
