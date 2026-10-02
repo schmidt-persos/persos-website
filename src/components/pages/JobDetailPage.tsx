@@ -15,6 +15,8 @@ import GradientButton from "@/components/ui/GradientButton";
 import SkillBar from "@/components/jobs/SkillBar";
 import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
+import VerguetungBlock from "@/components/jobs/VerguetungBlock";
+import StellenFaq from "@/components/jobs/StellenFaq";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import JobBenefitsShowcase from "@/components/jobs/JobBenefitsShowcase";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -107,6 +109,8 @@ const JobDetailPage = ({ job }: Props) => {
         </div>
       </section>
 
+      <VerguetungBlock slug={job.slug} />
+
       <JobBenefitsShowcase job={job} />
 
       {/* Intro + Aufgaben + Sidebar */}
@@ -133,7 +137,7 @@ const JobDetailPage = ({ job }: Props) => {
                 ))}
               </StickyCardStack>
             </div>
-            <div className="md:col-span-2">
+            <div className="md:col-span-2" id="stelle-bewerbung">
               <AnimatedSection delay={200}>
                 <KarriereBewerbung defaultBerufsgruppe={SLUG_ZU_BERUFSGRUPPE[job.slug] || job.category} />
               </AnimatedSection>
@@ -207,6 +211,8 @@ const JobDetailPage = ({ job }: Props) => {
           </div>
         </section>
       </div>
+
+      <StellenFaq job={job} />
 
       <RelatedJobs currentSlug={job.slug} categorySlug={job.categorySlug} category={job.category} />
     </>
