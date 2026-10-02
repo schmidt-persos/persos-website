@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import JobDetailPage from '../../components/pages/JobDetailPage.tsx';
 import { jobsData } from '../../data/jobsData';
-import { jobSeoTitle, jobSeoDescription } from '@/lib/seo';
+import { jobSeoTitle, jobSeoDescriptionFuer } from '@/lib/seo';
 import type { JobData } from '../../data/jobsData';
 
 export function getStaticPaths() {
@@ -165,8 +165,8 @@ const structuredData = job.offen === false ? [breadcrumbSchema, faqSchema] : [jo
 ---
 
 <BaseLayout
-  title={jobSeoTitle(job.title)}
-  description={jobSeoDescription(job.heroTagline, job.introText)}
+  title={jobSeoTitle(job.title, job.seoBeruf)}
+  description={jobSeoDescriptionFuer(job)}
   ogTitle={`${job.title} in Berlin – PERSOS Personal`}
   structuredData={structuredData as any}
 >

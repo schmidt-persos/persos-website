@@ -36,6 +36,14 @@ export type JobData = {
   benefitsIntro: string;
   aufgaben: JobAufgabe[];
   skills: JobSkill[];
+  /** Beruf im Seitentitel (Google), wenn die gekuerzte Titel-Form unbrauchbar ist, z. B. "Notfallsanitäter/in". Fehlt: shortenJobTitle(title). */
+  seoBeruf?: string;
+  /** Beruf in der Meta-Description, wortwoertlich VOR " in Berlin" (inkl. "(m/w/d)", wo gewollt). Fehlt: title. */
+  seoBerufLang?: string;
+  /** Zusatz direkt nach "in Berlin" in der Meta-Description, z. B. ", mit oder ohne Basiskurs". */
+  seoZusatz?: string;
+  /** 2-4 kurze Vorteile (Kleinschreibung) fuer die Meta-Description. Jeder muss in highlights/expandableBenefits stehen. Fehlt: alte Description. */
+  seoVorteile?: string[];
   /**
    * Veroeffentlichungsdatum der Stelle (ISO, YYYY-MM-DD). Wird im JobPosting-
    * Schema ausgegeben. BEWUSST als Datenfeld und nicht als new Date() beim
@@ -148,6 +156,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-sozialassistent-in",
     title: "Sozialassistent/in (m/w/d)",
+    seoVorteile: ["überdurchschnittliche Bezahlung", "flexible Schichtplanung", "Urlaubs- und Weihnachtsgeld"],
     category: "Sozialassistenz",
     categorySlug: "sozialassistenz",
     heroTagline: "Menschen begleiten • Kreativ gestalten • Sinnvoll arbeiten",
@@ -225,6 +234,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-stationsassistent-in-stat",
     title: "Stationsassistent/in (m/w/d)",
+    seoVorteile: ["überdurchschnittliche Bezahlung", "flexible Schichtplanung", "Urlaubs- und Weihnachtsgeld"],
     category: "Hilfskräfte & Pflegehilfskräfte",
     categorySlug: "hilfskraefte",
     heroTagline: "Station am Laufen halten • Pflegekräfte entlasten • Unverzichtbar im Team",
@@ -263,6 +273,9 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-pflegehelfer-in-ph",
     title: "Pflegehelfer/in (m/w/d)",
+    seoBerufLang: "Pflegehelfer/in (m/w/d)",
+    seoZusatz: ", mit oder ohne Basiskurs",
+    seoVorteile: ["flexible Schichtplanung", "jede gearbeitete Minute wird bezahlt", "fester Ansprechpartner"],
     subtitle: "mit oder ohne Basiskurs",
     category: "Hilfskräfte & Pflegehilfskräfte",
     categorySlug: "hilfskraefte",
@@ -303,6 +316,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-alten-und-krankenpflegehelfer-in-aph-kph",
     title: "Alten- und Krankenpflegehelfer/in (m/w/d)",
+    seoVorteile: ["überdurchschnittliche Bezahlung", "flexible Schichtplanung", "Urlaubs- und Weihnachtsgeld"],
     category: "Hilfskräfte & Pflegehilfskräfte",
     categorySlug: "hilfskraefte",
     heroTagline: "Qualifizierte Assistenz • Fachkräfte entlasten • Mehr als Grundpflege",
@@ -341,6 +355,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-pflegefachassistent-in",
     title: "Pflegefachassistent/in (m/w/d)",
+    seoVorteile: ["überdurchschnittliche Bezahlung", "flexible Schichtplanung", "Urlaubs- und Weihnachtsgeld"],
     category: "Hilfskräfte & Pflegehilfskräfte",
     categorySlug: "hilfskraefte",
     heroTagline: "Qualifizierte Assistenz • Fachkräfte entlasten • Mehr als Grundpflege",
@@ -379,6 +394,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-rettungssanitaeter-in",
     title: "Rettungssanitäter/in (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "Urlaubs- und Weihnachtsgeld"],
     category: "Rettungskräfte",
     categorySlug: "rettungskraefte",
     heroTagline: "Erste Hilfe leisten • Leben retten • Unter Druck funktionieren",
@@ -418,6 +434,8 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-rettungsassistent-in-bzw-notfallsanitaeter-in",
     title: "Rettungsassistent/in bzw. Notfallsanitäter/in (m/w/d)",
+    seoBeruf: "Notfallsanitäter/in",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "bezahlte Fortbildungen"],
     category: "Rettungskräfte",
     categorySlug: "rettungskraefte",
     heroTagline: "Höchste Qualifikation • Eigenverantwortlich handeln • Leben retten täglich",
@@ -457,6 +475,8 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-examinierte-altenpfleger-in-ap",
     title: "Examinierte/r Altenpfleger/in (m/w/d)",
+    seoBerufLang: "Altenpfleger/in (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "Urlaubs- und Weihnachtsgeld", "fester Ansprechpartner"],
     category: "Fachkräfte",
     categorySlug: "fachkraefte",
     heroTagline: "Würde im Alter • Professionelle Pflege • Lebensqualität schenken",
@@ -499,6 +519,8 @@ export const jobsData: JobData[] = [
     // Owner 02.10.2026: „Der tatsaechlich abgerechnete Bruttostundenlohn betraegt 27,75 €."
     gehalt: { wert: 27.75, einheit: "HOUR" },
     title: "Examinierte/r Gesundheits- und Krankenpfleger/in (m/w/d)",
+    seoBerufLang: "Gesundheits- und Krankenpfleger/in (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner rund um die Uhr"],
     category: "Fachkräfte",
     categorySlug: "fachkraefte",
     heroTagline: "Professionelle Pflege • Medizinische Kompetenz • Menschen helfen",
@@ -541,6 +563,9 @@ export const jobsData: JobData[] = [
     // Owner 02.10.2026: „Der tatsaechlich abgerechnete Bruttostundenlohn betraegt 27,75 €."
     gehalt: { wert: 27.75, einheit: "HOUR" },
     title: "Krankenschwester/-pfleger – Pflegefachkraft (m/w/d)",
+    seoBeruf: "Krankenschwester & Krankenpfleger",
+    seoBerufLang: "Krankenschwester & Krankenpfleger (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner rund um die Uhr"],
     category: "Fachkräfte",
     categorySlug: "fachkraefte",
     heroTagline: "Tradition trifft Moderne • Erfahrung zählt • Pflege mit Herz",
@@ -583,6 +608,7 @@ export const jobsData: JobData[] = [
     // Owner 02.10.2026: tatsaechlicher Bruttostundenlohn 33,00 € (20,27 € Tarif + 12,73 € OTA-Zulage).
     gehalt: { wert: 33.0, einheit: "HOUR" },
     title: "OTA / OP-Schwester (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "jede gearbeitete Minute wird bezahlt"],
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fachkraefte-wb",
     heroTagline: "Präzision im OP • Elite-Qualifikation • Leben retten täglich",
@@ -623,6 +649,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-imc-intensiv-kraft",
     title: "IMC / Intensivpflege (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "jede gearbeitete Minute wird bezahlt"],
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fachkraefte-wb",
     heroTagline: "Höchste Pflegestufe • Komplexe Fälle • Jede Sekunde zählt",
@@ -662,6 +689,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-in-wachkoma-beatmung",
     title: "Wachkoma & Beatmung (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "kostenlose Fortbildungen"],
     shortTitle: "Wachkoma & Beatmung",
     category: "Intensivpflege",
     categorySlug: "fachkraefte-wb",
@@ -702,6 +730,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp",
     title: "Gesundheits- und Kinderkrankenpfleger/in (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner"],
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fachkraefte-wb",
     heroTagline: "Kleine Patienten • Große Verantwortung • Herz für Kinder",
@@ -742,6 +771,9 @@ export const jobsData: JobData[] = [
   {
     slug: "medizinische-fachangestellte-mfa",
     title: "Medizinische Fachangestellte / Arzthelfer/in (m/w/d)",
+    seoBeruf: "MFA / Medizinische Fachangestellte",
+    seoBerufLang: "Medizinische Fachangestellte (m/w/d)",
+    seoVorteile: ["überdurchschnittliche Bezahlung", "flexible Schichtplanung", "Urlaubs- und Weihnachtsgeld"],
     category: "Medizinische Fachangestellte (MFA)",
     categorySlug: "mfa",
     heroTagline: "Patienten betreuen • Arzt unterstützen • Medizin hautnah",
@@ -781,6 +813,7 @@ export const jobsData: JobData[] = [
   {
     slug: "buchhaltung-sachbearbeitung",
     title: "Buchhaltung / Sachbearbeitung (m/w/d)",
+    seoVorteile: ["Homeoffice möglich", "familiäres Team", "Urlaubs- und Weihnachtsgeld"],
     category: "Administrative Positionen",
     categorySlug: "administrative",
     heroTagline: "Zahlen im Griff • Homeoffice möglich • Familiäres Team",
@@ -820,6 +853,9 @@ export const jobsData: JobData[] = [
   {
     slug: "intern-bei-persos-personalmanagement",
     title: "Intern bei Persos – HR & Officemanagement (m/w/d)",
+    seoBeruf: "HR & Office Management",
+    seoBerufLang: "Intern HR & Office Management (m/w/d)",
+    seoVorteile: ["echte Verantwortung vom ersten Tag an", "Weiterbildungsbudget", "Urlaubs- und Weihnachtsgeld"],
     category: "Intern bei Persos",
     categorySlug: "intern",
     heroTagline: "People & Culture • Organisation • Wachsendes Unternehmen",
@@ -860,6 +896,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-geriatrie",
     title: "Fachgesundheits- und Krankenpfleger/in für Geriatrie (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Geriatrie",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Geriatrie",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -901,6 +939,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-gerontopsychiatrie",
     title: "Fachgesundheits- und Krankenpfleger/in für Gerontopsychiatrie (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Gerontopsychiatrie",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Gerontopsychiatrie",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -942,6 +982,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-imc",
     title: "Fachgesundheits- und Krankenpfleger/in für IMC – Intermediate Care (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in IMC (Intermediate Care)",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP IMC",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -983,6 +1025,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-its",
     title: "Fachgesundheits- und Krankenpfleger/in für Intensivstation (ITS) (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Intensivpflege (ITS)",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP ITS",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1024,6 +1068,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-neurologie-rehabilitation",
     title: "Fachgesundheits- und Krankenpfleger/in für Neurologie und Rehabilitation (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Neurologie und Rehabilitation",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Neurologie & Reha",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1065,6 +1111,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-notfallpflege",
     title: "Fachgesundheits- und Krankenpfleger/in für Notfallpflege / ZNA (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Notfallpflege (ZNA)",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Notfallpflege (ZNA)",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1106,6 +1154,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-onkologie",
     title: "Fachgesundheits- und Krankenpfleger/in für Onkologie (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Onkologie",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Onkologie",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1147,6 +1197,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-op-pflege",
     title: "Fachgesundheits- und Krankenpfleger/in für OP-Pflege (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in OP-Pflege",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP OP-Pflege",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1188,6 +1240,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-palliativ-hospiz",
     title: "Fachgesundheits- und Krankenpfleger/in für Palliativ- und Hospizpflege (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Palliativ- und Hospizpflege",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Palliativ- & Hospizpflege",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1229,6 +1283,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-psychiatrie",
     title: "Fachgesundheits- und Krankenpfleger/in für Psychiatrie (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Psychiatrie",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Psychiatrie",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1270,6 +1326,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-rehabilitation-langzeit",
     title: "Fachgesundheits- und Krankenpfleger/in für Rehabilitation und Langzeitpflege (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Rehabilitation und Langzeitpflege",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Reha / Langzeitpflege",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1311,6 +1369,8 @@ export const jobsData: JobData[] = [
   {
     slug: "fgkp-stroke-unit",
     title: "Fachgesundheits- und Krankenpfleger/in für Stroke Unit (m/w/d)",
+    seoBerufLang: "Fachkrankenpfleger/in Stroke Unit",
+    seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
     shortTitle: "FGKP Stroke Unit",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
@@ -1353,6 +1413,8 @@ export const jobsData: JobData[] = [
   {
     slug: "gkkp-anaesthesie",
     title: "Gesundheits- und Kinderkrankenpfleger/in mit Erfahrung Anästhesie (m/w/d)",
+    seoBerufLang: "Kinderkrankenpfleger/in mit Anästhesie-Erfahrung (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner"],
     shortTitle: "GKKP Anästhesie",
     category: "Gesundheits- & Kinderkrankenpflege mit Erfahrung",
     categorySlug: "gkkp-spezialisierung",
@@ -1394,6 +1456,8 @@ export const jobsData: JobData[] = [
   {
     slug: "gkkp-imc",
     title: "Gesundheits- und Kinderkrankenpfleger/in mit Erfahrung IMC (m/w/d)",
+    seoBerufLang: "Kinderkrankenpfleger/in mit IMC-Erfahrung (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner"],
     shortTitle: "GKKP IMC",
     category: "Gesundheits- & Kinderkrankenpflege mit Erfahrung",
     categorySlug: "gkkp-spezialisierung",
@@ -1435,6 +1499,8 @@ export const jobsData: JobData[] = [
   {
     slug: "gkkp-its-erwachsene",
     title: "Gesundheits- und Kinderkrankenpfleger/in mit Erfahrung ITS Erwachsene (m/w/d)",
+    seoBerufLang: "Kinderkrankenpfleger/in mit ITS-Erfahrung (Erwachsene) (m/w/d)",
+    seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner"],
     shortTitle: "GKKP ITS Erwachsene",
     category: "Gesundheits- & Kinderkrankenpflege mit Erfahrung",
     categorySlug: "gkkp-spezialisierung",
