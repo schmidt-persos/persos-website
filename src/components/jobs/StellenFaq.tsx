@@ -1,0 +1,33 @@
+import { ChevronDown } from "lucide-react";
+import SectionLabel from "@/components/ui/SectionLabel";
+import { stellenFaq } from "@/data/stellenFaq";
+
+// Native <details>: Antworten stehen im HTML, funktionieren ohne JavaScript.
+const StellenFaq = ({ job }: { job: { title: string } }) => {
+  const eintraege = stellenFaq(job);
+  return (
+    <section className="py-16 md:py-24 bg-slate-50/50">
+      <div className="container mx-auto px-4">
+        <div className="max-w-3xl mx-auto">
+          <SectionLabel>Häufige Fragen</SectionLabel>
+          <h2 className="font-heading font-bold text-2xl md:text-3xl text-slate-900 mb-8">Häufige Fragen zur Stelle</h2>
+          <div className="space-y-3">
+            {eintraege.map((e, i) => (
+              <details key={i} className="group persos-gradient-border">
+                <summary className="persos-gradient-border-inner flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-heading font-bold text-slate-900 [&::-webkit-details-marker]:hidden">
+                  <span>{e.frage}</span>
+                  <ChevronDown className="w-5 h-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="persos-gradient-border-inner px-5 pb-5 -mt-1">
+                  <p className="text-slate-600 leading-relaxed">{e.antwort}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default StellenFaq;

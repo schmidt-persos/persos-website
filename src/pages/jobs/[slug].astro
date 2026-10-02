@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JobDetailPage from '../../components/pages/JobDetailPage.tsx';
 import { jobsData } from '../../data/jobsData';
 import { jobSeoTitle, jobSeoDescriptionFuer } from '@/lib/seo';
+import { stellenFaq } from '@/data/stellenFaq';
 import type { JobData } from '../../data/jobsData';
 
 export function getStaticPaths() {
@@ -115,48 +116,18 @@ const breadcrumbSchema = {
   ]
 };
 
-// OFFEN (Owner): Dieses FAQ steht nur im Schema, nie sichtbar auf der Seite — Google
-// verlangt sichtbaren Inhalt, und FAQ-Rich-Results zeigt Google seit 2023 nur noch
-// fuer Behoerden- und Gesundheitsseiten. Es bleibt trotzdem stehen, weil es den
-// Arbeitsvertrags-Satz („ist möglich") traegt, den der Owner am 19.09. bewusst
-// stehen liess. Entfernen erst nach Owner-Wort (Konzept 2026-10-01, Teil 0).
+// Sichtbar und Schema aus EINER Quelle (src/data/stellenFaq.ts): die 4 Fragen stehen
+// seit Stufe 2 (Konzept S2-5) als aufklappbare Fragen auf jeder Stellenseite —
+// Google verlangt, dass Schema-Inhalt sichtbar ist. Wortlaut unveraendert, inkl. des
+// Arbeitsvertrags-Satzes („ist möglich", Owner-Entscheidung 19.09.).
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": `Was verdiene ich als ${job.title} bei Persos?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `Als ${job.title} bei Persos erhältst du eine außertarifliche Bezahlung deutlich über dem Branchendurchschnitt, plus steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste sowie Urlaubs- und Weihnachtsgeld nach TV GVP.`
-      }
-    },
-    {
-      "@type": "Question",
-      "name": `Wie schnell kann ich als ${job.title} bei Persos starten?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "In der Regel kannst du innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit unserem Team starten. Wir kümmern uns um alle administrativen Schritte."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Gibt es bei Persos einen unbefristeten Vertrag?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ein unbefristeter Vertrag ab Tag 1 ist möglich. Sprich einfach unser Team bei Persos darauf an."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Kann ich meinen Dienstplan bei Persos selbst bestimmen?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze. Keine aufgezwungenen Schichten."
-      }
-    }
-  ]
+  "mainEntity": stellenFaq(job).map((e) => ({
+    "@type": "Question",
+    "name": e.frage,
+    "acceptedAnswer": { "@type": "Answer", "text": e.antwort }
+  }))
 };
 
 // Nicht mehr offene Stelle: Seite bleibt (nie 404), aber ohne JobPosting — einer der
