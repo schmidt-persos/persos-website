@@ -39,10 +39,10 @@ export function shortenJobTitle(title: string): string {
 }
 
 /** Titel einer Job-Seite: "<Beruf> Jobs Berlin | PERSOS", garantiert ≤ 60 Zeichen. */
-export function jobSeoTitle(title: string): string {
+export function jobSeoTitle(title: string, seoBeruf?: string): string {
   const brand = " | PERSOS";
   const suffix = " Jobs Berlin";
-  const short = shortenJobTitle(title);
+  const short = seoBeruf ?? shortenJobTitle(title);
   const budget = TITLE_MAX - brand.length - suffix.length;
   return clamp(short, budget) + suffix + brand;
 }
@@ -58,4 +58,32 @@ export function jobSeoDescription(heroTagline: string, introText: string): strin
 
   const rest = introText.replace(/\s+/g, " ").trim();
   return clamp(`${head}. ${rest}`, DESCRIPTION_MAX);
+}
+
+/**
+ * Klare Description: "<Beruf> in Berlin<Zusatz>: <Vorteile>. Jetzt bewerben."
+ * Ist sie zu lang, fällt der letzte Vorteil weg (nie Kürzen mitten im Wort, nie "…").
+ * `beruf` steht wörtlich vor " in Berlin" (inkl. "(m/w/d)", wo gewollt).
+ */
+export function jobSeoDescriptionKlar(beruf: string, vorteile: string[], zusatz = ""): string {
+  const tail = ". Jetzt bewerben.";
+  const head = `${beruf.trim()} in Berlin${zusatz}: `;
+  const list = [...vorteile];
+  while (list.length > 1 && (head + list.join(", ") + tail).length > DESCRIPTION_MAX) list.pop();
+  return head + list.join(", ") + tail;
+}
+
+/** Wählt je Stelle die klare Description; ohne seoVorteile (z. B. Sitzwache) der bisherige Text. */
+export function jobSeoDescriptionFuer(job: {
+  title: string;
+  heroTagline: string;
+  introText: string;
+  seoBerufLang?: string;
+  seoZusatz?: string;
+  seoVorteile?: string[];
+}): string {
+  if (!job.seoVorteile || job.seoVorteile.length === 0) {
+    return jobSeoDescription(job.heroTagline, job.introText);
+  }
+  return jobSeoDescriptionKlar(job.seoBerufLang ?? job.title, job.seoVorteile, job.seoZusatz ?? "");
 }
