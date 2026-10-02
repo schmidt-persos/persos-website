@@ -264,7 +264,12 @@ function stellenUndSchema(seiten) {
 
   console.log('\n5) Strukturierte Daten (JobPosting · FAQ · Brotkrume)');
   const heute = new Date().toISOString().slice(0, 10);
-  let ohneAblauf = 0, faqUnsichtbar = 0, faqBekannt = 0, krumeOhneEnde = 0;
+  let ohneAblauf = 0, faqUnsichtbar = 0, faqBekannt = 0, krumeOhneEnde = 0, gehaltFehler = 0;
+  // Google: baseSalary = „The actual base salary for the job, as provided by the employer
+  // (not an estimate)". Bis 02.10.2026 trugen alle 33 Stellen dieselbe Schaetzspanne
+  // 2.800–6.200 €/Monat. Eine Spanne, die fuer die Mehrheit der Stellen identisch ist,
+  // ist keine Angabe je Stelle, sondern eine Schaetzung. Fehlt das Feld, ist das erlaubt.
+  const gehaelter = new Map();
   for (const s of seiten) {
     const ld = jsonLd(s.html);
     const text = ld.some((x) => x['@type'] === 'FAQPage') ? sichtbarerText(s.html) : '';
@@ -275,6 +280,18 @@ function stellenUndSchema(seiten) {
       // heisst aber: Stelle abgelaufen und trotzdem ausgezeichnet — das darf nie live gehen.
       if (x['@type'] === 'JobPosting' && x.validThrough && x.validThrough.slice(0, 10) <= heute) {
         ohneAblauf++; befunde.push(`${s.pfad}: JobPosting abgelaufen (validThrough ${x.validThrough})`);
+      }
+      if (x['@type'] === 'JobPosting' && x.baseSalary) {
+        const v = x.baseSalary.value ?? {};
+        const zahlen = [v.value, v.minValue, v.maxValue].filter((z) => z !== undefined).map(Number);
+        const fehler = [];
+        if (!zahlen.length || zahlen.some((z) => !(z > 0))) fehler.push('kein Betrag > 0');
+        if (v.minValue !== undefined && v.maxValue !== undefined && Number(v.minValue) > Number(v.maxValue)) fehler.push(`min ${v.minValue} > max ${v.maxValue}`);
+        if (!['HOUR', 'MONTH'].includes(v.unitText)) fehler.push(`Einheit ${v.unitText}`);
+        if (x.baseSalary.currency !== 'EUR') fehler.push(`Waehrung ${x.baseSalary.currency}`);
+        for (const f of fehler) { gehaltFehler++; befunde.push(`${s.pfad}: baseSalary ${f}`); }
+        const sig = JSON.stringify([v.value, v.minValue, v.maxValue, v.unitText]);
+        gehaelter.set(sig, [...(gehaelter.get(sig) ?? []), s.pfad]);
       }
       // Schema-Inhalt muss auf der Seite stehen; FAQ-Rich-Results gibt es fuer PERSOS ohnehin nicht.
       if (x['@type'] === 'FAQPage') {
@@ -298,6 +315,11 @@ function stellenUndSchema(seiten) {
       }
     }
   }
+  const jobPostings = seiten.filter((x) => jsonLd(x.html).some((y) => y['@type'] === 'JobPosting')).length;
+  const groessteGruppe = Math.max(0, ...[...gehaelter.values()].map((g) => g.length));
+  const einheitsGehalt = jobPostings > 2 && groessteGruppe > jobPostings / 2;
+  if (einheitsGehalt) befunde.push(`baseSalary bei ${groessteGruppe} von ${jobPostings} Stellen identisch — Schaetzung statt tatsaechliches Gehalt`);
+  Object.assign(messung, { gehaltStellen: [...gehaelter.values()].flat().length, gehaltGroessteGruppe: groessteGruppe });
   Object.assign(messung, { jobPostingAbgelaufen: ohneAblauf, faqUnsichtbarSeiten: faqUnsichtbar,
     brotkrumenOhneSchraegstrich: krumeOhneEnde,
     jobPostingSeiten: seiten.filter((x) => jsonLd(x.html).some((y) => y['@type'] === 'JobPosting')).length });
@@ -305,6 +327,7 @@ function stellenUndSchema(seiten) {
   zeile(faqUnsichtbar === faqBekannt, `FAQ-Schema nur mit sichtbaren Fragen (${faqUnsichtbar - faqBekannt} unbekannte Abweichungen)`);
   if (faqBekannt) hinweise.push(`${faqBekannt} Stellenseiten mit unsichtbarem FAQ-Schema — BEKANNT, Owner-Entscheidung offen (Arbeitsvertrags-Satz, Konzept 2026-10-01).`);
   zeile(!krumeOhneEnde, `Brotkrumen in Canonical-Schreibweise (${krumeOhneEnde} Abweichungen)`);
+  zeile(!einheitsGehalt && !gehaltFehler, `baseSalary je Stelle echt: ${[...gehaelter.values()].flat().length} Stellen mit Gehalt, groesste gleiche Gruppe ${groessteGruppe}, ${gehaltFehler} Formfehler`);
 }
 
 // ---------------------------------------------------------------- Ausgabe
