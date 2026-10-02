@@ -1,6 +1,6 @@
 ---
 title: "Wunschdienstplan in der Pflege – Mythos oder Realität? So funktioniert es wirklich."
-seoTitle: "Wunschdienstplan in der Pflege – so geht er wirklich"
+seoTitle: "Wunschdienstplan in der Pflege – so geht er"
 description: "Kann man in der Pflege wirklich selbst bestimmen wann man arbeitet? Was Wunschdienstplan bedeutet, was er nicht bedeutet – und wie Persos das umsetzt."
 pubDate: "2025-04-08"
 category: "Arbeitsalltag"
