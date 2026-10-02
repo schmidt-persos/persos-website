@@ -327,6 +327,12 @@ function stellenUndSchema(seiten) {
   zeile(faqUnsichtbar === faqBekannt, `FAQ-Schema nur mit sichtbaren Fragen (${faqUnsichtbar - faqBekannt} unbekannte Abweichungen)`);
   if (faqBekannt) hinweise.push(`${faqBekannt} Stellenseiten mit unsichtbarem FAQ-Schema — BEKANNT, Owner-Entscheidung offen (Arbeitsvertrags-Satz, Konzept 2026-10-01).`);
   zeile(!krumeOhneEnde, `Brotkrumen in Canonical-Schreibweise (${krumeOhneEnde} Abweichungen)`);
+  // Titel mit Auslassungszeichen: Google zeigt den Beruf abgeschnitten (bis 02.10.2026 vier
+  // Stellen, z. B. „Krankenschwester/-pfleger… Jobs Berlin"). Je Stelle ein eigenes seoBeruf.
+  const abgeschnitten = seiten.filter((x) => /<title>[^<]*…[^<]*<\/title>/.test(x.html)).map((x) => x.pfad);
+  for (const p of abgeschnitten) befunde.push(`${p}: Seitentitel mit Auslassungszeichen (abgeschnitten)`);
+  Object.assign(messung, { titelAbgeschnitten: abgeschnitten.length });
+  zeile(!abgeschnitten.length, `Seitentitel ohne Auslassungszeichen (${abgeschnitten.length} abgeschnitten)`);
   zeile(!einheitsGehalt && !gehaltFehler, `baseSalary je Stelle echt: ${[...gehaelter.values()].flat().length} Stellen mit Gehalt, groesste gleiche Gruppe ${groessteGruppe}, ${gehaltFehler} Formfehler`);
 }
 
