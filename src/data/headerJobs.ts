@@ -6,7 +6,7 @@ export const headerJobSlugs: { slug: string; shortTitle: string }[] = [
   { slug: "job-als-examinierte-altenpfleger-in-ap", shortTitle: "Altenpfleger/in (AP)" },
   { slug: "job-als-krankenschwester-und-krankenpfleger", shortTitle: "Krankenschwester/-pfleger (KS/KP)" },
   { slug: "job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp", shortTitle: "Gesundheits- & Kinderkrankenpfleger/in (GKKP)" },
-  { slug: "fachkraefte-wb", shortTitle: "OTA / OP-Schwester/-pfleger" },
+  { slug: "job-als-ota-op-schwester", shortTitle: "OTA / OP-Schwester/-pfleger" },
   { slug: "job-als-imc-intensiv-kraft", shortTitle: "IMC / Intensivpflege" },
   { slug: "fgkp-its", shortTitle: "Fachkraft mit A&I Schein" },
   { slug: "fgkp", shortTitle: "Geriatrie" },
