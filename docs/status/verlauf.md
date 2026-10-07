@@ -1,3 +1,8 @@
+### 07.10.2026 — Ben gibt alle fünf Punkte frei
+- Punkte 1–5 Ja: Knopf, OP-Schwester im Menü, Vergütung OTA, sichtbare FAQ, klare Google-Texte bleiben unverändert. Kein Code geändert.
+- Frage 27,75 € für Altenpflege/GKKP: später. Frage Vergütung auf mehr Stellen: Ja — Lohn-Anfrage je Berufsgruppe an Ben gebaut.
+- **Was das bedeutet:** Beide Zweige sind fertig und abgesegnet; live geht es mit dem Push-Wort.
+
 ### 02.10.2026 abends — Ohne Gehaltstabelle weiter, Vorschläge für Ben gebaut (nichts gepusht)
 - **Welle 1** (unsichtbar): Einheitsgehalt raus; `baseSalary` nur noch bei {{seo-lokal.gehaltStellen}} Stellen mit tatsächlichem Owner-Lohn. Prüfregel zuerst rot (33 von 33 gleich), Gegenprobe min > max rot.
 - **Zweig `stufe-1-2`** (sichtbar, Freigabe offen): toter Knopf, OTA im Menü, Vergütungs-Block OTA nach Owner-Text, sichtbare FAQ, klare Google-Texte für 34 Seiten; {{seo-lokal.titelAbgeschnitten}} Titel noch abgeschnitten (vorher 5, Prüfregel neu).

@@ -53,7 +53,7 @@
   <header class="kopf">
     <h1>PERSOS Personal — Website</h1>
     <p class="unter">www.persos-personal.de · Pflege-Zeitarbeit Berlin · Astro statisch auf Vercel, Push auf main = live</p>
-    <p class="stand">Stand: <strong>02.10.2026, 16:43 Uhr</strong> · erzeugt aus gemessenen Daten,
+    <p class="stand">Stand: <strong>07.10.2026, 10:43 Uhr</strong> · erzeugt aus gemessenen Daten,
       nicht aus Erinnerung · <code>node docs/status/build.mjs</code></p>
     <nav class="sprung">
       <a href="#lage">Wie es gerade steht</a><a href="#nutzerwege">Kann ein Nutzer …?</a><a href="#features">Feature-Matrix</a><a href="#defekte">Defekte</a><a href="#entscheidungen">Offene Entscheidungen</a><a href="#naechstes">Was als Nächstes zählt</a>
@@ -63,7 +63,7 @@
 
   <div class="kzband"><div class="kz"><b>31</b><span>Stellenlinks im HTML der Startseite (vorher 0)</span></div><div class="kz"><b>50</b><span>eingehende Links je Stelle, Median (vorher 2)</span></div><div class="kz"><b>2</b><span>Stellen ohne internen Link (vorher 13)</span></div><div class="kz"><b>33</b><span>Stellenseiten mit JobPosting</span></div><div class="kz"><b>3</b><span>davon mit tatsächlichem Gehalt laut Owner (Rest: Feld weggelassen statt Schätzung)</span></div><div class="kz"><b>0</b><span>Seitentitel mit „…“ abgeschnitten</span></div><div class="kz"><b>0</b><span>Befunde SEO-Prüfer lokal (vorher 92)</span></div><div class="kz"><b>27.922</b><span>Zeilen eigener Code (175 Dateien)</span></div><div class="kz"><b>2.057.603</b><span>Zeilen Code gesamt inkl. Bibliotheken</span></div><div class="kz"><b>6.213</b><span>Zeilen Projektdokumentation (44 Dateien)</span></div></div>
 
-  <section id="lage"><h2>Wie es gerade steht</h2><p><strong>Was gerade wahr ist:</strong> Live ist unverändert der alte Stand. Lokal liegen zwei Zweige, <strong>beide nicht gepusht</strong>: <code>feat/sichtbarkeit-welle-1</code> (für Besucher unsichtbar: Wege zu den Stellen im HTML, Gehalt im JobPosting nur noch, wo der Owner es tatsächlich genannt hat) — pushbar, sobald der Owner das Wort gibt. <code>feat/sichtbarkeit-stufe-1-2</code> (darauf aufbauend, <strong>sichtbare</strong> Vorschläge) — liegt dem Auftraggeber als Vorher/Nachher vor: <code>docs/FREIGABE-2026-10-02-sichtbarkeit-vorher-nachher.html</code>.</p>
+  <section id="lage"><h2>Wie es gerade steht</h2><p><strong>Was gerade wahr ist:</strong> Live ist unverändert der alte Stand. Lokal liegen zwei Zweige, <strong>beide nicht gepusht</strong>: <code>feat/sichtbarkeit-welle-1</code> (für Besucher unsichtbar: Wege zu den Stellen im HTML, Gehalt im JobPosting nur noch, wo der Owner es tatsächlich genannt hat) — pushbar, sobald der Owner das Wort gibt. <code>feat/sichtbarkeit-stufe-1-2</code> (darauf aufbauend, <strong>sichtbare</strong> Vorschläge) — <strong>Ben hat am 07.10. alle fünf Punkte freigegeben</strong>; der Zweig ist damit vollständig abgesegnet und wartet nur noch auf das Push-Wort.</p>
 <p>Grundlage: <code>docs/KONZEPT-2026-10-01-sichtbarkeit.md</code> (Stufen 0–3, Belegregister mit Google-Zitaten, Wortlaut-Nachweis). Wie groß der Traffic-Verlust wirklich ist, weiß niemand, solange die Search-Console-Daten der <strong>www</strong>-Property fehlen.</p></section>
 <section id="nutzerwege"><h2>Kann ein Nutzer …?</h2><div class="tabellenrahmen"><table><thead><tr><th>Ampel</th><th>Kann …</th><th>Stand</th></tr></thead><tbody>
 <tr><td><span class="ampel">🟡</span></td><td>… Google von jeder Seite aus die Pflege-Stellen finden?</td><td>lokal ja (Menü im HTML), <strong>live noch nein</strong> — wartet auf Push</td></tr>
@@ -90,7 +90,7 @@
 <tr><td>Seite Pflegefachkraft Berlin</td><td><span class="ampel">🟢</span> Branch</td><td><span class="ampel">🟡</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🔴</span> nicht live</td></tr>
 <tr><td>Ratgeber Pflegereform</td><td><span class="ampel">🟢</span> Branch</td><td><span class="ampel">🟡</span></td><td><span class="ampel">🟡</span> Textfreigabe</td><td><span class="ampel">🔴</span> nicht live</td></tr>
 </tbody></table></div></section>
-<section id="defekte"><h2>Defekte</h2><p>Alle unten sind auf Zweig <code>feat/sichtbarkeit-stufe-1-2</code> behoben und warten auf die Freigabe des Auftraggebers; live bestehen sie weiter.</p>
+<section id="defekte"><h2>Defekte</h2><p>Alle unten sind auf Zweig <code>feat/sichtbarkeit-stufe-1-2</code> behoben und von Ben freigegeben (07.10.); live bestehen sie bis zum Push weiter.</p>
 <ul>
 <li><span class="ampel">🔴</span> <code>/einrichtungen</code>: Knopf „Unsere Services“ zielt auf <code>#services</code>, die Marke gibt es nicht (<code>src/components/kliniken/KlinikenHero.tsx:92</code>).</li>
 <li><span class="ampel">🟡</span> OTA / OP-Schwester fehlt im Pflege-Menü (<code>src/data/headerJobs.ts:9</code>).</li>
@@ -102,21 +102,22 @@
 <p>Auf Zweig <code>feat/sichtbarkeit-welle-1</code> behoben (unsichtbar): Einheitsgehalt 2.800–6.200 €/Monat im JobPosting aller Stellen.</p></section>
 <section id="entscheidungen"><h2>Offene Entscheidungen</h2><ul>
 <li><strong>E0 — Push Welle 1</strong> (nur unsichtbare Änderungen): Owner 02.10.: Gehälter kommen vorerst nicht; alles bauen, Ben Vorher/Nachher zeigen, <strong>deployen später</strong>. Push nur mit Owner-Wort.</li>
-<li><strong>Freigabe Ben (Stufe 1–2):</strong> <code>docs/FREIGABE-2026-10-02-sichtbarkeit-vorher-nachher.html</code> — 5 Punkte mit Ja/Nein, dazu 2 Rückfragen (Gehalt AP/GKKP, Vergütungs-Block auf weitere Stellen).</li>
+<li>~~Freigabe Ben (Stufe 1–2)~~ — erledigt 07.10.: alle fünf Punkte Ja, nichts zurückgenommen (<code>docs/ZEIGEN-2026-10-07-ben-vorschlaege.html</code>).</li>
+<li><strong>27,75 € auch für Altenpflege und GKKP?</strong> Ben 07.10.: „klären wir noch später“ — bis dahin kein Gehalt für diese Stellen.</li>
+<li><strong>Löhne je Berufsgruppe für den Vergütungs-Block</strong> (Ben 07.10.: Ja, auf mehr Stellen): Anfrage liegt bei Ben, <code>docs/ZEIGEN-2026-10-07-lohn-anfrage.html</code>.</li>
 <li><strong>E4 — Welche Stellen sind wirklich offen?</strong> Geschlossene bekommen <code>offen: false</code>.</li>
 <li><strong>E4b/E3 — Gehälter je Stelle:</strong> vorerst nicht. Eingetragen ist nur, was der Owner am 02.10. als tatsächlich nannte (OTA 33,00 €/h, GKP/Krankenschwester 27,75 €/h); alle anderen Stellen ohne <code>baseSalary</code>.</li>
-<li><strong>FAQ der Stellen:</strong> Vorschlag in der Freigabe (Punkt 4): sichtbar machen statt entfernen, Wortlaut unverändert.</li>
 <li><strong>G1 — Search Console www-/Domain-Property:</strong> Zugang oder Exporte. Ohne sie ist kein Nutzen messbar.</li>
 <li><strong>G2 — Screenshot „Sitzwache Jobs Berlin“:</strong> steht PERSOS im Jobs-Kasten?</li>
 <li><strong>Abklärung mit dem Auftraggeber:</strong> alle sichtbaren Maßnahmen (Stufen 1–3) aus dem Konzept.</li>
 </ul></section>
-<section id="naechstes"><h2>Was als Nächstes zählt</h2><p>1. Ben die Freigabe-Seite schicken; seine Antworten je Punkt umsetzen (abgelehntes per <code>git revert</code> des jeweiligen Commits auf <code>stufe-1-2</code>). 2. Owner-Wort zu E0 → Push → <code>gate-seo --live</code> (45 s Abstand) → Indexierung in der Search Console beantragen (Reihenfolge im Handoff). 3. G1/G2 einholen; 4 Wochen messen (Konzept Teil 0.4). 4. Liegengebliebene Branches (Pflegefachkraft-Seite, Ratgeber) nach Freigabe live bringen.</p></section>
+<section id="naechstes"><h2>Was als Nächstes zählt</h2><p>1. Ben die Lohn-Anfrage schicken; mit seinen Zahlen <code>gehalt</code> und Vergütungs-Block je Berufsgruppe eintragen. 2. Owner-Wort zu E0 → Push → <code>gate-seo --live</code> (45 s Abstand) → Indexierung in der Search Console beantragen (Reihenfolge im Handoff). 3. G1/G2 einholen; 4 Wochen messen (Konzept Teil 0.4). 4. Liegengebliebene Branches (Pflegefachkraft-Seite, Ratgeber) nach Freigabe live bringen.</p></section>
 
   <section id="seo">
     <h2>SEO-Messung — automatisch</h2>
     <p class="unter">Aus <code>scripts/gate-seo.mjs</code>: gezählt wird nur, was im ausgelieferten HTML steht —
       genau das, was Google ohne Klick sieht. ⚪ = in dieser Umgebung noch nicht gemessen.</p>
-    <div class="tabellenrahmen"><table class="kompakt"><thead><tr><th>Messgröße</th><th>vorher (Build 01.10.)</th><th>jetzt lokal</th><th>live</th></tr></thead><tbody><tr><td>Stellenlinks im HTML der Startseite</td><td class="num">0</td><td class="num">31</td><td class="num">0</td></tr><tr><td>eingehende Links je Stelle (Median)</td><td class="num">2</td><td class="num">50</td><td class="num">2</td></tr><tr><td>Stellen ohne jeden internen Link</td><td class="num">13</td><td class="num">2</td><td class="num">13</td></tr><tr><td>Seiten mit JobPosting</td><td class="num">33</td><td class="num">33</td><td class="num">33</td></tr><tr><td>JobPosting abgelaufen</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>Brotkrumen ohne Schrägstrich</td><td class="num">75</td><td class="num">0</td><td class="num">75</td></tr><tr><td>Seiten mit unsichtbarem FAQ-Schema</td><td class="num">33</td><td class="num">0</td><td class="num">33</td></tr><tr><td>Befunde des Prüfers</td><td class="num">92</td><td class="num">0</td><td class="num">92</td></tr><tr><td>gemessen am</td><td class="num">2026-10-01 21:49 UTC</td><td class="num">2026-10-02 14:39 UTC</td><td class="num">2026-10-01 21:54 UTC</td></tr></tbody></table></div>
+    <div class="tabellenrahmen"><table class="kompakt"><thead><tr><th>Messgröße</th><th>vorher (Build 01.10.)</th><th>jetzt lokal</th><th>live</th></tr></thead><tbody><tr><td>Stellenlinks im HTML der Startseite</td><td class="num">0</td><td class="num">31</td><td class="num">0</td></tr><tr><td>eingehende Links je Stelle (Median)</td><td class="num">2</td><td class="num">50</td><td class="num">2</td></tr><tr><td>Stellen ohne jeden internen Link</td><td class="num">13</td><td class="num">2</td><td class="num">13</td></tr><tr><td>Seiten mit JobPosting</td><td class="num">33</td><td class="num">33</td><td class="num">33</td></tr><tr><td>JobPosting abgelaufen</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>Brotkrumen ohne Schrägstrich</td><td class="num">75</td><td class="num">0</td><td class="num">75</td></tr><tr><td>Seiten mit unsichtbarem FAQ-Schema</td><td class="num">33</td><td class="num">0</td><td class="num">33</td></tr><tr><td>Befunde des Prüfers</td><td class="num">92</td><td class="num">0</td><td class="num">92</td></tr><tr><td>gemessen am</td><td class="num">2026-10-01 21:49 UTC</td><td class="num">2026-10-07 08:38 UTC</td><td class="num">2026-10-01 21:54 UTC</td></tr></tbody></table></div>
   </section>
 
   <section id="routen">
@@ -127,7 +128,13 @@
 
   <section id="verlauf">
     <h2>Verlauf</h2>
-    <h4>02.10.2026 abends — Ohne Gehaltstabelle weiter, Vorschläge für Ben gebaut (nichts gepusht)</h4>
+    <h4>07.10.2026 — Ben gibt alle fünf Punkte frei</h4>
+<ul>
+<li>Punkte 1–5 Ja: Knopf, OP-Schwester im Menü, Vergütung OTA, sichtbare FAQ, klare Google-Texte bleiben unverändert. Kein Code geändert.</li>
+<li>Frage 27,75 € für Altenpflege/GKKP: später. Frage Vergütung auf mehr Stellen: Ja — Lohn-Anfrage je Berufsgruppe an Ben gebaut.</li>
+<li><strong>Was das bedeutet:</strong> Beide Zweige sind fertig und abgesegnet; live geht es mit dem Push-Wort.</li>
+</ul>
+<h4>02.10.2026 abends — Ohne Gehaltstabelle weiter, Vorschläge für Ben gebaut (nichts gepusht)</h4>
 <ul>
 <li><strong>Welle 1</strong> (unsichtbar): Einheitsgehalt raus; <code>baseSalary</code> nur noch bei 3 Stellen mit tatsächlichem Owner-Lohn. Prüfregel zuerst rot (33 von 33 gleich), Gegenprobe min &gt; max rot.</li>
 <li><strong>Zweig <code>stufe-1-2</code></strong> (sichtbar, Freigabe offen): toter Knopf, OTA im Menü, Vergütungs-Block OTA nach Owner-Text, sichtbare FAQ, klare Google-Texte für 34 Seiten; 0 Titel noch abgeschnitten (vorher 5, Prüfregel neu).</li>
