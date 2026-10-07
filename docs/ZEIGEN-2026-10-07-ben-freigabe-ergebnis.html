@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persos – Bens Antworten sind umgesetzt</title>
+<!--
+  VORLAGE „ZEIGEN“ v2 – zum Durchklicken, versendbar als EINE Datei (Bilder eingebettet).
+  Gilt für alles, was der Owner oder Ben ansehen: Freigaben (Vorher/Nachher), Lage, Übergaben.
+
+  Nicht von Hand bearbeiten. Bauen:
+    node docs/vorlage/zeigen-bauen.mjs <inhalt.json> <ziel.html>
+
+  ABLAUF: Übersicht → ein Schritt pro Bildschirm (Weiter/Zurück, Pfeiltasten) → Abschluss mit
+  „Prompt kopieren“. Jede Antwort und jede Notiz landet im Prompt, zusammen mit dem
+  unsichtbaren Feld „prompt“ jeder Karte (Arbeitsanweisung für Claude).
+
+  REGELN (Bau bricht mit Exit 2 ab, die Seite zeigt ein rotes Band):
+    · satz ≤ 160 Zeichen · höchstens 7 Karten · Titel ≤ 6 Wörter
+    · vorher/nachher-Text ≤ 90 Zeichen · wo ≤ 60 · nutzen ≤ 140 · Listen höchstens 4 Einträge
+    · anrede: "sie" oder "du" (Standard du) – stellt alle festen Texte um
+    · keine Dateipfade, keine Abkürzungen ohne Erklärung, keine Pfeile im sichtbaren Text
+  KARTEN:
+    Vorher/Nachher { titel, wo, nutzen, vorher:{text,bild|google}, nachher:{text,bild|google}, mehr?, mehrBild?, prompt }
+    Frage          { titel, frage:true, text, nutzen?, prompt }
+    Lage           { titel, zustand:"fertig"|"wartet"|"offen", text, fertig:[], fehlt:[], naechster, prompt }
+  Bilder: "{ansicht}" wird zu "computer" bzw. "handy".
+-->
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#0f1d33;--mute:#5b6577;--line:#e2e8f0;
+--blue:hsl(213,72%,42%);--blue-soft:hsl(213,70%,95%);--orange:hsl(25,95%,53%);--orange-ink:#fff;
+--ok:#15803d;--ok-soft:#e7f6ec;--no:#c0322b;--no-soft:#fcebe9;--chg:#a15c00;--chg-soft:#fdf2e1;--grau-soft:#eef1f5;
+--grad:linear-gradient(135deg,hsl(213,72%,36%),hsl(213,72%,48%) 60%,hsl(205,80%,55%));
+--schatten:0 10px 40px rgba(15,29,51,.08);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131d2e;--ink:#e8eef7;--mute:#9aa7ba;--line:#22304a;
+--blue:hsl(213,85%,66%);--blue-soft:#1a2a44;--ok:#4cc581;--ok-soft:#14321f;--no:#ff7a70;--no-soft:#3a1d1b;--chg:#f0ad4e;--chg-soft:#3a2a12;--grau-soft:#1c2638;
+--schatten:0 10px 40px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131d2e;--ink:#e8eef7;--mute:#9aa7ba;--line:#22304a;
+--blue:hsl(213,85%,66%);--blue-soft:#1a2a44;--ok:#4cc581;--ok-soft:#14321f;--no:#ff7a70;--no-soft:#3a1d1b;--chg:#f0ad4e;--chg-soft:#3a2a12;--grau-soft:#1c2638;
+--schatten:0 10px 40px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.oben{background:var(--grad);color:#fff}
+.oben-innen{max-width:1080px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.marke{font-weight:900;letter-spacing:.14em;font-size:14px}
+.marke small{font-weight:600;letter-spacing:.04em;opacity:.8;margin-left:8px;font-size:13px}
+.punkte{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.punkt{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;padding:0}
+.punkt.ja{background:#fff;color:var(--ok);border-color:#fff}.punkt.nein{background:#fff;color:var(--no);border-color:#fff}.punkt.aendern{background:#fff;color:var(--chg);border-color:#fff}
+.punkt.notiz{border-color:#fff}
+.punkt[aria-current="step"]{outline:3px solid var(--orange);outline-offset:2px}
+.fortschritt{height:4px;background:rgba(255,255,255,.25)}.fortschritt i{display:block;height:100%;background:var(--orange);transition:width .3s}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 24px}
+.regel{background:var(--no);color:#fff;padding:10px 16px;border-radius:10px;margin:0 0 16px;font-size:15px}
+/* Übersicht */
+.held h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:6px 0 14px;letter-spacing:-.01em}
+.held .satz{font-size:clamp(18px,2.4vw,22px);color:var(--mute);margin:0;max-width:760px}
+.held .stand{display:inline-block;margin-top:14px;font-size:14px;color:var(--mute);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+.dran{background:var(--card);border-left:5px solid var(--orange);border-radius:14px;padding:16px 20px;margin:26px 0;box-shadow:var(--schatten)}
+.dran h2{margin:0 0 8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.dran ol{margin:0;padding-left:22px}.dran li{margin:6px 0}
+.wer{display:inline-block;font-size:13px;font-weight:700;background:var(--blue-soft);color:var(--blue);border-radius:99px;padding:1px 10px;margin-left:6px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
+.kachel{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--schatten);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.kachel:hover,.kachel:focus-visible{transform:translateY(-3px);box-shadow:0 16px 50px rgba(15,29,51,.16)}
+.kachel:focus-visible{outline:3px solid var(--orange)}
+.kachel .vorschau{aspect-ratio:16/9;background:var(--blue-soft) center top/cover no-repeat;border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--blue);font-size:44px;font-weight:900}
+.kachel .vorschau.flach{aspect-ratio:auto;height:72px;font-size:34px}
+.kachel .vorschau .google{width:88%;font-size:12px;line-height:1.4;padding:8px 10px;text-align:left;font-weight:400;color:var(--ink)}
+.kachel .vorschau .google b{font-size:14px}
+.kachel .koerper{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kachel .zeile{display:flex;align-items:center;gap:10px}
+.nr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.kachel h3{margin:0;font-size:19px;line-height:1.25}
+.kachel p{margin:0;color:var(--mute);font-size:16px}
+.chip{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:3px 11px;align-self:flex-start;margin-top:auto}
+.c-fertig,.c-ja{background:var(--ok-soft);color:var(--ok)}.c-wartet,.c-aendern{background:var(--chg-soft);color:var(--chg)}
+.c-offen,.c-leer{background:var(--grau-soft);color:var(--mute)}.c-nein{background:var(--no-soft);color:var(--no)}
+.start{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.knopf{border:0;border-radius:14px;padding:16px 26px;font-weight:800;font-size:18px;min-height:52px}
+.knopf.haupt{background:var(--orange);color:var(--orange-ink);box-shadow:0 8px 24px hsla(25,95%,53%,.35)}
+.knopf.zweit{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+/* Schritt */
+.schritt-kopf{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.schritt-kopf .nr{width:40px;height:40px;font-size:17px}
+.unterzeile{font-size:clamp(18px,2.2vw,21px);color:var(--mute);margin:10px 0 20px;max-width:820px}
+.schritt-kopf h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.15;flex:1;min-width:240px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.info b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
+.ansicht{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 10px}
+.umschalter{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.umschalter button{border:0;background:none;color:var(--mute);font-size:15px;padding:7px 15px;border-radius:99px}
+.umschalter button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.vn-tabs{display:none}
+.vn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.seite{border-radius:16px;padding:14px;border:1px solid var(--line)}
+.seite.vorher{background:var(--no-soft)}.seite.nachher{background:var(--ok-soft)}
+.etikett{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.vorher .etikett{color:var(--no)}.nachher .etikett{color:var(--ok)}
+.seite p{margin:4px 0 12px;font-size:18px;font-weight:600}
+.seite img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.handy-bild .seite img{max-width:330px;margin:0 auto;max-height:min(60vh,560px)}
+.google{background:var(--card);border-radius:10px;padding:12px 14px;font-family:Arial,sans-serif;font-size:15px;line-height:1.45;border:1px solid var(--line)}
+.google small{display:block;color:var(--mute);font-size:13px}
+.google b{display:block;color:#1a0dab;font-weight:400;font-size:19px;margin:2px 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .google b{color:#8ab4f8}}
+:root[data-theme="dark"] .google b{color:#8ab4f8}
+.frage-text{font-size:clamp(20px,2.6vw,26px);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+.listen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.liste{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.liste h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.liste.gut h2{color:var(--ok)}.liste.fehlt h2{color:var(--chg)}
+.liste ul{margin:0;padding-left:20px}.liste li{margin:4px 0}
+.naechster{background:var(--blue-soft);border-radius:16px;padding:14px 18px;margin:0 0 6px}
+.naechster b{color:var(--blue)}
+details{margin-top:14px;color:var(--mute);font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;color:var(--blue);font-weight:700}
+details img{max-width:100%;border-radius:8px;margin-top:8px;cursor:zoom-in}
+.entscheiden{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px;box-shadow:var(--schatten)}
+.entscheiden h2{margin:0 0 12px;font-size:18px}
+.wahl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wahl button{font-size:18px;font-weight:800;padding:14px 10px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px}
+.wahl button[data-w="ja"][aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.wahl button[data-w="nein"][aria-pressed="true"]{background:var(--no);border-color:var(--no);color:#fff}
+.wahl button[data-w="aendern"][aria-pressed="true"]{background:var(--chg);border-color:var(--chg);color:#fff}
+label.notiz{display:block;margin-top:14px;font-weight:700;font-size:16px}
+textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:84px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--blue)}
+.nav{background:transparent}
+.nav-innen{max-width:1080px;margin:0 auto;padding:0 16px 48px;display:flex;gap:10px;align-items:center}
+.nav .wo{flex:1;text-align:center;color:var(--mute);font-size:15px}
+.nav .knopf{padding:12px 20px;min-height:48px;font-size:17px}
+/* Abschluss */
+.ergebnis{display:grid;gap:10px;margin:18px 0}
+.ergebnis button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ergebnis button:focus-visible{outline:3px solid var(--orange)}
+.ergebnis .t{flex:1}.ergebnis .t b{display:block}.ergebnis .t span{color:var(--mute);font-size:15px}
+.senden{background:var(--grad);color:#fff;border-radius:20px;padding:22px;margin-top:24px}
+.senden h2{margin:0 0 6px}
+.senden .knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.senden .knopf.zweit{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+.senden pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.22);padding:14px;border-radius:12px;font-size:14px;line-height:1.5;max-height:340px;overflow:auto;margin:0}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:96vw;max-height:94vh;display:block;border-radius:8px}
+@media (max-width:720px){
+ body{font-size:17px}
+ .vn{grid-template-columns:1fr}
+ .punkte{display:none}
+ .wahl{grid-template-columns:1fr}
+ .nav .wo{font-size:14px}
+ .kacheln{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="oben"><div class="oben-innen"><div class="marke" id="marke"></div><nav class="punkte" id="punkte" aria-label="Schritte"></nav></div><div class="fortschritt"><i id="balken"></i></div></header>
+<main id="app"></main>
+<div class="nav" id="nav" hidden><div class="nav-innen">
+  <button class="knopf zweit" id="zurueck">Zurück</button><span class="wo" id="wo"></span><button class="knopf haupt" id="weiter">Weiter</button>
+</div></div>
+<dialog id="gross"><img alt=""></dialog>
+<script>
+const SEITE = {"id":"ergebnis-ben-freigabe-2026-10-v1","an":"Shawn","anrede":"du","titel":"Bens Antworten sind umgesetzt","satz":"Ben hat alle fünf Änderungen freigegeben. An der Website musste nichts mehr geändert werden, alle Prüfungen sind grün.","stand":"Stand 7. Oktober 2026 · nichts davon ist live","dran":[{"text":"Die Seite „Löhne für die Stellenseiten“ an Ben schicken"},{"text":"Sag Bescheid, wenn die Website online gehen soll"}],"karten":[{"titel":"Bens fünf Punkte bleiben","zustand":"fertig","text":"Ben hat überall Ja gesagt. Alles bleibt genau so, wie er es gesehen hat.","fertig":["Knopf und OP-Schwester im Menü","Vergütung auf der OP-Stelle","Häufige Fragen auf jeder Stelle","Klarere Texte bei Google"],"prompt":"Punkte 1–5 Ja, keine Reverts. Commits 66e1f41, 75b0a4b, 9c15a8a, 30b82b6, fa8d5bb, 9913a2b bleiben."},{"titel":"Alle Prüfungen grün","zustand":"fertig","text":"Alle elf Prüfungen sind gelaufen, keine hat einen Fehler gefunden. Dazu gehören alle Bewerbungswege und die Google-Regeln.","fertig":["Website baut fehlerfrei","Alle 27 Bewerbungswege kommen an","Google-Regeln eingehalten"],"prompt":"npm run vorflug am 07.10. auf 7bf89df: 11 von 11 sauber, Exit 0."},{"titel":"Löhne: Seite für Ben","zustand":"wartet","text":"Ben wollte die Vergütung auf mehr Stellen. Dafür trägt er je Berufsgruppe den Lohn ein. Die Seite dafür ist fertig.","fehlt":["Bens Löhne für sieben Berufsgruppen"],"naechster":"Seite an Ben schicken. Seine Antwort gibst du mir, ich trage alles ein.","prompt":"docs/ZEIGEN-2026-10-07-lohn-anfrage.html an Ben. Rückläufer = Paste-Prompt mit Slugs je Gruppe."},{"titel":"Online gehen","zustand":"offen","text":"Alles ist fertig und freigegeben. Die Website geht erst online, wenn du es sagst.","fehlt":["Dein Wort zum Hochladen"],"naechster":"Schreib einfach: „hochladen“.","prompt":"Push feat/sichtbarkeit-welle-1 + feat/sichtbarkeit-stufe-1-2 nach main erst auf Owner-Wort; danach gate-seo --live und Search-Console-Schritte aus dem Handoff."}]};
+const BILDER = {};
+(function(){
+  const $=id=>document.getElementById(id);
+  const app=$('app');
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const K=SEITE.karten||[];
+  const SIE=SEITE.anrede==='sie';
+  const W=SIE?{ent:'Ihre Entscheidung',antw:'Ihre Antwort',notiz:'Ihre Notiz dazu (freiwillig)',tipp:'Tippen Sie auf einen Punkt, um ihn zu ändern.',schluss:'Noch etwas zum Schluss? (freiwillig)',alles:'Alles, was Sie angeklickt und geschrieben haben, steht unten zusammengefasst.'}:{ent:'Deine Entscheidung',antw:'Deine Antwort',notiz:'Deine Notiz dazu (freiwillig)',tipp:'Tippe auf einen Punkt, um ihn zu ändern.',schluss:'Noch etwas zum Schluss? (freiwillig)',alles:'Alles, was du angeklickt und geschrieben hast, steht unten zusammengefasst.'};
+  const lade=()=>{try{return JSON.parse(localStorage.getItem('zeigen:'+SEITE.id))||{}}catch(e){return{}}};
+  const speichere=()=>{try{localStorage.setItem('zeigen:'+SEITE.id,JSON.stringify(st))}catch(e){}};
+  const st=lade(); st.ansicht=st.ansicht||'computer'; st.a=st.a||{}; st.zeige=st.zeige||{}; st.gesamt=st.gesamt||'';
+  const entscheidbar=k=>!!(k.frage||k.vorher);
+  const ant=i=>st.a[i]||(st.a[i]={});
+  const bild=p=>{const pfad=(SEITE.bilder||'')+p.replace('{ansicht}',st.ansicht);return BILDER[pfad]||pfad};
+  const wortWahl={ja:'Ja',nein:'Nein',aendern:'Ja, mit Änderung'};
+  const wortZustand={fertig:'Fertig',wartet:'Wartet',offen:'Offen'};
+
+  // Regeln
+  const fehler=[];
+  if((SEITE.satz||'').length>160) fehler.push('Satz zu lang');
+  if((SEITE.dran||[]).length>3) fehler.push('mehr als 3 Punkte bei „Du bist dran“');
+  if(K.length>7) fehler.push('mehr als 7 Karten');
+  K.forEach((k,i)=>{
+    if(k.titel.trim().split(/\s+/).length>6) fehler.push('Titel '+(i+1)+' zu lang');
+    if(k.vorher&&k.vorher.text.length>90||k.nachher&&k.nachher.text.length>90) fehler.push('Vorher/Nachher '+(i+1)+' zu lang');
+    if((k.wo||'').length>60) fehler.push('„Wo“ in '+(i+1)+' zu lang');
+    if((k.nutzen||'').length>140) fehler.push('„Was bringt es“ in '+(i+1)+' zu lang');
+    if((k.fertig||[]).length>4||(k.fehlt||[]).length>4) fehler.push('Liste in '+(i+1)+' zu lang');
+  });
+
+  function status(i){const k=K[i],a=st.a[i]||{};
+    if(entscheidbar(k)) return a.w?{cls:'c-'+a.w,txt:wortWahl[a.w]}:{cls:'c-leer',txt:'Noch offen'};
+    return {cls:'c-'+k.zustand,txt:wortZustand[k.zustand]};}
+  const beantwortet=()=>K.filter((k,i)=>{const a=st.a[i]||{};return entscheidbar(k)?!!a.w:!!(a.t&&a.t.trim())}).length;
+  const nEnt=K.filter(entscheidbar).length;
+
+  function kopf(schritt){
+    $('marke').innerHTML='PERSOS'+(SEITE.an?'<small>für '+esc(SEITE.an)+'</small>':'');
+    $('punkte').innerHTML=K.map((k,i)=>{const a=st.a[i]||{};const c=a.w||(a.t&&a.t.trim()?'notiz':'');
+      return `<button class="punkt ${c}" data-geh="${i+1}" ${schritt===i+1?'aria-current="step"':''} aria-label="Schritt ${i+1}: ${esc(k.titel)}">${i+1}</button>`}).join('');
+    $('balken').style.width=(schritt===0?0:Math.min(100,schritt/(K.length+1)*100))+'%';
+    const nav=$('nav'); nav.hidden=schritt===0;
+    if(schritt>0){$('wo').textContent=schritt<=K.length?('Schritt '+schritt+' von '+K.length):'Abschluss';
+      $('zurueck').textContent=schritt===1?'Übersicht':'Zurück';
+      const k=K[schritt-1],offen=k&&entscheidbar(k)&&!(st.a[schritt-1]||{}).w;
+      $('weiter').textContent=schritt>K.length?'Prompt kopieren':(offen?'Überspringen':(schritt===K.length?'Zum Abschluss':'Weiter'));
+      $('weiter').className='knopf '+(offen?'zweit':'haupt');}
+  }
+  function uebersicht(){
+    const vorschau=k=>{const p=k.nachher&&k.nachher.bild;return p?`style="background-image:url('${bild(p).replace(/'/g,"%27")}')"`:''};
+    return `${fehler.length?`<div class="regel">Vorlage-Regel verletzt: ${esc(fehler.join(' · '))}</div>`:''}
+<section class="held"><h1>${esc(SEITE.titel)}</h1><p class="satz">${esc(SEITE.satz)}</p>${SEITE.stand?`<span class="stand">${esc(SEITE.stand)}</span>`:''}</section>
+${(SEITE.dran||[]).length?`<section class="dran"><h2>So geht’s</h2><ol>${SEITE.dran.map(d=>`<li>${esc(d.text)}${d.wer?`<span class="wer">${esc(d.wer)}</span>`:''}</li>`).join('')}</ol></section>`:''}
+<div class="kacheln">${K.map((k,i)=>{const s=status(i);const p=k.nachher&&k.nachher.bild;
+  const g=k.nachher&&k.nachher.google;
+  const innen=p?'':(g?`<div class="google"><b>${esc(g[0])}</b>${esc(g[1])}</div>`:(k.frage?'?':i+1));
+  return `<button class="kachel" data-geh="${i+1}"><div class="vorschau ${!p&&!g?'flach':''}" ${vorschau(k)}>${innen}</div>
+  <div class="koerper"><div class="zeile"><span class="nr">${i+1}</span><h3>${esc(k.titel)}</h3></div><p>${esc(k.nutzen||k.text||'')}</p><span class="chip ${s.cls}">${s.txt}</span></div></button>`}).join('')}</div>
+<div class="start"><button class="knopf haupt" data-geh="1">${beantwortet()?'Weitermachen':'Los geht’s'}</button>${beantwortet()?`<button class="knopf zweit" data-geh="${K.length+1}">Zum Abschluss</button>`:''}</div>`;
+  }
+  function seite(art,d){return `<div class="seite ${art}"><div class="etikett">${art==='vorher'?'Vorher':'Nachher'}</div><p>${esc(d.text)}</p>${
+    d.bild?`<img src="${bild(d.bild)}" alt="${art==='vorher'?'Vorher':'Nachher'}: ${esc(d.text)}">`:''}${
+    d.google?`<div class="google"><small>${esc(d.google[2]||'persos-personal.de')}</small><b>${esc(d.google[0])}</b>${esc(d.google[1])}</div>`:''}</div>`}
+  function schritt(i){
+    const k=K[i],a=st.a[i]||{};let h=`<div class="schritt-kopf"><span class="nr">${i+1}</span><h1>${esc(k.titel)}</h1>${k.zustand?`<span class="chip c-${k.zustand}">${wortZustand[k.zustand]}</span>`:''}</div>`;
+    if(k.nutzen&&!k.frage) h+=`<p class="unterzeile">${esc(k.nutzen)}</p>`;
+    if(k.vorher){const hatBild=[k.vorher.bild,k.nachher.bild].some(b=>b&&b.includes('{ansicht}')); const z='beide';
+      h+=`${hatBild?`<div class="ansicht"><span class="umschalter" role="group" aria-label="Ansicht">${['computer','handy'].map(v=>`<button data-ansicht="${v}" aria-pressed="${st.ansicht===v}">${v==='computer'?'Computer':'Handy'}</button>`).join('')}</span></div>`:''}
+      <div class="vn ${st.ansicht==='handy'?'handy-bild':''}" data-zeige="${z}">${seite('vorher',k.vorher)}${seite('nachher',k.nachher)}</div>`;}
+    if(k.frage) h+=`<div class="frage-text">${esc(k.text)}</div>${k.nutzen?`<div class="info"><div><b>Warum wir fragen</b>${esc(k.nutzen)}</div></div>`:''}`;
+    if(k.zustand){h+=`<p style="font-size:20px;margin:16px 0 0">${esc(k.text)}</p><div class="listen">${(k.fertig||[]).length?`<div class="liste gut"><h2>Fertig</h2><ul>${k.fertig.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${(k.fehlt||[]).length?`<div class="liste fehlt"><h2>Fehlt noch</h2><ul>${k.fehlt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div>${k.naechster?`<div class="naechster"><b>Nächster Schritt:</b> ${esc(k.naechster)}</div>`:''}`;}
+    h+=`<section class="entscheiden">${entscheidbar(k)?`<h2>${k.frage?W.antw:W.ent}</h2><div class="wahl">${['ja','nein','aendern'].map(w=>`<button data-w="${w}" data-i="${i}" aria-pressed="${a.w===w}">${k.frage&&w==='aendern'?'Anders':wortWahl[w]}</button>`).join('')}</div>`:''}
+      <label class="notiz" for="t${i}">${a.w==='aendern'?'Was soll anders sein?':(entscheidbar(k)?'Anmerkung (freiwillig)':W.notiz)}</label>
+      <textarea id="t${i}" data-i="${i}" placeholder="Hier reinschreiben …">${esc(a.t||'')}</textarea></section>`;
+    if(k.mehr) h+=`<details><summary>Mehr dazu</summary><p>${esc(k.mehr)}</p>${k.mehrBild?`<img src="${bild(k.mehrBild)}" alt="">`:''}</details>`;
+    return h;
+  }
+  function prompt(){
+    const P=SEITE.prompt||{};const z=[];
+    if(P.kopf) z.push(P.kopf,'');
+    z.push('Rückmeldung zu: '+SEITE.titel+(SEITE.an?' (von '+SEITE.an+')':''),'');
+    K.forEach((k,i)=>{const a=st.a[i]||{};
+      z.push((i+1)+'. '+k.titel);
+      if(entscheidbar(k)) z.push('   Entscheidung: '+(a.w?wortWahl[a.w]:'noch offen'));
+      else z.push('   Stand: '+wortZustand[k.zustand]);
+      if(a.t&&a.t.trim()) z.push('   Notiz: '+a.t.trim().replace(/\n+/g,' / '));
+      if(k.prompt) z.push('   Auftrag: '+k.prompt);
+      z.push('');});
+    if(st.gesamt.trim()) z.push('Allgemeine Notiz: '+st.gesamt.trim(),'');
+    if(P.fuss) z.push(P.fuss);
+    return z.join('\n');
+  }
+  function abschluss(){
+    return `<section class="held"><h1>Fast geschafft</h1><p class="satz">${nEnt?beantwortet()+' von '+K.length+' Punkten haben eine Antwort. ':''}${W.tipp}</p></section>
+<div class="ergebnis">${K.map((k,i)=>{const s=status(i),a=st.a[i]||{};return `<button data-geh="${i+1}"><span class="nr">${i+1}</span><span class="t"><b>${esc(k.titel)}</b>${a.t&&a.t.trim()?`<span>„${esc(a.t.trim())}“</span>`:''}</span><span class="chip ${s.cls}">${s.txt}</span></button>`}).join('')}</div>
+<label class="notiz" for="gesamt">${W.schluss}</label><textarea id="gesamt" placeholder="Hier reinschreiben …">${esc(st.gesamt)}</textarea>
+<section class="senden"><h2>Antwort zurückschicken</h2><div>${W.alles}</div>
+<div class="knoepfe"><button class="knopf haupt" id="kopie">Prompt kopieren</button><button class="knopf zweit" id="mail">Per E-Mail</button><button class="knopf zweit" id="wa">Per WhatsApp</button></div>
+<pre id="text">${esc(prompt())}</pre></section>`;
+  }
+  let aktuell=0;
+  function zeige(n,scroll=true){
+    aktuell=Math.max(0,Math.min(K.length+1,n|0));
+    app.innerHTML=aktuell===0?uebersicht():(aktuell<=K.length?schritt(aktuell-1):abschluss());
+    kopf(aktuell);
+    if(location.hash!=='#'+aktuell) history.replaceState(null,'','#'+aktuell);
+    if(scroll) window.scrollTo({top:0,behavior:'instant'});
+  }
+  function kopieren(btn){const t=prompt();
+    const ok=()=>{btn.textContent='Kopiert ✓'};
+    if(navigator.clipboard&&window.isSecureContext!==false){navigator.clipboard.writeText(t).then(ok,()=>alt())}else alt();
+    function alt(){const r=document.createRange();r.selectNodeContents($('text'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+      try{document.execCommand('copy');ok()}catch(e){btn.textContent='Text unten ist markiert – jetzt kopieren'}}}
+  document.addEventListener('click',e=>{
+    const img=e.target.closest('main img');
+    if(img){const d=$('gross');d.querySelector('img').src=img.src;d.showModal();return}
+    if(e.target.closest('#gross')){$('gross').close();return}
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.geh){zeige(+b.dataset.geh);return}
+    if(b.id==='zurueck'){zeige(aktuell-1);return}
+    if(b.id==='weiter'){if(aktuell===K.length+1){kopieren(b)}else zeige(aktuell+1);return}
+    if(b.id==='kopie'){kopieren(b);return}
+    if(b.id==='mail'){location.href='mailto:?subject='+encodeURIComponent('Persos – '+SEITE.titel)+'&body='+encodeURIComponent(prompt());return}
+    if(b.id==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(prompt()),'_blank','noopener');return}
+    if(b.dataset.ansicht){st.ansicht=b.dataset.ansicht;speichere();zeige(aktuell,false);return}
+    if(b.dataset.zeige){st.zeige[b.dataset.i]=b.dataset.zeige;speichere();zeige(aktuell,false);return}
+    if(b.dataset.w){const i=+b.dataset.i;const vorher=ant(i).w;ant(i).w=b.dataset.w;speichere();
+      if(b.dataset.w!=='aendern'&&vorher!==b.dataset.w){zeige(aktuell,false);setTimeout(()=>zeige(aktuell+1),350)}
+      else{zeige(aktuell,false);const t=$('t'+i);t&&t.focus()}}
+  });
+  document.addEventListener('input',e=>{
+    if(e.target.id==='gesamt'){st.gesamt=e.target.value;speichere();const p=$('text');if(p)p.textContent=prompt();return}
+    if(e.target.matches('textarea[data-i]')){ant(+e.target.dataset.i).t=e.target.value;speichere();kopf(aktuell)}
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.target.matches('textarea,input')) return;
+    if(e.key==='ArrowRight'&&aktuell<=K.length) zeige(aktuell+1);
+    if(e.key==='ArrowLeft'&&aktuell>0) zeige(aktuell-1);
+  });
+  window.addEventListener('hashchange',()=>{const n=+location.hash.slice(1);if(n!==aktuell)zeige(n)});
+  zeige(+location.hash.slice(1)||0);
+})();
+</script>
+</body>
+</html>

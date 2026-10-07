@@ -1,0 +1,44 @@
+{
+  "id": "ergebnis-ben-freigabe-2026-10-v1",
+  "an": "Shawn",
+  "anrede": "du",
+  "titel": "Bens Antworten sind umgesetzt",
+  "satz": "Ben hat alle fünf Änderungen freigegeben. An der Website musste nichts mehr geändert werden, alle Prüfungen sind grün.",
+  "stand": "Stand 7. Oktober 2026 · nichts davon ist live",
+  "dran": [
+    { "text": "Die Seite „Löhne für die Stellenseiten“ an Ben schicken" },
+    { "text": "Sag Bescheid, wenn die Website online gehen soll" }
+  ],
+  "karten": [
+    {
+      "titel": "Bens fünf Punkte bleiben",
+      "zustand": "fertig",
+      "text": "Ben hat überall Ja gesagt. Alles bleibt genau so, wie er es gesehen hat.",
+      "fertig": ["Knopf und OP-Schwester im Menü", "Vergütung auf der OP-Stelle", "Häufige Fragen auf jeder Stelle", "Klarere Texte bei Google"],
+      "prompt": "Punkte 1–5 Ja, keine Reverts. Commits 66e1f41, 75b0a4b, 9c15a8a, 30b82b6, fa8d5bb, 9913a2b bleiben."
+    },
+    {
+      "titel": "Alle Prüfungen grün",
+      "zustand": "fertig",
+      "text": "Alle elf Prüfungen sind gelaufen, keine hat einen Fehler gefunden. Dazu gehören alle Bewerbungswege und die Google-Regeln.",
+      "fertig": ["Website baut fehlerfrei", "Alle 27 Bewerbungswege kommen an", "Google-Regeln eingehalten"],
+      "prompt": "npm run vorflug am 07.10. auf 7bf89df: 11 von 11 sauber, Exit 0."
+    },
+    {
+      "titel": "Löhne: Seite für Ben",
+      "zustand": "wartet",
+      "text": "Ben wollte die Vergütung auf mehr Stellen. Dafür trägt er je Berufsgruppe den Lohn ein. Die Seite dafür ist fertig.",
+      "fehlt": ["Bens Löhne für sieben Berufsgruppen"],
+      "naechster": "Seite an Ben schicken. Seine Antwort gibst du mir, ich trage alles ein.",
+      "prompt": "docs/ZEIGEN-2026-10-07-lohn-anfrage.html an Ben. Rückläufer = Paste-Prompt mit Slugs je Gruppe."
+    },
+    {
+      "titel": "Online gehen",
+      "zustand": "offen",
+      "text": "Alles ist fertig und freigegeben. Die Website geht erst online, wenn du es sagst.",
+      "fehlt": ["Dein Wort zum Hochladen"],
+      "naechster": "Schreib einfach: „hochladen“.",
+      "prompt": "Push feat/sichtbarkeit-welle-1 + feat/sichtbarkeit-stufe-1-2 nach main erst auf Owner-Wort; danach gate-seo --live und Search-Console-Schritte aus dem Handoff."
+    }
+  ]
+}
