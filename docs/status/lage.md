@@ -12,26 +12,25 @@
 {{zeilen.codeZeilen}} | Zeilen eigener Code ({{zeilen.codeDateien}} Dateien)
 {{zeilen.gesamtMitBibliotheken}} | Zeilen Code gesamt inkl. Bibliotheken
 {{zeilen.dokuZeilen}} | Zeilen Projektdokumentation ({{zeilen.dokuDateien}} Dateien)
+{{seo-lokal.flaggschiffBefunde}} | Befunde Flaggschiff-Prüfer Seite Pflegefachkraft (18 Punkte)
+{{seo-lokal.flaggschiffEingehend}} | Seiten, die auf die Seite Pflegefachkraft verlinken
 
 ## Lage
-**Was gerade wahr ist:** Live ist unverändert der alte Stand. Lokal liegen zwei Zweige, **beide nicht gepusht**:
-`feat/sichtbarkeit-welle-1` (für Besucher unsichtbar: Wege zu den Stellen im HTML, Gehalt im JobPosting nur noch, wo der Owner es tatsächlich genannt hat) — pushbar, sobald der Owner das Wort gibt.
-`feat/sichtbarkeit-stufe-1-2` (darauf aufbauend, **sichtbare** Vorschläge) — **Ben hat am 07.10. alle fünf Punkte freigegeben**; der Zweig ist damit vollständig abgesegnet und wartet nur noch auf das Push-Wort.
+**Was gerade wahr ist (09.10.2026):** Live ist unverändert der alte Stand. Lokal liegt **ein** pushbarer Zweig `feat/flaggschiff-pflegefachkraft` (Worktree `~/dev/persos-flaggschiff`, ohne Upstream): Bens Paket vom 07.10. (Welle 1 + 5 freigegebene Punkte) **plus** die Seite Pflegefachkraft Berlin, von Ben am 09.10. abgesegnet, indexierbar, in der Sitemap, alle Knöpfe blau, Hero hell. `npm run vorflug` 11/11 grün auf dem Auslieferungsstand. **Wartet nur auf das Owner-Wort „hochladen“.**
 
-Grundlage: `docs/KONZEPT-2026-10-01-sichtbarkeit.md` (Stufen 0–3, Belegregister mit Google-Zitaten, Wortlaut-Nachweis). Wie groß der Traffic-Verlust wirklich ist, weiß niemand, solange die Search-Console-Daten der **www**-Property fehlen.
+Grundlage: `docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md` (Prüfkatalog 57 Punkte, Spam-Updates Aug/Sep 2026, SEO-Grundsätze G1–G13, Copy-Deck v2) und `docs/zeigen/flaggschiff-pflegefachkraft-2026-10-antwort-ben.md` (Bens Entscheidungen).
 
 ## Nutzerwege
 | Ampel | Kann … | Stand |
 |---|---|---|
-| 🟡 | … Google von jeder Seite aus die Pflege-Stellen finden? | lokal ja (Menü im HTML), **live noch nein** — wartet auf Push |
+| 🟡 | … Google von jeder Seite aus die Pflege-Stellen finden? | lokal ja (Menü im HTML), **live noch nein** — wartet auf „hochladen“ |
+| 🟡 | … eine Pflegefachkraft die Seite Pflegefachkraft Berlin über Google finden? | lokal indexierbar, in der Sitemap, 2 Links führen hin; **live 404** bis „hochladen“ |
+| 🟢 | … sich auf der Seite Pflegefachkraft bewerben? | Formular C, Knopf „Jetzt als Pflegefachkraft bewerben“, Knopf im ersten Bildschirm bei 8 Handygrößen (lokal) |
 | 🟡 | … Google die Büro-Stellen (Buchhaltung, Intern) finden? | nein, kein Link irgendwo; nur sichtbar lösbar (Abklärung) |
-| 🟢 | … eine Pflegekraft über das Menü eine Stelle öffnen? | ja, unverändert (Pixelvergleich, siehe Verlauf) |
-| 🟡 | … eine Pflegekraft über das Menü die OTA-/OP-Stelle finden? | live nein; auf Zweig `stufe-1-2` ja (Freigabe Punkt 2) |
 | 🟢 | … sich bewerben (alle Formularwege)? | ja, laut `vorflug` |
 | ⚪ | … eine Pflegekraft PERSOS im Google-Jobs-Kasten sehen? | **ungeprüft** — Owner-Screenshot fehlt |
 | ⚪ | … eine Klinik PERSOS bei „Pflegeleasing Berlin“ finden? | **ungeprüft** — www-Property-Daten fehlen |
-| 🔴 | … eine Klinik auf `/einrichtungen` „Unsere Services“ benutzen? | live nein (Knopf springt ins Leere); auf Zweig `stufe-1-2` behoben (Freigabe Punkt 1) |
-| 🟡 | … eine OTA-Bewerberin sehen, was sie verdient? | live nein; auf Zweig `stufe-1-2` Vergütungs-Block nach Owner-Text (Freigabe Punkt 3) |
+| 🔴 | … eine Klinik auf `/einrichtungen` „Unsere Services“ benutzen? | live nein; im Zweig behoben, wartet auf „hochladen“ |
 
 ## Features
 | Funktion | gebaut | verdrahtet | befüllt | sichtbar (live) |
@@ -50,28 +49,28 @@ Grundlage: `docs/KONZEPT-2026-10-01-sichtbarkeit.md` (Stufen 0–3, Belegregiste
 | Ratgeber Pflegereform | 🟢 Branch | 🟡 | 🟡 Textfreigabe | 🔴 nicht live |
 
 ## Defekte
-Alle unten sind auf Zweig `feat/sichtbarkeit-stufe-1-2` behoben und von Ben freigegeben (07.10.); live bestehen sie bis zum Push weiter.
-- 🔴 `/einrichtungen`: Knopf „Unsere Services“ zielt auf `#services`, die Marke gibt es nicht (`src/components/kliniken/KlinikenHero.tsx:92`).
-- 🟡 OTA / OP-Schwester fehlt im Pflege-Menü (`src/data/headerJobs.ts:9`).
-- 🟡 FAQ-Schema der Stellen ohne sichtbare Fragen (`src/pages/jobs/[slug].astro`, `faqSchema`).
-- 🟡 Fünf Seitentitel mit „…“ abgeschnitten (vier Stellen, ein Blogartikel).
-- 🟡 Pflege-Menü zeigt viele Stellen doppelt (z. B. „IMC“ und „FGKP IMC“ → dieselbe Seite) — nicht angefasst, in der Freigabe als Nebenbefund genannt.
-- 🟡 Büro-Stellen ohne internen Link (siehe Kennzahlen).
-Auf Zweig `feat/sichtbarkeit-welle-1` behoben (unsichtbar): Einheitsgehalt 2.800–6.200 €/Monat im JobPosting aller Stellen.
+Im Zweig `feat/flaggschiff-pflegefachkraft` behoben, live bis „hochladen“:
+- 🔴 `/einrichtungen`: Knopf „Unsere Services“ ohne Ziel (`src/components/kliniken/KlinikenHero.tsx`).
+- 🟡 OTA / OP-Schwester fehlt im Pflege-Menü (`src/data/headerJobs.ts`).
+- 🟡 FAQ-Schema der Stellen ohne sichtbare Fragen.
+- 🟡 Fünf Seitentitel mit „…“ abgeschnitten.
+- 🟡 Einheitsgehalt 2.800–6.200 € im JobPosting aller Stellen.
+Offen:
+- 🟡 Pflege-Menü zeigt viele Stellen doppelt (z. B. „IMC“ und „FGKP IMC“) — nicht angefasst.
+- 🟡 Büro-Stellen ohne internen Link.
+- 🟡 GKP-Stelle (live) enthält „Wertschätzung“ (laut PERSOS_STANDARD 6.1 verboten) — nicht angefasst.
+- 🟡 Website sagt „60 %“ und „38 %“ über Tarif (Inventur 30.09.) — nicht Teil dieser Runde.
 
 ## Entscheidungen
-- **E0 — Push Welle 1** (nur unsichtbare Änderungen): Owner 02.10.: Gehälter kommen vorerst nicht; alles bauen, Ben Vorher/Nachher zeigen, **deployen später**. Push nur mit Owner-Wort.
-- ~~Freigabe Ben (Stufe 1–2)~~ — erledigt 07.10.: alle fünf Punkte Ja, nichts zurückgenommen (`docs/ZEIGEN-2026-10-07-ben-vorschlaege.html`).
-- **27,75 € auch für Altenpflege und GKKP?** Ben 07.10.: „klären wir noch später“ — bis dahin kein Gehalt für diese Stellen.
-- **Löhne je Berufsgruppe für den Vergütungs-Block** (Ben 07.10.: Ja, auf mehr Stellen): Anfrage liegt bei Ben, `docs/ZEIGEN-2026-10-07-lohn-anfrage.html`.
-- **E4 — Welche Stellen sind wirklich offen?** Geschlossene bekommen `offen: false`.
-- **E4b/E3 — Gehälter je Stelle:** vorerst nicht. Eingetragen ist nur, was der Owner am 02.10. als tatsächlich nannte (OTA 33,00 €/h, GKP/Krankenschwester 27,75 €/h); alle anderen Stellen ohne `baseSalary`.
-- **G1 — Search Console www-/Domain-Property:** Zugang oder Exporte. Ohne sie ist kein Nutzen messbar.
-- **G2 — Screenshot „Sitzwache Jobs Berlin“:** steht PERSOS im Jobs-Kasten?
-- **Abklärung mit dem Auftraggeber:** alle sichtbaren Maßnahmen (Stufen 1–3) aus dem Konzept.
+- **E0 — „hochladen“**: ein Push von `feat/flaggschiff-pflegefachkraft` nach `main` bringt Bens Paket **und** die Seite Pflegefachkraft live. Wartet auf das Owner-Wort.
+- **Scroll-Animation der Seite Pflegefachkraft im „neuen Motion-Graphics-Stil“** (Owner 09.10.): Welcher Stil genau? Referenz (Video, Seite, Motion-Engine-Stilfamilie) fehlt noch.
+- **Lohn bei Google (GKP-Stelle):** steht „genau 27,75 €“; Owner-Text sagt „bis zu 27,75 €“. So lassen?
+- **FAQ „Erfährt mein jetziger Arbeitgeber davon?“** nur mit Owner-Bestätigung.
+- **Löhne je Berufsgruppe für den Vergütungs-Block** (Ben 07.10.: Ja): Anfrage liegt bei Ben.
+- **E4 — Welche Stellen sind wirklich offen?** · **G1 — Search Console www-Property** · **G2 — Screenshot „Sitzwache Jobs Berlin“**.
 
 ## Naechstes
-1. Ben die Lohn-Anfrage schicken; mit seinen Zahlen `gehalt` und Vergütungs-Block je Berufsgruppe eintragen.
-2. Owner-Wort zu E0 → Push → `gate-seo --live` (45 s Abstand) → Indexierung in der Search Console beantragen (Reihenfolge im Handoff).
-3. G1/G2 einholen; 4 Wochen messen (Konzept Teil 0.4).
-4. Liegengebliebene Branches (Pflegefachkraft-Seite, Ratgeber) nach Freigabe live bringen.
+1. Owner-Wort „hochladen“ → Push → `gate-seo --live` (45 s Abstand) → Seite Pflegefachkraft live messen (200, indexierbar, Sitemap, Formular).
+2. Owner reicht `sitemap-index.xml` in der Search Console ein und beantragt die Prüfung der neuen Seite.
+3. Scroll-Animation der Seite Pflegefachkraft im neuen Motion-Graphics-Stil (Konzept im Plan-Modus, Referenz vom Owner).
+4. jev-seo einmal von außen; danach PostHog (Bauweise Immo Homies).

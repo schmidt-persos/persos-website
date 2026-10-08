@@ -1,3 +1,9 @@
+### 09.10.2026 — Seite Pflegefachkraft fertig für den Livegang
+- Seite Pflegefachkraft Berlin in einen frischen Zweig übernommen (ohne Danke-Seite und Vertrauens-Sektionen), Owner-Lohn „Bis zu ca. 33,05 €* pro Stunde“, Copy-Deck v2, § 4 PflBG, zwei Links hin, alle Knöpfe blau, Hero hell.
+- Ben hat am 09.10. entschieden (5× Ja, 2× Nein); Aufklapper mit 27,75 € und neue Vorteile-Überschrift entfallen.
+- Neuer Flaggschiff-Prüfer in `scripts/gate-seo.mjs` (18 Punkte), Gegenproben rot/grün. `vorflug` 11/11.
+- **Bedeutung:** Ein Push bringt Bens Paket und die Seite live; vorher ändert sich live nichts.
+
 ### 07.10.2026 — Ben gibt alle fünf Punkte frei
 - Punkte 1–5 Ja: Knopf, OP-Schwester im Menü, Vergütung OTA, sichtbare FAQ, klare Google-Texte bleiben unverändert. Kein Code geändert.
 - Frage 27,75 € für Altenpflege/GKKP: später. Frage Vergütung auf mehr Stellen: Ja — Lohn-Anfrage je Berufsgruppe an Ben gebaut.
@@ -18,3 +24,4 @@
 - **Ergebnis lokal:** Startseite {{seo-lokal.startseiteStellen}} Stellenlinks, Median {{seo-lokal.eingehendMedian}} eingehende Links je Stelle, {{seo-lokal.stellenOhneLinks}} Stellen ohne Link (die zwei Büro-Stellen, nur sichtbar lösbar).
 - **Korrigiert gegenüber dem Konzeptentwurf:** kein `validThrough` (Google: bei unbefristet ausgeschriebenen Stellen weglassen); FAQ-Schema bleibt bis zur Owner-Entscheidung.
 - **Was das bedeutet:** Der Mechanismus ist behoben, sobald es live ist. Ob daraus Klicks werden, zeigt erst die Search Console nach 2–6 Wochen.
+
