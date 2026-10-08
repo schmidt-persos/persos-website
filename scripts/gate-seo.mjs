@@ -120,7 +120,10 @@ function lokal() {
   if (geprueft !== locs.length) hinweise.push(`${locs.length - geprueft} Sitemap-Adressen ohne Datei`);
   console.log(`  ${locs.length} Adressen in der Sitemap, ${geprueft} Seiten gelesen.`);
 
-  stellenUndSchema(locs.filter((p) => seiteImBuild(p)).map((p) => ({ pfad: p, html: readFileSync(seiteImBuild(p), 'utf8') })));
+  const sitemapSeiten = locs.filter((p) => seiteImBuild(p)).map((p) => ({ pfad: p, html: readFileSync(seiteImBuild(p), 'utf8') }));
+  stellenUndSchema(sitemapSeiten);
+  const fsDatei = seiteImBuild(FLAGGSCHIFF);
+  flaggschiff(fsDatei ? readFileSync(fsDatei, 'utf8') : null, { sitemapPfade: locs, seiten: sitemapSeiten });
 
   console.log('\n3) Apex 308');
   hinweise.push('Apex (307/308) ist eine Vercel-Domain-Einstellung — nur mit --live pruefbar, hier UEBERSPRUNGEN.');
@@ -183,6 +186,8 @@ async function live() {
   console.log(`  ${locs.length} Adressen in der Sitemap, ${gelesen} mit HTTP 200 gelesen.`);
 
   stellenUndSchema(seiten);
+  const fs = await hole(WWW + FLAGGSCHIFF); pruefe403(fs, FLAGGSCHIFF);
+  flaggschiff(fs.status === 200 ? await fs.text() : null, { sitemapPfade: locs.map((l) => new URL(l).pathname), seiten });
 
   console.log('\n3) Apex dauerhaft auf www');
   const a = await hole(`${APEX}/`); pruefe403(a, APEX);
@@ -334,6 +339,89 @@ function stellenUndSchema(seiten) {
   Object.assign(messung, { titelAbgeschnitten: abgeschnitten.length });
   zeile(!abgeschnitten.length, `Seitentitel ohne Auslassungszeichen (${abgeschnitten.length} abgeschnitten)`);
   zeile(!einheitsGehalt && !gehaltFehler, `baseSalary je Stelle echt: ${[...gehaelter.values()].flat().length} Stellen mit Gehalt, groesste gleiche Gruppe ${groessteGruppe}, ${gehaltFehler} Formfehler`);
+}
+
+// ---------------------------------------------------------------- Flaggschiff
+//
+// WARUM (Auftrag docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md, Abschnitt 4 + 6):
+// Die Seite Pflegefachkraft Berlin ist die Flaggschiff-Seite. Platz 1 kann niemand
+// garantieren; garantiert wird, dass jeder Punkt, den wir steuern, erfuellt ist und es
+// bleibt. Jede Regel unten ist ein Punkt aus dem Pruefkatalog (Nummer in Klammern).
+// Gelesen wird das ausgelieferte HTML, nie die Quelle.
+
+const FLAGGSCHIFF = '/pflegekraefte/pflegefachkraft/berlin/';
+const FLOSKELN = ['Mehr als nur ein Job', 'was zählt', 'macht den Unterschied', 'Arbeiten, wo Berlin lebt',
+  'Baustein für Baustein', 'die mit dir unterschreiben', 'starke Pflege', 'so viel mehr', 'Dein nächster Schritt wartet'];
+const HAUPTKNOPF = 'Jetzt als Pflegefachkraft bewerben';
+const ZUSATZKNOEPFE = ['Wunschbezirk angeben'];
+// Vergleichs- und Lohnwerte duerfen nie in die strukturierten Daten dieser Seite
+// (Google JobPosting: „not an estimate“; Owner 08.10.: Vergleichswert nur sichtbar).
+const NIE_IM_SCHEMA = [/%/, /33,05/, /36,66/, /27,75/, /Tariflohn/];
+
+function flaggschiff(html, { sitemapPfade, seiten }) {
+  console.log(`\n6) Flaggschiff ${FLAGGSCHIFF}`);
+  const fehler = [];
+  const punkt = (nr, ok, text) => { zeile(ok, `(${nr}) ${text}`); if (!ok) fehler.push(`Flaggschiff (${nr}): ${text}`); };
+  if (!html) { punkt(1, false, 'Seite fehlt'); befunde.push(...fehler); return; }
+
+  const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? '';
+  punkt(2, !/noindex/i.test(robots), `indexierbar (robots: ${robots || 'keine Angabe'})`);
+  punkt(9, !/nosnippet|max-snippet:\s*0/i.test(robots), 'Snippets erlaubt');
+  punkt(4, sitemapPfade.some((p) => ohneEnde(p) === ohneEnde(FLAGGSCHIFF)), 'steht in der Sitemap');
+
+  const ld = jsonLd(html);
+  const urls = [html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], html.match(/<meta property="og:url" content="([^"]+)"/)?.[1],
+    ...JSON.stringify(ld).match(/https:\/\/www\.persos-personal\.de[^"\\]*/g) ?? []]
+    .filter((u) => u && u.includes('/pflegekraefte') && !/\.(png|webp|jpe?g|svg)$/.test(u));
+  const ohneSchraeg = urls.filter((u) => !new URL(u).pathname.endsWith('/'));
+  punkt(6, !ohneSchraeg.length, `eine URL-Schreibweise mit / (${ohneSchraeg.length} ohne)`);
+
+  const ohneSkripte = html.replace(/<script[\s\S]*?<\/script>/g, ' ');
+  const h1 = (ohneSkripte.match(/<h1\b/g) ?? []).length;
+  punkt(13, h1 === 1, `genau eine H1 (${h1})`);
+
+  const text = sichtbarerText(html);
+  const abH1 = sichtbarerText(ohneSkripte.slice(ohneSkripte.search(/<h1\b/))).split(' ').filter(Boolean);
+  const entitaet = abH1.join(' ').indexOf('Persos Personal ist');
+  const wortPos = entitaet < 0 ? -1 : abH1.join(' ').slice(0, entitaet).split(' ').length;
+  punkt(48, entitaet >= 0 && wortPos <= 160, `Wer-ist-Persos-Satz früh (Wort ${wortPos < 0 ? 'fehlt' : wortPos} ab H1, Grenze 160)`);
+  const lebenslauf = (text.match(/ohne Lebenslauf/gi) ?? []).length;
+  punkt(17, lebenslauf <= 3, `„Ohne Lebenslauf“ höchstens 3× (${lebenslauf})`);
+  // Die Formular-Auswahl „Leasing (Zeitarbeit)“ zaehlt nicht: sie benennt nichts, sie fragt etwas ab.
+  const ohneFormularWahl = text.replace(/Leasing \(Zeitarbeit\)/g, ' ');
+  punkt(20, /Zeitarbeit|Arbeitnehmerüberlassung/.test(ohneFormularWahl), 'Zeitarbeit offen benannt (Formular-Auswahl zählt nicht)');
+  const floskeln = FLOSKELN.filter((f) => text.includes(f));
+  punkt(16, !floskeln.length, `keine Floskeln (${floskeln.join(' · ') || '0'})`);
+  punkt(18, text.includes('Bis zu ca. 33,05 €'), 'Owner-Pitch „Bis zu ca. 33,05 €“ sichtbar');
+
+  const details = html.match(/<section[^>]*id="verguetung-details"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const lohnGesamt = (text.match(/27,75/g) ?? []).length;
+  const lohnImAufklapper = (sichtbarerText(details).match(/27,75/g) ?? []).length;
+  punkt(56, details.includes('<details') && lohnGesamt === 1 && lohnImAufklapper === 1,
+    `Aufklapper „Mehr zur Vergütung“ mit 27,75 € genau 1× (gesamt ${lohnGesamt}, im Aufklapper ${lohnImAufklapper})`);
+
+  const knoepfe = [...ohneSkripte.matchAll(/<a\b[^>]*href="#bewerbung"[^>]*>([\s\S]*?)<\/a>/g)]
+    .map((m) => sichtbarerText(m[1]).trim()).filter(Boolean);
+  const fremd = [...new Set(knoepfe.filter((k) => k !== HAUPTKNOPF && !ZUSATZKNOEPFE.includes(k)))];
+  punkt(57, knoepfe.length > 0 && !fremd.length, `ein Knopf-Text „${HAUPTKNOPF}“ (${knoepfe.length} Knöpfe, abweichend: ${fremd.join(' · ') || '0'})`);
+
+  const typen = ld.map((x) => x['@type']);
+  punkt(32, !typen.includes('JobPosting'), 'kein JobPosting (das gehört auf die Stellenseite)');
+  punkt(29, !typen.includes('BreadcrumbList'), 'kein BreadcrumbList ohne sichtbare Brotkrumen');
+  const ldText = JSON.stringify(ld);
+  const verboten = NIE_IM_SCHEMA.filter((r) => r.test(ldText)).map(String);
+  punkt(33, !verboten.length, `keine Lohn-/Vergleichswerte im Schema (${verboten.join(' ') || '0'})`);
+
+  const preload = html.match(/<link[^>]*rel="preload"[^>]*as="image"[^>]*>/)?.[0] ?? '';
+  punkt(36, /imagesrcset=/.test(preload), 'Hero vorgeladen mit imagesrcset');
+
+  const ziel = ohneEnde(FLAGGSCHIFF);
+  const quellen = new Set(seiten.filter((s) => ohneEnde(s.pfad) !== ziel && [...s.html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)]
+    .some((m) => ohneEnde(m[1].startsWith(WWW) ? m[1].slice(WWW.length) : m[1]) === ziel)).map((s) => ohneEnde(s.pfad) || '/'));
+  punkt(27, quellen.size >= 2, `eingehende Links ≥ 2 (${quellen.size}: ${[...quellen].join(' · ') || 'keine'})`);
+
+  Object.assign(messung, { flaggschiffBefunde: fehler.length, flaggschiffEingehend: quellen.size, flaggschiffLebenslauf: lebenslauf });
+  befunde.push(...fehler);
 }
 
 // ---------------------------------------------------------------- Ausgabe

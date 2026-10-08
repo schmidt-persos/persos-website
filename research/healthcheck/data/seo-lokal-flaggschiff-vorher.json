@@ -1,0 +1,49 @@
+{
+  "stellen": 33,
+  "startseiteStellen": 31,
+  "seitenGelesen": 51,
+  "eingehendMin": 0,
+  "eingehendMedian": 50,
+  "stellenOhneLinks": [
+    "/jobs/buchhaltung-sachbearbeitung",
+    "/jobs/intern-bei-persos-personalmanagement"
+  ],
+  "stellenUnterMinimum": [
+    "/jobs/buchhaltung-sachbearbeitung",
+    "/jobs/intern-bei-persos-personalmanagement"
+  ],
+  "gehaltStellen": 3,
+  "gehaltGroessteGruppe": 2,
+  "jobPostingAbgelaufen": 0,
+  "faqUnsichtbarSeiten": 0,
+  "brotkrumenOhneSchraegstrich": 0,
+  "jobPostingSeiten": 33,
+  "titelAbgeschnitten": 0,
+  "flaggschiffBefunde": 15,
+  "flaggschiffEingehend": 0,
+  "flaggschiffLebenslauf": 7,
+  "erhoben": "2026-10-08T22:11:34.783Z",
+  "modus": "lokal",
+  "befunde": 15,
+  "befundListe": [
+    "Flaggschiff (2): indexierbar (robots: noindex, nofollow)",
+    "Flaggschiff (4): steht in der Sitemap",
+    "Flaggschiff (6): eine URL-Schreibweise mit / (3 ohne)",
+    "Flaggschiff (48): Wer-ist-Persos-Satz früh (Wort fehlt ab H1, Grenze 160)",
+    "Flaggschiff (17): „Ohne Lebenslauf“ höchstens 3× (7)",
+    "Flaggschiff (20): Zeitarbeit offen benannt (Formular-Auswahl zählt nicht)",
+    "Flaggschiff (16): keine Floskeln (Mehr als nur ein Job · was zählt · macht den Unterschied · Arbeiten, wo Berlin lebt · Baustein für Baustein · die mit dir unterschreiben · starke Pflege · so viel mehr · Dein nächster Schritt wartet)",
+    "Flaggschiff (18): Owner-Pitch „Bis zu ca. 33,05 €“ sichtbar",
+    "Flaggschiff (56): Aufklapper „Mehr zur Vergütung“ mit 27,75 € genau 1× (gesamt 0, im Aufklapper 0)",
+    "Flaggschiff (57): ein Knopf-Text „Jetzt als Pflegefachkraft bewerben“ (7 Knöpfe, abweichend: Jetzt bewerben · Jetzt in 2 Minuten bewerben · Schritt 1 starten: jetzt bewerben)",
+    "Flaggschiff (32): kein JobPosting (das gehört auf die Stellenseite)",
+    "Flaggschiff (29): kein BreadcrumbList ohne sichtbare Brotkrumen",
+    "Flaggschiff (33): keine Lohn-/Vergleichswerte im Schema (/%/ /Tariflohn/)",
+    "Flaggschiff (36): Hero vorgeladen mit imagesrcset",
+    "Flaggschiff (27): eingehende Links ≥ 2 (0: keine)"
+  ],
+  "hinweise": [
+    "2 Bueroberufe ohne interne Links — BEKANNT, nur sichtbar loesbar: /jobs/buchhaltung-sachbearbeitung · /jobs/intern-bei-persos-personalmanagement",
+    "Apex (307/308) ist eine Vercel-Domain-Einstellung — nur mit --live pruefbar, hier UEBERSPRUNGEN."
+  ]
+}
