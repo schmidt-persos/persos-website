@@ -317,7 +317,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standar
           {/* Submit */}
           <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
             <GradientButton
-              variant="accent"
+              variant={landing ? "blue" : "accent"}
               className="w-full !h-14 !text-[16px] mt-2"
               type="submit"
             >

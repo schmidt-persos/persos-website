@@ -622,3 +622,36 @@
 }
 
 
+
+/* ── Owner 09.10.2026: Hero hell und edel ────────────────────────────────
+   Mobil kein dunkler Schleier mehr ("der Hero erschlaegt einen"): das Foto schimmert
+   durch einen weissen Verlauf, Schrift dunkel wie auf dem Computer, Knopf blau.
+   Owner 09.10.2026: auf dieser Seite ALLE Bewerben-Knoepfe blau (eine Farbe, ein Klick).
+   Auf dunklem Grund (Finale der Lohn-Buehne) das hellere, leuchtende Blau, sonst geht
+   der Knopf auf Marineblau unter. */
+.pfk-btn--blau {
+  color: #fff; background: linear-gradient(to right, hsl(var(--sky-500)), hsl(var(--blue-600)));
+  box-shadow: 0 10px 24px -10px hsl(var(--blue-600) / .55);
+}
+@media (hover: hover) { .pfk-btn--blau:hover { box-shadow: 0 16px 30px -12px hsl(var(--blue-600) / .65); } }
+.pfk-btn--blau:focus-visible { outline: 3px solid hsl(var(--sky-300)); outline-offset: 2px; }
+@media (max-width: 1023.98px) {
+  .pfk-hero__verlauf {
+    background: linear-gradient(to top, #fff 0%, rgba(255,255,255,.95) 36%, rgba(255,255,255,.7) 54%, rgba(255,255,255,0) 72%);
+  }
+  .pfk-hero__eyebrow-text, .pfk-hero__h1-akzent {
+    background: linear-gradient(90deg, hsl(var(--sky-500)), hsl(var(--blue-600)));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .pfk-hero__h1, .pfk-hero__pitch-zahl { color: hsl(var(--slate-900)); }
+  .pfk-hero__pitch-einheit { color: hsl(var(--slate-700)); }
+  .pfk-hero__pitch-zahl .pfk-stern--hell { color: hsl(var(--slate-500)); }
+  .pfk-hero__mikro { color: hsl(var(--slate-500)); }
+}
+
+.pfk-btn--leucht {
+  color: #fff; background: linear-gradient(to right, hsl(var(--sky-400)), hsl(var(--sky-500)));
+  box-shadow: 0 0 0 1px hsl(var(--sky-300) / .55), 0 14px 34px -10px hsl(var(--sky-400) / .7);
+}
+@media (hover: hover) { .pfk-btn--leucht:hover { box-shadow: 0 0 0 1px hsl(var(--sky-300) / .8), 0 18px 40px -10px hsl(var(--sky-400) / .85); } }
+.pfk-btn--leucht:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
