@@ -29,7 +29,6 @@ import { HERO } from '@/data/pflegefachkraft-berlin';
 import { reviewStats } from '@/data/reviewStats';
 import PfkIcon from './PfkIcon.astro';
 import PfkText from './PfkText.astro';
-import PfkHandschrift from './PfkHandschrift.astro';
 import PfkBild from './PfkBild.astro';
 import quer from '@/assets/pflegefachkraft/pfk-hero-quer.webp';
 import hoch from '@/assets/pflegefachkraft/pfk-hero-hoch.webp';
@@ -77,8 +76,7 @@ const [z1, z2, z3] = HERO.h1;
             <span class="block pfk-hero__h1-akzent">{z3}</span>
           </h1>
           <div class="pfk-hero__pitch">
-            <p class="pfk-hero__pitch-zahl"><PfkText text={HERO.pitch.zahl} hell /></p>
-            <p class="pfk-hero__pitch-unter">{HERO.pitch.unterzeile}</p>
+            <p class="pfk-hero__pitch-zahl"><span class="pfk-hero__pitch-betrag"><PfkText text={HERO.pitch.zahl} hell /></span> <span class="pfk-hero__pitch-einheit">{HERO.pitch.einheit}</span></p>
           </div>
           <div class="pfk-hero__ctas">
             <a href={HERO.ctaPrimaer.href} class="pfk-btn pfk-btn--orange pfk-hero__cta">
@@ -104,10 +102,6 @@ const [z1, z2, z3] = HERO.h1;
             <li><span class="pfk-haken"><PfkIcon name="check" size={12} /></span>{h}</li>
           ))}
         </ul>
-        <div class="pfk-hero__notiz">
-          <PfkHandschrift zeilen={HERO.handschrift} neigung={-6} class="text-[30px] md:text-[34px]" />
-          <p>{HERO.handschriftZusatz}</p>
-        </div>
       </div>
     </div>
   </div>

@@ -61,9 +61,11 @@ interface KarriereBewerbungProps {
    * Pruefung und Sendeweg sind in beiden Varianten identisch.
    */
   variante?: "standard" | "landing";
+  /** Text des Absende-Knopfs. Standard "Bewerbung jetzt absenden" (verify-quiz-flows klickt ihn). */
+  absendenText?: string;
 }
 
-const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standard" }: KarriereBewerbungProps = {}) => {
+const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standard", absendenText = "Bewerbung jetzt absenden" }: KarriereBewerbungProps = {}) => {
   const landing = variante === "landing";
   const [thankYouOpen, setThankYouOpen] = useState(false);
   const tracking = useTrackingParams();
@@ -320,7 +322,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standar
               type="submit"
             >
               <Heart className="w-5 h-5" />
-              Bewerbung jetzt absenden
+              {absendenText}
               <ArrowRight className="w-[18px] h-[18px]" />
             </GradientButton>
           </motion.div>

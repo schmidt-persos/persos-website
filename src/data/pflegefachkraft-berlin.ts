@@ -61,7 +61,8 @@ export const HERO = {
    *  `°` = Sternchen mit dem Hinweis zum rechnerischen Bruttovergleichswert. */
   pitch: {
     zahl: 'Bis zu ca. 33,05 €°',
-    unterzeile: 'rechnerischer Bruttovergleichswert pro Stunde',
+    /** Owner 09.10.2026: nur "pro Stunde"; was der Vergleichswert ist, erklaert das Sternchen. */
+    einheit: 'pro Stunde',
     zielgruppe: 'Für examinierte Pflegefachkräfte in Berlin',
     argumente: ['Außertarifliche Vergütung', 'steuerfreie Zusatzleistungen', 'attraktive Zuschläge'],
   },
@@ -75,8 +76,7 @@ export const HERO = {
    *  schon in der Mikrozeile. Beleg Einspringen: FAQ "Kein Einspringen ohne deine
    *  ausdrueckliche Zustimmung"; Minute: BENTO.navy. */
   haekchen: ['Kein Einspringen ohne dein Ja', 'Jede Minute bezahlt', 'Antwort in 24 Stunden'],
-  handschrift: ['Pflege bewegt.', 'Wir auch.'],
-  handschriftZusatz: 'Persos Personal, Berlin\u2011Wilmersdorf',
+  /* Handschrift "Pflege bewegt. Wir auch." + Zusatz: Owner 09.10.2026 entfernt ("sieht nicht gut aus"). */
   chip: 'Dienste nach deinem Wunschplan',
   bildAlt: 'Lächelnde Pflegefachkraft in blauer Dienstkleidung mit Stethoskop im Stationsflur',
 } as const;
@@ -398,7 +398,10 @@ export const FAQ = {
 
 export const BEWERBUNG = {
   eyebrow: 'Jetzt bewerben',
-  h2: ['Bewirb dich in 2 Minuten.'],
+  /** Owner 09.10.2026: auf dieser Seite immer "als Pflegefachkraft". */
+  h2: ['Bewirb dich jetzt als Pflegefachkraft.'],
+  /** Knopf im Formular (KarriereBewerbung, nur Variante landing dieser Seite). */
+  absenden: 'Jetzt als Pflegefachkraft bewerben',
   text: 'Ohne Anschreiben. Ohne Lebenslauf. Wir rufen dich innerhalb von 24 Stunden an.',
   chips: ['In 2 Minuten', 'Unverbindlich', 'Vertraulich behandelt'],
   /** Muss exakt einem Wert aus src/lib/berufsgruppen.ts entsprechen, sonst verwirft HubSpot ihn. */

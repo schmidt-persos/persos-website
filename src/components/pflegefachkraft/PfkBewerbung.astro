@@ -29,7 +29,7 @@ const CHIP_ICONS = ['clock', 'check', 'lock'] as const;
         <p class="pfk-unterzeile">{BEWERBUNG.text}</p>
       </div>
       <div class="pfk-bew__form">
-        <KarriereBewerbung client:visible variante="landing" defaultBerufsgruppe={BEWERBUNG.berufsgruppe} />
+        <KarriereBewerbung client:visible variante="landing" defaultBerufsgruppe={BEWERBUNG.berufsgruppe} absendenText={BEWERBUNG.absenden} />
       </div>
       <div class="pfk-bew__bild">
         <PfkBild src={foto} alt={BEWERBUNG.bildAlt} sizes="(min-width: 1024px) 30vw, 100vw" class="pfk-cover pfk-cover--oben" hinweisKlasse="pfk-ki-oben" />
