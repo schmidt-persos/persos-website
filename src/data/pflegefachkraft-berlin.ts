@@ -13,8 +13,8 @@
  * - kein "fair", kein "wertschaetzend", keine Gedankenstriche als Satzzeichen
  * - Verguetung "bis zu 60 % ueber Tariflohn*" mit Sternchen (Owner 26.09.2026).
  *   Owner 08.10.2026: Hero-Pitch "Bis zu ca. 33,05 €" (rechnerischer
- *   Bruttovergleichswert, Sternchen `°`) und weiter unten der Aufklapper mit dem
- *   tatsaechlichen Bruttostundenlohn "bis zu 27,75 €" (VERGUETUNG_DETAILS).
+ *   Bruttovergleichswert, Sternchen `°`). Den Aufklapper mit dem tatsaechlichen
+ *   Lohn (27,75 €) hat Ben am 09.10.2026 abgelehnt: die Zahl steht nicht auf der Seite.
  *   Keiner dieser Werte steht in den strukturierten Daten.
  * - Copy-Deck v2: docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md, Abschnitt 10.
  * - Du-Form, "Wunschdienstplan" in einem Wort
@@ -82,9 +82,8 @@ export const HERO = {
 } as const;
 
 export const NETZWERK = {
-  /** "200+ Einrichtungen": dieselbe Zahl steht live auf /pflegekraefte
-   *  (FuerFachkraeftePage.tsx), im Quiz und auf der Berlin-Seite (KlinikenTicker). */
-  label: '200+ Einrichtungen in Berlin',
+  /** Ben 09.10.2026, Punkt 3: Nein ("200+ Einrichtungen" nicht uebernommen). */
+  label: 'Hier kannst du arbeiten',
   eintraege: [
     { icon: 'krankenhaus', text: 'Krankenhäuser' },
     { icon: 'pflegeheim', text: 'Pflegeheime' },
@@ -99,7 +98,7 @@ export const START = {
   h2: 'So arbeitest du bei Persos.',
   /** Wer-ist-Persos-Satz (GEO/AEO): Firma, Art, Ort, Beruf in einem Absatz, frueh auf der Seite. */
   unterzeile:
-    'Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du bestimmst deine Dienste, verdienst bis zu 60 % über Tariflohn* und jede Minute wird bezahlt.',
+    'Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du sagst uns, wann du arbeiten möchtest, wir planen danach, und jede Minute wird bezahlt. Dazu bis zu 60 % über Tariflohn*.',
   karten: [
     { icon: 'coins', titel: 'Vergütung', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
     { icon: 'calendar', titel: 'Wunschdienstplan', text: 'Du sagst, wann du arbeitest. Kein Einspringen ohne dein Ja.' },
@@ -111,7 +110,8 @@ export const START = {
 
 export const BENTO = {
   eyebrow: 'Deine Vorteile',
-  h2: ['Dein freier Tag bleibt frei.', 'Deine Dienste planst du selbst.'],
+  /** Ben 09.10.2026, Punkt 3: Nein ("Deine Dienste planst du selbst ist nicht korrekt"). Alte Ueberschrift. */
+  h2: ['Mehr als nur ein Job.', 'Ein Arbeitsumfeld, das zu dir passt.'],
   dienstplan: {
     label: 'Wunschdienstplan',
     titel: 'Dein Wunschdienstplan',
@@ -236,47 +236,18 @@ export const VERGUETUNG = {
   cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
 } as const;
 
-/**
- * Aufklapper "Wie setzt sich unsere Verguetung zusammen?" (Owner 08.10.2026, Rangfolge:
- * 1. 33,05 € gross im Hero, 2. Einordnung "Vergleichswert", 3. Sternchen erklaert,
- * 4. tatsaechlicher Lohn und Bestandteile weiter unten). Die 27,75 € stehen NUR hier,
- * in Fliesstextgroesse, nie im Schema. Bestandteile nur aus Angaben, die schon auf
- * der Seite belegt sind (VERGUETUNG.bausteine, VERGUETUNG.extras).
- */
-export const VERGUETUNG_DETAILS = {
-  anker: 'verguetung-details',
-  h2: 'Wie setzt sich unsere Vergütung zusammen?',
-  knopfZu: 'Mehr zur Vergütung',
-  knopfOffen: 'Weniger anzeigen',
-  /** Owner-Text 08.10.2026, Wort fuer Wort. */
-  absatz:
-    'Der tatsächliche Bruttostundenlohn kann bei entsprechender Qualifikation, Berufserfahrung, Zusatzqualifikation und Einsatzbereich bis zu 27,75 € pro Stunde betragen. Zusätzlich können steuerfreie bzw. steuerbegünstigte Leistungen und weitere Vergütungsbestandteile hinzukommen.',
-  bestandteileTitel: 'Die Bestandteile',
-  bestandteile: [
-    'Grundlohn nach TV\u00a0GVP',
-    'Außertarifliche Bestandteile',
-    'Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste (§\u00a03b EStG)',
-    'Urlaubs- und Weihnachtsgeld',
-    'BVG-Abo bei Vollzeit · Betriebliche Altersvorsorge · Kita-Zuschuss möglich',
-  ],
-  vergleichTitel: 'Was bedeutet „rechnerischer Bruttovergleichswert“?',
-  /** Owner-Text (OTA-Fussnote, allgemeiner Teil). */
-  vergleichText:
-    'Der rechnerische Bruttovergleichswert berücksichtigt neben der regulären Bruttovergütung zusätzliche steuerfreie bzw. steuerbegünstigte Vergütungsbestandteile und dient der besseren Vergleichbarkeit der Gesamtvergütung. Er stellt keinen tatsächlich ausgezahlten Bruttostundenlohn dar.',
-  cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
-} as const;
-
-/** Owner-Frage offen (Vorher/Nachher 2026-10): § 4 PflBG wieder nennen? Standard: nein (Owner 26.09.). */
-const PARAGRAF4 = false;
+/** § 4 PflBG nennen: Owner 26.09. gestrichen, Ben 09.10.2026 (Punkt 7): Ja. */
+const PARAGRAF4 = true;
 
 export const AUFGABEN = {
   eyebrow: 'Deine Aufgaben',
   h2: ['Deine Aufgaben als Pflegefachkraft'],
-  /** Owner 26.09.2026: Der Satz zu § 4 PflBG ist entfallen ("fuer Bewerber ohne Wert").
-   *  Copy-Deck v2 schlaegt ihn wieder vor (Frage auf der Vorher/Nachher-Seite). Bei Ja:
-   *  PARAGRAF4 = true setzen; der Waechter in pruefen-mobil-und-links.cjs muss dann mit. */
-  unterzeile:
-    'Als Pflegefachkraft steuerst du den Pflegeprozess, von der Einschätzung bis zur Evaluation. Planung, Abrechnung und Krankmeldung laufen über uns.',
+  /** § 4 Abs. 2 PflBG (gesetze-im-internet.de, gelesen 09.10.2026): Pflegebedarf erheben
+   *  und Pflege planen · Pflegeprozess organisieren, gestalten, steuern · Qualitaet
+   *  analysieren, evaluieren, sichern, entwickeln. Ben 09.10.2026: Ja. */
+  unterzeile: PARAGRAF4
+    ? 'Drei Aufgaben sind laut § 4 Pflegeberufegesetz nur Pflegefachkräften vorbehalten. Planung, Abrechnung und Krankmeldung laufen über uns.'
+    : 'Als Pflegefachkraft steuerst du den Pflegeprozess, von der Einschätzung bis zur Evaluation. Planung, Abrechnung und Krankmeldung laufen über uns.',
   eintraege: [
     { icon: 'clipboard', titel: 'Pflegebedarf erheben', text: 'Du stellst fest, welche Pflege ein Mensch braucht, und planst sie.', vorbehalten: PARAGRAF4 },
     { icon: 'route', titel: 'Pflegeprozess steuern', text: 'Du organisierst und gestaltest die Pflege und passt sie an.', vorbehalten: PARAGRAF4 },
@@ -365,7 +336,7 @@ export const FAQ = {
     {
       frage: 'Wie viel verdiene ich als Pflegefachkraft bei Persos?',
       antwort:
-        'Du bekommst bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge. Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation. Wie sich deine Vergütung zusammensetzt, steht weiter oben unter „Mehr zur Vergütung“.',
+        'Du bekommst bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge. Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
       schemaAntwort:
         'Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
     },
@@ -420,7 +391,7 @@ export const FAQ = {
     {
       frage: 'Was bedeutet „rechnerischer Bruttovergleichswert“?',
       antwort:
-        'Er zeigt, was deine Vergütung im Vergleich wert ist, wenn man steuerfreie Bestandteile in Brutto umrechnet. Er ist kein ausgezahlter Stundenlohn. Wie sich deine Vergütung zusammensetzt, steht unter „Mehr zur Vergütung“.',
+        'Er zeigt, was deine Vergütung im Vergleich wert ist, wenn man steuerfreie Bestandteile in Brutto umrechnet. Er ist kein ausgezahlter Stundenlohn.',
     },
   ] satisfies FaqEintrag[],
 } as const;

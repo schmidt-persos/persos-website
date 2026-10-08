@@ -209,12 +209,3 @@ function verguetungsBuehne(s: HTMLElement) {
 }
 
 document.querySelectorAll<HTMLElement>('[data-pfk-verg]').forEach(verguetungsBuehne);
-
-/** Direktlink #verguetung-details (z. B. aus der FAQ) oeffnet den Aufklapper. */
-function verguetungDetailsOeffnen() {
-  if (location.hash !== '#verguetung-details') return;
-  const d = document.querySelector<HTMLDetailsElement>('#verguetung-details details');
-  if (d) d.open = true;
-}
-verguetungDetailsOeffnen();
-window.addEventListener('hashchange', verguetungDetailsOeffnen);
