@@ -1,5 +1,5 @@
 const pw = require(process.env.HOME + '/.claude/skills/playwright-skill/node_modules/playwright');
-const URL = 'http://localhost:4461/pflegekraefte/pflegefachkraft/berlin';
+const URL = process.env.PFK_URL || 'http://localhost:4461/pflegekraefte/pflegefachkraft/berlin';
 (async () => {
   let rot = 0;
   for (const [name, typ, opts] of [['webkit', pw.webkit, {}], ['chrome', pw.chromium, { channel: 'chrome' }]]) {
@@ -45,7 +45,7 @@ const URL = 'http://localhost:4461/pflegekraefte/pflegefachkraft/berlin';
   const anker = await p.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => h.length > 1 && !document.querySelector(h)));
   console.log(`\nLinks gesamt ${links.length}, fuehren weg: ${weg.length} ${JSON.stringify([...new Set(weg)])}`);
   console.log(`Anker ohne Ziel: ${anker.length} ${JSON.stringify(anker)}`);
-  const sp = await p.evaluate(() => ({ floating: !!document.querySelector('.fixed.bottom-6.right-6'), header: !!document.querySelector('#main-header'), loader: !!document.querySelector('#page-loader, .page-loader'), fussnote: document.body.innerText.includes('Pflegeberufegesetz Pflegefachkräften vorbehalten') }));
+  const sp = await p.evaluate(() => ({ floating: !!document.querySelector('.fixed.bottom-6.right-6'), header: !!document.querySelector('#main-header'), loader: !!document.querySelector('#page-loader, .page-loader'), fussnote: /§\s*4\s*(PflBG|Pflegeberufegesetz)|Vorbehaltene Aufgabe/.test(document.body.innerText) }));
   console.log('Website-Header da:', sp.header, '| schwebender Knopf da:', sp.floating, '| §4-Satz da:', sp.fussnote);
   if (weg.length || anker.length || sp.header || sp.floating || sp.fussnote) rot++;
   await b.close();

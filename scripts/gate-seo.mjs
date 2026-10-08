@@ -353,7 +353,10 @@ const FLAGGSCHIFF = '/pflegekraefte/pflegefachkraft/berlin/';
 const FLOSKELN = ['Mehr als nur ein Job', 'was zählt', 'macht den Unterschied', 'Arbeiten, wo Berlin lebt',
   'Baustein für Baustein', 'die mit dir unterschreiben', 'starke Pflege', 'so viel mehr', 'Dein nächster Schritt wartet'];
 const HAUPTKNOPF = 'Jetzt als Pflegefachkraft bewerben';
-const ZUSATZKNOEPFE = ['Wunschbezirk angeben'];
+// Ausnahmen: "Wunschbezirk angeben" ist ein Zusatzknopf mit eigenem Zweck; "Jetzt bewerben"
+// nur im schmalen Landing-Kopf (64 px, Handy 375 px: Logo + Telefon + Knopf, der lange Text passt nicht).
+const ZUSATZKNOEPFE = ['Wunschbezirk angeben', 'Jetzt bewerben'];
+const NUR_IM_KOPF = 'Jetzt bewerben';
 // Vergleichs- und Lohnwerte duerfen nie in die strukturierten Daten dieser Seite
 // (Google JobPosting: „not an estimate“; Owner 08.10.: Vergleichswert nur sichtbar).
 const NIE_IM_SCHEMA = [/%/, /33,05/, /36,66/, /27,75/, /Tariflohn/];
@@ -400,8 +403,10 @@ function flaggschiff(html, { sitemapPfade, seiten }) {
   punkt(56, details.includes('<details') && lohnGesamt === 1 && lohnImAufklapper === 1,
     `Aufklapper „Mehr zur Vergütung“ mit 27,75 € genau 1× (gesamt ${lohnGesamt}, im Aufklapper ${lohnImAufklapper})`);
 
-  const knoepfe = [...ohneSkripte.matchAll(/<a\b[^>]*href="#bewerbung"[^>]*>([\s\S]*?)<\/a>/g)]
-    .map((m) => sichtbarerText(m[1]).trim()).filter(Boolean);
+  const knoepfeRoh = [...ohneSkripte.matchAll(/<a\b([^>]*)href="#bewerbung"([^>]*)>([\s\S]*?)<\/a>/g)]
+    .map((m) => ({ klasse: m[1] + m[2], text: sichtbarerText(m[3]).trim() })).filter((k) => k.text);
+  // Die Kurzform ist nur im Kopf erlaubt; irgendwo sonst zaehlt sie als Abweichung.
+  const knoepfe = knoepfeRoh.map((k) => (k.text === NUR_IM_KOPF && !/pfk-lkopf__cta/.test(k.klasse) ? `${k.text} (außerhalb des Kopfs)` : k.text));
   const fremd = [...new Set(knoepfe.filter((k) => k !== HAUPTKNOPF && !ZUSATZKNOEPFE.includes(k)))];
   punkt(57, knoepfe.length > 0 && !fremd.length, `ein Knopf-Text „${HAUPTKNOPF}“ (${knoepfe.length} Knöpfe, abweichend: ${fremd.join(' · ') || '0'})`);
 

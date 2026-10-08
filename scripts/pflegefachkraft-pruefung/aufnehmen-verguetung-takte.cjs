@@ -9,7 +9,7 @@
 // Exit 0 = alle Takte wie erwartet erreicht, 2 = ein Takt stimmte nicht.
 const pw = require(process.env.HOME + '/.claude/skills/playwright-skill/node_modules/playwright');
 const D = process.argv[2] || process.env.HOME + '/dev/persos-pflegefachkraft/docs/screenshots';
-const URL = 'http://localhost:4461/pflegekraefte/pflegefachkraft/berlin';
+const URL = process.env.PFK_URL || 'http://localhost:4461/pflegekraefte/pflegefachkraft/berlin';
 let fehler = 0;
 
 async function seite(b, vp, extra = {}) {
