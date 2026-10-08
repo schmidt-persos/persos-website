@@ -19,10 +19,16 @@
   "brotkrumenOhneSchraegstrich": 0,
   "jobPostingSeiten": 33,
   "titelAbgeschnitten": 0,
-  "erhoben": "2026-10-07T08:38:07.452Z",
+  "flaggschiffBefunde": 2,
+  "flaggschiffEingehend": 2,
+  "flaggschiffLebenslauf": 3,
+  "erhoben": "2026-10-08T22:32:46.977Z",
   "modus": "lokal",
-  "befunde": 0,
-  "befundListe": [],
+  "befunde": 2,
+  "befundListe": [
+    "Flaggschiff (2): indexierbar (robots: noindex, nofollow)",
+    "Flaggschiff (4): steht in der Sitemap"
+  ],
   "hinweise": [
     "2 Bueroberufe ohne interne Links — BEKANNT, nur sichtbar loesbar: /jobs/buchhaltung-sachbearbeitung · /jobs/intern-bei-persos-personalmanagement",
     "Apex (307/308) ist eine Vercel-Domain-Einstellung — nur mit --live pruefbar, hier UEBERSPRUNGEN."

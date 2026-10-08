@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-07T08:42:41.580Z",
+  "generatedAt": "2026-10-08T22:38:06.444Z",
   "runnable": true,
   "abortReason": null,
   "base": "http://127.0.0.1:4499",
@@ -8054,7 +8054,7 @@
     {
       "path": "bundle",
       "id": "bundle",
-      "name": "keine-freie-referenz-im-bundle (QuizPflegekraft.B1OJ0NKu.js)",
+      "name": "keine-freie-referenz-im-bundle (QuizPflegekraft.NChFhM7E.js)",
       "state": "pass",
       "detail": "Bindung wird mitgeliefert"
     },
