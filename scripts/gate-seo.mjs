@@ -350,8 +350,12 @@ function stellenUndSchema(seiten) {
 // Gelesen wird das ausgelieferte HTML, nie die Quelle.
 
 const FLAGGSCHIFF = '/pflegekraefte/pflegefachkraft/berlin/';
-const FLOSKELN = ['Mehr als nur ein Job', 'was zählt', 'macht den Unterschied', 'Arbeiten, wo Berlin lebt',
-  'Baustein für Baustein', 'die mit dir unterschreiben', 'starke Pflege', 'so viel mehr', 'Dein nächster Schritt wartet'];
+// "Mehr als nur ein Job" / "Ein Arbeitsumfeld, das zu dir passt" stehen NICHT hier: Ben hat die
+// Ersatz-Ueberschrift am 09.10.2026 abgelehnt (Punkt 3), die alte gilt. Dafuer neu: Bens Notiz
+// "Deine Dienste planst du selbst ist nicht korrekt" -> Saetze, die Selbstplanung behaupten.
+const FLOSKELN = ['was zählt', 'macht den Unterschied', 'Arbeiten, wo Berlin lebt',
+  'Baustein für Baustein', 'die mit dir unterschreiben', 'starke Pflege', 'so viel mehr', 'Dein nächster Schritt wartet',
+  'planst du selbst', 'bestimmst deine Dienste'];
 const HAUPTKNOPF = 'Jetzt als Pflegefachkraft bewerben';
 // Ausnahmen: "Wunschbezirk angeben" ist ein Zusatzknopf mit eigenem Zweck; "Jetzt bewerben"
 // nur im schmalen Landing-Kopf (64 px, Handy 375 px: Logo + Telefon + Knopf, der lange Text passt nicht).
@@ -397,11 +401,12 @@ function flaggschiff(html, { sitemapPfade, seiten }) {
   punkt(16, !floskeln.length, `keine Floskeln (${floskeln.join(' · ') || '0'})`);
   punkt(18, text.includes('Bis zu ca. 33,05 €'), 'Owner-Pitch „Bis zu ca. 33,05 €“ sichtbar');
 
-  const details = html.match(/<section[^>]*id="verguetung-details"[\s\S]*?<\/section>/)?.[0] ?? '';
+  // Ben 09.10.2026 (Punkt 2): kein Aufklapper, der tatsaechliche Lohn steht nicht auf dieser Seite.
   const lohnGesamt = (text.match(/27,75/g) ?? []).length;
-  const lohnImAufklapper = (sichtbarerText(details).match(/27,75/g) ?? []).length;
-  punkt(56, details.includes('<details') && lohnGesamt === 1 && lohnImAufklapper === 1,
-    `Aufklapper „Mehr zur Vergütung“ mit 27,75 € genau 1× (gesamt ${lohnGesamt}, im Aufklapper ${lohnImAufklapper})`);
+  const aufklapper = /id="verguetung-details"|Mehr zur Vergütung/.test(html);
+  punkt(56, lohnGesamt === 0 && !aufklapper, `kein Aufklapper, 27,75 € nicht auf der Seite (Ben 09.10.; gefunden ${lohnGesamt}×${aufklapper ? ', Aufklapper da' : ''})`);
+  // Ben 09.10.2026 (Punkt 7): § 4 PflBG wird genannt.
+  punkt(50, /§\s*4 Pflegeberufegesetz/.test(text), '§ 4 Pflegeberufegesetz genannt (Ben 09.10.)');
 
   const knoepfeRoh = [...ohneSkripte.matchAll(/<a\b([^>]*)href="#bewerbung"([^>]*)>([\s\S]*?)<\/a>/g)]
     .map((m) => ({ klasse: m[1] + m[2], text: sichtbarerText(m[3]).trim() })).filter((k) => k.text);

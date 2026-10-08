@@ -47,7 +47,8 @@ const URL = process.env.PFK_URL || 'http://localhost:4461/pflegekraefte/pflegefa
   console.log(`Anker ohne Ziel: ${anker.length} ${JSON.stringify(anker)}`);
   const sp = await p.evaluate(() => ({ floating: !!document.querySelector('.fixed.bottom-6.right-6'), header: !!document.querySelector('#main-header'), loader: !!document.querySelector('#page-loader, .page-loader'), fussnote: /§\s*4\s*(PflBG|Pflegeberufegesetz)|Vorbehaltene Aufgabe/.test(document.body.innerText) }));
   console.log('Website-Header da:', sp.header, '| schwebender Knopf da:', sp.floating, '| §4-Satz da:', sp.fussnote);
-  if (weg.length || anker.length || sp.header || sp.floating || sp.fussnote) rot++;
+  // § 4 PflBG: Owner 26.09. gestrichen, Ben 09.10.2026 (Punkt 7) wieder Ja -> muss jetzt DA sein.
+  if (weg.length || anker.length || sp.header || sp.floating || !sp.fussnote) rot++;
   await b.close();
   console.log(rot ? `\nROT: ${rot}` : '\nALLES GRUEN');
   process.exit(rot ? 2 : 0);
