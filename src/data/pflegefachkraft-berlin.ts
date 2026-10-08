@@ -33,8 +33,8 @@ export const SEITE = {
   /** 144 Zeichen, Grenze 155 (src/lib/seo.ts DESCRIPTION_MAX). Ohne Sternchen, weil im Suchergebnis keine Fussnote steht. */
   description:
     'Pflegefachfrau oder Pflegefachmann in Berlin: außertariflich bezahlt, Wunschdienstplan, kein Einspringen ohne dein Ja. Bewirb dich in 2 Minuten.',
-  /** Bis zur Owner-Freigabe nicht im Index (Phase 4 des Auftrags schaltet frei). */
-  noIndex: true,
+  /** Freigegeben: Ben 09.10.2026 (Vorher/Nachher), Auftrag 2026-10-08 Phase 4. */
+  noIndex: false,
 } as const;
 
 /** Werte, die mehrfach vorkommen. Quelle: Footer.astro, KontaktPage.tsx:520-522. */

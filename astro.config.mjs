@@ -18,8 +18,8 @@ const SITEMAP_EXCLUDE = [
   '/pflegeleasing-berlin',
   '/krankenschwester-berlin',
   '/krankenpfleger-berlin',
-  // Bis zur Owner-Freigabe (Konzept 26.09.2026, O1) nicht im Index.
-  '/pflegekraefte/pflegefachkraft',
+  // /pflegekraefte/pflegefachkraft/berlin ist seit Bens Freigabe (09.10.2026) indexierbar
+  // und gehoert in die Sitemap (Flaggschiff-Pruefer, scripts/gate-seo.mjs Punkt 4).
 ];
 
 export default defineConfig({
