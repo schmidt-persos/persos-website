@@ -73,6 +73,12 @@ export type JobData = {
    * hier ausdruecklich NICHT hinein — er wird nicht ausgezahlt.
    */
   gehalt?: { wert?: number; von?: number; bis?: number; einheit: "HOUR" | "MONTH" };
+  /**
+   * Link auf die ausfuehrliche Berufsseite (Landingpage), unter dem Verguetungsblock.
+   * Nur dort, wo es die Seite gibt; nie auf allen Stellen (sonst Vorlagen-Muster).
+   * Auftrag 2026-10-08 Bereich 7: Hierarchie Pflegekraefte -> Beruf -> Stelle.
+   */
+  landingpage?: { href: string; text: string };
 };
 
 export type JobCategory = {
@@ -518,6 +524,7 @@ export const jobsData: JobData[] = [
     slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
     // Owner 02.10.2026: „Der tatsaechlich abgerechnete Bruttostundenlohn betraegt 27,75 €."
     gehalt: { wert: 27.75, einheit: "HOUR" },
+    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Examinierte/r Gesundheits- und Krankenpfleger/in (m/w/d)",
     seoBerufLang: "Gesundheits- und Krankenpfleger/in (m/w/d)",
     seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner rund um die Uhr"],
