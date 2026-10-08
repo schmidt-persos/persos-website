@@ -586,3 +586,68 @@
 .pfk-cta-zeile { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .pfk-cta-zeile p { font-size: 13px; color: hsl(var(--slate-500)); }
 @media (max-width: 639px) { .pfk-cta-zeile .pfk-btn, .pfk-prozess__cta .pfk-btn { width: 100%; } }
+
+
+/* ── Auftrag 08.10.2026: Owner-Pitch im Hero (Bereich 1) ─────────────────
+   Rangfolge (Owner): 33,05 € ist das Groesste nach der H1; die Einordnung steht
+   direkt darunter. Mobil liegt der Pitch auf dem Foto (hell), Zielgruppe und
+   Argumente rutschen unter das Foto, damit der Knopf bei 375x553 im ersten
+   Bildschirm bleibt. */
+.pfk-hero__pitch { margin-top: 14px; }
+.pfk-hero__pitch-zahl {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800;
+  font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap;
+}
+.pfk-hero__pitch-unter { margin-top: 4px; font-size: 13px; line-height: 1.4; }
+.pfk-hero__pitch-mehr { display: grid; gap: 4px; }
+.pfk-hero__pitch-ziel { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 15px; color: hsl(var(--slate-900)); }
+.pfk-hero__pitch-argumente { font-size: 14px; line-height: 1.5; color: hsl(var(--slate-500)); }
+@media (max-width: 1023.98px) {
+  .pfk-hero__pitch-zahl { color: #fff; }
+  .pfk-hero__pitch-unter { color: rgba(255,255,255,.8); }
+  .pfk-hero__pitch-mehr { text-align: center; margin-bottom: 10px; }
+}
+@media (min-width: 768px) { .pfk-hero__pitch-zahl { font-size: 40px; } .pfk-hero__pitch-unter { font-size: 15px; } }
+@media (min-width: 1024px) {
+  .pfk-hero__pitch-zahl { color: hsl(var(--slate-900)); }
+  .pfk-hero__pitch-zahl .pfk-stern--hell { color: hsl(var(--slate-500)); }
+  .pfk-hero__pitch-unter { color: hsl(var(--slate-500)); }
+}
+
+/* ── Aufgaben: Marke "Vorbehaltene Aufgabe" (§ 4 PflBG) ── */
+.pfk-aufg__marke {
+  align-self: flex-start; padding: 3px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: hsl(var(--sky-700, 201 90% 27%)); background: hsl(var(--sky-50));
+}
+
+/* ── Bereich 4b: Aufklapper "Wie setzt sich unsere Verguetung zusammen?" ──
+   Ruhig: normale H2-Groesse, 27,75 € nur im Fliesstext (Owner-Rangfolge). */
+.pfk-vd { max-width: 720px; }
+.pfk-vd__aufklapper { margin-top: 20px; }
+.pfk-vd__knopf {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 48px; padding: 0 20px; border-radius: 12px; cursor: pointer; list-style: none;
+  border: 1px solid hsl(var(--slate-200)); background: #fff;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 600; font-size: 15px; color: hsl(var(--slate-900));
+  transition: border-color .2s, background-color .2s, transform .1s;
+}
+.pfk-vd__knopf::-webkit-details-marker { display: none; }
+.pfk-vd__knopf:hover { border-color: hsl(var(--sky-300)); background: hsl(var(--sky-50)); }
+.pfk-vd__knopf:active { transform: translateY(1px); }
+.pfk-vd__knopf:focus-visible { outline: 3px solid hsl(var(--sky-300)); outline-offset: 2px; }
+.pfk-vd__pfeil { transition: transform .24s ease-out; }
+.pfk-vd__aufklapper[open] .pfk-vd__pfeil { transform: rotate(180deg); }
+.pfk-vd__offen { display: none; }
+.pfk-vd__aufklapper[open] .pfk-vd__zu { display: none; }
+.pfk-vd__aufklapper[open] .pfk-vd__offen { display: inline; }
+.pfk-vd__inhalt { padding-top: 20px; display: grid; gap: 14px; font-size: 15.5px; line-height: 1.65; color: hsl(var(--slate-700)); }
+.pfk-vd__aufklapper[open] .pfk-vd__inhalt { animation: pfk-vd-auf .24s ease-out; }
+@keyframes pfk-vd-auf { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.pfk-vd__titel { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 16px; color: hsl(var(--slate-900)); margin-top: 6px; }
+.pfk-vd__liste { display: grid; gap: 8px; padding-left: 1.4em; list-style: decimal; }
+.pfk-vd__cta { margin-top: 8px; justify-self: start; }
+@media (max-width: 639.98px) { .pfk-vd__knopf { width: 100%; } .pfk-vd__cta { justify-self: stretch; } }
+@media (prefers-reduced-motion: reduce) {
+  .pfk-vd__pfeil { transition: none; }
+  .pfk-vd__aufklapper[open] .pfk-vd__inhalt { animation: none; }
+}

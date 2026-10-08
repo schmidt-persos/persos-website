@@ -7,7 +7,6 @@
 import { VORAUSSETZUNGEN } from '@/data/pflegefachkraft-berlin';
 import PfkIcon from './PfkIcon.astro';
 import PfkLabel from './PfkLabel.astro';
-import PfkHandschrift from './PfkHandschrift.astro';
 import PfkBild from './PfkBild.astro';
 import foto from '@/assets/pflegefachkraft/pfk-pfleger.webp';
 ---
@@ -26,7 +25,6 @@ import foto from '@/assets/pflegefachkraft/pfk-pfleger.webp';
       </div>
       <div class="pfk-vor__bild">
         <PfkBild src={foto} alt={VORAUSSETZUNGEN.bildAlt} sizes="(min-width: 1024px) 34vw, 100vw" class="pfk-cover pfk-cover--oben" hinweisKlasse="pfk-ki-oben" />
-        <PfkHandschrift zeilen={VORAUSSETZUNGEN.handschrift} neigung={-6} class="pfk-vor__notiz" />
       </div>
     </div>
   </div>

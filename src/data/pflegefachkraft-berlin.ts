@@ -11,8 +11,12 @@
  *
  * WORTLAUT-REGELN (PERSOS_STANDARD.md:315-345), hier eingehalten:
  * - kein "fair", kein "wertschaetzend", keine Gedankenstriche als Satzzeichen
- * - Verguetung nur "bis zu 60 % ueber Tariflohn*" mit Sternchen, nie eine
- *   Monats- oder Stundenzahl (Owner-Entscheid 26.09.2026)
+ * - Verguetung "bis zu 60 % ueber Tariflohn*" mit Sternchen (Owner 26.09.2026).
+ *   Owner 08.10.2026: Hero-Pitch "Bis zu ca. 33,05 €" (rechnerischer
+ *   Bruttovergleichswert, Sternchen `°`) und weiter unten der Aufklapper mit dem
+ *   tatsaechlichen Bruttostundenlohn "bis zu 27,75 €" (VERGUETUNG_DETAILS).
+ *   Keiner dieser Werte steht in den strukturierten Daten.
+ * - Copy-Deck v2: docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md, Abschnitt 10.
  * - Du-Form, "Wunschdienstplan" in einem Wort
  *
  * Ein `*` im Text wird von <PfkText> durch den Knopf ersetzt, der das
@@ -26,12 +30,10 @@ export const SEITE = {
   pfad: '/pflegekraefte/pflegefachkraft/berlin',
   /** 52 Zeichen, Grenze 60 (src/lib/seo.ts TITLE_MAX). */
   title: 'Pflegefachmann & Pflegefachfrau Jobs Berlin | PERSOS',
-  /** 149 Zeichen, Grenze 155 (src/lib/seo.ts DESCRIPTION_MAX). Ohne Sternchen, weil im Suchergebnis keine Fussnote steht. */
+  /** 144 Zeichen, Grenze 155 (src/lib/seo.ts DESCRIPTION_MAX). Ohne Sternchen, weil im Suchergebnis keine Fussnote steht. */
   description:
-    'Pflegefachfrau oder Pflegefachmann in Berlin: außertariflich bezahlt, Wunschdienstplan, jede Minute zählt. Bewirb dich in 2 Minuten ohne Anschreiben.',
-  /** Fest, nie Build-Zeit: Google liest datePosted als Veroeffentlichung der Stelle. */
-  datePosted: '2026-09-26',
-  /** Bis zur Owner-Freigabe nicht im Index. */
+    'Pflegefachfrau oder Pflegefachmann in Berlin: außertariflich bezahlt, Wunschdienstplan, kein Einspringen ohne dein Ja. Bewirb dich in 2 Minuten.',
+  /** Bis zur Owner-Freigabe nicht im Index (Phase 4 des Auftrags schaltet frei). */
   noIndex: true,
 } as const;
 
@@ -53,26 +55,36 @@ export const HERO = {
     { text: 'Pflegekräfte', href: '/pflegekraefte' },
     { text: 'Pflegefachkraft in Berlin' },
   ],
-  eyebrow: 'Für examinierte Pflegekräfte in Berlin',
+  eyebrow: 'Pflege-Zeitarbeit in Berlin',
   h1: ['Pflegefachmann &', 'Pflegefachfrau:', 'Jobs in Berlin.'],
-  /** Kurz wie im Seitenstil (FachkraefteHero.tsx: eine Zeile). Der ausfuehrliche
-   *  Antwort-Absatz fuer Suchmaschinen steht als Unterzeile in START. */
-  lead: 'Wunschdienstplan, bis zu 60 % über Tariflohn* und jede Minute wird bezahlt.',
-  ctaPrimaer: { text: 'Jetzt in 2 Minuten bewerben', href: '#bewerbung' },
+  /** Owner-Text 08.10.2026, Wort fuer Wort ("Der sichtbare Pitch, ganz oben").
+   *  `°` = Sternchen mit dem Hinweis zum rechnerischen Bruttovergleichswert. */
+  pitch: {
+    zahl: 'Bis zu ca. 33,05 €°',
+    unterzeile: 'rechnerischer Bruttovergleichswert pro Stunde',
+    zielgruppe: 'Für examinierte Pflegefachkräfte in Berlin',
+    argumente: ['Außertarifliche Vergütung', 'steuerfreie Zusatzleistungen', 'attraktive Zuschläge'],
+  },
+  ctaPrimaer: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
   /** Wortgleich mit dem Seitenstil unter dem Hero-CTA. */
   mikro: 'Unverbindlich. Ohne Lebenslauf. Ohne Anschreiben.',
   /** "Antwort in 24 Stunden": adsFaqs, pflege-jobs-berlin.astro:27.
    *  Nur Desktop (Mockup-Zeile). Mobil stehen die Aussagen schon im CTA, in der
    *  Mikrozeile und im Badge von Schritt 2 (Runde 3: unter dem Foto entruempelt). */
-  haekchen: ['Ohne Anschreiben', 'Ohne Lebenslauf', 'In 2 Minuten', 'Antwort in 24 Stunden'],
+  /** Copy-Deck K1: der staerkste Wechselgrund oben. "Ohne Lebenslauf/Anschreiben" steht
+   *  schon in der Mikrozeile. Beleg Einspringen: FAQ "Kein Einspringen ohne deine
+   *  ausdrueckliche Zustimmung"; Minute: BENTO.navy. */
+  haekchen: ['Kein Einspringen ohne dein Ja', 'Jede Minute bezahlt', 'Antwort in 24 Stunden'],
   handschrift: ['Pflege bewegt.', 'Wir auch.'],
-  handschriftZusatz: 'Gemeinsam für eine starke Pflege in Berlin.',
-  chip: 'Mehr Zeit für das, was zählt.',
+  handschriftZusatz: 'Persos Personal, Berlin\u2011Wilmersdorf',
+  chip: 'Dienste nach deinem Wunschplan',
   bildAlt: 'Lächelnde Pflegefachkraft in blauer Dienstkleidung mit Stethoskop im Stationsflur',
 } as const;
 
 export const NETZWERK = {
-  label: 'Hier kannst du arbeiten',
+  /** "200+ Einrichtungen": dieselbe Zahl steht live auf /pflegekraefte
+   *  (FuerFachkraeftePage.tsx), im Quiz und auf der Berlin-Seite (KlinikenTicker). */
+  label: '200+ Einrichtungen in Berlin',
   eintraege: [
     { icon: 'krankenhaus', text: 'Krankenhäuser' },
     { icon: 'pflegeheim', text: 'Pflegeheime' },
@@ -84,25 +96,25 @@ export const NETZWERK = {
 
 export const START = {
   eyebrow: 'Das Wichtigste zuerst',
-  h2: 'Alles, was vor deinem Start wichtig ist.',
-  /** Antwort in den ersten ~120 Woertern (AEO), vorher der Hero-Lead. */
+  h2: 'So arbeitest du bei Persos.',
+  /** Wer-ist-Persos-Satz (GEO/AEO): Firma, Art, Ort, Beruf in einem Absatz, frueh auf der Seite. */
   unterzeile:
-    'Du bist Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in? Bei Persos arbeitest du in Berliner Krankenhäusern, Pflegeheimen und ambulanten Diensten. Mit Wunschdienstplan, bis zu 60 % über Tariflohn* inklusive steuerfreier Zuschläge, und jede Minute wird bezahlt.',
+    'Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du bestimmst deine Dienste, verdienst bis zu 60 % über Tariflohn* und jede Minute wird bezahlt.',
   karten: [
     { icon: 'coins', titel: 'Vergütung', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
-    { icon: 'calendar', titel: 'Dienstplanung', text: 'Du sagst, wann du arbeitest. Wir planen danach.' },
-    { icon: 'map-pin', titel: 'Einsatzbereiche', text: 'Krankenhaus, Pflegeheim, ambulant oder Intensiv.' },
-    /** "rund um die Uhr": trust.ts:80 (Disposition 24/7). */
-    { icon: 'people', titel: 'Persönliche Betreuung', text: 'Eine feste Ansprechperson, rund um die Uhr erreichbar.' },
+    { icon: 'calendar', titel: 'Wunschdienstplan', text: 'Du sagst, wann du arbeitest. Kein Einspringen ohne dein Ja.' },
+    { icon: 'map-pin', titel: 'Einsatzorte', text: 'Krankenhaus, Pflegeheim, ambulant oder Intensiv, möglichst nah an deinem Zuhause.' },
+    /** Disposition rund um die Uhr: Owner bestaetigt 08.10.2026. */
+    { icon: 'people', titel: 'Feste Ansprechperson', text: 'Für alles, was deinen Einsatz betrifft. Die Disposition erreichst du rund um die Uhr.' },
   ],
 } as const;
 
 export const BENTO = {
-  eyebrow: 'Deine Vorteile bei Persos',
-  h2: ['Mehr als nur ein Job.', 'Ein Arbeitsumfeld, das zu dir passt.'],
+  eyebrow: 'Deine Vorteile',
+  h2: ['Dein freier Tag bleibt frei.', 'Deine Dienste planst du selbst.'],
   dienstplan: {
     label: 'Wunschdienstplan',
-    titel: 'Flexible Dienstplanung',
+    titel: 'Dein Wunschdienstplan',
     tage: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
     aktiverTag: 'Fr',
     schichten: [
@@ -140,11 +152,10 @@ export const BENTO = {
   ],
   /** Ersetzt "Wertschaetzung erleben" (verbotenes Wort). Beleg: DreiWahrheiten.tsx:9-12, TV GVP. */
   navy: {
-    titel: 'Jede Minute zählt.',
-    text: 'Bezahlt wird ab der ersten Minute, nach TV GVP. Auch die Übergabe.',
-    handschrift: ['Weil du so viel mehr', 'als ein Dienstplan bist.'],
+    titel: 'Jede Minute wird bezahlt.',
+    text: 'Ab der ersten Minute nach TV GVP, auch die Übergabe.',
   },
-  cta: { text: 'Jetzt bewerben', href: '#bewerbung', zusatz: 'Dauert 2 Minuten. Ohne Lebenslauf.' },
+  cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung', zusatz: 'Dauert 2 Minuten.' },
 } as const;
 
 /**
@@ -164,7 +175,7 @@ export const BENTO = {
  */
 export const VERGUETUNG = {
   eyebrow: 'Dein Einkommen',
-  h2: 'Dein Gehalt. Baustein für Baustein.',
+  h2: 'So setzt sich dein Gehalt zusammen.',
   unterzeile:
     'Dein Gehalt setzt sich aus drei Bausteinen zusammen. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab.',
   karte: {
@@ -189,9 +200,9 @@ export const VERGUETUNG = {
     { kicker: 'Obendrauf', text: 'Als examinierte Pflegefachkraft bekommst du außertarifliche Bestandteile zusätzlich zum Tariflohn.' },
     { kicker: 'Steuerfrei', text: 'Für Nacht-, Sonn- und Feiertagsdienste gibt es Zuschläge, im gesetzlichen Rahmen steuerfrei nach § 3b EStG.' },
     { kicker: 'Zusammen', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
-    { kicker: 'Und dazu', text: 'Mehr als Gehalt. Fünf Extras, die mit dir unterschreiben.' },
+    { kicker: 'Und dazu', text: 'Dazu kommen fünf Extras.' },
     /** Runde 5: der Text von Takt 5 wiederholt die Karte nicht, er ergaenzt sie. */
-    { kicker: 'Deine Bewerbung', text: 'In 2 Minuten erledigt. Ohne Lebenslauf, ohne Anschreiben.' },
+    { kicker: 'Deine Bewerbung', text: 'In 2 Minuten erledigt.' },
   ],
   /**
    * Takt 4 "Dein Paket" (Runde 4): jedes Extra eine Karte, eine nach der anderen.
@@ -219,29 +230,66 @@ export const VERGUETUNG = {
     logoAlt: 'Persos Personal',
     kicker: 'Dein nächster Schritt',
     gross: 'Bewirb dich jetzt.',
-    text: 'Alles, was du hier gesehen hast, beginnt mit einer Bewerbung von 2 Minuten. Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation.',
-    mikro: ['Ohne Lebenslauf', 'Ohne Anschreiben', 'Antwort in 24 Stunden'],
+    text: 'Vor der Unterschrift bekommst du deine persönliche Gehaltssimulation. So weißt du vorher, was du verdienst.',
+    mikro: ['Antwort in 24 Stunden'],
   },
-  cta: { text: 'Jetzt bewerben', href: '#bewerbung' },
+  cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
 } as const;
+
+/**
+ * Aufklapper "Wie setzt sich unsere Verguetung zusammen?" (Owner 08.10.2026, Rangfolge:
+ * 1. 33,05 € gross im Hero, 2. Einordnung "Vergleichswert", 3. Sternchen erklaert,
+ * 4. tatsaechlicher Lohn und Bestandteile weiter unten). Die 27,75 € stehen NUR hier,
+ * in Fliesstextgroesse, nie im Schema. Bestandteile nur aus Angaben, die schon auf
+ * der Seite belegt sind (VERGUETUNG.bausteine, VERGUETUNG.extras).
+ */
+export const VERGUETUNG_DETAILS = {
+  anker: 'verguetung-details',
+  h2: 'Wie setzt sich unsere Vergütung zusammen?',
+  knopfZu: 'Mehr zur Vergütung',
+  knopfOffen: 'Weniger anzeigen',
+  /** Owner-Text 08.10.2026, Wort fuer Wort. */
+  absatz:
+    'Der tatsächliche Bruttostundenlohn kann bei entsprechender Qualifikation, Berufserfahrung, Zusatzqualifikation und Einsatzbereich bis zu 27,75 € pro Stunde betragen. Zusätzlich können steuerfreie bzw. steuerbegünstigte Leistungen und weitere Vergütungsbestandteile hinzukommen.',
+  bestandteileTitel: 'Die Bestandteile',
+  bestandteile: [
+    'Grundlohn nach TV\u00a0GVP',
+    'Außertarifliche Bestandteile',
+    'Steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste (§\u00a03b EStG)',
+    'Urlaubs- und Weihnachtsgeld',
+    'BVG-Abo bei Vollzeit · Betriebliche Altersvorsorge · Kita-Zuschuss möglich',
+  ],
+  vergleichTitel: 'Was bedeutet „rechnerischer Bruttovergleichswert“?',
+  /** Owner-Text (OTA-Fussnote, allgemeiner Teil). */
+  vergleichText:
+    'Der rechnerische Bruttovergleichswert berücksichtigt neben der regulären Bruttovergütung zusätzliche steuerfreie bzw. steuerbegünstigte Vergütungsbestandteile und dient der besseren Vergleichbarkeit der Gesamtvergütung. Er stellt keinen tatsächlich ausgezahlten Bruttostundenlohn dar.',
+  cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
+} as const;
+
+/** Owner-Frage offen (Vorher/Nachher 2026-10): § 4 PflBG wieder nennen? Standard: nein (Owner 26.09.). */
+const PARAGRAF4 = false;
 
 export const AUFGABEN = {
   eyebrow: 'Deine Aufgaben',
-  h2: ['Dein Beruf. Deine Verantwortung.', 'Unsere Unterstützung.'],
+  h2: ['Deine Aufgaben als Pflegefachkraft'],
+  /** Owner 26.09.2026: Der Satz zu § 4 PflBG ist entfallen ("fuer Bewerber ohne Wert").
+   *  Copy-Deck v2 schlaegt ihn wieder vor (Frage auf der Vorher/Nachher-Seite). Bei Ja:
+   *  PARAGRAF4 = true setzen; der Waechter in pruefen-mobil-und-links.cjs muss dann mit. */
   unterzeile:
-    'Als Pflegefachkraft steuerst du den Pflegeprozess, von der Einschätzung bis zur Evaluation. Wir sorgen dafür, dass du dich darauf konzentrieren kannst.',
+    'Als Pflegefachkraft steuerst du den Pflegeprozess, von der Einschätzung bis zur Evaluation. Planung, Abrechnung und Krankmeldung laufen über uns.',
   eintraege: [
-    { icon: 'clipboard', titel: 'Pflegebedarf einschätzen', text: 'Du erhebst den individuellen Pflegebedarf.' },
-    { icon: 'route', titel: 'Pflege planen und steuern', text: 'Du organisierst und gestaltest den Pflegeprozess.' },
-    { icon: 'doc-check', titel: 'Durchführen und dokumentieren', text: 'Grund- und Behandlungspflege, lückenlos dokumentiert.' },
-    { icon: 'seal', titel: 'Qualität sichern', text: 'Du evaluierst die Pflege und entwickelst sie weiter.' },
+    { icon: 'clipboard', titel: 'Pflegebedarf erheben', text: 'Du stellst fest, welche Pflege ein Mensch braucht, und planst sie.', vorbehalten: PARAGRAF4 },
+    { icon: 'route', titel: 'Pflegeprozess steuern', text: 'Du organisierst und gestaltest die Pflege und passt sie an.', vorbehalten: PARAGRAF4 },
+    { icon: 'doc-check', titel: 'Durchführen und dokumentieren', text: 'Grund- und Behandlungspflege, lückenlos dokumentiert.', vorbehalten: false },
+    { icon: 'seal', titel: 'Qualität sichern', text: 'Du prüfst, ob die Pflege wirkt, und entwickelst sie weiter.', vorbehalten: PARAGRAF4 },
   ],
 } as const;
 
 export const EINSATZ = {
   eyebrow: 'Deine Möglichkeiten',
-  h2: 'Vielfältige Einsatzbereiche in Berlin und Umgebung.',
-  unterzeile: 'Ob Krankenhaus, Pflegeheim oder ambulante Pflege: Wir finden gemeinsam den Einsatz, der zu dir passt.',
+  h2: 'Wo du arbeitest: Krankenhaus, Pflegeheim, ambulant oder Intensiv.',
+  /** Beleg "festes Team ueber Monate": FAQ "Dauereinsaetze ueber mehrere Monate moeglich". */
+  unterzeile: 'Du sagst uns, welcher Bereich zu dir passt. Wechselnde Einsätze oder ein festes Team über Monate: Du entscheidest.',
   karten: [
     { bild: 'krankenhaus', titel: 'Krankenhaus', text: 'Stationen, Notaufnahme, Funktionsbereiche', alt: 'Modernes Klinikgebäude an einem sonnigen Tag' },
     { bild: 'pflegeheim', titel: 'Pflegeheim', text: 'Langzeitpflege mit festen Teams', alt: 'Pflegekraft hält die Hand einer lächelnden Bewohnerin im Aufenthaltsraum' },
@@ -252,8 +300,8 @@ export const EINSATZ = {
 
 export const BERLIN = {
   eyebrow: 'Berlin, deine Stadt',
-  h2: 'Arbeiten, wo Berlin lebt.',
-  text: 'Du sagst uns, in welchem Bezirk du arbeiten möchtest und wo lieber nicht. Wohnortnahe Einsätze haben Vorrang.',
+  h2: 'Du wählst deinen Bezirk.',
+  text: 'Sag uns, in welchem Bezirk du arbeiten möchtest und wo lieber nicht.',
   bezirke: [
     'Mitte', 'Friedrichshain-Kreuzberg', 'Pankow', 'Charlottenburg-Wilmersdorf',
     'Spandau', 'Steglitz-Zehlendorf', 'Tempelhof-Schöneberg', 'Neukölln',
@@ -266,12 +314,15 @@ export const BERLIN = {
 export const STIMMEN = {
   eyebrow: 'Echte Erfahrungen',
   h2: 'Das sagen Pflegekräfte über Persos.',
+  /** Copy-Deck K4 (Bewertungen umsortieren) bewusst NICHT umgesetzt: Der Fuss der Bewertungen
+   *  sagt zu "Wir zeigen jede Bewertung ... Wir koennen sie weder auswaehlen noch veraendern"
+   *  (GoogleReviews.astro). Umsortieren waere Auswaehlen (§ 5b Abs. 3 UWG). 09.10.2026. */
 } as const;
 
 export const SCHRITTE = {
   eyebrow: 'Dein Weg zu Persos',
-  h2: "So einfach geht's.",
-  unterzeile: 'Vier Schritte bis zu deinem ersten Dienst. Du entscheidest bei jedem davon.',
+  h2: 'In vier Schritten zum ersten Dienst.',
+  unterzeile: 'Bei jedem Schritt entscheidest du.',
   /** Zeitangaben: adsFaqs, pflege-jobs-berlin.astro:27. "2 Minuten": 4 Textfelder mit
    *  zusammen ~40 Zeichen, Berufsgruppe und Arbeitsmodell vorbelegt, eine Checkbox. */
   eintraege: [
@@ -280,7 +331,7 @@ export const SCHRITTE = {
     { icon: 'einsatz', badge: 'gemeinsam', titel: 'Passender Einsatz', text: 'Du bekommst Einsätze, die zu deinem Wunschdienstplan passen. Du entscheidest.' },
     { icon: 'start', badge: 'oft in 48 Stunden', titel: 'Dein Start', text: 'Viele starten innerhalb von 48 Stunden nach dem Gespräch.' },
   ],
-  cta: { text: 'Schritt 1 starten: jetzt bewerben', href: '#bewerbung' },
+  cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
 } as const;
 
 export const VORAUSSETZUNGEN = {
@@ -294,7 +345,6 @@ export const VORAUSSETZUNGEN = {
     'Berufserfahrung von Vorteil, je nach Einsatzbereich',
     'Fachweiterbildung, z. B. Intensiv, Anästhesie oder OP, ist ein Plus',
   ],
-  handschrift: ['Dein Wissen', 'macht den Unterschied.'],
   bildAlt: 'Pfleger in blauer Dienstkleidung mit verschränkten Armen im Klinikflur',
 } as const;
 
@@ -303,6 +353,8 @@ export interface FaqEintrag {
   antwort: string;
   /** Sprungziel fuer Links von aussen (Kampagnen); auf der Seite selbst verlinkt nichts hierher. */
   id?: string;
+  /** Antwort im FAQ-Schema, wenn die sichtbare Antwort Lohnwerte traegt (die gehoeren nie ins Schema). */
+  schemaAntwort?: string;
 }
 
 export const FAQ = {
@@ -313,23 +365,9 @@ export const FAQ = {
     {
       frage: 'Wie viel verdiene ich als Pflegefachkraft bei Persos?',
       antwort:
-        'Du bekommst bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge. Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
-    },
-    {
-      frage: 'Was ist der Unterschied zwischen Pflegefachfrau/-mann und Gesundheits- und Krankenpfleger/in?',
-      antwort:
-        'Seit 2020 heißt der Abschluss der generalistischen Pflegeausbildung Pflegefachfrau oder Pflegefachmann (Pflegeberufegesetz). Frühere Abschlüsse wie Gesundheits- und Krankenpfleger/in oder Altenpfleger/in bleiben voll gültig. Bei Persos zählen alle gleich.',
-    },
-    {
-      frage: 'Welche Zuschläge werden bezahlt?',
-      antwort:
-        'Für Nacht-, Sonn- und Feiertagsdienste bekommst du Zuschläge zusätzlich zur Grundvergütung. Im gesetzlichen Rahmen sind sie steuerfrei (§ 3b EStG). Dazu kommen Urlaubs- und Weihnachtsgeld.',
-    },
-    {
-      frage: 'Bin ich bei Persos fest angestellt?',
-      /** "unbefristet ab Tag 1" bewusst nicht: widerspruechlich im Repo, Owner-Entscheid O4. */
-      antwort:
-        'Ja. Du bist bei Persos sozialversicherungspflichtig angestellt, mit Renten-, Kranken- und Arbeitslosenversicherung. Persos bleibt dein Arbeitgeber, auch wenn du in verschiedenen Einrichtungen arbeitest.',
+        'Du bekommst bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge. Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation. Wie sich deine Vergütung zusammensetzt, steht weiter oben unter „Mehr zur Vergütung“.',
+      schemaAntwort:
+        'Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
     },
     {
       id: 'faq-wunschdienstplan',
@@ -338,15 +376,36 @@ export const FAQ = {
         'Ja. Du sagst uns, ob du früh, spät oder nachts arbeiten möchtest, an Wochentagen oder am Wochenende, in Vollzeit oder Teilzeit. Wir planen danach. Einsätze, die dir nicht passen, lehnst du ohne Begründung ab. Kein Einspringen ohne deine ausdrückliche Zustimmung.',
     },
     {
-      frage: 'In welchen Einrichtungen arbeite ich?',
+      frage: 'Bin ich bei Persos fest angestellt?',
+      /** "unbefristet ab Tag 1" bewusst nicht: widerspruechlich im Repo, Owner-Entscheid O4. */
       antwort:
-        'In Berliner Krankenhäusern, Pflegeheimen, ambulanten Diensten und in der Intensivpflege. Wohnortnahe Einsätze haben Vorrang. Wenn du ein festes Team möchtest, sind auch Dauereinsätze über mehrere Monate möglich.',
+        'Ja. Du bist bei Persos sozialversicherungspflichtig angestellt, mit Renten-, Kranken- und Arbeitslosenversicherung. Persos bleibt dein Arbeitgeber, auch wenn du in verschiedenen Einrichtungen arbeitest. Das nennt man Arbeitnehmerüberlassung oder Zeitarbeit.',
+    },
+    {
+      frage: 'Kostet mich das etwas?',
+      antwort: 'Nein. Du zahlst nichts. Persos wird von den Einrichtungen bezahlt, in denen du arbeitest.',
+    },
+    {
+      frage: 'Wie schnell bekomme ich eine Rückmeldung?',
+      antwort:
+        'Innerhalb von 24 Stunden meldet sich dein Persos-Team. Viele Pflegekräfte haben ihren ersten Einsatz innerhalb von 48 Stunden nach dem Gespräch.',
+    },
+    {
+      frage: 'Welche Zuschläge werden bezahlt?',
+      antwort:
+        'Für Nacht-, Sonn- und Feiertagsdienste bekommst du Zuschläge zusätzlich zur Grundvergütung. Im gesetzlichen Rahmen sind sie steuerfrei (§ 3b EStG). Dazu kommen Urlaubs- und Weihnachtsgeld.',
+    },
+    {
+      frage: 'Was ist der Unterschied zwischen Pflegefachfrau/-mann und Gesundheits- und Krankenpfleger/in?',
+      antwort:
+        'Seit 2020 heißt der Abschluss der generalistischen Pflegeausbildung Pflegefachfrau oder Pflegefachmann (Pflegeberufegesetz). Frühere Abschlüsse wie Gesundheits- und Krankenpfleger/in oder Altenpfleger/in bleiben voll gültig. Mit jedem dieser Abschlüsse kannst du dich bei Persos bewerben. Wo du eingesetzt wirst, besprechen wir im Gespräch.',
     },
     {
       frage: 'Was passiert, wenn ich krank bin oder Urlaub möchte?',
-      /** Bewusst NICHT "Lohnfortzahlung ab Tag 1": § 3 Abs. 3 EFZG, vier Wochen Wartezeit (Defekt D2). */
+      /** Bewusst NICHT "Lohnfortzahlung ab Tag 1": § 3 Abs. 3 EFZG, vier Wochen Wartezeit (Defekt D2).
+       *  Disposition rund um die Uhr: Owner 08.10.2026. */
       antwort:
-        'Du meldest dich bei uns, nicht bei der Einrichtung. Wir organisieren den Rest. Die Lohnfortzahlung im Krankheitsfall gilt nach dem Entgeltfortzahlungsgesetz, wie bei jedem Arbeitgeber. Deinen Urlaub planst du direkt mit uns.',
+        'Du meldest dich bei uns, nicht bei der Einrichtung. Wir organisieren den Rest. Die Lohnfortzahlung im Krankheitsfall gilt nach dem Entgeltfortzahlungsgesetz, wie bei jedem Arbeitgeber. Deinen Urlaub planst du direkt mit uns. Unser Büro ist Mo bis Fr von 9 bis 17 Uhr besetzt, die Disposition erreichst du rund um die Uhr.',
     },
     {
       frage: 'Ich habe meinen Abschluss im Ausland gemacht. Kann ich mich bewerben?',
@@ -354,103 +413,54 @@ export const FAQ = {
         'Ja, sobald du eine Berufserlaubnis für Deutschland hast. In Berlin ist dafür das Landesamt für Gesundheit und Soziales (LAGeSo) zuständig. Außerdem brauchst du Deutschkenntnisse für den Stationsalltag.',
     },
     {
-      frage: 'Kostet mich die Vermittlung etwas?',
-      antwort: 'Nein. Für dich ist alles kostenlos. Wir werden von den Einrichtungen bezahlt.',
+      frage: 'In welchen Einrichtungen arbeite ich?',
+      antwort:
+        'In Berliner Krankenhäusern, Pflegeheimen, ambulanten Diensten und in der Intensivpflege. Wohnortnahe Einsätze haben Vorrang. Wenn du ein festes Team möchtest, sind auch Dauereinsätze über mehrere Monate möglich.',
     },
     {
-      frage: 'Wie schnell bekomme ich eine Rückmeldung?',
+      frage: 'Was bedeutet „rechnerischer Bruttovergleichswert“?',
       antwort:
-        'Innerhalb von 24 Stunden meldet sich dein Persos-Team. Viele Pflegekräfte haben ihren ersten Einsatz innerhalb von 48 Stunden nach dem Gespräch.',
+        'Er zeigt, was deine Vergütung im Vergleich wert ist, wenn man steuerfreie Bestandteile in Brutto umrechnet. Er ist kein ausgezahlter Stundenlohn. Wie sich deine Vergütung zusammensetzt, steht unter „Mehr zur Vergütung“.',
     },
   ] satisfies FaqEintrag[],
 } as const;
 
 export const BEWERBUNG = {
   eyebrow: 'Jetzt bewerben',
-  h2: ['Dein nächster Schritt wartet.', 'Bewirb dich in 2 Minuten.'],
-  text: 'Ohne Anschreiben. Ohne Lebenslauf. Wir melden uns innerhalb von 24 Stunden.',
-  chips: ['In 2 Minuten', 'Ohne Anschreiben', 'Vertraulich behandelt'],
+  h2: ['Bewirb dich in 2 Minuten.'],
+  text: 'Ohne Anschreiben. Ohne Lebenslauf. Wir rufen dich innerhalb von 24 Stunden an.',
+  chips: ['In 2 Minuten', 'Unverbindlich', 'Vertraulich behandelt'],
   /** Muss exakt einem Wert aus src/lib/berufsgruppen.ts entsprechen, sonst verwirft HubSpot ihn. */
   berufsgruppe: 'Pflegefachkraft (3-jährig)',
   bildAlt: 'Freundliche Pflegefachkraft mit Stethoskop vor hellblauem Hintergrund',
 } as const;
 
 export const SCHLUSS = {
-  h2: ['Gemeinsam für eine starke Pflege.', 'Werde Teil von Persos.'],
-  cta: { text: 'Jetzt bewerben', href: '#bewerbung' },
-  anruf: 'oder ruf uns an:',
-  handschrift: ['Pflege bewegt.', 'Wir auch.'],
+  h2: ['Noch Fragen? Ruf uns an', 'oder bewirb dich direkt.'],
+  cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
+  anruf: 'Ruf uns an:',
 } as const;
 
-/** Sternchen fuer das Schema entfernen: im JSON-LD gibt es keinen Knopf. */
-const ohneStern = (s: string) => s.replace(/\*/g, '');
+/** Sternchen (`*`, `°`) fuer das Schema entfernen: im JSON-LD gibt es keinen Knopf. */
+const ohneStern = (s: string) => s.replace(/[*°]/g, '');
 
-const BASIS = 'https://www.persos-personal.de';
-
+/**
+ * Strukturierte Daten der Seite: NUR FAQPage, wortgleich mit der sichtbaren FAQ.
+ * - Kein JobPosting: Google erlaubt es nur auf Seiten mit genau einer Stelle; die Stelle
+ *   steht unter /jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/ (Grundsatz G3).
+ * - Kein BreadcrumbList: die Seite zeigt keine Brotkrumen (Funnel ohne Wege hinaus, G5).
+ * - Keine Lohn- oder Vergleichswerte (G4): Antworten mit Zahlen haben eine `schemaAntwort`.
+ * Der Flaggschiff-Pruefer (scripts/gate-seo.mjs) haelt das fest.
+ */
 export function strukturierteDaten() {
-  const url = BASIS + SEITE.pfad;
-  const beschreibung = [
-    `<p>${ohneStern(HERO.lead)}</p>`,
-    '<h3>Deine Aufgaben</h3><ul>',
-    ...AUFGABEN.eintraege.map((a) => `<li>${a.titel}: ${a.text}</li>`),
-    '</ul><h3>Das bringst du mit</h3><ul>',
-    ...VORAUSSETZUNGEN.liste.map((l) => `<li>${l}</li>`),
-    '</ul><h3>Das bieten wir</h3><ul>',
-    ...VERGUETUNG.extras.map((e) => `<li>${e.titel}</li>`),
-    '<li>Wunschdienstplan: kein Einspringen ohne deine Zustimmung</li>',
-    '</ul>',
-  ].join('');
-
-  const jobPosting = {
-    '@context': 'https://schema.org',
-    '@type': 'JobPosting',
-    title: 'Pflegefachkraft (m/w/d), Pflegefachfrau / Pflegefachmann',
-    description: beschreibung,
-    identifier: { '@type': 'PropertyValue', name: 'PERSOS Personal Services GmbH', value: 'pflegefachkraft-berlin' },
-    directApply: true,
-    datePosted: SEITE.datePosted,
-    employmentType: ['FULL_TIME', 'PART_TIME'],
-    // Kein baseSalary: es gibt keine belegte Zahl (Owner-Entscheid 26.09.2026).
-    hiringOrganization: {
-      '@type': 'Organization',
-      name: 'PERSOS Personal Services GmbH',
-      sameAs: BASIS,
-      logo: `${BASIS}/og-persos.png`,
-    },
-    jobLocation: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: KONTAKT.strasse,
-        addressLocality: 'Berlin',
-        addressRegion: 'Berlin',
-        postalCode: '10719',
-        addressCountry: 'DE',
-      },
-    },
-    occupationalCategory: '29-1141.00 Registered Nurses',
-    url,
-  };
-
   const faqPage = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQ.eintraege.map((e) => ({
+    mainEntity: FAQ.eintraege.map((e: FaqEintrag) => ({
       '@type': 'Question',
       name: e.frage,
-      acceptedAnswer: { '@type': 'Answer', text: ohneStern(e.antwort) },
+      acceptedAnswer: { '@type': 'Answer', text: ohneStern(e.schemaAntwort ?? e.antwort) },
     })),
   };
-
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Startseite', item: BASIS },
-      { '@type': 'ListItem', position: 2, name: 'Pflegekräfte', item: `${BASIS}/pflegekraefte` },
-      { '@type': 'ListItem', position: 3, name: 'Pflegefachkraft in Berlin', item: url },
-    ],
-  };
-
-  return [jobPosting, faqPage, breadcrumb];
+  return [faqPage];
 }

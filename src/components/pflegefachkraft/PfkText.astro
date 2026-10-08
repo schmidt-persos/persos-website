@@ -7,6 +7,10 @@
  * (pflegefachkraft-seite.ts), deshalb braucht dieser Knopf kein Island.
  *
  * PERSOS_STANDARD.md:326: "bis zu 60% ueber Tariflohn*" nur MIT Sternchen.
+ *
+ * Zwei Zeichen, beide erscheinen als "*":
+ *   `*` -> Hinweis "Gesamtverguetung" (60 % ueber Tariflohn)
+ *   `°` -> Hinweis "Bruttovergleichswert" (Owner-Pitch 33,05 €, Owner 08.10.2026)
  */
 interface Props {
   text: string;
@@ -14,13 +18,15 @@ interface Props {
   hell?: boolean;
 }
 const { text, hell = false } = Astro.props;
-const teile = text.split('*');
+const teile = text.split(/([*°])/);
 ---
-{teile.map((teil, i) => (
-  <>
-    {teil}
-    {i < teile.length - 1 && (
-      <button type="button" class:list={['pfk-stern', { 'pfk-stern--hell': hell }]} data-pfk-stern aria-label="Hinweis zur Vergütung">*</button>
-    )}
-  </>
-))}
+{teile.map((teil) =>
+  teil === '*' || teil === '°' ? (
+    <button
+      type="button"
+      class:list={['pfk-stern', { 'pfk-stern--hell': hell }]}
+      data-pfk-stern={teil === '°' ? 'vergleichswert' : 'gesamt'}
+      aria-label={teil === '°' ? 'Hinweis zum rechnerischen Bruttovergleichswert' : 'Hinweis zur Vergütung'}
+    >*</button>
+  ) : teil
+)}

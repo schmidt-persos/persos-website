@@ -76,7 +76,10 @@ const [z1, z2, z3] = HERO.h1;
             <span class="block">{z2}</span>
             <span class="block pfk-hero__h1-akzent">{z3}</span>
           </h1>
-          <p class="pfk-hero__lead"><PfkText text={HERO.lead} hell /></p>
+          <div class="pfk-hero__pitch">
+            <p class="pfk-hero__pitch-zahl"><PfkText text={HERO.pitch.zahl} hell /></p>
+            <p class="pfk-hero__pitch-unter">{HERO.pitch.unterzeile}</p>
+          </div>
           <div class="pfk-hero__ctas">
             <a href={HERO.ctaPrimaer.href} class="pfk-btn pfk-btn--orange pfk-hero__cta">
               {HERO.ctaPrimaer.text}<PfkIcon name="arrow" size={16} />
@@ -87,6 +90,10 @@ const [z1, z2, z3] = HERO.h1;
       </div>
 
       <div class="pfk-hero__extra">
+        <div class="pfk-hero__pitch-mehr">
+          <p class="pfk-hero__pitch-ziel">{HERO.pitch.zielgruppe}</p>
+          <p class="pfk-hero__pitch-argumente">{HERO.pitch.argumente.join(' · ')}</p>
+        </div>
         <p class="pfk-hero__bewertung">
           <span class="pfk-sterne" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <PfkIcon name="star" size={14} />)}</span>
           <strong>{reviewStats.ratingLabel} von 5</strong>

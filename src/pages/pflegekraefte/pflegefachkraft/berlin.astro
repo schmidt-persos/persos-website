@@ -17,6 +17,7 @@ import PfkNetzwerk from '@/components/pflegefachkraft/PfkNetzwerk.astro';
 import PfkStart from '@/components/pflegefachkraft/PfkStart.astro';
 import PfkBento from '@/components/pflegefachkraft/PfkBento.astro';
 import PfkVerguetung from '@/components/pflegefachkraft/PfkVerguetung.astro';
+import PfkVerguetungDetails from '@/components/pflegefachkraft/PfkVerguetungDetails.astro';
 import PfkAufgaben from '@/components/pflegefachkraft/PfkAufgaben.astro';
 import PfkEinsatz from '@/components/pflegefachkraft/PfkEinsatz.astro';
 import PfkBerlin from '@/components/pflegefachkraft/PfkBerlin.astro';
@@ -33,16 +34,22 @@ import heroQuer from '@/assets/pflegefachkraft/pfk-hero-quer.webp';
 import '@/components/pflegefachkraft/pflegefachkraft.css';
 import '@/components/pflegefachkraft/pfk-verguetung.css';
 
-// Das LCP-Bild frueh anfordern, in der Groesse, die der Browser auf dem
-// Desktop waehlt. Mobil laedt das Hochformat aus <picture>, deshalb nur ab 768 px.
-const vorab = await getImage({ src: heroQuer, width: 1280, format: 'webp', quality: 76 });
+// Das LCP-Bild frueh anfordern, mit DEMSELBEN srcset/sizes wie PfkHero/PfkBild
+// (Breiten 640/960/1280/1600 + Original, webp, Qualitaet 76). Mit nur einer festen
+// Datei (bis 08.10.: 1280w) waehlt der Browser im <img> je nach Breite und Pixeldichte
+// oft eine andere und laedt das Bild doppelt. Mobil laedt das Hochformat aus <picture>,
+// deshalb nur ab 768 px.
+const breiten = [640, 960, 1280, 1600].filter((b) => b < heroQuer.width).concat(heroQuer.width);
+const varianten = await Promise.all(breiten.map((width) => getImage({ src: heroQuer, width, format: 'webp', quality: 76 })));
+const vorab = varianten[Math.min(1, varianten.length - 1)];
+const vorabSrcset = varianten.map((v, i) => `${v.src} ${breiten[i]}w`).join(', ');
 ---
 <BaseLayout
   title={SEITE.title}
   description={SEITE.description}
   noIndex={SEITE.noIndex}
   structuredData={strukturierteDaten()}
-  preloadImage={{ href: vorab.src, media: '(min-width: 768px)' }}
+  preloadImage={{ href: vorab.src, imagesrcset: vorabSrcset, imagesizes: '(min-width: 1024px) 50vw, 100vw', media: '(min-width: 768px)' }}
 >
   <PfkKopf />
   <div class="pfk-seite">
@@ -51,6 +58,7 @@ const vorab = await getImage({ src: heroQuer, width: 1280, format: 'webp', quali
     <PfkStart />
     <PfkBento />
     <PfkVerguetung />
+    <PfkVerguetungDetails />
     <PfkAufgaben />
     <PfkEinsatz />
     <PfkBerlin />

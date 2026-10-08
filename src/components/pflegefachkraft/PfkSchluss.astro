@@ -2,7 +2,6 @@
 /** S16 Schlussbanner, Muster FinalCTA.tsx: Navy, Skyline, ein Knopf. */
 import { SCHLUSS, KONTAKT } from '@/data/pflegefachkraft-berlin';
 import PfkIcon from './PfkIcon.astro';
-import PfkHandschrift from './PfkHandschrift.astro';
 import PfkBild from './PfkBild.astro';
 import quer from '@/assets/pflegefachkraft/pfk-skyline-quer.webp';
 import mobil from '@/assets/pflegefachkraft/pfk-skyline-mobil.webp';
@@ -18,7 +17,6 @@ import mobil from '@/assets/pflegefachkraft/pfk-skyline-mobil.webp';
         <a href={SCHLUSS.cta.href} class="pfk-btn pfk-btn--orange">{SCHLUSS.cta.text}<PfkIcon name="arrow" size={18} /></a>
         <p class="pfk-schluss__anruf">{SCHLUSS.anruf} <a href={KONTAKT.telefonHref}>{KONTAKT.telefon}</a></p>
       </div>
-      <PfkHandschrift zeilen={SCHLUSS.handschrift} neigung={-6} ton="orange" class="pfk-schluss__notiz" />
     </div>
   </div>
 </section>

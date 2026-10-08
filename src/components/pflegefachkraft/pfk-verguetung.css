@@ -397,7 +397,8 @@
 }
 .pfk-vb__finale > :not(.pfk-vb__finale-glut) { position: relative; z-index: 1; }
 /* Wortmarke weiss auf navy. Quelle ist 300 px breit: nicht groesser als 260 px zeigen. */
-.pfk-vb__logo { width: 220px; height: auto; filter: brightness(0) invert(1); opacity: .96; }
+/* Quelle persos-logo.webp ist 300 px breit: hoechstens 150 px anzeigen, sonst auf Retina weich (Auftrag 08.10., Punkt 39). */
+.pfk-vb__logo { width: 130px; height: auto; filter: brightness(0) invert(1); opacity: .96; }
 .pfk-vb__finale-kicker { margin-top: 30px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: hsl(33 100% 72%); }
 .pfk-vb__finale-gross { margin-top: 12px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 42px; line-height: 1.02; letter-spacing: -0.035em; color: #fff; }
 .pfk-vb__finale-text { margin-top: 16px; max-width: 52ch; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.75); }
@@ -446,7 +447,7 @@
   .pfk-vb__bkopf strong { font-size: 20px; }
   .pfk-vb__bzeilen li { font-size: 15px; padding: 12px 14px; }
   .pfk-vb__finale { padding-top: 96px; }
-  .pfk-vb__logo { width: 260px; }
+  .pfk-vb__logo { width: 150px; }
   .pfk-vb__finale-gross { font-size: 64px; }
   .pfk-vb__finale-text { font-size: 18px; }
 }

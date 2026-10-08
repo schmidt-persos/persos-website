@@ -22,7 +22,6 @@ import { BENTO } from '@/data/pflegefachkraft-berlin';
 import PfkIcon from './PfkIcon.astro';
 import PfkText from './PfkText.astro';
 import PfkLabel from './PfkLabel.astro';
-import PfkHandschrift from './PfkHandschrift.astro';
 import PfkDienstplan from './PfkDienstplan.astro';
 
 const [verguetung, einsatz, betreuung] = BENTO.karten;
@@ -88,7 +87,6 @@ const d = BENTO.dienstplan;
             <span class="pfk-navy-kachel__icon"><PfkIcon name="clock" size={28} /></span>
           </div>
           <p class="pfk-navy-kachel__text">{BENTO.navy.text}</p>
-          <PfkHandschrift zeilen={BENTO.navy.handschrift} neigung={-5} ton="orange" class="pfk-navy-kachel__notiz" />
         </article>
       </div>
 
