@@ -13,7 +13,7 @@ import PfkLabel from './PfkLabel.astro';
     <div class="pfk-kopf" data-pfk-reveal>
       <PfkLabel>{START.eyebrow}</PfkLabel>
       <h2 id="pfk-start-h2" class="pfk-h2">{START.h2}</h2>
-      <p class="pfk-unterzeile">{START.unterzeile}</p>
+      <p class="pfk-unterzeile"><PfkText text={START.unterzeile} /></p>
     </div>
     <ul class="pfk-start">
       {START.karten.map((k, i) => (
