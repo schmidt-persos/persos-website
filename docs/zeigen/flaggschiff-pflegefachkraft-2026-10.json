@@ -1,0 +1,77 @@
+{
+  "id": "flaggschiff-pflegefachkraft-2026-10-v1",
+  "an": "Ben",
+  "anrede": "sie",
+  "titel": "Seite Pflegefachkraft: neue Fassung",
+  "satz": "Die Seite für Pflegefachkräfte mit Ihrem Lohn-Text und klareren Texten. Bei jedem Punkt ansehen, dann Ja oder Nein klicken.",
+  "stand": "Stand 9. Oktober 2026 · noch nichts davon ist live",
+  "dran": [
+    { "text": "Bei jedem Punkt Ja oder Nein klicken" },
+    { "text": "Wenn Ihnen etwas einfällt: ins Feld darunter schreiben" },
+    { "text": "Am Ende per E-Mail oder WhatsApp an Shawn schicken" }
+  ],
+  "bilder": "screenshots/flaggschiff-2026-10/",
+  "karten": [
+    {
+      "titel": "Ihr Lohn groß ganz oben",
+      "nutzen": "Bewerber sehen sofort eine Zahl in Euro. Das Sternchen erklärt, dass es ein Vergleichswert ist.",
+      "vorher": { "text": "Oben stand nur „bis zu 60 % über Tariflohn“.", "bild": "vorher/hero-{ansicht}.webp" },
+      "nachher": { "text": "Oben steht „Bis zu ca. 33,05 €*“ mit Ihrem Text und Knopf.", "bild": "nachher/hero-{ansicht}.webp" },
+      "mehr": "Ihr Text steht Wort für Wort da: Zahl, „rechnerischer Bruttovergleichswert pro Stunde“, „Für examinierte Pflegefachkräfte in Berlin“, die drei Argumente und der Knopf „Jetzt als Pflegefachkraft bewerben“. Darunter stehen jetzt die Häkchen „Kein Einspringen ohne dein Ja · Jede Minute bezahlt · Antwort in 24 Stunden“.",
+      "prompt": "Hero-Pitch HERO.pitch + Haekchen in src/data/pflegefachkraft-berlin.ts, PfkHero.astro. Nein: Pitch-Block entfernen, alter Lead zurueck."
+    },
+    {
+      "titel": "Echter Lohn im Aufklapper",
+      "nutzen": "Wer es genau wissen will, findet den tatsächlichen Lohn und die Bestandteile. Oben bleibt der Pitch das Größte.",
+      "vorher": { "text": "Diesen Abschnitt gab es nicht." },
+      "nachher": { "text": "„Mehr zur Vergütung“: bis zu 27,75 € pro Stunde und die Bestandteile.", "bild": "nachher/verguetung-details-{ansicht}.webp" },
+      "mehr": "Die 27,75 € stehen nur hier und erst nach dem Klick, in normaler Textgröße. Ihr Satz steht Wort für Wort da. Bei Google stehen weder 33,05 € noch 27,75 € für diese Seite.",
+      "prompt": "VERGUETUNG_DETAILS + PfkVerguetungDetails.astro. Nein: Komponente aus berlin.astro nehmen."
+    },
+    {
+      "titel": "Stärkster Wechselgrund steht oben",
+      "nutzen": "Kein Einspringen aus dem Frei ist für Pflegekräfte der wichtigste Grund zu wechseln. Bisher stand das nur ganz unten.",
+      "vorher": { "text": "Überschrift: „Mehr als nur ein Job. Ein Arbeitsumfeld, das zu dir passt.“", "bild": "vorher/vorteile-{ansicht}.webp" },
+      "nachher": { "text": "Überschrift: „Dein freier Tag bleibt frei. Deine Dienste planst du selbst.“", "bild": "nachher/vorteile-{ansicht}.webp" },
+      "mehr": "Aus der Leiste oben wird „200+ Einrichtungen in Berlin“. Dieselbe Zahl steht schon auf Ihrer Seite für Pflegekräfte und auf der Berlin-Seite. Bitte bestätigen Sie, dass sie stimmt.",
+      "prompt": "BENTO.h2, NETZWERK.label. Nein: alte Ueberschrift zurueck; 200+ Nein: Label 'Hier kannst du arbeiten'."
+    },
+    {
+      "titel": "Klare Sätze statt Werbesprüche",
+      "nutzen": "Persos und Zeitarbeit werden offen benannt. Das schafft Vertrauen und Google versteht die Seite besser.",
+      "vorher": { "text": "„Alles, was vor deinem Start wichtig ist.“ Das Wort Zeitarbeit kam nie vor.", "bild": "vorher/start-{ansicht}.webp" },
+      "nachher": { "text": "„So arbeitest du bei Persos.“ Erster Satz: wer Persos ist.", "bild": "nachher/start-{ansicht}.webp" },
+      "mehr": "Ebenso ersetzt: „Dein Gehalt. Baustein für Baustein.“, „Arbeiten, wo Berlin lebt.“, „Gemeinsam für eine starke Pflege.“, „Dein Wissen macht den Unterschied.“ und Wiederholungen von „Ohne Lebenslauf“ (vorher 7×, jetzt 3×). Alle Knöpfe heißen „Jetzt als Pflegefachkraft bewerben“.",
+      "mehrBild": "nachher/finale-{ansicht}.webp",
+      "prompt": "Copy-Deck v2 (Auftrag 2026-10-08 Abschnitt 10). Nein: einzelne Saetze laut Notiz zuruecknehmen."
+    },
+    {
+      "titel": "Häufige Fragen ehrlicher",
+      "nutzen": "Persos verleiht und vermittelt hier nicht. Die Antworten sagen das jetzt richtig.",
+      "vorher": { "text": "„Kostet mich die Vermittlung etwas?“ und „Bei Persos zählen alle gleich.“", "bild": "vorher/faq-{ansicht}.webp" },
+      "nachher": { "text": "„Kostet mich das etwas?“ und Zeitarbeit klar benannt.", "bild": "nachher/faq-{ansicht}.webp" },
+      "mehr": "Neu ist auch die Frage „Was bedeutet rechnerischer Bruttovergleichswert?“. Bei Krankheit steht jetzt: Büro Mo bis Fr 9 bis 17 Uhr, Disposition rund um die Uhr.",
+      "prompt": "FAQ.eintraege. Nein: einzelne Antwort laut Notiz zuruecksetzen."
+    },
+    {
+      "titel": "Zwei Wege zur neuen Seite",
+      "nutzen": "Bisher zeigte kein Link auf die Seite. Google findet Seiten vor allem über Links.",
+      "vorher": { "text": "Im Reiter „Pflege“ standen nur die einzelnen Stellen.", "bild": "vorher/reiter-pflegekraefte-{ansicht}.webp" },
+      "nachher": { "text": "Erster Eintrag: „Alles zur Arbeit als Pflegefachkraft in Berlin“.", "bild": "nachher/reiter-pflegekraefte-{ansicht}.webp" },
+      "mehr": "Dazu ein Hinweis auf der Stelle „Pflegefachmann/-frau“ (GKP), direkt unter dem Titel: „Mehr zur Arbeit als Pflegefachkraft in Berlin“.",
+      "mehrBild": "nachher/stelle-gkp-{ansicht}.webp",
+      "prompt": "BERUFSSEITE in BerufsgruppenTabs.tsx, landingpage in jobsData.ts (GKP) + JobDetailPage.tsx. Nein: beides entfernen."
+    },
+    {
+      "titel": "Frage: § 4 Pflegeberufegesetz nennen?",
+      "frage": true,
+      "text": "Am 26.09. wurde der Hinweis auf § 4 Pflegeberufegesetz gestrichen („für Bewerber ohne Wert“). Sollen drei Aufgaben wieder als „vorbehalten“ markiert werden?",
+      "nutzen": "Vorteil: Die Seite zeigt Fachwissen, Google und KI-Antworten werten das auf. Bis Sie Ja sagen, bleibt er gestrichen.",
+      "prompt": "Ja: PARAGRAF4 = true in src/data/pflegefachkraft-berlin.ts, Waechter in pruefen-mobil-und-links.cjs anpassen. Nein: nichts tun."
+    }
+  ],
+  "prompt": {
+    "kopf": "ORT: /Users/shawn/dev/persos-flaggschiff · ZWEIG: feat/flaggschiff-pflegefachkraft\nLies zuerst docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md. Bens Antworten auf die Seite docs/ZEIGEN-2026-10-09-flaggschiff-pflegefachkraft.html:",
+    "fuss": "Danach: npm run vorflug (Hintergrund), node scripts/gate-seo.mjs, bei Ja aller Punkte noIndex false + Sitemap-Ausschluss raus (Phase 4), dann Owner-Wort 'hochladen'."
+  }
+}
