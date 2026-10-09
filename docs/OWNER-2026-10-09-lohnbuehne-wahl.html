@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lohn-Bühne: A oder B</title>
+<style>
+  :root { --grund: #fbf6ef; --karte: #fff; --text: #1e293b; --leise: #5b6577; --akzent: #9a3412; --blau: #1d4f91; --rand: #eadfce; --gut: #166534; --schwach: #9a3412; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --grund: #17140f; --karte: #221d16; --text: #f3ede4; --leise: #b9ad9c; --akzent: #f0a46b; --blau: #8fb5ec; --rand: #3a3127; --gut: #86efac; --schwach: #fdba74; } }
+  :root[data-theme="dark"] { --grund: #17140f; --karte: #221d16; --text: #f3ede4; --leise: #b9ad9c; --akzent: #f0a46b; --blau: #8fb5ec; --rand: #3a3127; --gut: #86efac; --schwach: #fdba74; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--grund); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 32px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.02em; }
+  .unter { color: var(--leise); margin: 0 0 24px; max-width: 72ch; }
+  .frage { background: var(--karte); border: 2px solid var(--akzent); border-radius: 18px; padding: 18px 22px; margin-bottom: 28px; }
+  .frage b { color: var(--akzent); }
+  .zwei { display: grid; gap: 20px; }
+  @media (min-width: 900px) { .zwei { grid-template-columns: 1fr 1fr; } }
+  .var { background: var(--karte); border: 1px solid var(--rand); border-radius: 18px; padding: 20px 22px; }
+  .var h2 { margin: 0 0 6px; font-size: 22px; }
+  .var p { margin: 0 0 12px; color: var(--leise); }
+  .knopf { display: inline-block; margin: 6px 8px 10px 0; padding: 12px 18px; border-radius: 12px; background: var(--blau); color: #fff; text-decoration: none; font-weight: 600; }
+  h3 { font-size: 15px; margin: 14px 0 4px; }
+  .gut { color: var(--gut); } .schwach { color: var(--schwach); }
+  ul { margin: 0 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .leise { color: var(--leise); font-size: 14px; }
+  .streifen { margin-top: 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--rand); }
+  .streifen img { display: block; width: 100%; height: auto; }
+  .stand { margin-top: 28px; background: var(--karte); border: 1px solid var(--rand); border-radius: 18px; padding: 18px 22px; }
+  .stand h2 { font-size: 20px; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Die Lohn-Bühne in zwei Varianten</h1>
+  <p class="unter">Beide sind warm, liegen direkt auf der Seite statt in einem Kasten und erzählen dieselben Texte, die Ben freigegeben hat. Am besten scrollst du beide auf der echten Seite durch, einmal am Computer und einmal am Handy. Erst beim Scrollen siehst du die Bewegung.</p>
+
+  <div class="frage"><b>Was ich von dir brauche:</b> Sag mir „A“ oder „B“. Wenn dir für einen echten Banger noch etwas fehlt, schreib es dazu, ein Satz reicht. Danach entferne ich die andere Variante, zeige Ben ein Vorher-Nachher und lade erst auf dein „hochladen“ alles zusammen hoch.</div>
+
+  <div class="zwei">
+    <section class="var">
+      <h2>A · Goldene Stunde</h2>
+      <p>Das Licht erzählt. Mit jedem Teil deines Gehalts wird die Fläche wärmer, und ein Lichtdom wächst hinter der Säule. Beim Höhepunkt steht „bis zu 60 %“ allein im Licht. Am Ende kommt ein Bernstein-Abend, und dort geht das weiße Persos-Logo im Lichthof auf.</p>
+      <a class="knopf" href="http://localhost:4511/vorschau/lohnbuehne-licht#verguetung">Variante A ansehen</a>
+      <h3 class="gut">Stark</h3>
+      <ul><li>Erzählt eine Geschichte vom Morgen bis zum Abend</li><li>Das weiße Logo im Lichthof ist der stärkste Einzelmoment</li><li>Die große „60 %“ wirkt hochwertig</li></ul>
+      <h3 class="schwach">Schwächer</h3>
+      <ul><li>Das Finale ist bewusst dunkel (Abend). Es kommt nicht mehr abrupt, ist aber wieder eine dunkle Fläche.</li><li>Die Säule bleibt ein Diagramm.</li></ul>
+      <div class="streifen"><img src="screenshots/lohnbuehne-2026-10/filmstreifen-A-goldene-stunde.jpg" alt="Alle 15 Bilder von Variante A, Computer und Handy"></div>
+    </section>
+    <section class="var">
+      <h2>B · Lohn-Film</h2>
+      <p>Ein oranger Punkt ist die Hauptfigur. Er fliegt aus der Überschrift in die Bühne, füllt die Lohnleiste und öffnet sich zu Licht mit „bis zu 60 %“. Danach setzt er die Haken im Paket, verwandelt die Karte in die Bewerbung und öffnet am Ende das blaue Logo. Alles bleibt hell.</p>
+      <a class="knopf" href="http://localhost:4511/vorschau/lohnbuehne-film#verguetung">Variante B ansehen</a>
+      <h3 class="gut">Stark</h3>
+      <ul><li>Gehört am meisten zur Seite, ohne Kante und ohne dunkles Band</li><li>Ein durchgehender roter Faden: der Punkt</li><li>Die Leiste mit den Bausteinen erklärt den Lohn am klarsten</li></ul>
+      <h3 class="schwach">Schwächer</h3>
+      <ul><li>Wirkt im Standbild eher wie eine schöne Oberfläche als wie ein Film.</li><li>Der Logo-Moment ist leiser als in A.</li></ul>
+      <div class="streifen"><img src="screenshots/lohnbuehne-2026-10/filmstreifen-B-lohn-film.jpg" alt="Alle 15 Bilder von Variante B, Computer und Handy"></div>
+    </section>
+  </div>
+
+  <div class="stand">
+    <h2>Meine Empfehlung</h2>
+    <p><b>A „Goldene Stunde“.</b> Sie trägt deinen Lieblingsmoment, das Logo, das im Licht aufgeht, und erzählt am meisten. Drei unabhängige Prüfer, die nur die Bilder kannten, haben streng bewertet und A zweimal vorne gesehen. Einen echten „Banger“ hat keiner von ihnen schon gesehen. Deshalb ist dein Eindruck beim Scrollen jetzt das Wichtigste.</p>
+    <p class="leise">Geprüft in Chrome, Safari-Engine und Firefox, je am Computer und an zwei Handygrößen: Die Fläche geht nahtlos in die Seite über, es gibt keinen Kasten mehr, alles ist warm, alles lesbar und ohne überlappende Schrift. Die Knöpfe oben funktionieren, solange die Vorschau auf diesem Rechner läuft.</p>
+  </div>
+</main>
+</body>
+</html>

@@ -1980,3 +1980,28 @@ Vorschau-Server: `npx astro preview --port <frei>`, Port aus der Startzeile lese
 - Keine neue Schrift, keine neue Bibliothek (kein GSAP, kein Lottie), keine CSS-Scroll-Zeitachse: Treiber bleibt IntersectionObserver + rAF.
 - Bewertungen, Formular, `form_submit_success`, Anker unangetastet. `feat/pflegefachkraft-berlin` nicht mergen. Haupt-Checkout `~/dev/persos` nicht anfassen.
 - Keine Partikel, kein Federn, kein Stauchen, keine Blitze/Wischer (Engine: „verspielt, kindlich“ / Takt-Montage).
+
+---
+
+## Nachtrag 09.10.2026 nachts · Abweichungen vom freigegebenen Konzept (nach drei Kritiker-Runden und der Browser-Matrix)
+
+Drei unabhängige Kritiker (je ein neuer Agent, sahen nur Standbilder, Auftrag und Vorbilder; Engine §3.4) bewerteten nach Runde 2 und 3: A 6/10, B 5/10. Jede Abweichung unten ist eine Antwort auf einen konkreten Befund und wird dem Owner auf der Entscheidungsseite gezeigt.
+
+| Bereich | Konzept | Jetzt | Anlass |
+|---|---|---|---|
+| A Signatur-Objekt | Sonne wandert (steigt, hinter die Zahl, geht unter) | **Lichtdom** auf dem Horizont hinter der Säule, wächst mit dem Lohn, sinkt zum Abend | „Ball, Fleck, kein Licht“ (Kritiker 1–3) |
+| A Fläche | bis `#FFDDBC` | heller, höchstens `#FFE8D2`; Wärme aus dem Licht | „Apricot-Band von Rand zu Rand“ |
+| A Mond, Sterne, Platzhalter | Mond + 3 Lichter (Takt 2), 8 Sterne (Finale), gestrichelter „leerer Platz“ | entfallen | „Clipart“, „Platzhalter“ |
+| A Höhepunkt | Säule tritt zurück (.35) | Säule sinkt unter den Horizont, Zahl steht allein | „graue Rest-Säule wirkt schmutzig“ |
+| A Finale | Nacht `#161C33` | **Bernstein-Abend** `#8A3A14`, kurzer Morgen ins Weiß | „wieder ein dunkles Navy-Band“ |
+| A Kartenstapel | ältere Karten sichtbar mit Text | hintere Karten nur als Kante | „Textsalat“ am Handy |
+| A Horizont | nur Bühnenbreite | läuft nach links über die Seite | „Bühne bleibt ein rechter Kasten“ |
+| B Start | Karte wird Seite (Anthropic) | entfällt, Bühne ist von Anfang an Fläche | „wirkt wie Kasten/Ladegerüst“ |
+| B Höhepunkt | oranger Kreis mit weißer 60 | **weiches Licht ohne Kante und Ring**, Zahl in dunkler Rost-Typografie | „Rabatt-Aufkleber“ |
+| B Paket | Schalter springen an | **orange Haken „im Paket“**, in Takt 5 grün „erledigt“ | „Einstellungsdialog, verspricht Bedienung“ |
+| B Fläche | fest `#FFF7EE` | wärmer `#FFF2E3`, leichter Wärme-Höhepunkt bis Takt 3 | „fast weiß, keine Dramaturgie“ |
+| beide | Bühne zeigt „inklusive steuerfreier Zuschläge“ | nur im Absatz links | Satz stand doppelt im Bild |
+| beide | Takt 6 Ausklang 45svh | 26svh | „toter Takt“ |
+| beide | Zahl-Höhepunkt mit Anker „bis zu 60 %“ in Takt 4 | Zahl geht in Takt 4 | Platz für Paket, weniger Leseziele |
+
+Messung auf dem Endstand (Chrome 149, WebKit 26.4, Firefox 151 × 1440/390/375 × 15 Einstellungen, `pruefen-lohnbuehne-waerme.cjs`): beide Varianten grün nach den letzten zwei Korrekturen (Kicker Weiß in A, kleines Handy in B), Takt-Prüfer `aufnehmen-verguetung-takte.cjs` grün. Gegenprobe 1 (Altstand) rot bei P1–P3, Gegenprobe 2 (`--defekt`) rot bei P1, P2, P3, P4, P7, P10.

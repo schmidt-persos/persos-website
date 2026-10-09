@@ -1,3 +1,9 @@
+### 09.10.2026 nachts — Lohn-Bühne warm, zwei Varianten zur Wahl (nichts gepusht)
+- Owner: „muss wärmer sein … wirkt, als wenn das kein Teil der Seite ist … Motion Graphic … Banger“. Konzept als Art-Direction mit der Motion Engine (Stilfamilien, Lexikon, Regiebuch), Bild für Bild: `docs/KONZEPT-2026-10-09-lohnbuehne-motion.md`.
+- Zwei Varianten auf eigenem Zweig `feat/pfk-lohnbuehne-motion`: A „Goldene Stunde“ (Licht erzählt, Logo geht im Bernstein-Abend auf) und B „Lohn-Film“ (ein Punkt trägt die Geschichte, bleibt hell). Vorschau nur lokal unter `/vorschau/lohnbuehne-licht` und `-film`.
+- Neuer Prüfer `pruefen-lohnbuehne-waerme.cjs` (12 Prüfungen, 15 Einstellungen, Chrome/WebKit/Firefox): auf dem alten Stand rot bei Naht, Kasten und Wärme, auf beiden Varianten grün; drei unabhängige Kritiker-Runden eingearbeitet.
+- **Was das bedeutet:** Der Owner wählt A oder B, Ben sieht Vorher/Nachher, dann geht alles zusammen auf „hochladen“ live. Live ist unverändert.
+
 ### 09.10.2026 — Seite Pflegefachkraft fertig für den Livegang
 - Seite Pflegefachkraft Berlin in einen frischen Zweig übernommen (ohne Danke-Seite und Vertrauens-Sektionen), Owner-Lohn „Bis zu ca. 33,05 €* pro Stunde“, Copy-Deck v2, § 4 PflBG, zwei Links hin, alle Knöpfe blau, Hero hell.
 - Ben hat am 09.10. entschieden (5× Ja, 2× Nein); Aufklapper mit 27,75 € und neue Vorteile-Überschrift entfallen.
