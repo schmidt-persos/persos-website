@@ -1,0 +1,213 @@
+/*
+ * Lohn-Buehne Variante A „GOLDENE STUNDE“ (09.10.2026) — Licht erzaehlt.
+ * Konzept docs/KONZEPT-2026-10-09-lohnbuehne-motion.md, Teil II (A-E01 … A-E15). Grundlage: pfk-verguetung.css.
+ * Wird nach der Owner-Wahl entweder Standard oder vollstaendig geloescht (samt Markup {licht && …}).
+ *
+ *  - Die Flaeche --grund wird mit jedem Lohn-Baustein waermer (Morgen → Nachmittag → goldene Stunde) und
+ *    danach abendlich; das Finale fuehrt durch einen randlosen Himmel bis zur Nacht, das weisse Logo geht dort auf.
+ *  - Signatur-Objekt (Engine `signatur_objekt`): die SONNE. Ihre Bahn haengt am Scrollweg (--t), stueckweise
+ *    linear aus clamp(): steigt an der Saeule (0–2), steht beim Hoehepunkt hinter der Zahl (3), sinkt rechts
+ *    (4–5) und geht in der Mitte unter (6) — dort, wo im Finale das Logo aufgeht.
+ *  - Der Horizont ist die Maske (LEX-VIS-mask_reveal): Bloecke, Karten und Bewerbungskarte steigen dahinter auf.
+ * Lage in Container-Einheiten (cqw/cqh: Safari 16, Firefox 110, Chrome 105).
+ */
+/* Sonnenbahn (Anteil der Buehnenbreite): Start links neben der Saeule (fuellt die Mitte mit Licht), beim Hoehepunkt
+   zwischen Zahl und Saeule (nie hinter den Ziffern: hellorange Ziffern auf hellorange Sonne waeren unlesbar), dann rechts. */
+.pfk-vb[data-variante="licht"] { --horizont: 78%; --sx0: .6; --sx3: .52; --sx5: .72; --sx6: .5; --grund: #FFFAF4; }
+@media (max-width: 1099.98px) { .pfk-vb[data-variante="licht"] { --horizont: 83%; --sx0: .78; --sx3: .78; --sx5: .72; --sx6: .5; } } /* Handy: nie ueber dem Titel */
+
+/* Licht je Takt (Konzept § 5.1). Kritiker-Runde 09.10.: bis #FFDDBC wurde die Flaeche ein „Apricot-Band“ von Rand zu
+   Rand — die Rampe bleibt, aber heller; die Waerme kommt staerker aus dem Licht (Sonne, Lichthof), nicht aus der Flaeche. */
+.pfk-vb[data-variante="licht"][data-takt="0"] { --grund: #FFF7EE; }
+.pfk-vb[data-variante="licht"][data-takt="1"] { --grund: #FFF3E6; }
+.pfk-vb[data-variante="licht"][data-takt="2"] { --grund: #FFEEDD; }
+.pfk-vb[data-variante="licht"][data-takt="3"] { --grund: #FFE8D2; }
+.pfk-vb[data-variante="licht"][data-takt="4"] { --grund: #FFEFE0; }
+.pfk-vb[data-variante="licht"][data-takt="4"][data-punkt="3"] { --grund: #FFECDB; }
+.pfk-vb[data-variante="licht"][data-takt="4"][data-punkt="4"] { --grund: #FFE9D6; }
+.pfk-vb[data-variante="licht"][data-takt="5"] { --grund: #FFE9D5; }
+.pfk-vb[data-variante="licht"][data-takt="6"] { --grund: #FBDDC8; }
+
+/* ── Kamera: leichtes Heranfahren in Takt 1, Nahaufnahme beim Hoehepunkt (mitlaufend) ──────────────── */
+.pfk-vb[data-variante="licht"] .pfk-vb__szene {
+  --tt: var(--t, var(--tk));
+  transform-origin: 45% 60%;
+  scale: calc(1 + .02 * clamp(0, var(--tt) - .4, 1) * (1 - clamp(0, var(--tt) - 1.6, 1)) + .06 * (clamp(0, (var(--tt) - 2.5) / .8, 1) - clamp(0, (var(--tt) - 3.3) / .8, 1)));
+}
+
+/* ── Himmel, Sonne, Mond, Lichter ────────────────────────────────────────────────────────────────────── */
+.pfk-vb[data-variante="licht"] .pfk-vb__himmel { position: absolute; left: -40px; right: -40px; top: -40px; height: calc(var(--horizont) + 40px); overflow: hidden; pointer-events: none; container-type: size; }
+.pfk-vb[data-variante="licht"] .pfk-vb__sonne {
+  --tt: var(--t, var(--tk));
+  --sx: calc(var(--sx0) + (var(--sx3) - var(--sx0)) * clamp(0, (var(--tt) - 2.4) / .6, 1) + (var(--sx5) - var(--sx3)) * clamp(0, (var(--tt) - 3.2) / 1.8, 1) + (var(--sx6) - var(--sx5)) * clamp(0, (var(--tt) - 5.5) / 1.1, 1));
+  --sy: calc(1.25 - .27 * clamp(0, var(--tt) + 1, 1) - .68 * clamp(0, var(--tt) / 3, 1) + .70 * clamp(0, (var(--tt) - 3) / 2.5, 1) + .35 * clamp(0, (var(--tt) - 5.5) / 1.1, 1));
+  --hof: calc(.7 + .3 * (clamp(0, (var(--tt) - 1) / 2, 1) - clamp(0, (var(--tt) - 3) / 2, 1)));
+  position: absolute; left: 0; top: 0; width: 180px; aspect-ratio: 1; border-radius: 50%;
+  translate: calc(40px + var(--sx) * (100cqw - 80px) - 50%) calc(40px + var(--sy) * (100cqh - 40px) - 50%);
+  /* weicher Rand statt harter Scheibe (Owner-Urteil F31: nichts, was nach Clipart aussieht) */
+  background: radial-gradient(circle, #FFF1D6 0, #FFD08A 26%, #FFB060 50%, rgb(255 150 70 / .55) 63%, rgb(255 150 70 / 0) 72%);
+  opacity: var(--hof);
+}
+/* Lichthof als runde Ebene statt riesigem box-shadow (der zeichnete am 09.10. eine rechteckige Kante) */
+.pfk-vb[data-variante="licht"] .pfk-vb__sonne::before { content: ""; position: absolute; inset: -150%; border-radius: 50%; z-index: -1; background: radial-gradient(closest-side, rgb(255 168 88 / .42), rgb(255 168 88 / .16) 45%, rgb(255 168 88 / 0)); }
+.pfk-vb[data-variante="licht"] .pfk-vb__mond { position: absolute; left: calc(40px + 58cqw); top: calc(40px + 9cqh); width: 40px; height: 40px; color: #E2B877; opacity: 0; rotate: -20deg; translate: 0 16px; transition: opacity var(--mg-abgang) var(--mg-gehen), rotate var(--mg-abgang), translate var(--mg-abgang); }
+.pfk-vb[data-variante="licht"] .pfk-vb__lichter i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #F5C77E; box-shadow: 0 0 8px 2px rgb(245 199 126 / .7); opacity: 0; transition: opacity var(--mg-abgang); }
+.pfk-vb[data-variante="licht"] .pfk-vb__lichter i:nth-child(1) { left: calc(40px + 66cqw); top: calc(40px + 7cqh); }
+.pfk-vb[data-variante="licht"] .pfk-vb__lichter i:nth-child(2) { left: calc(40px + 71cqw); top: calc(40px + 15cqh); }
+.pfk-vb[data-variante="licht"] .pfk-vb__lichter i:nth-child(3) { left: calc(40px + 53cqw); top: calc(40px + 20cqh); }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="2"] .pfk-vb__mond { opacity: 1; rotate: 0deg; translate: 0 0; transition: opacity var(--mg-wandel) var(--mg-landen) .3s, rotate var(--mg-wandel) var(--mg-landen) .3s, translate var(--mg-wandel) var(--mg-landen) .3s; }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="2"] .pfk-vb__lichter i { animation: mg-funkeln 2.4s ease-in-out calc(.42s + var(--n, 0) * .8s) infinite both; }
+.pfk-vb[data-variante="licht"] .pfk-vb__lichter i:nth-child(2) { --n: 1; } .pfk-vb[data-variante="licht"] .pfk-vb__lichter i:nth-child(3) { --n: 2; }
+@keyframes mg-funkeln { 0% { opacity: 0; } 20% { opacity: .9; } 55% { opacity: .45; } 80%, 100% { opacity: .85; } }
+.pfk-vb[data-variante="licht"]:not(.ist-js) .pfk-vb__himmel { display: none; }
+
+/* ── Horizont und Boden: zeichnen sich, sobald die Buehne im Bild ist ─────────────────────────────────── */
+.pfk-vb[data-variante="licht"] .pfk-vb__horizont, .pfk-vb[data-variante="licht"] .pfk-vb__boden { position: absolute; left: -24px; right: -24px; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.pfk-vb[data-variante="licht"] .pfk-vb__horizont { top: var(--horizont); height: 1px; background: rgb(122 90 54 / .38); }
+.pfk-vb[data-variante="licht"] .pfk-vb__boden { top: var(--horizont); bottom: -16px; background: linear-gradient(rgb(122 90 54 / .07), rgb(122 90 54 / 0)); }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__horizont { scale: 0 1; transition: scale var(--mg-wandel) var(--mg-wandeln); }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__boden { opacity: 0; transition: opacity 560ms var(--mg-landen) .24s; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__buehne.is-sichtbar .pfk-vb__horizont { scale: 1 1; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__buehne.is-sichtbar .pfk-vb__boden { opacity: 1; }
+
+/* ── Saeule: steht auf dem Horizont; Verhaeltnis 100 : 30 : 30 wie bisher, Marke +60 bei 160/170 ──────── */
+.pfk-vb[data-variante="licht"] .pfk-vb__saeule { position: absolute; right: 12px; width: 84px; top: 40px; bottom: calc(100% - var(--horizont)); transition: opacity var(--mg-wandel) var(--mg-wandeln), scale var(--mg-wandel) var(--mg-wandeln), translate var(--mg-wandel) var(--mg-wandeln); transform-origin: 50% 100%; }
+.pfk-vb[data-variante="licht"] .pfk-vb__saeule figcaption { position: absolute; top: calc(100% + 10px); right: -8px; transition: opacity var(--mg-abgang); }
+.pfk-vb[data-variante="licht"] .pfk-vb__achse { position: absolute; inset: 0; }
+.pfk-vb[data-variante="licht"] .pfk-vb__bloecke { position: absolute; inset: 0; container-type: size; clip-path: inset(-80px -80px 0 -80px); }
+.pfk-vb[data-variante="licht"] .pfk-vb__block {
+  position: absolute; left: 0; right: 0; display: grid; place-items: center; gap: 2px; border-radius: 12px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 10.5px; font-weight: 700; text-align: center; line-height: 1.1;
+  transition: translate var(--mg-abgang) var(--mg-gehen);
+}
+.pfk-vb[data-variante="licht"] .pfk-vb__block b { padding: 0 3px; }
+.pfk-vb[data-variante="licht"] .pfk-vb__block--1 { z-index: 3; bottom: 0; height: calc(100% * 100 / 170); color: var(--mg-sand-schrift); background: linear-gradient(180deg, #F6ECDF, var(--mg-sand)); box-shadow: inset 0 0 0 1px var(--mg-sand-kante), inset 0 12px 18px -14px #fff; }
+.pfk-vb[data-variante="licht"] .pfk-vb__block--2 { z-index: 2; bottom: calc(100% * 100 / 170 + 3px); height: calc(100% * 30 / 170 - 3px); color: #fff; background: linear-gradient(180deg, hsl(213 72% 47%), var(--mg-blau)); }
+.pfk-vb[data-variante="licht"] .pfk-vb__block--3 { z-index: 1; bottom: calc(100% * 130 / 170 + 3px); height: calc(100% * 30 / 170 - 3px); color: var(--mg-auf-orange); background: linear-gradient(180deg, var(--mg-orange-a), var(--mg-orange-b)); grid-auto-flow: column; gap: 5px; }
+.pfk-vb[data-variante="licht"] .pfk-vb__nacht { width: 12px; height: 12px; }
+/* vor dem eigenen Takt (und ab Takt 4 wieder) liegt jeder Block unter dem Horizont */
+/* unter dem Horizont zusaetzlich unsichtbar (Deckkraft erst NACH dem Absinken auf 0) */
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__block { opacity: 0; transition: translate var(--mg-abgang) var(--mg-gehen), opacity 0s linear var(--mg-abgang); }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__block--1 { translate: 0 calc(100% + 2px); }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__block--2 { translate: 0 calc(100% + 58.824cqh + 5px); }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__block--3 { translate: 0 calc(100% + 76.471cqh + 5px); }
+.pfk-vb[data-variante="licht"].ist-js:is([data-takt="0"],[data-takt="1"],[data-takt="2"],[data-takt="3"]) .pfk-vb__block--1,
+.pfk-vb[data-variante="licht"].ist-js:is([data-takt="1"],[data-takt="2"],[data-takt="3"]) .pfk-vb__block--2,
+.pfk-vb[data-variante="licht"].ist-js:is([data-takt="2"],[data-takt="3"]) .pfk-vb__block--3 { translate: 0 0; opacity: 1; transition: translate var(--mg-ankunft) var(--mg-landen), opacity 0s; }
+
+/* Marken: Tariflohn und +60 %, Beschriftung links neben der Saeule (Handy: +60 % darueber) */
+.pfk-vb[data-variante="licht"] .pfk-vb__marke, .pfk-vb[data-variante="licht"] .pfk-vb__basis { position: absolute; left: -10px; right: -10px; height: 0; border-top: 1.5px dashed rgb(122 90 54 / .5); transform-origin: 100% 50%; }
+.pfk-vb[data-variante="licht"] .pfk-vb__marke { bottom: calc(100% * 160 / 170); border-color: rgb(154 52 18 / .55); }
+.pfk-vb[data-variante="licht"] .pfk-vb__basis { bottom: calc(100% * 100 / 170); border-top-width: 1px; }
+.pfk-vb[data-variante="licht"] :is(.pfk-vb__marke, .pfk-vb__basis) em { position: absolute; right: calc(100% + 8px); top: -9px; white-space: nowrap; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--mg-sand-schrift); }
+.pfk-vb[data-variante="licht"] .pfk-vb__marke em { color: var(--mg-kicker); right: 0; top: -20px; }
+.pfk-vb[data-variante="licht"] .pfk-vb__basis em { display: none; }
+.pfk-vb[data-variante="licht"].ist-js:is([data-takt="3"]) .pfk-vb__marke { border-top: 2px solid var(--mg-gold); box-shadow: 0 0 14px 1px hsl(38 95% 55% / .55); transition: border-color 560ms var(--mg-landen) .6s, box-shadow 560ms var(--mg-landen) .6s; }
+.pfk-js .pfk-vb[data-variante="licht"] :is(.pfk-vb__marke, .pfk-vb__basis) { scale: 0 1; opacity: 0; transition: scale 560ms var(--mg-landen) .56s, opacity 280ms .56s; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__buehne.is-sichtbar :is(.pfk-vb__marke, .pfk-vb__basis) { scale: 1 1; opacity: 1; }
+.pfk-vb[data-variante="licht"].ist-js:is([data-takt="4"],[data-takt="5"],[data-takt="6"]) :is(.pfk-vb__marke, .pfk-vb__basis, figcaption) { opacity: 0 !important; transition: opacity var(--mg-abgang) var(--mg-gehen); }
+
+/* Der gestrichelte „leere Platz“ (Takt −1) ist entfallen: Kritiker 09.10. „sieht wie ein Platzhalter aus“. */
+
+/* ── Hoehepunkt (Takt 3): helles Spotlight — Saeule tritt zurueck, Zahl vor der Sonne ─────────────────── */
+.pfk-vb[data-variante="licht"] .pfk-vb__zahl { left: 16px; top: 12%; max-width: 64%; }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__zahl { opacity: 0; translate: 0 24px; transition: opacity var(--mg-abgang) var(--mg-gehen), translate var(--mg-abgang) var(--mg-gehen); }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="3"] .pfk-vb__zahl { opacity: 1; translate: 0 0; transition: opacity var(--mg-ankunft) var(--mg-landen) .12s, translate var(--mg-ankunft) var(--mg-landen) .12s; }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="3"] .pfk-vb__saeule { opacity: .22; scale: .94; }
+@media (min-width: 1100px) { .pfk-vb[data-variante="licht"].ist-js[data-takt="3"] .pfk-vb__saeule { translate: 24px 0; } }
+
+/* ── Takt 4: Karten steigen wie Laternen aus dem Horizont, die aeltere tritt nach hinten-oben ──────────── */
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__paket { opacity: 0; transition: opacity var(--mg-abgang) var(--mg-gehen); }
+.pfk-vb[data-variante="licht"].ist-js:is([data-takt="4"],[data-takt="5"]) .pfk-vb__paket { opacity: 1; transition: opacity 400ms ease; }
+.pfk-vb[data-variante="licht"] .pfk-vb__deck { position: absolute; left: 0; right: 0; top: 44px; bottom: calc(100% - var(--horizont)); clip-path: inset(-200px -400px 0 -400px); }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="4"] .pfk-vb__deck { translate: calc((var(--t, 4.5) - 4.5) * -20px) 0; }
+.pfk-vb[data-variante="licht"] .pfk-vb__karte {
+  top: 54%;
+  transform: translate(-50%, -50%) translateY(calc(var(--hinten) * -18px + var(--wartet) * 260px)) scale(calc(1 - var(--hinten) * .06));
+  opacity: calc((1 - var(--wartet)) * (1 - clamp(0, var(--hinten), 3) * .15));
+  z-index: calc(10 - var(--hinten));
+  transition: transform var(--mg-ankunft) var(--mg-landen), opacity .45s ease, scale 520ms var(--mg-wandeln) calc(var(--k) * 60ms), translate 520ms var(--mg-wandeln) calc(var(--k) * 60ms);
+}
+/* hintere Karten zeigen nur ihre Kante, keinen Text (Kritiker: am Handy E10/E11 „Textsalat“ aus uebereinander gedruckten Titeln) */
+.pfk-vb[data-variante="licht"] .pfk-vb__karte > * { opacity: calc(1 - clamp(0, var(--hinten), 1)); transition: opacity 240ms; }
+.pfk-vb[data-variante="licht"] .pfk-vb__karte::after { content: ""; position: absolute; inset: 30% 10% -30%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 160 80 / .35), transparent); opacity: 0; transition: opacity 560ms; }
+.pfk-vb[data-variante="licht"] .pfk-vb__karte.ist-vorn::after { opacity: 1; }
+.pfk-vb[data-variante="licht"] .pfk-vb__ablage { top: calc(var(--horizont) + 8px); }
+.pfk-vb[data-variante="licht"] .pfk-vb__ablage > span { display: none; }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="4"][data-punkt="4"] .pfk-vb__ablage ol { animation: mg-reihe 900ms var(--mg-landen) .9s both; }
+@keyframes mg-reihe { 0% { filter: brightness(1); } 45% { filter: brightness(1.18) drop-shadow(0 0 6px rgb(255 170 90 / .7)); } 100% { filter: brightness(1); } }
+/* Takt 5: die fuenf Karten fallen in der Mitte zusammen (card_stack rueckwaerts) */
+.pfk-vb[data-variante="licht"].ist-js:is([data-takt="5"],[data-takt="6"]) .pfk-vb__karte { opacity: 0; scale: .2; translate: 0 60px; }
+.pfk-vb[data-variante="licht"].ist-js:is([data-takt="5"],[data-takt="6"]) :is(.pfk-vb__paket-kopf, .pfk-vb__ablage) { opacity: 0; transition: opacity var(--mg-abgang) var(--mg-gehen); }
+
+/* ── Takt 5: die Bewerbungskarte steigt aus dem Horizont ──────────────────────────────────────────────── */
+.pfk-vb[data-variante="licht"] .pfk-vb__bewerbung { inset: 0 0 calc(100% - var(--horizont)) 0; clip-path: inset(-200px -400px 0 -400px); }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__glut { opacity: 0; transition: opacity 600ms; }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__bkarte { translate: 0 360px; opacity: 0; transition: translate var(--mg-abgang) var(--mg-gehen), opacity 0s linear var(--mg-abgang); }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__bhaken { stroke-dashoffset: 1; transition: stroke-dashoffset 360ms var(--mg-akzent); }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__bzeilen li { opacity: 0; translate: 0 10px; transition: opacity .2s, translate .2s; }
+.pfk-vb[data-variante="licht"].ist-js .pfk-vb__balken span { transform: scaleX(0); transition: transform 900ms var(--mg-landen); }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="5"] .pfk-vb__glut { opacity: 1; animation: mg-atmen 3.6s ease-in-out 1.2s infinite; }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="5"] .pfk-vb__bkarte { translate: 0 0; opacity: 1; transition: translate var(--mg-ankunft) var(--mg-landen) .24s, opacity 0s linear .24s; }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="5"] .pfk-vb__bzeilen li { opacity: 1; translate: 0 0; transition: opacity 560ms var(--mg-landen) calc(.6s + var(--k) * .18s), translate 560ms var(--mg-landen) calc(.6s + var(--k) * .18s); }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="5"] .pfk-vb__bhaken { stroke-dashoffset: 0; transition-delay: calc(.7s + var(--k) * .18s); }
+.pfk-vb[data-variante="licht"].ist-js[data-takt="5"] .pfk-vb__balken span { transform: none; transition-delay: 1.1s; }
+@keyframes mg-atmen { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .75; scale: 1.06; } }
+
+/* ── Computer ────────────────────────────────────────────────────────────────────────────────────────── */
+@media (min-width: 1100px) {
+  .pfk-vb[data-variante="licht"] .pfk-vb__saeule { right: 64px; width: 132px; top: max(40px, calc(var(--horizont) - 425px)); }
+  .pfk-vb[data-variante="licht"] .pfk-vb__block { font-size: 13px; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__nacht { width: 16px; height: 16px; }
+  .pfk-vb[data-variante="licht"] :is(.pfk-vb__marke, .pfk-vb__basis) em { font-size: 12.5px; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__marke em { right: calc(100% + 8px); top: -9px; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__basis em { display: inline; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__saeule figcaption { right: 50%; translate: 50% 0; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__mond { width: 48px; height: 48px; left: calc(40px + 60cqw); top: calc(40px + 6cqh); }
+  .pfk-vb[data-variante="licht"] .pfk-vb__zahl { left: 40px; top: 24%; max-width: 70%; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__deck { top: 90px; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__ablage { top: calc(var(--horizont) + 22px); }
+  .pfk-vb[data-variante="licht"] .pfk-vb__ablage > span { display: inline; }
+  .pfk-vb[data-variante="licht"].ist-js .pfk-vb__bkarte { translate: 0 520px; }
+  .pfk-vb[data-variante="licht"].ist-js[data-takt="5"] .pfk-vb__bkarte { translate: 0 0; }
+}
+@media (max-width: 1099.98px) {
+  .pfk-vb[data-variante="licht"] .pfk-vb__sonne { width: 88px; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__mond { left: calc(40px + 70cqw); top: calc(40px + 10cqh); width: 28px; height: 28px; }
+  .pfk-vb[data-variante="licht"] .pfk-vb__lichter { display: none; }
+}
+
+/* ── Finale: Himmel bis zur Nacht, das weisse Logo geht auf (der Lieblingsmoment des Owners) ──────────── */
+/* Schrift steht erst nach 38svh Himmel im Nacht-Teil: auf dem Abendrot haette Weiss < 3:1 */
+.pfk-vb[data-variante="licht"] .pfk-vb__finale {
+  color: #fff; padding-top: calc(38svh + 72px); padding-bottom: 300px;
+  /* warme Nacht (Aubergine) statt Navy: Kritiker 09.10. „holt das kalte Navy zurueck“; unten ein kurzer Morgen ins Weiss */
+  background: linear-gradient(180deg, #FBDDC8 0, #EBA684 12svh, #5A3346 26svh, #26182A 38svh, #26182A calc(100% - 250px), #6B3B4A calc(100% - 175px), #F0B08E calc(100% - 95px), #FFF4EA calc(100% - 30px), #fff 100%);
+}
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel { position: absolute; inset: 0 0 260px; pointer-events: none; }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #FFF4DE; box-shadow: 0 0 6px 1px rgb(255 236 200 / .6); opacity: .8; }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i:nth-child(1) { left: 9%; top: calc(27svh); }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i:nth-child(2) { left: 22%; top: calc(33svh); }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i:nth-child(3) { left: 81%; top: calc(29svh); }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i:nth-child(4) { left: 91%; top: calc(41svh); }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i:nth-child(5) { left: 6%; top: calc(52svh); }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i:nth-child(6) { left: 72%; top: calc(36svh); width: 2px; height: 2px; }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i:nth-child(7) { left: 34%; top: calc(30svh); width: 2px; height: 2px; }
+.pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i:nth-child(8) { left: 94%; top: calc(58svh); width: 2px; height: 2px; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel[data-pfk-reveal] { opacity: 1; transform: none; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel i { opacity: 0; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__nachthimmel.is-sichtbar i { animation: mg-funkeln calc(2.4s + var(--s) * .2s) ease-in-out calc(var(--s) * .35s) infinite both; }
+.pfk-vb[data-variante="licht"] .pfk-vb__finale-glut { background: radial-gradient(closest-side, hsl(28 100% 60% / .42), hsl(20 90% 50% / .14) 50%, transparent 75%); }
+.pfk-vb[data-variante="licht"] .pfk-vb__logo { filter: brightness(0) invert(1); opacity: .96; }
+.pfk-js .pfk-vb__logo-buehne[data-pfk-reveal] { opacity: 1; transform: none; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__finale-glut { opacity: 0; transform: translateY(40px); transition: opacity 900ms var(--mg-landen), transform 900ms var(--mg-landen); }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__logo { opacity: 0; scale: 1.04; filter: brightness(0) invert(1) blur(10px); transition: opacity 760ms var(--mg-landen) .2s, scale 760ms var(--mg-landen) .2s, filter 760ms var(--mg-landen) .2s; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__logo-buehne.is-sichtbar .pfk-vb__finale-glut { opacity: 1; transform: none; animation: mg-atmen 3.6s ease-in-out 1.4s infinite; }
+.pfk-js .pfk-vb[data-variante="licht"] .pfk-vb__logo-buehne.is-sichtbar .pfk-vb__logo { opacity: .96; scale: 1; filter: brightness(0) invert(1) blur(0); }
+.pfk-vb[data-variante="licht"] .pfk-vb__finale-kicker { color: hsl(36 100% 72%); }
+.pfk-vb[data-variante="licht"] .pfk-vb__finale-gross { color: #fff; }
+.pfk-vb[data-variante="licht"] .pfk-vb__finale-text { color: rgb(255 255 255 / .78); }
+.pfk-vb[data-variante="licht"] .pfk-vb__finale-mikro { color: rgb(255 255 255 / .74); }
+.pfk-vb[data-variante="licht"] .pfk-vb__finale-mikro svg { color: hsl(142 60% 62%); }
+.pfk-vb[data-variante="licht"] .pfk-vb__finale-cta.is-sichtbar .pfk-vb__finale-knopf { animation: mg-impuls 1.1s ease-out .9s 1; }
+@keyframes mg-impuls { 0% { box-shadow: 0 0 0 0 hsl(36 100% 78% / .5); } 100% { box-shadow: 0 0 0 18px hsl(36 100% 78% / 0); } }

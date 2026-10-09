@@ -191,6 +191,12 @@ export const VERGUETUNG = {
     { kurz: 'Außertariflich', lang: 'Außertarifliche Bestandteile' },
     { kurz: 'Zuschläge', lang: 'Steuerfreie Zuschläge (§ 3b EStG)' },
   ],
+  /**
+   * Lohn-Buehne 09.10.2026 (Konzept docs/KONZEPT-2026-10-09-lohnbuehne-motion.md, A-E05/B-E05):
+   * Wortwechsel unter dem Titel von Takt 2. Nur die Dienstarten aus dem Absatz von Takt 2
+   * („Nacht-, Sonn- und Feiertagsdienste“), keine neue Aussage.
+   */
+  wechsel: ['Nacht', 'Sonntag', 'Feiertag'],
   marke: 'bis zu +60 %',
   basis: 'Tariflohn',
   schema: 'Schematische Darstellung',
@@ -235,6 +241,9 @@ export const VERGUETUNG = {
   },
   cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
 } as const;
+
+/** Form der Lohn-Buehne, damit eine andere Berufsseite sie mit EIGENEN belegten Fakten fuellen kann. */
+export type VerguetungDaten = typeof VERGUETUNG;
 
 /** § 4 PflBG nennen: Owner 26.09. gestrichen, Ben 09.10.2026 (Punkt 7): Ja. */
 const PARAGRAF4 = true;
