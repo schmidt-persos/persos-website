@@ -16,7 +16,7 @@
 {{seo-lokal.flaggschiffEingehend}} | Seiten, die auf die Seite Pflegefachkraft verlinken
 
 ## Lage
-**Was gerade wahr ist (09.10.2026):** Live ist unverändert der alte Stand. Lokal liegt **ein** pushbarer Zweig `feat/flaggschiff-pflegefachkraft` (Worktree `~/dev/persos-flaggschiff`, ohne Upstream): Bens Paket vom 07.10. (Welle 1 + 5 freigegebene Punkte) **plus** die Seite Pflegefachkraft Berlin, von Ben am 09.10. abgesegnet, indexierbar, in der Sitemap, alle Knöpfe blau, Hero hell. `npm run vorflug` 11/11 grün auf dem Auslieferungsstand. **Wartet nur auf das Owner-Wort „hochladen“.**
+**Was gerade wahr ist (09.10.2026 nachts):** Live ist unverändert der alte Stand. Neu: die Lohn-Bühne ist in zwei Varianten warm umgebaut (Zweig `feat/pfk-lohnbuehne-motion`), der Owner wählt. Lokal liegt **ein** pushbarer Zweig `feat/flaggschiff-pflegefachkraft` (Worktree `~/dev/persos-flaggschiff`, ohne Upstream): Bens Paket vom 07.10. (Welle 1 + 5 freigegebene Punkte) **plus** die Seite Pflegefachkraft Berlin, von Ben am 09.10. abgesegnet, indexierbar, in der Sitemap, alle Knöpfe blau, Hero hell. `npm run vorflug` 11/11 grün auf dem Auslieferungsstand. **Wartet nur auf das Owner-Wort „hochladen“.**
 
 Grundlage: `docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md` (Prüfkatalog 57 Punkte, Spam-Updates Aug/Sep 2026, SEO-Grundsätze G1–G13, Copy-Deck v2) und `docs/zeigen/flaggschiff-pflegefachkraft-2026-10-antwort-ben.md` (Bens Entscheidungen).
 
@@ -62,15 +62,15 @@ Offen:
 - 🟡 Website sagt „60 %“ und „38 %“ über Tarif (Inventur 30.09.) — nicht Teil dieser Runde.
 
 ## Entscheidungen
-- **E0 — „hochladen“**: ein Push von `feat/flaggschiff-pflegefachkraft` nach `main` bringt Bens Paket **und** die Seite Pflegefachkraft live. Wartet auf das Owner-Wort.
-- **Scroll-Animation der Seite Pflegefachkraft im „neuen Motion-Graphics-Stil“** (Owner 09.10.): Welcher Stil genau? Referenz (Video, Seite, Motion-Engine-Stilfamilie) fehlt noch.
+- **E-LB — Lohn-Bühne: Variante A „Goldene Stunde“ oder B „Lohn-Film“?** (beide gebaut auf `feat/pfk-lohnbuehne-motion`, Vorschau lokal, Entscheidungsseite `docs/OWNER-2026-10-09-lohnbuehne-wahl.html`; Empfehlung A). Danach Ben Vorher/Nachher.
+- **E0 — „hochladen“**: Owner 09.10. nachts: **alles zusammen** (Bens Paket + Seite Pflegefachkraft + Lohn-Bühne), erst nach Wahl und Bens Ja. Push dann von `feat/pfk-lohnbuehne-motion` (ohne Vorschau-Commit).
 - **Lohn bei Google (GKP-Stelle):** steht „genau 27,75 €“; Owner-Text sagt „bis zu 27,75 €“. So lassen?
 - **FAQ „Erfährt mein jetziger Arbeitgeber davon?“** nur mit Owner-Bestätigung.
 - **Löhne je Berufsgruppe für den Vergütungs-Block** (Ben 07.10.: Ja): Anfrage liegt bei Ben.
 - **E4 — Welche Stellen sind wirklich offen?** · **G1 — Search Console www-Property** · **G2 — Screenshot „Sitzwache Jobs Berlin“**.
 
 ## Naechstes
-1. Owner-Wort „hochladen“ → Push → `gate-seo --live` (45 s Abstand) → Seite Pflegefachkraft live messen (200, indexierbar, Sitemap, Formular).
-2. Owner reicht `sitemap-index.xml` in der Search Console ein und beantragt die Prüfung der neuen Seite.
-3. Scroll-Animation der Seite Pflegefachkraft im neuen Motion-Graphics-Stil (Konzept im Plan-Modus, Referenz vom Owner).
+1. Owner wählt A oder B → andere Variante und Vorschau-Commit entfernen → Ben Vorher/Nachher (Zeigen-Vorlage) → `npm run vorflug`.
+2. Owner-Wort „hochladen“ → Push → `gate-seo --live` (45 s Abstand) → Seite live messen (200, indexierbar, Sitemap, Formular, Lohn-Bühne).
+3. Owner reicht `sitemap-index.xml` in der Search Console ein und beantragt die Prüfung der neuen Seite.
 4. jev-seo einmal von außen; danach PostHog (Bauweise Immo Homies).

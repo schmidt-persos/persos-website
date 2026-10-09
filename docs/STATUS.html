@@ -53,7 +53,7 @@
   <header class="kopf">
     <h1>PERSOS Personal — Website</h1>
     <p class="unter">www.persos-personal.de · Pflege-Zeitarbeit Berlin · Astro statisch auf Vercel, Push auf main = live</p>
-    <p class="stand">Stand: <strong>09.10.2026, 04:14 Uhr</strong> · erzeugt aus gemessenen Daten,
+    <p class="stand">Stand: <strong>09.10.2026, 10:22 Uhr</strong> · erzeugt aus gemessenen Daten,
       nicht aus Erinnerung · <code>node docs/status/build.mjs</code></p>
     <nav class="sprung">
       <a href="#lage">Wie es gerade steht</a><a href="#nutzerwege">Kann ein Nutzer …?</a><a href="#features">Feature-Matrix</a><a href="#defekte">Defekte</a><a href="#entscheidungen">Offene Entscheidungen</a><a href="#naechstes">Was als Nächstes zählt</a>
@@ -63,7 +63,7 @@
 
   <div class="kzband"><div class="kz"><b>31</b><span>Stellenlinks im HTML der Startseite (vorher 0)</span></div><div class="kz"><b>50</b><span>eingehende Links je Stelle, Median (vorher 2)</span></div><div class="kz"><b>2</b><span>Stellen ohne internen Link (vorher 13)</span></div><div class="kz"><b>33</b><span>Stellenseiten mit JobPosting</span></div><div class="kz"><b>3</b><span>davon mit tatsächlichem Gehalt laut Owner (Rest: Feld weggelassen statt Schätzung)</span></div><div class="kz"><b>0</b><span>Seitentitel mit „…“ abgeschnitten</span></div><div class="kz"><b>0</b><span>Befunde SEO-Prüfer lokal (vorher 92)</span></div><div class="kz"><b>32.113</b><span>Zeilen eigener Code (218 Dateien)</span></div><div class="kz"><b>2.061.794</b><span>Zeilen Code gesamt inkl. Bibliotheken</span></div><div class="kz"><b>9.006</b><span>Zeilen Projektdokumentation (56 Dateien)</span></div><div class="kz"><b>0</b><span>Befunde Flaggschiff-Prüfer Seite Pflegefachkraft (18 Punkte)</span></div><div class="kz"><b>2</b><span>Seiten, die auf die Seite Pflegefachkraft verlinken</span></div></div>
 
-  <section id="lage"><h2>Wie es gerade steht</h2><p><strong>Was gerade wahr ist (09.10.2026):</strong> Live ist unverändert der alte Stand. Lokal liegt <strong>ein</strong> pushbarer Zweig <code>feat/flaggschiff-pflegefachkraft</code> (Worktree <code>~/dev/persos-flaggschiff</code>, ohne Upstream): Bens Paket vom 07.10. (Welle 1 + 5 freigegebene Punkte) <strong>plus</strong> die Seite Pflegefachkraft Berlin, von Ben am 09.10. abgesegnet, indexierbar, in der Sitemap, alle Knöpfe blau, Hero hell. <code>npm run vorflug</code> 11/11 grün auf dem Auslieferungsstand. <strong>Wartet nur auf das Owner-Wort „hochladen“.</strong></p>
+  <section id="lage"><h2>Wie es gerade steht</h2><p><strong>Was gerade wahr ist (09.10.2026 nachts):</strong> Live ist unverändert der alte Stand. Neu: die Lohn-Bühne ist in zwei Varianten warm umgebaut (Zweig <code>feat/pfk-lohnbuehne-motion</code>), der Owner wählt. Lokal liegt <strong>ein</strong> pushbarer Zweig <code>feat/flaggschiff-pflegefachkraft</code> (Worktree <code>~/dev/persos-flaggschiff</code>, ohne Upstream): Bens Paket vom 07.10. (Welle 1 + 5 freigegebene Punkte) <strong>plus</strong> die Seite Pflegefachkraft Berlin, von Ben am 09.10. abgesegnet, indexierbar, in der Sitemap, alle Knöpfe blau, Hero hell. <code>npm run vorflug</code> 11/11 grün auf dem Auslieferungsstand. <strong>Wartet nur auf das Owner-Wort „hochladen“.</strong></p>
 <p>Grundlage: <code>docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md</code> (Prüfkatalog 57 Punkte, Spam-Updates Aug/Sep 2026, SEO-Grundsätze G1–G13, Copy-Deck v2) und <code>docs/zeigen/flaggschiff-pflegefachkraft-2026-10-antwort-ben.md</code> (Bens Entscheidungen).</p></section>
 <section id="nutzerwege"><h2>Kann ein Nutzer …?</h2><div class="tabellenrahmen"><table><thead><tr><th>Ampel</th><th>Kann …</th><th>Stand</th></tr></thead><tbody>
 <tr><td><span class="ampel">🟡</span></td><td>… Google von jeder Seite aus die Pflege-Stellen finden?</td><td>lokal ja (Menü im HTML), <strong>live noch nein</strong> — wartet auf „hochladen“</td></tr>
@@ -105,14 +105,14 @@
 <li><span class="ampel">🟡</span> Website sagt „60 %“ und „38 %“ über Tarif (Inventur 30.09.) — nicht Teil dieser Runde.</li>
 </ul></section>
 <section id="entscheidungen"><h2>Offene Entscheidungen</h2><ul>
-<li><strong>E0 — „hochladen“</strong>: ein Push von <code>feat/flaggschiff-pflegefachkraft</code> nach <code>main</code> bringt Bens Paket <strong>und</strong> die Seite Pflegefachkraft live. Wartet auf das Owner-Wort.</li>
-<li><strong>Scroll-Animation der Seite Pflegefachkraft im „neuen Motion-Graphics-Stil“</strong> (Owner 09.10.): Welcher Stil genau? Referenz (Video, Seite, Motion-Engine-Stilfamilie) fehlt noch.</li>
+<li><strong>E-LB — Lohn-Bühne: Variante A „Goldene Stunde“ oder B „Lohn-Film“?</strong> (beide gebaut auf <code>feat/pfk-lohnbuehne-motion</code>, Vorschau lokal, Entscheidungsseite <code>docs/OWNER-2026-10-09-lohnbuehne-wahl.html</code>; Empfehlung A). Danach Ben Vorher/Nachher.</li>
+<li><strong>E0 — „hochladen“</strong>: Owner 09.10. nachts: <strong>alles zusammen</strong> (Bens Paket + Seite Pflegefachkraft + Lohn-Bühne), erst nach Wahl und Bens Ja. Push dann von <code>feat/pfk-lohnbuehne-motion</code> (ohne Vorschau-Commit).</li>
 <li><strong>Lohn bei Google (GKP-Stelle):</strong> steht „genau 27,75 €“; Owner-Text sagt „bis zu 27,75 €“. So lassen?</li>
 <li><strong>FAQ „Erfährt mein jetziger Arbeitgeber davon?“</strong> nur mit Owner-Bestätigung.</li>
 <li><strong>Löhne je Berufsgruppe für den Vergütungs-Block</strong> (Ben 07.10.: Ja): Anfrage liegt bei Ben.</li>
 <li><strong>E4 — Welche Stellen sind wirklich offen?</strong> · <strong>G1 — Search Console www-Property</strong> · <strong>G2 — Screenshot „Sitzwache Jobs Berlin“</strong>.</li>
 </ul></section>
-<section id="naechstes"><h2>Was als Nächstes zählt</h2><p>1. Owner-Wort „hochladen“ → Push → <code>gate-seo --live</code> (45 s Abstand) → Seite Pflegefachkraft live messen (200, indexierbar, Sitemap, Formular). 2. Owner reicht <code>sitemap-index.xml</code> in der Search Console ein und beantragt die Prüfung der neuen Seite. 3. Scroll-Animation der Seite Pflegefachkraft im neuen Motion-Graphics-Stil (Konzept im Plan-Modus, Referenz vom Owner). 4. jev-seo einmal von außen; danach PostHog (Bauweise Immo Homies).</p></section>
+<section id="naechstes"><h2>Was als Nächstes zählt</h2><p>1. Owner wählt A oder B → andere Variante und Vorschau-Commit entfernen → Ben Vorher/Nachher (Zeigen-Vorlage) → <code>npm run vorflug</code>. 2. Owner-Wort „hochladen“ → Push → <code>gate-seo --live</code> (45 s Abstand) → Seite live messen (200, indexierbar, Sitemap, Formular, Lohn-Bühne). 3. Owner reicht <code>sitemap-index.xml</code> in der Search Console ein und beantragt die Prüfung der neuen Seite. 4. jev-seo einmal von außen; danach PostHog (Bauweise Immo Homies).</p></section>
 
   <section id="seo">
     <h2>SEO-Messung — automatisch</h2>
