@@ -54,6 +54,10 @@ Der Skill wächst mit jeder Sitzung, siehe „Wie dieser Skill wächst“.
 - **Titelwörter nur mit Beleg aus dem GSC-Export**: „Stellenangebote“ statt „Pflege-Jobs“, „Leasing“ statt „Arbeitnehmerüberlassung“.
   Seiten mit guter Klickrate (Sitzwache) nicht anfassen.
 
+## 3a. Gestaltung
+Vor jeder sichtbaren Änderung zusätzlich **`persos-oberflaeche`** laden (Material der Seite, warm statt dunkler Bänder, Bewegungsregeln, Gestaltungsfallen aus den Kritiker-Runden 09.10.2026).
+Varianten zur Wahl nur unter `/vorschau/…` in einem eigenen Commit (noindex, `SITEMAP_EXCLUDE`) und vor dem Livegang zurücknehmen.
+
 ## 4. Prüfen — einmal, auf dem Auslieferungsstand
 `npm run vorflug`: ein Befehl, 11 Prüfer, darunter `gate-seo` mit dem Flaggschiff-Prüfer (Abschnitt 6, 18 Punkte) für die Seite Pflegefachkraft. Danach nur noch `node scripts/gate-seo.mjs --live`, mit 45 s Abstand zum letzten Lauf.
 Einzelheiten stehen in `references/PRUEFSTAND.md`.

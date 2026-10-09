@@ -27,3 +27,10 @@ ohne Schrägstrich schreiben. Der Prüfer muss genau diese beiden Befunde melden
 - Seitenprüfer: `PFK_URL=… node scripts/pflegefachkraft-pruefung/pruefen-mobil-und-links.cjs` (8 Handygrößen, Links, § 4 muss da sein) und `… aufnehmen-verguetung-takte.cjs <ziel>` (Lohn-Bühne).
 - Aufnahmen: `node docs/werkzeuge/vorher-nachher/flaggschiff-aufnahmen.mjs <dist-seite> <dist-rest> <ziel>` (10 Ausschnitte, Computer 1440 + Handy 390, WebP).
 - Freigabe-Seite: `node ~/dev/persos/docs/vorlage/zeigen-bauen.mjs docs/zeigen/<name>.json docs/ZEIGEN-<datum>-<name>.html` (Vorlage liegt nur im Haupt-Checkout, untracked).
+
+## Lohn-Bühne „warm und Teil der Seite“ (seit 09.10.2026)
+- `PFK_URL=<adresse> node scripts/pflegefachkraft-pruefung/pruefen-lohnbuehne-waerme.cjs [--browser chromium,webkit,firefox] [--vp 1440,390,375] [--nur E06] [--bilder <ordner>] [--defekt]`: 15 Einstellungen E01–E15 × 12 Prüfungen (P1 Naht · P2 kein Kasten · P3 Wärme · P4 Kontrast aus Pixeln · P5 Ruhe nach 1,5 s, Finale 2,6 s · P6 ≤ 3 bewegte Gruppen · P7 keine Federkurve > 1,3 · P8 Titel ≤ 7 Wörter · P9 Höhepunkt allein · P10 keine Textkollision · P11 Wortlaut ⊆ `VERGUETUNG` · P12 reduzierte Bewegung). Exit 0 grün · 1 rot · 2 konnte nicht laufen. Volle Matrix ≈ 15 Min. je Variante → **im Hintergrund**.
+- Gegenprobe 1 (belegt 09.10.): Stand `acda406` (Navy-Bühne) → P1/P2/P3 rot. Gegenprobe 2: `--defekt` → P1, P2, P3, P4, P7, P10 rot.
+- `node scripts/pflegefachkraft-pruefung/filmstreifen-lohnbuehne.cjs <bilder-ordner> <ziel.jpg> "<Titel>"`: alle 15 Einstellungen, Computer + Handy, ein Bild (Motion-Engine-Regel F31: zeigen als Filmstreifen, nie als Bericht).
+- Kritiker-Runde (Motion Engine §3.4): je Runde ein NEUER Agent, sieht nur Filmstreifen + Auftrag + Vorbilder, nie die Begründung; Ausgabe: 3 größte Schwächen je Variante, Stärken, Note 1–10. Größter Fehler zuerst beheben.
+- Vor jeder Messung Last prüfen; bei Last > 16 wartet ein Hintergrundlauf (`until [ last < 14 ]`), Spotlight indiziert neue Bilder gern mit.

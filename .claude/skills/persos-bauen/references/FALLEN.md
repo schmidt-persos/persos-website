@@ -99,3 +99,28 @@ Abhilfe: Beim Löschen alle Importe im selben Commit mitnehmen (Teil-Inhalt per 
 **P20 · Ein gesperrter Wert rutscht über ein gemeinsames Textfeld ins Schema**
 Beleg 08.10.2026: `HERO.lead` („bis zu 60 % über Tariflohn“) wurde per `ohneStern()` zur JobPosting-Beschreibung, die FAQ-Antwort 1 ins FAQ-Schema, ohne Sternchen und Fußnote.
 Abhilfe: Antworten mit Zahlen bekommen eine eigene `schemaAntwort`. Der Flaggschiff-Prüfer sperrt `%`, `33,05`, `36,66`, `27,75`, `Tariflohn` im JSON-LD.
+
+**P21 · `scroll-behavior: smooth` lässt Messskripte vor der Ankunft messen**
+Beleg 09.10.2026: `global.css:121`. Der Lohn-Bühnen-Prüfer meldete „Naht unten ok“ auf einem Navy-Band, weil `scrollTo(0, y)` noch unterwegs war (Abschnittskante bei 1496 px statt 450 px).
+Erkennen: Nach dem Sprung `getBoundingClientRect()` des Ziels lesen; liegt es nicht da, wo es hin sollte, rollt die Seite noch.
+Abhilfe: In jedem Messskript `scrollTo({ top: y, behavior: 'instant' })`.
+
+**P22 · Kontrast aus Pixeln: drei falsche Wege, ein richtiger**
+Beleg 09.10.2026 (`pruefen-lohnbuehne-waerme.cjs`, P4): Häufigste Farbe INNERHALB der Zeile → weiße Glyphen gewinnen auf einem Verlauf (1,06 statt ≈ 15). Ring AUSSERHALB → falsch bei Schrift auf eigenem Grund (weiß auf blauem Chip 1,08) und bei Blöcken, die breiter sind als ihr Text (Ring lag neben dem Kreis auf Creme: 2,8 statt 4,6).
+Abhilfe: Rechteck der Schrift über `Range.getBoundingClientRect()`; hat ein Vorfahr einen deckenden Grund (< 140 px hoch), innen 3 px vom Rand messen, sonst Median eines Rings außen. Text unter der festen Kopfleiste (y < 72) nicht messen.
+
+**P23 · Riesiger `box-shadow` als Leuchten zeichnet eine rechteckige Kante**
+Beleg 09.10.2026: Sonne mit `box-shadow: 0 0 140px 70px …` → in Chromium sichtbar hellere Rechteckkante um das Leuchten.
+Abhilfe: Lichthof als eigene runde Ebene (`::before` mit `radial-gradient(closest-side, …)`), nie als großer Schatten.
+
+**P24 · Playwright-Fassung und installierte Browser passen nicht zusammen**
+Beleg 09.10.2026: `~/.claude/skills/playwright-skill` (1.59.1) erwartet Chromium-Headless 1217 und Firefox 1511, installiert sind neuere. WebKit lief, Chromium und Firefox „Executable doesn't exist“.
+Abhilfe: `pruefen-lohnbuehne-waerme.cjs` nimmt die erste Fassung, mit der der Browser startet (`PW_PFAD`, dann playwright-skill, dann `~/dev/pflegelohn-check/node_modules/playwright-core` 1.61.1). Ein Prüfer, der keinen Browser bekommt, endet mit Exit 2, nie mit 0.
+
+**P25 · Der Takt-Prüfer schreibt ohne Zielangabe in einen fremden Worktree**
+Beleg: `aufnehmen-verguetung-takte.cjs` hat als Standardziel `~/dev/persos-pflegefachkraft/docs/screenshots`.
+Abhilfe: Immer einen Zielordner mitgeben (`… aufnehmen-verguetung-takte.cjs <scratchpad-ordner>`).
+
+**P26 · Textersetzung über ein Skript mit Sitzungspfad verändert den Pfad**
+Beleg 09.10.2026: `sed -e 's/-4/-5/g'` machte aus dem Sitzungsordner `…-4fb2…` den Ordner `…-5fb2…`; der Prüflauf schrieb ins Leere und legte einen falschen Ordnerbaum an.
+Abhilfe: Wiederholte Läufe als Skript mit Variable (`bash lauf-runde.sh <runde>`), nie Suchen-Ersetzen über Pfade. In zsh wird `$VAR` mit mehreren Pfaden nicht in Wörter geteilt: Pfade für `git add`/`commit` ausschreiben.
