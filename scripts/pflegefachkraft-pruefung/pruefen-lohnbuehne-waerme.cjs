@@ -156,7 +156,10 @@ const imBrowser = () => {
     texte.push({ t: n.textContent.trim(), x: b.x, y: b.y, w: b.width, h: b.height, o, farbe: cs.color, grund, gross: parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700),
       // oben = der Treffer an der Schriftmitte ist das Element selbst (oder ein Kind). Ein Treffer auf einen VORFAHREN heisst:
       // die Schrift ist dort abgeschnitten oder verdeckt (09.10.: zuklappende Zeile meldete sonst eine Kollision)
-      oben: !!ober && (ober === el || el.contains(ober)), buehne: !!el.closest('.pfk-vb__buehne'), clip: cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' });
+      oben: !!ober && (ober === el || el.contains(ober)),
+      // von ANDEREM TEXT ueberdeckt = Kollision (Gegenprobe 09.10.: der oben-Filter allein warf genau das Opfer weg);
+      // von einer Karte/Flaeche verdeckt = keine Kollision
+      ueberText: !!ober && !ober.contains(el) && !el.contains(ober) && [...ober.childNodes].some((k) => k.nodeType === 3 && k.textContent.trim()), buehne: !!el.closest('.pfk-vb__buehne'), clip: cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' });
   }
   // R3 gilt fuer die BUEHNE: Gruppen = Titelbereich, Saeule/Leiste, Zahl, Paket, Paket-Karte, Bewerbung, Kreis, ganzer Rahmen.
   // Licht (Himmel, Sonne, Kamera-Szene, Grund, Glut) zaehlt nicht mit, die Textspalte und der Kopf liegen ausserhalb.
@@ -302,7 +305,7 @@ async function seite(b, vp, extra = {}) {
         // P10 Textkollision auf der Buehne
         if (buehnenBild) {
           // nur Text, der an seiner Mitte oben liegt: verdeckte Karten im Stapel sind keine Kollision
-          const bt = m.texte.filter((t) => t.buehne && t.o >= 0.5 && t.oben);
+          const bt = m.texte.filter((t) => t.buehne && t.o >= 0.5 && (t.oben || t.ueberText));
           const koll = [];
           for (let i = 0; i < bt.length; i++) for (let j = i + 1; j < bt.length; j++) {
             const a = bt[i], c = bt[j];
