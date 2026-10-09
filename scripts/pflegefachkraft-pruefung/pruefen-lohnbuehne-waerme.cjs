@@ -8,8 +8,8 @@
 //   P2  kein Kasten: .pfk-vb__buehne (und ::before) ohne Hintergrund und Schatten, ab Takt 0
 //   P3  Waerme: Seitengrund neben der Buehne Rot − Blau ≥ 8; Buehnen-Ausschnitt nie kalt (Rot − Blau ≥ 0)
 //   P4  Lesbarkeit: jede sichtbare Textzeile gegen den Pixel-Hintergrund darunter, ≥ 4,5 (gross ≥ 3)
-//   P5  Bewegung kommt zur Ruhe: 1,5 s und 1,7 s nach dem Wechsel < 0,5 % geaenderte Pixel (Buehne)
-//   P6  gleichzeitig bewegte Ebenen ≤ 4 (eine Hauptbewegung, Neben-, Licht)
+//   P5  Bewegung kommt zur Ruhe: 1,5 s und 1,7 s nach dem Wechsel < 0,5 % geaenderte Pixel (Buehne; Finale 2,6/2,8 s)
+//   P6  gleichzeitig bewegte Gruppen der Buehne ≤ 3 (eine Hauptbewegung, zwei Nebenbewegungen; Licht zaehlt nicht)
 //   P7  Kurven: keine cubic-bezier mit y > 1,3 in .pfk-vb-Regeln ausser Schalter und Haken
 //   P8  Buehnen-Titel ≤ 7 Woerter
 //   P9  Hoehepunkt (Takt 3): Zahl voll deckend, Saeule/Leiste/Chips/Titel ≤ .35; Kreis ≥ 40 % Buehnenhoehe (B)
@@ -106,14 +106,14 @@ async function lage(p) {
     const r = s.getBoundingClientRect();
     return {
       schritte: [...s.querySelectorAll('.pfk-vb__schritt')].map(y), punkte: [...s.querySelectorAll('.pfk-vb__extra')].map(y),
-      rahmen: y(s.querySelector('.pfk-vb__rahmen')), kopf: y(s.querySelector('.pfk-vb__kopf')), knopf: y(s.querySelector('.pfk-vb__finale-knopf')),
+      rahmen: y(s.querySelector('.pfk-vb__rahmen')), kopf: y(s.querySelector('.pfk-vb__kopf')), knopf: y(s.querySelector('.pfk-vb__finale-knopf')), logo: y(s.querySelector('.pfk-vb__logo-buehne')),
       oben: r.top + scrollY, unten: r.bottom + scrollY, linie: +s.dataset.linie || innerHeight / 2, variante: s.dataset.variante || 'alt',
     };
   });
 }
 function zielY(e, L, h) {
   if (e.art === 'kopf') return L.kopf - 140;
-  if (e.art === 'finale') return L.knopf - h / 2;
+  if (e.art === 'finale') return L.logo - h * 0.22; // Bild auf den Logo-Moment (Knopf-Mitte prueft aufnehmen-verguetung-takte)
   if (e.art === 'ausgang') return L.unten - h / 2;
   if (e.takt === -1) return L.schritte[0] - L.linie - 120; // 120 px bevor Takt 0 die Leselinie erreicht
   if (e.takt === 4) return L.punkte[e.punkt] - L.linie + 20;
@@ -140,15 +140,38 @@ const imBrowser = () => {
     const el = n.parentElement; if (gesehen.has(el)) continue; gesehen.add(el);
     if (el.closest('.sr-only, [aria-hidden="true"] .sr-only, script, style')) continue;
     const o = vis(el); if (o < 0.5) continue;
-    const b = el.getBoundingClientRect(); if (b.width < 2 || b.height < 2 || b.bottom < 0 || b.top > innerHeight) continue;
+    // Ausdehnung der SCHRIFT, nicht des Absatzes: ein Block ist so breit wie sein Behaelter (09.10.: der Ring um
+    // „ueber Tariflohn“ lag deshalb ausserhalb des Kreises auf Creme und meldete 2,8 statt 4,6)
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    const b = rg.getBoundingClientRect(); if (b.width < 2 || b.height < 2 || b.bottom < 0 || b.top > innerHeight) continue;
     const cs = getComputedStyle(el);
     const ober = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, b.x + b.width / 2)), Math.min(innerHeight - 1, Math.max(0, b.y + b.height / 2)));
-    texte.push({ t: n.textContent.trim(), x: b.x, y: b.y, w: b.width, h: b.height, o, farbe: cs.color, gross: parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700),
-      oben: !!ober && (ober === el || el.contains(ober) || ober.contains(el)), buehne: !!el.closest('.pfk-vb__buehne'), clip: cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' });
+    // eigener Grund: naechster Vorfahr mit deckendem Hintergrund (Chip, Knopf, Karte). Dann wird INNEN gemessen
+    // (Ring 3 px innerhalb seines Rands), sonst aussen um die Zeile. (09.10.: weisser Text auf blauem Chip ergab sonst 1,08)
+    let grund = null;
+    for (let e2 = el; e2 && e2 !== s; e2 = e2.parentElement) {
+      const c2 = getComputedStyle(e2); const a2 = (c2.backgroundColor.match(/[\d.]+/g) || []).map(Number);
+      if (c2.backgroundImage !== 'none' || (a2.length === 3 || (a2.length === 4 && a2[3] > 0.5))) { const r2 = e2.getBoundingClientRect(); if (r2.height < 140) grund = { x: r2.x, y: r2.y, w: r2.width, h: r2.height }; break; }
+    }
+    texte.push({ t: n.textContent.trim(), x: b.x, y: b.y, w: b.width, h: b.height, o, farbe: cs.color, grund, gross: parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700),
+      // oben = der Treffer an der Schriftmitte ist das Element selbst (oder ein Kind). Ein Treffer auf einen VORFAHREN heisst:
+      // die Schrift ist dort abgeschnitten oder verdeckt (09.10.: zuklappende Zeile meldete sonst eine Kollision)
+      oben: !!ober && (ober === el || el.contains(ober)), buehne: !!el.closest('.pfk-vb__buehne'), clip: cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' });
   }
-  const ebene = (el) => (el.closest('.pfk-vb__titel, .pfk-vb__saeule, .pfk-vb__leiste, .pfk-vb__chips, .pfk-vb__deck, .pfk-vb__paketkarte, .pfk-vb__zahl, .pfk-vb__bewerbung, .pfk-vb__himmel, .pfk-vb__kreis, .pfk-vb__punkt, .pfk-vb__ablage, .pfk-vb__legende, .pfk-vb__finale, .pfk-vb__kopf') || el).className.toString().split(' ')[0];
-  const anim = (document.getAnimations ? document.getAnimations() : []).filter((a) => a.playState === 'running' && a.effect && a.effect.target && s.contains(a.effect.target) && a.effect.getTiming().iterations !== Infinity);
-  const ebenen = [...new Set(anim.map((a) => ebene(a.effect.target)))];
+  // R3 gilt fuer die BUEHNE: Gruppen = Titelbereich, Saeule/Leiste, Zahl, Paket, Paket-Karte, Bewerbung, Kreis, ganzer Rahmen.
+  // Licht (Himmel, Sonne, Kamera-Szene, Grund, Glut) zaehlt nicht mit, die Textspalte und der Kopf liegen ausserhalb.
+  // (09.10.2026 nachgeschaerft: die erste Fassung zaehlte Textspalte und Hintergrundfarbe mit.)
+  const GRUPPEN = ['.pfk-vb__titel-buehne', '.pfk-vb__saeule', '.pfk-vb__zahl', '.pfk-vb__paketkarte', '.pfk-vb__paket', '.pfk-vb__bewerbung', '.pfk-vb__kreis'];
+  const ebene = (el) => {
+    if (el.matches('.pfk-vb__rahmen')) return 'rahmen';
+    if (!el.closest('.pfk-vb__buehne') || el.closest('.pfk-vb__himmel, .pfk-vb__glut, .pfk-vb__horizont, .pfk-vb__boden') || el.matches('.pfk-vb__szene, .pfk-vb__buehne')) return null;
+    const g = GRUPPEN.find((sel) => el.closest(sel));
+    return g ? g.slice(9) : null;
+  };
+  const anim = (document.getAnimations ? document.getAnimations() : []).filter((a) => a.playState === 'running' && a.effect && a.effect.target && s.contains(a.effect.target) && a.effect.getTiming().iterations !== Infinity
+    // nur, was sich JETZT bewegt: Uebergaenge in ihrer Verzoegerung zaehlen nicht (09.10. nachgeschaerft)
+    && (() => { const ct = a.effect.getComputedTiming(); return ct.progress !== null && ct.progress > 0 && ct.progress < 1; })());
+  const ebenen = [...new Set(anim.map((a) => ebene(a.effect.target)).filter(Boolean))];
   const deck = (sel) => { const el = s.querySelector(sel); return el ? vis(el) : null; };
   const kreis = s.querySelector('.pfk-vb__kreis');
   const titel = [...s.querySelectorAll('.pfk-vb__titel')].filter((el) => vis(el) > 0.5).map((el) => el.textContent.trim().split(/\s+/).length);
@@ -174,7 +197,8 @@ const kurven = () => {
   return boese;
 };
 
-const DEFEKT_CSS = `.pfk-vb{background:#1a2a44!important;--grund:#1a2a44!important}.pfk-vb__buehne{background:#123!important;box-shadow:0 0 0 1px #fff!important}.pfk-vb *{transition-timing-function:cubic-bezier(.3,1.8,.6,1)!important}`;
+// Gegenprobe 2: Navy-Grund (P1/P3), Kasten (P2), Federkurve (P7), Zeile in die Ziffer geschoben (P10)
+const DEFEKT_CSS = `.pfk-vb__mittel{margin-top:-70px!important}.pfk-vb{background:#1a2a44!important;--grund:#1a2a44!important}.pfk-vb__buehne{background:#123!important;box-shadow:0 0 0 1px #fff!important}.pfk-vb *{transition-timing-function:cubic-bezier(.3,1.8,.6,1)!important}`;
 
 async function seite(b, vp, extra = {}) {
   const ctx = await b.newContext({ viewport: { width: vp, height: HOEHE[vp] }, deviceScaleFactor: BILDER ? 2 : 1, ...extra });
@@ -222,7 +246,8 @@ async function seite(b, vp, extra = {}) {
         await p.evaluate((yy) => scrollTo({ top: yy, behavior: "instant" }), zielY(e, Lz, h));
         await p.waitForTimeout(200);
         const m200 = await p.evaluate(imBrowser);
-        await p.waitForTimeout(1300);
+        // Finale (E14/E15) hat eine eigene, laengere Abfolge (Logo, Texte, Knopf, ein Impuls bis ~2,2 s)
+        await p.waitForTimeout(e.art === 'finale' || e.art === 'ausgang' ? 2400 : 1300);
         const b1 = await roh(await p.screenshot());
         await p.waitForTimeout(200);
         const buf2 = await p.screenshot();
@@ -252,7 +277,9 @@ async function seite(b, vp, extra = {}) {
           if (!t.oben || t.clip || t.o < 0.9 || t.y < 72) continue;
           const farbe = (t.farbe.match(/[\d.]+/g) || []).map(Number);
           if (farbe.length === 4 && farbe[3] < 0.9) continue;
-          const bg = ring(b2, Math.round(t.x * f), Math.round(t.y * f), Math.round((t.x + t.w) * f), Math.round((t.y + t.h) * f), Math.round(4 * f));
+          const bg = t.grund
+            ? ring(b2, Math.round((t.grund.x + 3) * f), Math.round((t.grund.y + 3) * f), Math.round((t.grund.x + t.grund.w - 3) * f), Math.round((t.grund.y + t.grund.h - 3) * f), 0)
+            : ring(b2, Math.round(t.x * f), Math.round(t.y * f), Math.round((t.x + t.w) * f), Math.round((t.y + t.h) * f), Math.round(4 * f));
           const kr = kontrast(farbe.slice(0, 3), bg);
           if (kr < (t.gross ? 3 : 4.5)) schlecht.push(`„${t.t.slice(0, 24)}“ ${kr.toFixed(2)}`);
         }
@@ -262,7 +289,7 @@ async function seite(b, vp, extra = {}) {
         const anteil = geaendert(b1, b2, Math.round(R.x * f), Math.round(Math.max(0, R.y) * f), Math.round((R.x + R.w) * f), Math.round(Math.min(h, R.y + R.h) * f));
         melde(wo, 'P5', anteil < 0.005, `nach 1,5 s noch ${(anteil * 100).toFixed(2)} % in Bewegung`);
         // P6 Ebenen
-        if (buehnenBild) melde(wo, 'P6', m200.ebenen.length <= 4, `${m200.ebenen.length} Ebenen (${m200.alleAnim} Animationen): ${m200.ebenen.join(', ')}`);
+        if (buehnenBild) melde(wo, 'P6', m200.ebenen.length <= 3, `${m200.ebenen.length} Ebenen (${m200.alleAnim} Animationen): ${m200.ebenen.join(', ')}`);
         // P8 Titel
         if (buehnenBild) melde(wo, 'P8', m.titelWoerter.length ? Math.max(...m.titelWoerter) <= 7 : null, m.titelWoerter.join('/'));
         // P9 Hoehepunkt
@@ -279,7 +306,10 @@ async function seite(b, vp, extra = {}) {
           const koll = [];
           for (let i = 0; i < bt.length; i++) for (let j = i + 1; j < bt.length; j++) {
             const a = bt[i], c = bt[j];
-            const ix = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x), iy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+            // nur das mittlere Band der Zeile (70 %): Ober- und Unterraum der Schrift ueberlappen bei grosser Ziffer
+            // (132 px, Zeilenhoehe .95) die naechste Zeile, ohne dass sich Glyphen beruehren (09.10. „60“×„ueber Tariflohn“)
+            const ay = a.y + a.h * .15, ah = a.h * .7, cy = c.y + c.h * .15, ch = c.h * .7;
+            const ix = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x), iy = Math.min(ay + ah, cy + ch) - Math.max(ay, cy);
             const innen = (u, v) => u.x >= v.x - 1 && u.y >= v.y - 1 && u.x + u.w <= v.x + v.w + 1 && u.y + u.h <= v.y + v.h + 1;
             if (ix > 2 && iy > 2 && !innen(a, c) && !innen(c, a)) koll.push(`„${a.t.slice(0, 14)}“×„${c.t.slice(0, 14)}“`);
           }
