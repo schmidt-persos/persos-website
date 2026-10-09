@@ -170,14 +170,15 @@ function verguetungsBuehne(s: HTMLElement) {
   let jetzt = 0;
   let lauf = 0;
   const zeige = (n: number) => { if (ziffer) ziffer.textContent = String(Math.round(n)); };
-  const zaehle = (bis: number) => {
+  // verzug: Variante B zaehlt erst, wenn der Kreis offen ist (Konzept B-E06; 450 + 700 ms: steht nach 1,15 s, der Takt-Pruefer misst bei 1,3 s)
+  const zaehle = (bis: number, verzug = 0) => {
     cancelAnimationFrame(lauf);
     if (ruhig) { jetzt = bis; zeige(bis); return; }
     const von = jetzt;
-    const start = performance.now();
-    const dauer = 900;
+    const start = performance.now() + verzug;
+    const dauer = s.dataset.variante === 'film' ? 700 : 900;
     const schritt = (t: number) => {
-      const p = Math.min(1, (t - start) / dauer);
+      const p = Math.min(1, Math.max(0, (t - start) / dauer));
       jetzt = von + (bis - von) * (1 - Math.pow(1 - p, 3));
       zeige(jetzt);
       if (p < 1) lauf = requestAnimationFrame(schritt);
@@ -188,24 +189,67 @@ function verguetungsBuehne(s: HTMLElement) {
   // seine Karte nach vorn. --j steuert im CSS die Stapellage aller Karten;
   // in Takt 5 liegen alle hinten (--j = 4), vor Takt 4 warten alle (--j = -1).
   const karten = [...s.querySelectorAll<HTMLElement>('.pfk-vb__karte')];
-  const nr = s.querySelector<HTMLElement>('[data-pfk-extra-nr]');
+  // Lohn-Buehne B (09.10.2026): dieselbe Logik fuer die Zeilen der Paket-Karte, Zaehler steht dort ein zweites Mal
+  const zeilen = [...s.querySelectorAll<HTMLElement>('.pfk-vb__zeile')];
+  const nrn = [...s.querySelectorAll<HTMLElement>('[data-pfk-extra-nr]')];
   const paket = (takt: number, punkt: number | '') => {
     const j = takt === 4 ? (punkt === '' ? 0 : punkt) : takt > 4 ? karten.length - 1 : -1;
     s.style.setProperty('--j', String(j));
     karten.forEach((k, i) => k.classList.toggle('ist-vorn', takt === 4 && i === j));
-    if (nr && j >= 0) nr.textContent = String(j + 1);
+    zeilen.forEach((z, i) => {
+      z.classList.toggle('ist-vorn', takt === 4 && i === j);
+      // erledigte Zeilen behalten ihr fertiges Symbol (sonst stuende z. B. die Urlaub-Sonne nur als Kreis da)
+      z.classList.toggle('ist-erreicht', (takt === 4 && i < (j as number)) || takt > 4);
+    });
+    if (j >= 0) nrn.forEach((nr) => { nr.textContent = String(j + 1); });
   };
+  if (s.dataset.variante === 'film') punktFlug(s);
   zeige(0);
   leselinie(s, {
     schritt: '.pfk-vb__schritt',
     punkt: '.pfk-vb__extra',
     rahmen: '.pfk-vb__rahmen',
     handy: '(max-width: 1099.98px)',
+    // Lohn-Buehne 09.10.2026: --t je Bild fuer Licht und Kamera, nie bei reduzierter Bewegung
+    fluss: !ruhig,
     wechsel: (takt, punkt) => {
-      zaehle(takt >= 3 ? ziel : 0);
+      zaehle(takt >= 3 ? ziel : 0, takt >= 3 && s.dataset.variante === 'film' ? 450 : 0);
       paket(takt, punkt);
     },
   });
+}
+
+/**
+ * Lohn-Buehne B „Lohn-Film“ (09.10.2026, Konzept B-E02): der orange Satzpunkt der Ueberschrift fliegt einmal
+ * in die Buehne und landet am Anfang der Lohnleiste. x und y laufen mit verschiedenen Kurven (aussen x, innen y),
+ * das ergibt einen Bogen. Gemessen wird beim Ausloesen (Buehne zu 30 % im Bild). Steht der Satzpunkt dann nicht
+ * im Fenster (Neuladen, Sprung per Anker) oder ist Takt 0 schon erreicht, erscheint der Punkt ohne Flug.
+ */
+function punktFlug(s: HTMLElement) {
+  const quelle = s.querySelector<HTMLElement>('.pfk-vb__satzpunkt');
+  const x = s.querySelector<HTMLElement>('.pfk-vb__punkt-x');
+  const rahmen = s.querySelector<HTMLElement>('.pfk-vb__rahmen');
+  if (!quelle || !x || !rahmen) return;
+  if (ruhig || !('IntersectionObserver' in window)) { s.classList.add('ist-geflogen', 'ohne-flug'); return; }
+  const io = new IntersectionObserver((eintraege) => {
+    if (!eintraege.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const q = quelle.getBoundingClientRect();
+    const z = x.getBoundingClientRect();
+    if (q.bottom > 0 && q.top < innerHeight && s.dataset.takt === '-1') {
+      x.style.setProperty('--von-x', `${Math.round(q.left + q.width / 2 - (z.left + z.width / 2))}px`);
+      x.style.setProperty('--von-y', `${Math.round(q.top + q.height * 0.7 - (z.top + z.height / 2))}px`);
+      s.classList.add('ist-am-start'); // ohne Uebergang an die Stelle des Satzpunkts
+      void x.offsetWidth; // Stil festschreiben, dann losfliegen
+      requestAnimationFrame(() => {
+        s.classList.remove('ist-am-start');
+        s.classList.add('ist-geflogen');
+      });
+    } else {
+      s.classList.add('ist-geflogen', 'ohne-flug');
+    }
+  }, { threshold: 0.3 });
+  io.observe(rahmen);
 }
 
 document.querySelectorAll<HTMLElement>('[data-pfk-verg]').forEach(verguetungsBuehne);

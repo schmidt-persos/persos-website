@@ -34,6 +34,13 @@ export type LeselinieOptionen = {
   min?: number;
   /** gerufen bei jedem Wechsel von Takt oder Punkt */
   wechsel?: (takt: number, punkt: number | "") => void;
+  /**
+   * Persos 09.10.2026 (Lohn-Buehne als Motion-Graphics-Film): schreibt je Bild --t = Takt + Anteil
+   * bis zum naechsten Schritt (z. B. 2.37) an die Sektion. Vor Takt 0 laeuft --t von -1 bis 0, waehrend
+   * der erste Schritt die letzte halbe Fensterhoehe bis zur Linie zuruecklegt. Licht und Kamera haengen
+   * daran, Landungen weiter an data-takt. Bei reduzierter Bewegung nicht setzen (CSS faellt auf --tk zurueck).
+   */
+  fluss?: boolean;
 };
 
 export function leselinie(s: HTMLElement, o: LeselinieOptionen): void {
@@ -61,6 +68,18 @@ export function leselinie(s: HTMLElement, o: LeselinieOptionen): void {
     }
     if (s.dataset.takt !== String(t)) s.dataset.takt = String(t);
     if (s.dataset.punkt !== String(j)) s.dataset.punkt = String(j);
+    if (o.fluss) {
+      const i = Math.max(t, 0);
+      const a = schritte[i].getBoundingClientRect().top;
+      let f: number;
+      if (t < 0) f = 1 - (a - linie) / (innerHeight * 0.5);
+      else {
+        const b = schritte[i + 1]?.getBoundingClientRect().top ?? a + schritte[i].offsetHeight;
+        f = (linie - a) / Math.max(1, b - a);
+      }
+      f = Math.min(1, Math.max(0, f));
+      s.style.setProperty("--t", (t + f).toFixed(3));
+    }
     schritte.forEach((el, i) => el.classList.toggle("ist-an", i === Math.max(t, 0)));
     punkte.forEach((li) => li.classList.toggle("ist-an", eigene.includes(li) && Number(li.dataset.punkt) === j));
     if (o.wechsel && `${t}/${j}` !== letzter) {
