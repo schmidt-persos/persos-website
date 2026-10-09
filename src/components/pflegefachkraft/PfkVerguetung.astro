@@ -65,8 +65,6 @@ const mond = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z';
             {licht && (
               <div class="pfk-vb__himmel" aria-hidden="true">
                 <i class="pfk-vb__sonne"></i>
-                <svg class="pfk-vb__mond" viewBox="0 0 24 24" fill="currentColor"><path d={mond} /></svg>
-                <span class="pfk-vb__lichter"><i></i><i></i><i></i></span>
               </div>
             )}
             {licht && <i class="pfk-vb__boden" aria-hidden="true"></i>}
@@ -239,11 +237,6 @@ const mond = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z';
 
   <!-- Finale: ausserhalb des .container, damit der Himmel (A) randlos ist. Inhalt mittig, hoechstens 760 px. -->
   <div class="pfk-vb__finale">
-    {licht && (
-      <div class="pfk-vb__nachthimmel" data-pfk-reveal aria-hidden="true">
-        {Array.from({ length: 8 }, (_, i) => <i style={`--s:${i}`}></i>)}
-      </div>
-    )}
     <div class="pfk-vb__finale-inhalt">
       <!-- IntersectionObserver beobachtet den Wrapper, nie das beschnittene Bild (Falle io-clip-path-meldet-nie) -->
       <div class="pfk-vb__logo-buehne" data-pfk-reveal>

@@ -8,7 +8,7 @@
  * (zelt.app), Karte wird Seite (anthropic.com). Kritiker-Runde 09.10. eingearbeitet (Licht statt Scheibe, Haken statt Schalter).
  * Durchgehend hell und warm: --grund bleibt #FFF7EE.
  *
- *  −1  Satzpunkt der H2 fliegt im Bogen an den Leistenanfang (pflegefachkraft-seite.ts punktFlug), die Karte wird Seite
+ *  −1  Satzpunkt der H2 fliegt im Bogen an den Leistenanfang (pflegefachkraft-seite.ts punktFlug)
  *   0–2 der Punkt ist der Fuellkopf: Sand → Blau → Orange, je Takt dockt ein Chip an
  *   3  der Punkt faehrt zur Mitte und oeffnet sich zu warmem Licht mit „bis zu 60 % ueber Tariflohn*“
  *   4  das Licht schliesst sich zur Marke, die Paket-Karte oeffnet sich, je Punkt setzt sich ein oranger Haken
@@ -20,6 +20,9 @@
   --grund: #FFF2E3; --fuell: 0;
   --kreis: 440px; --kreis-dx: 314px; --kreis-dy: 97px; --kreis-zu-dx: -240px; --kreis-zu-dy: -102px;
 }
+/* Waerme-Dramaturgie (Kritiker 3: „durchgehend dasselbe Creme, kein Farb-Hoehepunkt“): leicht waermer bis zur 60, dann zurueck */
+.pfk-vb[data-variante="film"][data-takt="1"] { --grund: #FFEFDD; } .pfk-vb[data-variante="film"][data-takt="2"] { --grund: #FFEAD4; }
+.pfk-vb[data-variante="film"][data-takt="3"] { --grund: #FFE4C9; } .pfk-vb[data-variante="film"][data-takt="4"] { --grund: #FFEEDC; }
 .pfk-vb[data-variante="film"][data-takt="0"] { --fuell: .625; }
 .pfk-vb[data-variante="film"][data-takt="1"] { --fuell: .8125; }
 .pfk-vb[data-variante="film"]:is([data-takt="2"],[data-takt="3"],[data-takt="4"],[data-takt="5"],[data-takt="6"]) { --fuell: 1; }
@@ -31,16 +34,8 @@
 @keyframes mg-punkt-atmen { 0%, 100% { scale: 1; } 50% { scale: 1.35; } }
 .pfk-vb[data-variante="film"].ist-geflogen:not(.ohne-flug) .pfk-vb__satzpunkt { color: hsl(var(--slate-900)); }
 
-/* ── B-E02: die Buehne startet als Karte und wird beim Scrollen zur Seite (mitlaufend, --t −1 → −0,2) ──── */
-.pfk-vb[data-variante="film"] .pfk-vb__buehne::before {
-  /* bleibt bis --t −0,45 eine klare Karte und loest sich dann zur Seite auf (Kritiker: halb aufgeloest wirkte sie wie ein Ladegeruest) */
-  --zur-seite: clamp(0, (var(--t, 0) + .45) / .4, 1);
-  content: ""; position: absolute; z-index: 0; pointer-events: none;
-  inset: calc((1 - var(--zur-seite)) * 28px);
-  border-radius: calc((1 - var(--zur-seite)) * 28px);
-  background: rgb(255 252 247 / calc(1 - var(--zur-seite)));
-  box-shadow: 0 0 0 1px hsl(213 72% 39% / calc(.22 * (1 - var(--zur-seite)))), 0 24px 48px -28px rgb(154 52 18 / calc(.3 * (1 - var(--zur-seite))));
-}
+/* B-E02 „Karte wird Seite“ entfaellt: in beiden Kritiker-Runden las sie sich im Standbild als Kasten bzw. Ladegeruest.
+   Die Buehne ist von Anfang an Seitenflaeche. */
 
 /* ── Kamera: faehrt mit dem Punkt (canvas_travel), ab Takt 3 zurueck auf 1 ────────────────────────────── */
 .pfk-vb[data-variante="film"] .pfk-vb__szene {
@@ -60,7 +55,7 @@
 .pfk-vb[data-variante="film"] .pfk-vb__fuell { position: absolute; top: 0; bottom: 0; transform-origin: 0 50%; scale: 0 1; }
 /* duenne Leiste braucht kraeftigeren Sand als der grosse Block in A: #F1E4D3 verschwand am 09.10. auf der Creme-Flaeche */
 .pfk-vb[data-variante="film"] .pfk-vb__fuell--1 { left: 0; width: 62.5%; border-radius: 99px 0 0 99px; background: linear-gradient(180deg, #EAD6BA, #DCC19C); box-shadow: inset 0 0 0 1px #C9A97F, inset 0 2px 0 rgb(255 255 255 / .4); }
-.pfk-vb[data-variante="film"] .pfk-vb__fuell--2 { left: 62.5%; width: 18.75%; background: linear-gradient(180deg, hsl(213 72% 47%), var(--mg-blau)); }
+.pfk-vb[data-variante="film"] .pfk-vb__fuell--2 { left: 62.5%; width: 18.75%; background: linear-gradient(180deg, hsl(213 70% 52%), hsl(213 72% 42%)); } /* sauberes Blau (Kritiker 3: „schmutziges Graublau“) */
 .pfk-vb[data-variante="film"] .pfk-vb__fuell--3 { left: 81.25%; width: 18.75%; border-radius: 0 99px 99px 0; background: linear-gradient(180deg, var(--mg-orange-a), var(--mg-orange-b)); }
 /* Fuellung und Punkt laufen mit derselben Kurve und Dauer: die Kante klebt am Punkt */
 .pfk-vb[data-variante="film"].ist-js .pfk-vb__fuell { transition: scale var(--mg-wandel) var(--mg-wandeln); }
@@ -83,17 +78,17 @@
 .pfk-vb[data-variante="film"].ist-js:is([data-takt="3"],[data-takt="4"],[data-takt="5"],[data-takt="6"]) .pfk-vb__punkt { opacity: 0; transition: opacity 0s; }
 
 /* Marken als senkrechte Striche ueber der Spur, Beschriftung darueber */
-.pfk-vb[data-variante="film"] :is(.pfk-vb__marke, .pfk-vb__basis) { position: absolute; top: -12px; bottom: -12px; width: 0; border-left: 1.5px dashed rgb(122 90 54 / .5); z-index: 1; }
+.pfk-vb[data-variante="film"] :is(.pfk-vb__marke, .pfk-vb__basis) { position: absolute; top: -14px; bottom: calc(100% + 2px); width: 0; /* nur ueber der Leiste: schneidet nicht durch den Punkt */ border-left: 1.5px dashed rgb(122 90 54 / .5); z-index: 1; }
 .pfk-vb[data-variante="film"] .pfk-vb__basis { left: 62.5%; }
 .pfk-vb[data-variante="film"] .pfk-vb__marke { left: 100%; border-color: rgb(154 52 18 / .55); }
-.pfk-vb[data-variante="film"] :is(.pfk-vb__marke, .pfk-vb__basis) em { position: absolute; bottom: calc(100% + 4px); left: 0; translate: -50% 0; white-space: nowrap; font-style: normal; font-size: 11px; font-weight: 700; color: var(--mg-sand-schrift); }
+.pfk-vb[data-variante="film"] :is(.pfk-vb__marke, .pfk-vb__basis) em { position: absolute; bottom: calc(100% + 4px); left: 0; translate: -50% 0; white-space: nowrap; font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--mg-sand-schrift); }
 .pfk-vb[data-variante="film"] .pfk-vb__marke em { left: auto; right: 0; translate: 0 0; color: var(--mg-kicker); }
 .pfk-vb[data-variante="film"].ist-js[data-takt="0"] .pfk-vb__basis, .pfk-vb[data-variante="film"].ist-js:is([data-takt="2"]) .pfk-vb__marke { animation: mg-marke 600ms var(--mg-landen) .7s 1 both; }
 @keyframes mg-marke { 0% { filter: none; } 40% { filter: drop-shadow(0 0 6px hsl(38 95% 55% / .9)); } 100% { filter: none; } }
 .pfk-vb[data-variante="film"].ist-js:is([data-takt="2"],[data-takt="3"],[data-takt="4"],[data-takt="5"],[data-takt="6"]) .pfk-vb__marke { border-left: 2px solid var(--mg-gold); }
 
 /* Chips docken nacheinander an (aus der Richtung des Punkts) */
-.pfk-vb[data-variante="film"] .pfk-vb__chips { position: absolute; left: 0; right: 0; bottom: calc(100% + 30px); display: flex; flex-wrap: wrap; gap: 6px; }
+.pfk-vb[data-variante="film"] .pfk-vb__chips { position: absolute; left: 0; right: 0; bottom: calc(100% + 44px); /* Abstand zu „Tariflohn“/„bis zu +60 %“ (Kritiker 3: Chips beruehrten sie am Handy) */ display: flex; flex-wrap: wrap; gap: 6px; }
 .pfk-vb[data-variante="film"] .pfk-vb__chip { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 12px; font-weight: 700; white-space: nowrap; transform-origin: 50% 100%; }
 .pfk-vb[data-variante="film"] .pfk-vb__chip[data-baustein="0"] { color: var(--mg-sand-schrift); background: var(--mg-sand); box-shadow: inset 0 0 0 1px var(--mg-sand-kante); }
 .pfk-vb[data-variante="film"] .pfk-vb__chip[data-baustein="1"] { color: #fff; background: var(--mg-blau); }
@@ -114,14 +109,12 @@
 .pfk-vb[data-variante="film"] .pfk-vb__kreis {
   position: absolute; z-index: 2; left: 50%; top: 46%; width: var(--kreis); height: var(--kreis); margin: calc(var(--kreis) / -2) 0 0 calc(var(--kreis) / -2);
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 196 132 / .92) 0, rgb(255 206 152 / .72) 30%, rgb(255 218 176 / .34) 52%, rgb(255 228 196 / 0) 70%);
+  /* Kritiker 2: auch mit Ring las es sich als „Sale bis zu 60 %“ → nur weiches Licht, keine Kante, kein Ring */
+  background: radial-gradient(circle, rgb(255 196 132 / .85) 0, rgb(255 206 152 / .6) 26%, rgb(255 218 176 / .26) 48%, rgb(255 228 196 / .08) 60%, rgb(255 228 196 / 0) 71%);
   opacity: 0; scale: .05; translate: var(--kreis-dx) var(--kreis-dy);
   transition: opacity 0s linear var(--mg-abgang), scale var(--mg-abgang) var(--mg-gehen), translate var(--mg-abgang) var(--mg-gehen);
 }
-.pfk-vb[data-variante="film"] .pfk-vb__kreis::before { content: ""; position: absolute; inset: 16%; border-radius: 50%; box-shadow: inset 0 0 0 1.5px hsl(25 95% 53% / .5); }
 .pfk-vb[data-variante="film"].ist-js[data-takt="3"] .pfk-vb__kreis { opacity: 1; scale: 1; translate: 0 0; transition: opacity 0s, translate 520ms var(--mg-wandeln), scale var(--mg-wandel) var(--mg-wandeln) 480ms; }
-.pfk-vb[data-variante="film"].ist-js[data-takt="3"] .pfk-vb__kreis::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; box-shadow: inset 0 0 0 1px hsl(25 95% 53% / .3); animation: mg-ring 3.6s ease-in-out 1.4s infinite; }
-@keyframes mg-ring { 0%, 100% { opacity: .9; } 50% { opacity: .3; } } /* nur atmen, nicht wachsen: ruhig (P5) */
 /* Takt 4: das Licht schliesst sich zum Punkt und faehrt zur Marke der ersten Zeile (Pocketsflow) */
 .pfk-vb[data-variante="film"].ist-js[data-takt="4"] .pfk-vb__kreis { opacity: 0; scale: .05; translate: var(--kreis-zu-dx) var(--kreis-zu-dy); transition: scale var(--mg-wandel) var(--mg-wandeln), translate var(--mg-wandel) var(--mg-wandeln), opacity 0s linear var(--mg-wandel); }
 /* die Zahl steht allein (PSY-05): Leiste und Chips gehen ganz, 40 px nach unten */
@@ -179,7 +172,7 @@
 .pfk-vb[data-variante="film"] .pfk-vb__zeile:nth-child(even) .pfk-vb__zeile-icon { color: hsl(var(--orange-500)); background: hsl(var(--orange-50)); }
 .pfk-vb[data-variante="film"] .pfk-vb__zeile-icon .pfk-xi { width: 24px; height: 24px; overflow: visible; transition: opacity var(--mg-abgang); }
 /* noch nicht erreichte Zeilen: leeres Symbolfeld, das Symbol zeichnet sich erst, wenn die Zeile vorn ist */
-.pfk-vb[data-variante="film"].ist-js .pfk-vb__zeile:not(.ist-vorn):not(.ist-erreicht) .pfk-vb__zeile-icon .pfk-xi { opacity: 0; }
+.pfk-vb[data-variante="film"].ist-js .pfk-vb__zeile:not(.ist-vorn):not(.ist-erreicht) .pfk-vb__zeile-icon { opacity: 0 !important; } /* kein leeres Kaestchen (Kritiker 3: „Ladegeruest“) */
 .pfk-vb[data-variante="film"] .pfk-vb__zeile-text { position: relative; display: grid; min-width: 0; }
 .pfk-vb[data-variante="film"] :is(.pfk-vb__zeile-a, .pfk-vb__zeile-b) { grid-row: 1; grid-column: 1; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--mg-abgang) var(--mg-gehen), translate var(--mg-abgang) var(--mg-gehen), filter var(--mg-abgang); }
 .pfk-vb[data-variante="film"] .pfk-vb__zeile-b { opacity: 0; translate: 0 10px; filter: blur(4px); }
@@ -200,7 +193,7 @@
 /* Takt 5: Verwandlung in die Bewerbungskarte. Zeilen 4–5 gehen, Symbole gehen, Titel tauschen,
    der orange Haken „im Paket“ wird gruen „erledigt“, der Balken fuellt sich. */
 .pfk-vb[data-variante="film"].ist-js:is([data-takt="5"],[data-takt="6"]) .pfk-vb__zeile:nth-child(n+4) { max-height: 0; padding-block: 0; opacity: 0; margin-top: -3px; }
-.pfk-vb[data-variante="film"].ist-js:is([data-takt="5"],[data-takt="6"]) .pfk-vb__zeile { grid-template-columns: 0 1fr auto; background: hsl(var(--slate-50)); box-shadow: inset 0 0 0 1px hsl(var(--slate-200)); padding-block: 8px; }
+.pfk-vb[data-variante="film"].ist-js:is([data-takt="5"],[data-takt="6"]) .pfk-vb__zeile { grid-template-columns: 0 1fr auto; background: #FFF8F0; box-shadow: inset 0 0 0 1px rgb(122 90 54 / .14); padding-block: 8px; } /* warm statt Slate-Grau (Matrix 375: Buehne R−B 0) */
 .pfk-vb[data-variante="film"].ist-js:is([data-takt="5"],[data-takt="6"]) .pfk-vb__zeile::before { scale: 0; }
 .pfk-vb[data-variante="film"].ist-js:is([data-takt="5"],[data-takt="6"]) .pfk-vb__zeile-icon { opacity: 0; }
 .pfk-vb[data-variante="film"].ist-js:is([data-takt="5"],[data-takt="6"]) .pfk-vb__zeile-mehr { grid-template-rows: 0fr; }
@@ -220,10 +213,12 @@
 
 /* ── Computer ────────────────────────────────────────────────────────────────────────────────────────── */
 @media (min-width: 1100px) {
-  .pfk-vb[data-variante="film"] .pfk-vb__saeule { left: 48px; right: 48px; top: 58%; }
+  .pfk-vb[data-variante="film"] .pfk-vb__saeule { left: 0; right: 44px; top: 58%; } /* buendig mit der Buehnenspalte */
+  .pfk-vb[data-variante="film"] .pfk-vb__leiste { height: 28px; }
+  .pfk-vb[data-variante="film"] .pfk-vb__punkt-x { right: -15px; top: -1px; width: 30px; height: 30px; }
   .pfk-vb[data-variante="film"] .pfk-vb__chip { font-size: 14px; padding: 7px 14px; }
-  .pfk-vb[data-variante="film"] .pfk-vb__chips { gap: 8px; bottom: calc(100% + 40px); }
-  .pfk-vb[data-variante="film"] :is(.pfk-vb__marke, .pfk-vb__basis) em { font-size: 12.5px; }
+  .pfk-vb[data-variante="film"] .pfk-vb__chips { gap: 8px; bottom: calc(100% + 52px); }
+  .pfk-vb[data-variante="film"] :is(.pfk-vb__marke, .pfk-vb__basis) em { font-size: 14px; }
   .pfk-vb[data-variante="film"] .pfk-vb__marke em { left: 0; right: auto; translate: -50% 0; }
   .pfk-vb[data-variante="film"] .pfk-vb__gross > .pfk-vb__ziffer, .pfk-vb[data-variante="film"] .pfk-vb__prozent { font-size: 150px; }
   .pfk-vb[data-variante="film"] .pfk-vb__paketkarte { width: 520px; padding: 22px 24px 20px; border-radius: 24px; }
@@ -238,6 +233,14 @@
   .pfk-vb[data-variante="film"] .pfk-vb__zeile-mehr small { font-size: 14px; }
   .pfk-vb[data-variante="film"] .pfk-vb__zeile::before { left: 4px; }
   .pfk-vb[data-variante="film"].ist-js:is([data-takt="5"],[data-takt="6"]) .pfk-vb__zeile { padding-block: 12px; }
+}
+/* kleines Handy (375×553, Buehne 38svh ≈ 210 px): dreizeiliger Titel beruehrte den Chip „Außertariflich“
+   (Matrix 09.10., Chrome/WebKit/Firefox gleich) → Titel kleiner, ohne Legende, Leiste tiefer, ohne Vermerk */
+@media (max-width: 1099.98px) and (max-height: 600px) {
+  .pfk-vb[data-variante="film"] .pfk-vb__titel { font-size: 18px; }
+  .pfk-vb[data-variante="film"] .pfk-vb__legende { display: none; }
+  .pfk-vb[data-variante="film"] .pfk-vb__saeule { top: 74%; }
+  .pfk-vb[data-variante="film"] .pfk-vb__saeule figcaption { display: none; }
 }
 @media (max-width: 1099.98px) {
   .pfk-vb[data-variante="film"] { --kreis: 230px; --kreis-dx: 163px; --kreis-dy: 50px; --kreis-zu-dx: -168px; --kreis-zu-dy: -62px; }
