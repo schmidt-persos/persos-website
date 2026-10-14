@@ -289,6 +289,13 @@ function stellenUndSchema(seiten) {
         if (v.minValue !== undefined && v.maxValue !== undefined && Number(v.minValue) > Number(v.maxValue)) fehler.push(`min ${v.minValue} > max ${v.maxValue}`);
         if (!['HOUR', 'MONTH'].includes(v.unitText)) fehler.push(`Einheit ${v.unitText}`);
         if (x.baseSalary.currency !== 'EUR') fehler.push(`Waehrung ${x.baseSalary.currency}`);
+        // Google: „all information in the markup must be visible on the job page" — jeder
+        // Betrag aus baseSalary steht im lesbaren Text der Seite (deutsch, zwei Nachkommastellen).
+        const lesbar = sichtbarerText(s.html);
+        for (const z of zahlen) {
+          const de = z.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          if (!lesbar.includes(de)) fehler.push(`${de} € nicht sichtbar auf der Seite`);
+        }
         for (const f of fehler) { gehaltFehler++; befunde.push(`${s.pfad}: baseSalary ${f}`); }
         const sig = JSON.stringify([v.value, v.minValue, v.maxValue, v.unitText]);
         gehaelter.set(sig, [...(gehaelter.get(sig) ?? []), s.pfad]);
