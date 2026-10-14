@@ -5,6 +5,7 @@ import { jobsData } from '../../data/jobsData';
 import { jobSeoTitle, jobSeoDescriptionFuer } from '@/lib/seo';
 import { stellenFaq } from '@/data/stellenFaq';
 import type { JobData } from '../../data/jobsData';
+import { lohnFuer, spanne, ACHSE_TEXT } from '@/data/gehaelter';
 
 export function getStaticPaths() {
   return jobsData.map((job) => ({
@@ -29,8 +30,12 @@ const datePosted = job.datePosted ?? JOB_BASELINE_DATE;
 const escape = (t: string) =>
   t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Tatsaechlicher Stundenlohn aus der EINEN Quelle (src/data/gehaelter.ts).
+const lohn = lohnFuer(job.slug);
+
 const jobDescriptionHtml = [
   `<p>${escape(job.introText)}</p>`,
+  lohn ? `<p><strong>Stundenlohn:</strong> ${escape(spanne(lohn))} brutto pro Stunde, ${ACHSE_TEXT[lohn.achse]}.</p>` : '',
   job.aufgaben?.length
     ? `<h3>Deine Aufgaben</h3><ul>${job.aufgaben
         .map((a) => `<li><strong>${escape(a.title)}:</strong> ${escape(a.description)}</li>`)
@@ -64,18 +69,18 @@ const jobSchema = {
   "datePosted": datePosted,
   // validThrough nur, wenn die Stelle wirklich befristet ausgeschrieben ist.
   ...(job.validThrough ? { "validThrough": job.validThrough } : {}),
-  // Nur mit tatsaechlichem Gehalt laut Owner (job.gehalt). Bis 02.10.2026 stand hier
-  // fuer alle 33 Stellen dieselbe Schaetzspanne 2.800–6.200 €/Monat — Google verlangt
-  // aber „the actual base salary … (not an estimate)". Ohne Angabe: Feld weglassen.
-  ...(job.gehalt ? { "baseSalary": {
+  // Nur mit tatsaechlichem Bruttostundenlohn aus src/data/gehaelter.ts (Liste der Geschaeftsfuehrung,
+  // bestaetigt 14.10.2026). Bis 02.10.2026 stand hier fuer alle 33 Stellen dieselbe Schaetzspanne
+  // 2.800–6.200 €/Monat — Google verlangt „the actual base salary … (not an estimate)" und dass der
+  // Betrag sichtbar auf der Seite steht (Pruefer gate-seo Punkt 5). Ohne Eintrag: Feld weglassen.
+  ...(lohn ? { "baseSalary": {
     "@type": "MonetaryAmount",
     "currency": "EUR",
     "value": {
       "@type": "QuantitativeValue",
-      ...(job.gehalt.wert !== undefined ? { "value": job.gehalt.wert } : {}),
-      ...(job.gehalt.von !== undefined ? { "minValue": job.gehalt.von } : {}),
-      ...(job.gehalt.bis !== undefined ? { "maxValue": job.gehalt.bis } : {}),
-      "unitText": job.gehalt.einheit
+      "minValue": lohn.von,
+      "maxValue": lohn.bis,
+      "unitText": "HOUR"
     }
   } } : {}),
   "hiringOrganization": {
@@ -101,7 +106,9 @@ const jobSchema = {
   "industry": "Gesundheitswesen & Pflege",
   "occupationalCategory": job.category,
   "workHours": "Vollzeit oder Teilzeit",
-  "jobBenefits": "Außertarifliche Bezahlung, Urlaubs- & Weihnachtsgeld, BVG-Zuschuss, 24/7 Ansprechpartner"
+  "jobBenefits": lohn
+    ? `Stundenlohn ${spanne(lohn)} brutto, Urlaubs- & Weihnachtsgeld, BVG-Zuschuss, 24/7 Ansprechpartner`
+    : "Außertarifliche Bezahlung, Urlaubs- & Weihnachtsgeld, BVG-Zuschuss, 24/7 Ansprechpartner"
 };
 
 const breadcrumbSchema = {

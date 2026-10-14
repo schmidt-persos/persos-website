@@ -16,6 +16,7 @@ import SkillBar from "@/components/jobs/SkillBar";
 import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
 import VerguetungBlock from "@/components/jobs/VerguetungBlock";
+import { lohnFuer, spanne, euro, vergleichswert, ACHSE_TEXT, VERPFLEGUNG_BRUTTO_PRO_STUNDE } from "@/data/gehaelter";
 import StellenFaq from "@/components/jobs/StellenFaq";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import JobBenefitsShowcase from "@/components/jobs/JobBenefitsShowcase";
@@ -72,13 +73,15 @@ const JobDetailPage = ({ job }: Props) => {
   // Der frühere Fallback `?? job.unsplashImage` ist entfallen. Gemessen: alle 33
   // Job-Slugs haben ein lokales Bild, in beide Richtungen deckungsgleich — der
   // Fallback konnte nie greifen und lud im Ernstfall von einem Fremd-Host.
+  // Tatsaechlicher Stundenlohn aus der EINEN Quelle (src/data/gehaelter.ts); ohne Eintrag kein Lohnblock.
+  const lohn = lohnFuer(job.slug);
   const heroImage = jobHeroImages[job.slug];
   const heroSrc = typeof heroImage === "string" ? heroImage : (heroImage as any)?.src;
 
   return (
     <>
       {/* Hero */}
-      <section className="relative h-[45vh] md:h-[60vh] min-h-[360px] md:min-h-[480px] flex items-end overflow-hidden">
+      <section className="relative min-h-[45vh] md:min-h-[60vh] flex items-end overflow-hidden pt-24">
         <div className="absolute inset-0">
           <img src={heroSrc} alt={`Hero-Bild für die Stelle ${job.title}`} className="w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
           {brauchtKiHinweis(heroSrc) && <KiHinweis />}
@@ -106,6 +109,20 @@ const JobDetailPage = ({ job }: Props) => {
               <p className="mt-2 text-white/70 text-[16px] font-heading font-medium">{(job as any).subtitle}</p>
             )}
           </AnimatedSection>
+          {lohn && (
+            <div className="mt-5 inline-flex flex-col gap-1 rounded-2xl border border-white/25 bg-slate-900/45 px-4 py-3 md:px-6 md:py-4 backdrop-blur-sm">
+              <p className="font-heading font-semibold text-[12px] md:text-[13px] uppercase tracking-wider text-white/75">Dein Stundenlohn</p>
+              <p className="font-heading font-bold text-[24px] md:text-[34px] leading-tight text-white">
+                {spanne(lohn)} <span className="block md:inline whitespace-nowrap text-[15px] md:text-[18px] font-semibold text-white/90">brutto pro Stunde</span>
+              </p>
+              <p className="text-[13px] md:text-[15px] text-white/85">
+                {ACHSE_TEXT[lohn.achse]}
+                {lohn.basiskurs ? ` · mit Basiskurs ab ${euro(lohn.basiskurs)}` : ""}
+                {" · mit Verpflegung bis zu ca. "}{euro(vergleichswert(lohn.bis))}
+                <a href="#lohn-hinweis" aria-label="Hinweis zum Vergleichswert" className="ml-0.5 align-super text-[0.8em] text-white/85 no-underline hover:text-white">°</a>
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -197,6 +214,12 @@ const JobDetailPage = ({ job }: Props) => {
                   <span className="font-heading font-semibold text-slate-600">* Transparenz ist uns wichtig:</span>{" "}
                   Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. Sie umfasst neben dem Grundgehalt auch steuerfreie Zuschläge (z.B. Verpflegungsmehraufwand gemäß § 9 Abs. 4a EStG), TV GVP-konformes Urlaubs- und Weihnachtsgeld sowie Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen.
                 </p>
+                {lohn && (
+                  <p id="lohn-hinweis" className="mt-3 text-[12px] md:text-[13px] text-slate-500 leading-relaxed scroll-mt-24">
+                    <span className="font-heading font-semibold text-slate-600">° Rechnerischer Bruttovergleichswert:</span>{" "}
+                    tatsächlicher Bruttostundenlohn ({spanne(lohn)}) plus rund {euro(VERPFLEGUNG_BRUTTO_PRO_STUNDE)} pro Stunde als rechnerischer Bruttowert des steuerfreien Verpflegungsmehraufwands (14,00 € je Dienst, 7,8 Stunden, angenommener Nettoanteil 49 %). Er ist kein tatsächlich ausgezahlter Bruttostundenlohn. Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld gemäß GVP sind darin nicht enthalten.
+                  </p>
+                )}
               </div>
             </div>
           </div>
