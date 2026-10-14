@@ -126,6 +126,8 @@ function lokal() {
   const lauf = (d) => { for (const n of readdirSync(d)) { const f = join(d, n); if (statSync(f).isDirectory()) lauf(f); else if (n.endsWith('.html')) alle.push({ pfad: '/' + f.slice(DIST.length + 1).replace(/index\.html$/, ''), html: readFileSync(f, 'utf8') }); } };
   lauf(DIST);
   lohnangaben(alle);
+  eineAdresseJeStelle(alle, vercel);
+  stellenDaten(alle);
 
   console.log('\n3) Apex 308');
   hinweise.push('Apex (307/308) ist eine Vercel-Domain-Einstellung — nur mit --live pruefbar, hier UEBERSPRUNGEN.');
@@ -210,10 +212,9 @@ async function live() {
 
 const MIN_EINGEHEND = 3;       // jede Stelle: Uebersicht/Menue + 2 Geschwister
 const MIN_STELLEN_START = 30;  // Startseite: das Pflege-Menue traegt 30 Stellen
-// Bueroberufe, die in keinem Menue stehen. Ohne SICHTBARE Aenderung nicht anzubinden
-// (Stufe 2, Abklaerung mit dem Auftraggeber). Benannt statt verschwiegen; jede
-// weitere Stelle ohne Links bleibt ein Befund.
-const BEKANNT_OHNE_LINKS = ['/jobs/buchhaltung-sachbearbeitung', '/jobs/intern-bei-persos-personalmanagement'];
+// Seit 14.10.2026 leer: die zwei Bueroberufe stehen in der Fusszeile („Jobs bei Persos").
+// Jede Stelle mit zu wenig eingehenden Links ist wieder ein Befund.
+const BEKANNT_OHNE_LINKS = [];
 const ohneEnde = (h) => h.replace(/[#?].*$/, '').replace(/\/$/, '');
 
 function jsonLd(html) {
@@ -306,7 +307,7 @@ function stellenUndSchema(seiten) {
         gehaelter.set(sig, [...(gehaelter.get(sig) ?? []), s.pfad]);
       }
       // Hoechstwert mit Sternchen (rechnerischer Bruttovergleichswert) nie in strukturierten Daten (SEO S-026).
-      if (/\d,\d\d\s?€\*|Bruttovergleichswert/.test(JSON.stringify(x))) befunde.push(`${s.pfad}: Vergleichswert im Schema (${x['@type']})`);
+      if (/\d(?:,\d\d)?(?:\s|\\u00a0|&nbsp;)?€\*|Bruttovergleichswert/.test(JSON.stringify(x))) befunde.push(`${s.pfad}: Vergleichswert im Schema (${x['@type']})`);
       // Schema-Inhalt muss auf der Seite stehen; FAQ-Rich-Results gibt es fuer PERSOS ohnehin nicht.
       if (x['@type'] === 'FAQPage') {
         const fehlt = (x.mainEntity ?? []).filter((q) => !text.includes(String(q.name).replace(/\s+/g, ' ').trim()));
@@ -350,6 +351,61 @@ function stellenUndSchema(seiten) {
   zeile(!einheitsGehalt && !gehaltFehler, `baseSalary je Stelle echt: ${[...gehaelter.values()].flat().length} Stellen mit Gehalt, groesste gleiche Gruppe ${groessteGruppe}, ${gehaltFehler} Formfehler`);
 }
 
+// ---------------------------------------------------------------- Eine Adresse je Stelle + Stellendaten (lokal)
+//
+// WARUM (Forensik 14.10.2026): /jobs/<slug> und /jobs/<slug>/ lieferten beide 200; 3.398 interne
+// Links zeigten auf die Form ohne Schraegstrich, die Canonical auf die mit. Google rät zu EINER
+// Adresse plus dauerhafter Weiterleitung (Search Central, „Consolidate duplicate URLs").
+// Vercel vergleicht Quellen strikt (@vercel/routing-utils sourceToRegex: strict: true) —
+// „/jobs/:slug" trifft deshalb nie „/jobs/x/", eine Schleife ist ausgeschlossen.
+const STELLEN_REGEL = '/jobs/:slug([a-z0-9-]+)';
+
+function eineAdresseJeStelle(alle, vercel) {
+  console.log('\n7) Eine Adresse je Stelle (Weiterleitung + interne Links mit Schraegstrich)');
+  const stellen = alle.map((s) => s.pfad).filter((p) => /^\/jobs\/[a-z0-9-]+\/$/.test(p));
+  const regeln = vercel.redirects ?? [];
+  let fehltWeiter = 0;
+  for (const p of stellen) {
+    const ohne = p.slice(0, -1);
+    // Erste passende Regel gewinnt (Reihenfolge in vercel.json): exakte Quelle oder die Stellen-Regel.
+    const regel = regeln.find((r) => r.source === ohne || (r.source === STELLEN_REGEL && /^\/jobs\/[a-z0-9-]+$/.test(ohne)));
+    const ziel = regel?.source === STELLEN_REGEL ? regel.destination.replace(':slug', ohne.split('/')[2]) : regel?.destination;
+    if (!regel || !regel.permanent || ziel !== p || !seiteImBuild(p)) { fehltWeiter++; befunde.push(`${ohne}: keine dauerhafte Weiterleitung auf ${p}`); }
+  }
+  zeile(!fehltWeiter, `${stellen.length} Stellen: ${stellen.length - fehltWeiter} leiten ohne Schraegstrich dauerhaft auf die Canonical`);
+  let linksOhne = 0;
+  const beispiele = new Set();
+  for (const s of alle) for (const m of s.html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
+    const pfad = (m[1].startsWith(WWW) ? m[1].slice(WWW.length) : m[1]).replace(/[#?].*$/, '');
+    if (/^\/jobs\/[a-z0-9-]+$/.test(pfad) && stellen.includes(pfad + '/')) { linksOhne++; if (beispiele.size < 3) beispiele.add(`${s.pfad} → ${pfad}`); }
+  }
+  if (linksOhne) befunde.push(`${linksOhne} interne Links auf Stellen ohne Schraegstrich, z. B. ${[...beispiele].join(' · ')}`);
+  Object.assign(messung, { stellenOhneWeiterleitung: fehltWeiter, stellenLinksOhneSchraegstrich: linksOhne });
+  zeile(!linksOhne, `Interne Links auf Stellen in Canonical-Schreibweise (${linksOhne} ohne Schraegstrich)`);
+}
+
+function stellenDaten(alle) {
+  console.log('\n8) Stellendaten (Anschrift, Datum, Sitemap-lastmod)');
+  const heute = new Date().toISOString().slice(0, 10);
+  let adresse = 0, datum = 0;
+  for (const s of alle) for (const x of jsonLd(s.html)) {
+    if (x['@type'] !== 'JobPosting') continue;
+    const a = x.jobLocation?.address ?? {};
+    for (const f of ['streetAddress', 'postalCode', 'addressLocality', 'addressCountry']) if (!a[f]) { adresse++; befunde.push(`${s.pfad}: JobPosting ohne ${f}`); }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(x.datePosted ?? '') || x.datePosted > heute) { datum++; befunde.push(`${s.pfad}: datePosted ${x.datePosted} fehlt oder liegt in der Zukunft`); }
+  }
+  zeile(!adresse, `JobPosting mit vollstaendiger Anschrift (${adresse} fehlende Angaben)`);
+  zeile(!datum, `datePosted gesetzt und nicht in der Zukunft (${datum} Abweichungen)`);
+  // lastmod: Google nutzt es nur, wenn es durchgehend stimmt — je Stelle gepflegt (src/data/stellenStand.ts).
+  const sm = join(DIST, 'sitemap-0.xml');
+  const eintraege = existsSync(sm) ? [...readFileSync(sm, 'utf8').matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]) : [];
+  const jobs = eintraege.filter((e) => /<loc>[^<]*\/jobs\/[a-z0-9-]+\/<\/loc>/.test(e));
+  const ohne = jobs.filter((e) => { const d = (e.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1]; return !d || d.slice(0, 10) > heute; });
+  for (const e of ohne) befunde.push(`Sitemap ${(e.match(/<loc>([^<]+)/) || [])[1]}: lastmod fehlt oder liegt in der Zukunft`);
+  Object.assign(messung, { jobPostingAdresseFehlt: adresse, datePostedFehler: datum, sitemapStellen: jobs.length, sitemapStellenOhneLastmod: ohne.length });
+  zeile(jobs.length > 0 && !ohne.length, `Sitemap: ${jobs.length} Stellen, ${jobs.length - ohne.length} mit gueltigem lastmod`);
+}
+
 // ---------------------------------------------------------------- Lohnangaben
 // Vorgabe der Geschaeftsfuehrung 14.10.2026: Hoechstwert mit Sternchen, keine Prozent-/Monatswerte.
 // „60 % ueber Tarif", Persos-Monatswerte (3.600–6.200 €) und „+38 %"-Vergleiche duerfen nirgends mehr
@@ -368,7 +424,7 @@ function lohnangaben(seiten) {
     }
     const titel = (s.html.match(/<title>([^<]*)<\/title>/) || [, ''])[1];
     const beschr = (s.html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
-    if (/\d,\d\d\s?€|60\s?%/.test(titel + ' ' + beschr)) { kopf++; befunde.push(`${s.pfad}: Lohnzahl in Titel/Beschreibung`); }
+    if (/\d(?:,\d\d)?(?:\s|&nbsp;)?€|60\s?%/.test(titel + ' ' + beschr)) { kopf++; befunde.push(`${s.pfad}: Lohnzahl in Titel/Beschreibung`); }
   }
   zeile(!alt, `Keine alten Lohnangaben (60 %, Monatswerte) auf ${seiten.length} Seiten (${alt} Funde)`);
   zeile(!kopf, `Keine Lohnzahl in Titel/Beschreibung (${kopf} Funde)`);
