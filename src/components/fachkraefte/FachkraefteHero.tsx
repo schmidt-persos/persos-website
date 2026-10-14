@@ -1,4 +1,4 @@
-import { bisZu } from "@/data/gehaelter";
+import { euroKurz } from "@/data/gehaelter";
 import { useState, useEffect, useRef } from "react";
 import { imgSrc } from "@/lib/imageHelper";
 import { ResponsiveImg } from "@/components/shared/ImageVariants";
@@ -114,9 +114,10 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge, hoechstwer
               </h1>
               {hoechstwert !== undefined && (
                 <>
-                  <p className="font-heading font-bold text-[24px] md:text-[34px] leading-tight text-white">
-                    {bisZu(hoechstwert)} pro Stunde
-                    <a href="#anzeige-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.45em] text-white/85 no-underline hover:text-white">*</a>
+                  {/* Ruhige Unterzeile wie auf den Stellenseiten (Owner 14.10.): nur der Betrag fett. */}
+                  <p className="font-heading font-medium text-[18px] md:text-[22px] leading-snug text-white/85">
+                    Bis zu <strong className="font-bold text-white">{euroKurz(hoechstwert)}</strong> pro Stunde
+                    <a href="#anzeige-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.6em] text-white/85 no-underline hover:text-white">*</a>
                   </p>
                 </>
               )}

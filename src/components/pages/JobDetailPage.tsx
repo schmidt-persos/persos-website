@@ -16,7 +16,7 @@ import SkillBar from "@/components/jobs/SkillBar";
 import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
 import VerguetungAufklapper, { FUSSNOTE_ID } from "@/components/jobs/VerguetungAufklapper";
-import { hoechstwertFuer, euro } from "@/data/gehaelter";
+import { hoechstwertFuer, euroKurz } from "@/data/gehaelter";
 import StellenFaq from "@/components/jobs/StellenFaq";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import JobBenefitsShowcase from "@/components/jobs/JobBenefitsShowcase";
@@ -77,13 +77,18 @@ const JobDetailPage = ({ job }: Props) => {
   const hoechst = hoechstwertFuer(job.slug);
   const heroImage = jobHeroImages[job.slug];
   const heroSrc = typeof heroImage === "string" ? heroImage : (heroImage as any)?.src;
+  const heroMasse = typeof heroImage === "string" ? {} : { width: (heroImage as any)?.width, height: (heroImage as any)?.height };
+  // „(m/w/d)" klein hinter dem Titel statt allein in der letzten Zeile (Owner 14.10.: Hero ruhiger).
+  const mwd = /\s*\(m\/w\/d\)\s*$/i;
+  const titelOhneMwd = job.title.replace(mwd, "");
+  const hatMwd = mwd.test(job.title);
 
   return (
     <>
       {/* Hero */}
       <section className="relative min-h-[45vh] md:min-h-[60vh] flex items-end overflow-hidden pt-24">
         <div className="absolute inset-0">
-          <img src={heroSrc} alt={`Hero-Bild für die Stelle ${job.title}`} className="w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
+          <img src={heroSrc} {...heroMasse} fetchPriority="high" decoding="async" alt={`Hero-Bild für die Stelle ${job.title}`} className="w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
           {brauchtKiHinweis(heroSrc) && <KiHinweis />}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/50 to-slate-900/25" />
         </div>
@@ -104,19 +109,23 @@ const JobDetailPage = ({ job }: Props) => {
             </nav>
           </AnimatedSection>
           <AnimatedSection delay={150}>
-            <h1 className="font-heading font-bold text-[28px] md:text-[48px] leading-tight text-white">{job.title}</h1>
+            <h1 className="font-heading font-bold text-[28px] md:text-[48px] leading-tight text-white">
+              {titelOhneMwd}
+              {hatMwd && <>{" "}<span className="whitespace-nowrap text-[0.5em] font-medium text-white/60">(m/w/d)</span></>}
+            </h1>
             {(job as any).subtitle && (
               <p className="mt-2 text-white/70 text-[16px] font-heading font-medium">{(job as any).subtitle}</p>
             )}
+            {/* Ruhige Unterzeile (Owner 14.10.): kleiner und leichter als der Titel, nur der Betrag fett. */}
+            {hoechst && (
+              <p className="mt-4 font-heading font-medium text-[18px] md:text-[22px] leading-snug text-white/85">
+                Bis zu <strong className="font-bold text-white">{euroKurz(hoechst.wert)}</strong> pro Stunde
+                {hoechst.stern && (
+                  <a href={`#${FUSSNOTE_ID}`} aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.6em] text-white/85 no-underline hover:text-white">*</a>
+                )}
+              </p>
+            )}
           </AnimatedSection>
-          {hoechst && (
-            <p className="mt-3 font-heading font-bold text-[22px] md:text-[32px] leading-tight text-white">
-              Bis zu {euro(hoechst.wert)} pro Stunde
-              {hoechst.stern && (
-                <a href={`#${FUSSNOTE_ID}`} aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.55em] text-white/85 no-underline hover:text-white">*</a>
-              )}
-            </p>
-          )}
         </div>
       </section>
 
