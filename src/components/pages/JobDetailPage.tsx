@@ -115,13 +115,13 @@ const JobDetailPage = ({ job }: Props) => {
             </nav>
           </AnimatedSection>
           <AnimatedSection delay={150}>
-            <h1 className="font-heading font-bold text-[28px] md:text-[48px] leading-tight text-white hyphens-auto" lang="de">
+            <h1 className="font-heading font-bold text-[28px] md:text-[48px] leading-tight text-white">
               {hatMwd ? (
                 <>
                   {titelRest}
                   {/* Letztes Wort und „(m/w/d)" per geschütztem Leerzeichen gebunden, damit „(m/w/d)" am Handy
                       nie allein steht. Lange Wörter („Krankenpflegehelfer/in") trennt der Browser dafür mit
-                      Bindestrich (hyphens: auto, lang="de" — Chrome, Safari, Firefox), statt über den Rand zu laufen. */}
+                      Bindestrich nur an den weichen Trennstellen unten (titelLetztes), statt über den Rand zu laufen. Keine automatische Silbentrennung: die trennte auch mitten in kurzen Zeilen („Ge-rontopsychiatrie“). */}
                   {titelLetztes}{"\u00a0"}<span className="text-[0.5em] font-medium text-white/60" data-mwd>(m/w/d)</span>
                 </>
               ) : titelOhneMwd}
