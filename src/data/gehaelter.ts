@@ -55,3 +55,31 @@ export const GUTSCHEIN_MONAT = 50;
 
 export const euro = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00a0€";
 export const hoechstwertFuer = (slug: string): Hoechstwert | undefined => HOECHSTWERT[slug];
+
+/** Einordnung, wörtlich auf jeder Seite unter dem Höchstwert (Rangordnung Ben: Zahl · Einordnung · Sternchen). */
+export const EINORDNUNG = "rechnerischer Bruttovergleichswert pro Stunde";
+/** Kurz-Fußnote zum Sternchen; der volle Wortlaut der Geschäftsführung steht im Aufklapper der Stellenseiten. */
+export const KURZ_FUSSNOTE = "Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.";
+/** „Bis zu 30,00 €" — das Sternchen setzt die Seite (als Link/Knopf). */
+export const bisZu = (wert: number) => `Bis zu ${euro(wert)}`;
+/** Höchster Höchstwert aller Stellen (für Startseite, Quiz, Ratgeber). */
+export const HOECHSTER_WERT = Math.max(...Object.values(HOECHSTWERT).map((h) => h.wert));
+/** Höchstwert je Beruf für Übersichtsseiten (Berlin-Reiter, Berufsseiten, Link-Seite) — aus den Stellen abgeleitet. */
+export const WERT = {
+  gkp: HOECHSTWERT["job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp"].wert,
+  ks: HOECHSTWERT["job-als-krankenschwester-und-krankenpfleger"].wert,
+  ap: HOECHSTWERT["job-als-examinierte-altenpfleger-in-ap"].wert,
+  fwb: HOECHSTWERT["fgkp-its"].wert,
+  ota: HOECHSTWERT["job-als-ota-op-schwester"].wert,
+  rettung: HOECHSTWERT["job-als-rettungssanitaeter-in"].wert,
+  hilfe: HOECHSTWERT["job-als-alten-und-krankenpflegehelfer-in-aph-kph"].wert,
+};
+
+/** Höchstwerte der Google-Ads-Gruppen (Nachricht der Geschäftsführung 13.10./14.10.2026, Sheet FK-Zeilen):
+ *  Pflegefachkraft ohne Zusatzqualifikation bis zu 30 €* (FK / KS ohne), mit Zusatzqualifikation bis zu 32 €* (FK / KS mit), OTA bis zu 35 €*.
+ *  Anzeige und Landingpage nennen dieselbe Zahl (WORTLAUT L-003). */
+export const ANZEIGENGRUPPE = {
+  pflegefachkraftOhneZq: 30,
+  pflegefachkraftMitZq: HOECHSTWERT["job-als-krankenschwester-und-krankenpfleger"].wert,
+  ota: HOECHSTWERT["job-als-ota-op-schwester"].wert,
+};

@@ -15,7 +15,7 @@ import GradientButton from "@/components/ui/GradientButton";
 import SkillBar from "@/components/jobs/SkillBar";
 import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
-import VerguetungBlock, { FUSSNOTE_ID } from "@/components/jobs/VerguetungBlock";
+import VerguetungAufklapper, { FUSSNOTE_ID } from "@/components/jobs/VerguetungAufklapper";
 import { hoechstwertFuer, euro } from "@/data/gehaelter";
 import StellenFaq from "@/components/jobs/StellenFaq";
 import StickyCardStack from "@/components/ui/StickyCardStack";
@@ -75,7 +75,6 @@ const JobDetailPage = ({ job }: Props) => {
   // Fallback konnte nie greifen und lud im Ernstfall von einem Fremd-Host.
   // Hoechstwert mit Sternchen aus der EINEN Quelle (src/data/gehaelter.ts); ohne Eintrag keine Zahl im Hero.
   const hoechst = hoechstwertFuer(job.slug);
-  const beruf = job.title.replace(" (m/w/d)", "");
   const heroImage = jobHeroImages[job.slug];
   const heroSrc = typeof heroImage === "string" ? heroImage : (heroImage as any)?.src;
 
@@ -127,7 +126,6 @@ const JobDetailPage = ({ job }: Props) => {
         </div>
       </section>
 
-      <VerguetungBlock slug={job.slug} beruf={beruf} />
 
       <JobBenefitsShowcase job={job} />
 
@@ -229,6 +227,8 @@ const JobDetailPage = ({ job }: Props) => {
           </div>
         </section>
       </div>
+
+      <VerguetungAufklapper slug={job.slug} />
 
       <StellenFaq job={job} />
 
