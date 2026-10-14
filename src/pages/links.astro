@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { bisZu, WERT, KURZ_FUSSNOTE } from '@/data/gehaelter';
 
 const BASE = "https://www.persos-personal.de";
 
@@ -7,14 +8,14 @@ const jobs = [
   {
     emoji: "🩺",
     title: "GKP / Pflegefachkraft",
-    sub: "bis zu 5.200€ brutto*",
+    sub: `${bisZu(WERT.gkp)}* pro Stunde`,
     href: `${BASE}/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp`,
     accent: "#38bdf8",
   },
   {
     emoji: "👴",
     title: "Altenpfleger/in",
-    sub: "bis zu 4.800€ brutto*",
+    sub: `${bisZu(WERT.ap)}* pro Stunde`,
     href: `${BASE}/jobs/job-als-examinierte-altenpfleger-in-ap`,
     accent: "#a78bfa",
   },
@@ -42,7 +43,7 @@ const jobs = [
   {
     emoji: "🚑",
     title: "Rettungsdienst",
-    sub: "bis zu 4.200€ brutto*",
+    sub: `${bisZu(WERT.rettung)}* pro Stunde`,
     href: `${BASE}/jobs/job-als-rettungssanitaeter-in`,
     accent: "#f87171",
   },
@@ -568,7 +569,7 @@ const ctaLinks = [
       <footer class="footer">
         <p class="footer-logo">Persos Personal Services GmbH · Berlin</p>
         <p class="footer-disclaimer">
-          *Bruttoverdienst bei Vollzeit, je nach Qualifikation und Einsatzbereich.<br />
+          * {KURZ_FUSSNOTE}<br />
           TV GVP/DGB konform · persos-personal.de
         </p>
       </footer>

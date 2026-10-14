@@ -9,7 +9,7 @@ heroImage: "../../assets/jobs/fachkraefte-gkp.webp"
 keywords: ["GKP Gehalt Berlin", "Krankenpfleger Gehalt Berlin", "TV GVP Gehalt 2025", "Pflege Zeitarbeit Gehalt"]
 ---
 
-Als GKP in Berlin verdienst du nach TV GVP zwischen 3.100 und 4.200 Euro brutto im Monat – je nach Erfahrung und Einrichtung. Mit Zeitarbeit und steuerfreien Zuschlägen sind realistisch 4.500 bis 5.200 Euro brutto drin. Der Unterschied entsteht nicht durch mehr Arbeit – sondern durch den richtigen Arbeitgeber.
+Als GKP in Berlin verdienst du nach TV GVP zwischen 3.100 und 4.200 Euro brutto im Monat – je nach Erfahrung und Einrichtung. Bei Persos sind es bis zu 30,00 €* pro Stunde (rechnerischer Bruttovergleichswert). Der Unterschied entsteht nicht durch mehr Arbeit – sondern durch den richtigen Arbeitgeber.
 
 ---
 
@@ -47,7 +47,7 @@ Das unterschätzen die meisten: Zuschläge für Nacht-, Sonn- und Feiertagsdiens
 Wer keine Nacht- und Wochenenddienste macht, verzichtet auf echtes Geld. Wer die Schichten selbst wählen kann, wählt gezielt die lukrativen – wenn er das will.
 
 > 💡 **Du arbeitest als GKP in Berlin?**
-> Bei Persos bekommst du bis zu 60% über Tarif* – plus Wunschdienstplan.
+> Bei Persos bekommst du bis zu 30,00 €* pro Stunde – plus Wunschdienstplan.
 > [Jetzt kostenlos bewerben →](/pflegekraefte) oder ruf an: **030 208 475 040**
 
 ---
@@ -56,7 +56,7 @@ Wer keine Nacht- und Wochenenddienste macht, verzichtet auf echtes Geld. Wer die
 
 | | Festanstellung | Zeitarbeit (Persos) |
 |---|---|---|
-| Grundgehalt | TV GVP / TVöD | Außertariflich – bis 60% über Tarif* |
+| Grundgehalt | TV GVP / TVöD | Außertariflich – bis zu 30,00 €* pro Stunde |
 | Nachtschicht | +25–30% | +30% steuerfrei (§3 Nr.31 EStG) |
 | Sonntagszuschlag | +35% | +35% steuerfrei |
 | Feiertagszuschlag | +100% | +100% steuerfrei |
@@ -109,7 +109,7 @@ Für dich ist das komplett kostenlos – immer.
 Nach TV GVP EG 7 Stufe 1 sind das rund 3.100 Euro brutto im Grundgehalt. Mit steuerfreien Zuschlägen für Nacht- und Wochenenddienste kommen realistisch 3.400–3.700 Euro zusammen. In der Zeitarbeit bei Persos liegt das außertariflich deutlich höher.
 
 ### Ist Zeitarbeit in der Pflege wirklich besser bezahlt als Festanstellung?
-Ja – wenn der Zeitarbeitgeber seriös ist und TV GVP plus außertarifliche Anteile zahlt. Bei Persos verdienen GKP bis zu 60% über dem Tariflohn*, weil wir außertarifliche Vergütungsbestandteile drauflegen.
+Ja – wenn der Zeitarbeitgeber seriös ist und TV GVP plus außertarifliche Anteile zahlt. Bei Persos verdienen GKP bis zu 30,00 €* pro Stunde (rechnerischer Bruttovergleichswert), weil wir außertarifliche Vergütungsbestandteile drauflegen.
 
 ### Was ist der Unterschied zwischen TV GVP und TVöD in der Pflege?
 TV GVP ist der Tarifvertrag speziell für die Arbeitnehmerüberlassung in Pflege und Medizin – seit 2021 gesetzlicher Mindeststandard. TVöD-K gilt für festangestellte Mitarbeiter im öffentlichen Krankenhausbereich. Die Grundgehälter sind ähnlich, die Systematik unterscheidet sich.
@@ -131,3 +131,6 @@ Du arbeitest genauso hart wie vor drei Jahren – aber dein Gehalt fühlt sich k
 
 > 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
 > [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit)
+
+<!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->
+\* Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.

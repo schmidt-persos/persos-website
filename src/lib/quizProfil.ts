@@ -1,3 +1,4 @@
+import { bisZu, WERT } from "@/data/gehaelter";
 // Welches Profil zeigt die Danke-Seite nach dem Pflegekraft-Quiz?
 //
 // WARUM ES DIESE DATEI GIBT: Diese Zuordnung stand ZWEIMAL im Projekt — einmal
@@ -127,18 +128,19 @@ export function getProfil(answers: AnswerMap): Profil {
   const profilMap: Record<string, Profil> = {
     gkp: {
       label: "GKP",
-      vergütung: "Bis zu 60% über Tariflohn*",
-      headline: "Außertariflich.\nBis zu 60% über Tarif.*",
+      vergütung: `${bisZu(WERT.gkp)}* pro Stunde`,
+      headline: `Außertariflich.
+${bisZu(WERT.gkp)}*`,
       subline: "Wunschdienstplan. Kein Einspringen. Nachtdienste steuerfrei.",
-      vorteile: ["Außertariflich – bis zu 60% über TV GVP", "Wunschdienstplan: du entscheidest", "Kein ungeplantes Einspringen", "Nachtdienste brutto = netto (§ 3 EStG)"],
+      vorteile: [`Außertariflich – ${bisZu(WERT.gkp)}* pro Stunde`, "Wunschdienstplan: du entscheidest", "Kein ungeplantes Einspringen", "Nachtdienste brutto = netto (§ 3 EStG)"],
       jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", jobLabel: "GKP-Jobs ansehen", isFachkraft: true,
     },
     ap: {
       label: "Altenpfleger/in",
-      vergütung: "Bis zu 60% über Tariflohn*",
+      vergütung: `${bisZu(WERT.ap)}* pro Stunde`,
       headline: "Außertariflich.\nAltenpflege ohne Dauerstress.*",
       subline: "Dein Plan, deine Einrichtung, deine Bedingungen. Ab Tag 1.",
-      vorteile: ["Außertariflich – bis zu 60% über TV GVP", "Pflegeheime & ambulant: deine Wahl", "Wunschdienstplan – du entscheidest", "Kein ungeplantes Einspringen"],
+      vorteile: [`Außertariflich – ${bisZu(WERT.ap)}* pro Stunde`, "Pflegeheime & ambulant: deine Wahl", "Wunschdienstplan – du entscheidest", "Kein ungeplantes Einspringen"],
       jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap", jobLabel: "AP-Jobs ansehen", isFachkraft: true,
     },
     ota: {

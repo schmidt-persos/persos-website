@@ -1,7 +1,7 @@
 ---
 title: "Gehalt als Gesundheits- und Krankenpfleger/in in Berlin 2025"
 seoTitle: "Gehalt Gesundheits- & Krankenpfleger/in Berlin"
-description: "Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps wie du 30-60% mehr verdienst."
+description: "Was verdienen GKP in Berlin wirklich? Tarif, Zuschläge, Zeitarbeit vs. Festanstellung – alle Zahlen im Vergleich. Mit konkreten Tipps, wie du mehr verdienst."
 pubDate: "2025-03-01"
 category: "Gehalt & Karriere"
 readingTime: "7 Min."
@@ -24,7 +24,7 @@ Das Thema Gehalt ist in der Pflege lange ein Tabu gewesen. Wir brechen damit –
 
 | | Festanstellung | Zeitarbeit (Persos) |
 |---|---|---|
-| Grundgehalt | ~3.100 € | ~3.400 – 4.200 € |
+| Grundgehalt | ~3.100 € | bis zu 30,00 €* pro Stunde |
 | Nachtschicht | +30% | +30% steuerfrei |
 | Sonntagszuschlag | +35% | +35% steuerfrei |
 | Feiertagszuschlag | +100% | +100% steuerfrei |
@@ -32,7 +32,7 @@ Das Thema Gehalt ist in der Pflege lange ein Tabu gewesen. Wir brechen damit –
 | Weihnachtsgeld | Ja | Ja (TV GVP) |
 | Urlaubsgeld | Ja | Ja (TV GVP) |
 
-**Realistisches Monatseinkommen bei Vollzeit mit Zuschlägen: 4.500 – 5.800 €**
+**Bei Persos: bis zu 30,00 €* pro Stunde (rechnerischer Bruttovergleichswert), dazu Zuschläge.**
 
 ## Warum verdient man in der Zeitarbeit mehr?
 
@@ -53,10 +53,13 @@ Wenn du mehr als 2.900 € brutto im Monat verdienst UND keine Nacht-/Wochenendd
 
 Ruf uns an: **030 208 47 50 40**. Wir machen dir innerhalb von 24 Stunden ein konkretes Gehaltsangebot auf Basis deiner Qualifikation und deines Wunschdienstplans.
 
-> **Fazit:** Ein GKP in Berlin kann 2025 mit dem richtigen Arbeitgeber realistisch 4.500 – 6.000 € brutto verdienen. Der Schlüssel ist Zeitarbeit mit tarifgebundenem, qualitativem Arbeitgeber.
+> **Fazit:** Ein GKP in Berlin kann mit dem richtigen Arbeitgeber deutlich mehr als den Tariflohn verdienen – bei Persos bis zu 30,00 €* pro Stunde. Der Schlüssel ist Zeitarbeit mit tarifgebundenem, qualitativem Arbeitgeber.
 
 
 ---
 
 > 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
 > [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit)
+
+<!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->
+\* Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.

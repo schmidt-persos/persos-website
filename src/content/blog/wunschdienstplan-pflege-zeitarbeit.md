@@ -52,13 +52,13 @@ Wir sind dein Arbeitgeber – nicht die Klinik. Das ist der entscheidende Unters
 
 ---
 
-## Wunschdienstplan + 60% über Tarif = Lebensqualität die du kennst, aber nie hattest
+## Wunschdienstplan + außertarifliche Bezahlung = Lebensqualität die du kennst, aber nie hattest
 
 Das klingt übertrieben. Ist es nicht.
 
 Stell dir vor: Du arbeitest vier Tage pro Woche, verdienst dabei mehr als in deiner aktuellen Vollzeitstelle und weißt vier Wochen im Voraus wann du arbeitest. Das ist keine Fantasie – das sind Pflegekräfte bei Persos.
 
-Der Wunschdienstplan alleine wäre schon ein Upgrade. Die [außertarifliche Bezahlung bis 60% über Tarif*](/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp) ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.
+Der Wunschdienstplan alleine wäre schon ein Upgrade. Die [außertarifliche Bezahlung bis zu 30,00 €* pro Stunde](/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp) ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.
 
 ---
 
@@ -106,3 +106,6 @@ Ruf Lara an: **030 208 475 040**. Klingt gut, oder?
 
 > 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
 > [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit)
+
+<!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->
+\* Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.
