@@ -636,7 +636,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Erfahrung in der Altenpflege • Fachweiterbildung Geriatrie • Top-Gehalt in Berlin",
-    heroStats: "Geriatrie-Fachkräfte bei Persos besonders gefragt • Bis zu 60% über Tarif • Wunschdienstplan",
+    heroStats: "Geriatrie-Fachkräfte bei Persos besonders gefragt • Wunschdienstplan",
     introText: "Du hast die Fachweiterbildung Geriatrie abgeschlossen und weißt, dass ältere Menschen mehr brauchen als Grundpflege – sie brauchen Expertise. Bei Persos wirst du als Fachspezialist eingesetzt, fair bezahlt und gezielt in Berlins besten geriatrischen Einrichtungen vermittelt.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -679,7 +679,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Psychiatrie trifft Geriatrie • Hochspezialisierte Pflege • Top Bezahlung Berlin",
-    heroStats: "Seltene Fachkompetenz – hohe Nachfrage • Bis zu 60% über Tarif • Wunschdienstplan",
+    heroStats: "Seltene Fachkompetenz – hohe Nachfrage • Wunschdienstplan",
     introText: "Gerontopsychiatrie ist eine der anspruchsvollsten Spezialisierungen in der Pflege. Du verstehst sowohl psychiatrische als auch geriatrische Krankheitsbilder, kannst Menschen mit Demenz, Depression oder Psychose im Alter kompetent begleiten – und weißt, dass diese Arbeit mehr Wertschätzung verdient.",
     highlights: [
       "💰 Außertarifliche Bezahlung – deine Spezialisierung Gerontopsychiatrie wird bei uns überdurchschnittlich vergütet, inkl. steuerfreier Zuschläge",
@@ -722,7 +722,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Zwischen Normalstation und Intensiv • Hochkompetente Überwachungspflege • Top-Gehalt",
-    heroStats: "IMC-Fachkräfte in Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan",
+    heroStats: "IMC-Fachkräfte in Berlin stark gesucht • Wunschdienstplan",
     introText: "Die Intermediate Care ist der anspruchsvolle Bereich zwischen Normalstation und Intensivstation. Du überwachst instabile Patienten, erkennst Verschlechterungen sofort und handelst entschieden. Deine Weiterbildung hat Gewicht – und bei Persos auch auf deinem Gehaltszettel.",
     highlights: [
       "💰 Außertarifliche Bezahlung – IMC-Weiterbildung wird mit deutlich über Tarif vergütet, inkl. steuerfreier Zuschläge",
@@ -765,7 +765,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Leben retten auf höchstem Niveau • ITS-Expertise • Premium-Gehalt Berlin",
-    heroStats: "ITS-Fachkräfte dringend gesucht • Bis zu 60% über Tarif • Top-Berliner Kliniken",
+    heroStats: "ITS-Fachkräfte dringend gesucht • Top-Berliner Kliniken",
     introText: "Intensivpflege ist die Königsdisziplin der Pflege. Du pflegst beatmete, polytraumatisierte und kritisch kranke Patienten auf Spezialistenniveau. Deine Weiterbildung Anästhesie und Intensivpflege hat dich geprägt – und bei Persos öffnet sie dir die Türen zu Berlins besten Intensivstationen.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -808,7 +808,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Neurologische Pflege • Rehabilitation begleiten • Leben zurückgewinnen",
-    heroStats: "Neurologie-Fachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan",
+    heroStats: "Neurologie-Fachkräfte in Berlin sehr gefragt • Wunschdienstplan",
     introText: "Du pflegst Menschen nach Schlaganfall, Schädel-Hirn-Trauma oder mit chronischen neurologischen Erkrankungen – und begleitest sie auf dem Weg zurück ins Leben. Neurologie und Rehabilitation ist einer der bedeutsamsten Bereiche der Pflege. Bei Persos wird dein spezialisiertes Wissen entsprechend vergütet.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -851,7 +851,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Zentrale Notaufnahme • Entscheidungen in Sekunden • Höchste Fachkompetenz",
-    heroStats: "ZNA-Fachkräfte in Berlin sehr gesucht • Bis zu 60% über Tarif • Top-Kliniken",
+    heroStats: "ZNA-Fachkräfte in Berlin sehr gesucht • Top-Kliniken",
     introText: "Die Zentrale Notaufnahme ist das Herzstück jedes Krankenhauses. Du triagierst, stabilisierst und priorisierst unter extremem Druck – und triffst dabei täglich Entscheidungen, die Leben retten. Mit deiner Fachweiterbildung Notfallpflege bist du in Berlin sehr gefragt. Bei Persos wird das entsprechend vergütet.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -894,7 +894,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Onkologische Fachpflege • Menschen in der schwersten Zeit begleiten • Top Bezahlung",
-    heroStats: "Onkologie-Fachkräfte Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan",
+    heroStats: "Onkologie-Fachkräfte Berlin stark gesucht • Wunschdienstplan",
     introText: "Onkologische Pflege ist mehr als medizinische Versorgung – du begleitest Menschen durch die vielleicht schwerste Zeit ihres Lebens. Mit deiner Fachweiterbildung Onkologie kennst du Zytostatika, Nebenwirkungsmanagement und Palliativpflege. Dein Wissen rettet nicht nur Leben – es gibt Würde.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -937,7 +937,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Präzision im OP • Instrumentieren & Circulieren • Top-Gehalt Berlin",
-    heroStats: "OP-Pflegefachkräfte Berlin dringend gesucht • Bis zu 60% über Tarif • Top-OPs",
+    heroStats: "OP-Pflegefachkräfte Berlin dringend gesucht • Top-OPs",
     introText: "OP-Pflege ist Präzisionsarbeit. Als Instrumentier- oder Circulations-Pflegekraft bist du integraler Teil jedes Eingriffs – deine Vorbereitung, dein Überblick und deine Fachkompetenz machen erfolgreiche Operationen erst möglich. Bei Persos wirst du für diese anspruchsvolle Arbeit entsprechend bezahlt.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -980,7 +980,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Würde am Lebensende • Schmerz lindern • Begleitung mit Herz",
-    heroStats: "Palliativfachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Sinnvolle Arbeit",
+    heroStats: "Palliativfachkräfte in Berlin sehr gefragt • Sinnvolle Arbeit",
     introText: "Palliativpflege ist eine Berufung. Du begleitest Menschen am Ende ihres Lebens so, dass jeder letzte Moment Würde und Ruhe hat. Deine Fachweiterbildung Palliativpflege macht dich zu einem der wertvollsten Spezialisten im Pflegesystem – und bei Persos wird das wirklich honoriert.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -1023,7 +1023,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Psychiatrische Fachpflege • Krisen deeskalieren • Menschen stabilisieren",
-    heroStats: "Psychiatrie-Fachkräfte in Berlin stark nachgefragt • Bis zu 60% über Tarif • Wunschdienstplan",
+    heroStats: "Psychiatrie-Fachkräfte in Berlin stark nachgefragt • Wunschdienstplan",
     introText: "Psychiatrische Pflege ist eine der komplexesten und gesellschaftlich wichtigsten Disziplinen. Du pflegst Menschen in psychischen Krisen, begleitest sie durch die Behandlung und hilfst ihnen zurück in ein stabiles Leben. Deine Fachweiterbildung Psychiatrie ist in Berlin sehr gefragt – und bei Persos wirst du dafür bezahlt.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -1067,7 +1067,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Rehabilitation begleiten • Langzeitpflege gestalten • Lebensqualität erhalten",
-    heroStats: "Reha-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Wunschdienstplan",
+    heroStats: "Reha-Fachkräfte in Berlin gesucht • Wunschdienstplan",
     introText: "In der Rehabilitation und Langzeitpflege begleitest du Menschen über lange Zeiträume – und erlebst echte Fortschritte. Du förderst Selbstständigkeit, erhältst Lebensqualität und arbeitest eng mit einem multidisziplinären Team zusammen. Deine Geduld und Fachkompetenz machen den Unterschied.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
@@ -1110,7 +1110,7 @@ export const jobsData: JobData[] = [
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
     heroTagline: "Schlaganfall-Spezialist • Zeit ist Gehirn • Höchste Fachkompetenz",
-    heroStats: "Stroke-Unit-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Top-Kliniken",
+    heroStats: "Stroke-Unit-Fachkräfte in Berlin gesucht • Top-Kliniken",
     introText: "Auf der Stroke Unit zählt jede Minute. Du erkennst neurologische Verschlechterungen sofort, beherrschst Schlaganfall-spezifisches Monitoring und arbeitest im schnellsten medizinischen Team der Klinik. Deine Spezialisierung rettet Gehirnzellen – und bei Persos wird sie entsprechend vergütet.",
     highlights: [
       "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
