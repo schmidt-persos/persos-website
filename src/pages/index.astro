@@ -1,5 +1,4 @@
 ---
-import { KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/sections/home/HeroSection.tsx';
 import TrustBadgesV2 from '../components/sections/home/TrustBadgesV2.tsx';
@@ -97,5 +96,4 @@ const localBusinessSchema = buildReviewSchema({
   <GoogleReviews />
   <StatsSectionV2 imageVariants={imageVariants} client:visible />
   <FinalCTA client:visible />
-  <p id="hoechstwert-hinweis" class="container mx-auto px-4 py-6 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
 </BaseLayout>

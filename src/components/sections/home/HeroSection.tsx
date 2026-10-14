@@ -25,7 +25,7 @@ const HeroSection = ({ heroSlides }: HeroSectionProps) => (
               <span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">
                 {bisZuKlein(HOECHSTER_WERT)}/Std.
               </span>
-              <a href="#hoechstwert-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="align-super text-[0.45em] text-white/85 no-underline hover:text-white">*</a>
+              <PayAsterisk variante="vergleichswert" className="align-super text-[0.45em] leading-none text-white/85 hover:text-white cursor-pointer" />
             </h1>
           </AnimatedSection>
 

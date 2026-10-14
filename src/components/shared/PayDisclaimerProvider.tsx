@@ -54,7 +54,18 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
       open(v === "vergleichswert" ? "vergleichswert" : "gesamt");
     };
     window.addEventListener("persos:pay-disclaimer", handler);
-    return () => window.removeEventListener("persos:pay-disclaimer", handler);
+    // Sternchen ohne eigene Insel (z. B. im Ratgeber-Text): <button data-pay-stern="vergleichswert">*</button>
+    const klick = (e: MouseEvent) => {
+      const stern = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-pay-stern]");
+      if (!stern) return;
+      e.preventDefault();
+      open(stern.dataset.payStern === "vergleichswert" ? "vergleichswert" : "gesamt");
+    };
+    document.addEventListener("click", klick);
+    return () => {
+      window.removeEventListener("persos:pay-disclaimer", handler);
+      document.removeEventListener("click", klick);
+    };
   }, [open]);
 
   return (
@@ -80,19 +91,17 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
   );
 };
 
-export const PayAsterisk = () => {
-  // Immer Custom Event – SSR-sicher, funktioniert in jedem Island-Kontext
-  const handleClick = () => {
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("persos:pay-disclaimer"));
-    }
-  };
-
+/** Das EINE Sternchen der Website: Klick oeffnet das Hinweis-Fenster an Ort und Stelle.
+ *  Nie als Sprung-Link zu einer Fussnote am Seitenende (Owner 14.10.2026). */
+export const PayAsterisk = ({ variante, className }: { variante?: PayDisclaimerVariante; className?: string } = {}) => {
+  // Kein eigener onClick: den Klick faengt der Provider (client:load auf jeder Seite) ueber
+  // data-pay-stern ab. So oeffnet das Sternchen auch, solange seine Insel noch nicht hydriert ist
+  // (gemessen 14.10.: Klick auf noch nicht geladene Insel = nichts passiert).
   return (
     <button
-      onClick={handleClick}
-      className="inline text-[11px] font-medium text-slate-500 hover:text-slate-700 cursor-pointer align-super leading-none"
-      aria-label="Hinweis zur Vergütung"
+      data-pay-stern={variante ?? "gesamt"}
+      className={className ?? "inline text-[11px] font-medium text-slate-500 hover:text-slate-700 cursor-pointer align-super leading-none"}
+      aria-label={variante === "vergleichswert" ? "Hinweis zum rechnerischen Bruttovergleichswert" : "Hinweis zur Vergütung"}
       type="button"
       style={{ background: "none", border: "none", padding: 0, margin: 0, position: "relative", zIndex: 10 }}
     >

@@ -62,9 +62,7 @@ export const hoechstwertFuer = (slug: string): Hoechstwert | undefined => HOECHS
 
 /** Einordnung, wörtlich auf jeder Seite unter dem Höchstwert (Rangordnung Ben: Zahl · Einordnung · Sternchen). */
 export const EINORDNUNG = "rechnerischer Bruttovergleichswert pro Stunde";
-/** Kurz-Fußnote zum Sternchen; der volle Wortlaut der Geschäftsführung steht im Aufklapper der Stellenseiten. */
-export const KURZ_FUSSNOTE = "Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.";
-/** „Bis zu 30 €" — das Sternchen setzt die Seite (als Link/Knopf). */
+/** „Bis zu 30 €" — das Sternchen setzt die Seite (immer PayAsterisk: Klick öffnet das Hinweis-Fenster, nie Sprung zu einer Fußnote). */
 export const bisZu = (wert: number) => `Bis zu ${euroKurz(wert)}`;
 /** Höchster Höchstwert aller Stellen (für Startseite, Quiz, Ratgeber). */
 export const HOECHSTER_WERT = Math.max(...Object.values(HOECHSTWERT).map((h) => h.wert));

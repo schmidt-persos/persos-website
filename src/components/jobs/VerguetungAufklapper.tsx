@@ -1,13 +1,11 @@
 import { ChevronDown } from "lucide-react";
-import { HOECHSTWERT, TATSAECHLICH, BESTANDTEILE, VMA_JE_DIENST, GUTSCHEIN_MONAT, KURZ_FUSSNOTE, euro } from "@/data/gehaelter";
+import { HOECHSTWERT, TATSAECHLICH, BESTANDTEILE, VMA_JE_DIENST, GUTSCHEIN_MONAT, euro } from "@/data/gehaelter";
 
 // Vorgabe der Geschaeftsfuehrung (14.10.2026): Hoechstwert mit Sternchen steht im Hero; die ausfuehrliche
 // Verguetung steht WEITER UNTEN in einem aufklappbaren Bereich — kein zweiter grosser Kasten mit derselben Zahl.
 // Reihenfolge im Aufklapper: tariflich, aussertariflich, VMA netto, Gutschein/BVG, Erlaeuterung, Hinweis Zuschlaege.
 // Kurzfassung sichtbar; der volle Wortlaut der Geschaeftsfuehrung steht unveraendert in „Ausfuehrliche Erlaeuterung".
 
-/** Ziel des Sternchens im Hero. */
-export const FUSSNOTE_ID = "verguetung-hinweis";
 
 const KURZ_RECHNUNG = "So rechnen wir: 14,00 € ÷ 7,8 Stunden = 1,79 € netto pro Stunde × 2 = 3,59 € brutto pro Stunde.";
 
@@ -65,9 +63,6 @@ const VerguetungAufklapper = ({ slug }: { slug: string }) => {
               )}
             </div>
           </details>
-          {h.stern && (
-            <p id={FUSSNOTE_ID} className="mt-4 text-[12.5px] text-slate-600 leading-relaxed scroll-mt-24">* {KURZ_FUSSNOTE}</p>
-          )}
         </div>
       </div>
     </section>

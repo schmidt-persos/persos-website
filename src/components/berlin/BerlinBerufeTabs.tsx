@@ -1,4 +1,4 @@
-import { bisZu, bisZuKlein, WERT, KURZ_FUSSNOTE } from "@/data/gehaelter";
+import { bisZu, bisZuKlein, WERT } from "@/data/gehaelter";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
@@ -124,7 +124,7 @@ const BerlinBerufeTabs = () => {
                     <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-slate-400 mb-1">
                       Deine Vorteile in Berlin
                     </div>
-                    <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}<a href="#berlin-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="align-super text-[0.4em] font-medium text-slate-500 no-underline">*</a></div>
+                    <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}<PayAsterisk variante="vergleichswert" className="align-super text-[0.4em] leading-none font-medium text-slate-500 hover:text-slate-700 cursor-pointer" /></div>
                     <div className="text-[13px] font-body text-slate-600">pro Stunde</div>
                   </div>
 
@@ -173,9 +173,8 @@ const BerlinBerufeTabs = () => {
       </div>
       <div className="container mx-auto px-4 mt-6">
         <p className="text-[13px] text-slate-600">
-          Höchstwerte je Beruf: GKP {bisZuKlein(WERT.gkp)}* · Altenpflege {bisZuKlein(WERT.ap)}* · Fachweiterbildung {bisZuKlein(WERT.fwb)}* · OTA {bisZuKlein(WERT.ota)}* · Rettungssanitäter {bisZuKlein(WERT.rettung)}* · Pflegehilfe {bisZuKlein(WERT.hilfe)}* pro Stunde.
+          Höchstwerte je Beruf: GKP {bisZuKlein(WERT.gkp)}<PayAsterisk variante="vergleichswert" /> · Altenpflege {bisZuKlein(WERT.ap)}<PayAsterisk variante="vergleichswert" /> · Fachweiterbildung {bisZuKlein(WERT.fwb)}<PayAsterisk variante="vergleichswert" /> · OTA {bisZuKlein(WERT.ota)}<PayAsterisk variante="vergleichswert" /> · Rettungssanitäter {bisZuKlein(WERT.rettung)}<PayAsterisk variante="vergleichswert" /> · Pflegehilfe {bisZuKlein(WERT.hilfe)}<PayAsterisk variante="vergleichswert" /> pro Stunde.
         </p>
-        <p id="berlin-hinweis" className="mt-2 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
       </div>
     </section>
   );

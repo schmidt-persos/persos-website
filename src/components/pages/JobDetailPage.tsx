@@ -15,7 +15,7 @@ import GradientButton from "@/components/ui/GradientButton";
 import SkillBar from "@/components/jobs/SkillBar";
 import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
-import VerguetungAufklapper, { FUSSNOTE_ID } from "@/components/jobs/VerguetungAufklapper";
+import VerguetungAufklapper from "@/components/jobs/VerguetungAufklapper";
 import { hoechstwertFuer, euroKurz } from "@/data/gehaelter";
 import StellenFaq from "@/components/jobs/StellenFaq";
 import StickyCardStack from "@/components/ui/StickyCardStack";
@@ -134,7 +134,7 @@ const JobDetailPage = ({ job }: Props) => {
               <p className="mt-4 font-heading font-medium text-[18px] md:text-[22px] leading-snug text-white/85">
                 Bis zu <strong className="font-bold text-white">{euroKurz(hoechst.wert)}</strong> pro Stunde
                 {hoechst.stern && (
-                  <a href={`#${FUSSNOTE_ID}`} aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.6em] text-white/85 no-underline hover:text-white">*</a>
+                  <PayAsterisk variante="vergleichswert" className="ml-0.5 align-super text-[0.6em] leading-none text-white/85 hover:text-white cursor-pointer" />
                 )}
               </p>
             )}

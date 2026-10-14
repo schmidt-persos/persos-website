@@ -58,7 +58,7 @@ Das klingt übertrieben. Ist es nicht.
 
 Stell dir vor: Du arbeitest vier Tage pro Woche, verdienst dabei mehr als in deiner aktuellen Vollzeitstelle und weißt vier Wochen im Voraus wann du arbeitest. Das ist keine Fantasie – das sind Pflegekräfte bei Persos.
 
-Der Wunschdienstplan alleine wäre schon ein Upgrade. Die [außertarifliche Bezahlung bis zu 30 €* pro Stunde](/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/) ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.
+Der Wunschdienstplan alleine wäre schon ein Upgrade. Die [außertarifliche Bezahlung bis zu 30 € pro Stunde](/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/)<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.
 
 ---
 
@@ -108,4 +108,3 @@ Ruf Lara an: **030 208 475 040**. Klingt gut, oder?
 > [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit/)
 
 <!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->
-\* Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.
