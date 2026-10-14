@@ -10,7 +10,6 @@ import SectionLabel from "@/components/ui/SectionLabel";
 // Kategorie-Fotos
 import altenpflegeImg from "@/assets/jobs/altenpflege.webp";
 import pflegekraftMappeImg from "@/assets/jobs/pflegekraft-mappe.webp";
-import krankenpflegerImg from "@/assets/jobs/krankenpfleger.webp";
 import fachkraefteGkpImg from "@/assets/jobs/fachkraefte-gkp.webp";
 import intensivBeatmungImg from "@/assets/jobs/intensiv-beatmung.webp";
 import opChirurgieImg from "@/assets/jobs/op-chirurgie.webp";
@@ -22,7 +21,6 @@ import fachkraefteStationImg from "@/assets/jobs/fachkraefte-station.webp";
 import pflegerBlauKlemmbrettImg from "@/assets/jobs/pfleger-blau-klemmbrett.webp";
 import altenpflegeJobImg from "@/assets/jobs/altenpflege.webp";
 import intensivpflegeImg from "@/assets/jobs/intensivpflege.webp";
-import intensivPflegeFrauImg from "@/assets/jobs/intensiv-pflege-frau.webp";
 import fgkpGeriatrieImg from "@/assets/jobs/fgkp-geriatrie.webp";
 import fgkpGerontopsychiatrieImg from "@/assets/jobs/fgkp-gerontopsychiatrie.webp";
 import fgkpImcImg from "@/assets/jobs/fgkp-imc.webp";
@@ -35,9 +33,6 @@ import fgkpPalliativHospizImg from "@/assets/jobs/fgkp-palliativ-hospiz.webp";
 import fgkpPsychiatrieImg from "@/assets/jobs/fgkp-psychiatrie.webp";
 import fgkpRehabilitationLangzeitImg from "@/assets/jobs/fgkp-rehabilitation-langzeit.webp";
 import fgkpStrokeUnitImg from "@/assets/jobs/fgkp-stroke-unit.webp";
-import gkkpAnaesthesieImg from "@/assets/jobs/gkkp-anaesthesie.webp";
-import gkkpImcImg from "@/assets/jobs/gkkp-imc.webp";
-import gkkpItsErwachseneImg from "@/assets/jobs/gkkp-its-erwachsene.webp";
 
 // ── 4 Haupt-Kategorien ────────────────────────────────────────────────────────
 const KATEGORIEN = [
@@ -86,12 +81,10 @@ const JOBS_BY_KAT: Record<string, { slug: string; title: string; image: any }[]>
     { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", title: "Gesundheits- & Krankenpfleger/in (GKP)", image: pflegerBlauKlemmbrettImg },
     { slug: "job-als-examinierte-altenpfleger-in-ap", title: "Altenpfleger/in (AP)", image: altenpflegeJobImg },
     { slug: "job-als-krankenschwester-und-krankenpfleger", title: "Krankenschwester/-pfleger (KS/KP)", image: fachkraefteGkpImg },
-    { slug: "job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp", title: "Gesundheits- & Kinderkrankenpfleger/in (GKKP)", image: intensivPflegeFrauImg },
   ],
   spezialisten: [
     { slug: "job-als-ota-op-schwester", title: "OTA – OP-Schwester/-pfleger", image: opChirurgieImg },
-    { slug: "job-als-imc-intensiv-kraft", title: "IMC / Intensivpflege-Fachkraft", image: intensivpflegeImg },
-    { slug: "job-als-imc-intensiv-kraft", title: "Fachkraft mit A&I Schein", image: intensivBeatmungImg },
+    { slug: "fgkp-its", title: "Fachkraft mit A&I Schein", image: intensivBeatmungImg },
     { slug: "fgkp-geriatrie", title: "FGKP Geriatrie", image: fgkpGeriatrieImg },
     { slug: "fgkp-gerontopsychiatrie", title: "FGKP Gerontopsychiatrie", image: fgkpGerontopsychiatrieImg },
     { slug: "fgkp-imc", title: "FGKP IMC", image: fgkpImcImg },
@@ -104,11 +97,8 @@ const JOBS_BY_KAT: Record<string, { slug: string; title: string; image: any }[]>
     { slug: "fgkp-psychiatrie", title: "FGKP Psychiatrie", image: fgkpPsychiatrieImg },
     { slug: "fgkp-rehabilitation-langzeit", title: "FGKP Reha / Langzeit", image: fgkpRehabilitationLangzeitImg },
     { slug: "fgkp-stroke-unit", title: "FGKP Stroke Unit", image: fgkpStrokeUnitImg },
-    { slug: "gkkp-anaesthesie", title: "GKKP Anästhesie", image: gkkpAnaesthesieImg },
-    { slug: "gkkp-imc", title: "GKKP IMC", image: gkkpImcImg },
-    { slug: "gkkp-its-erwachsene", title: "GKKP ITS Erwachsene", image: gkkpItsErwachseneImg },
     { slug: "job-als-ota-op-schwester", title: "Operationsdienst (OP)", image: opChirurgieImg },
-    { slug: "job-als-imc-intensiv-kraft", title: "Intensivstation (ITS)", image: intensivpflegeImg },
+    { slug: "fgkp-its", title: "Intensivstation (ITS)", image: intensivpflegeImg },
   ],
   hilfskraefte: [
     { slug: "job-als-pflegehelfer-in-ph", title: "Pflegehilfskraft mit Basiskurs", image: pflegekraefteOutdoorImg },
@@ -122,7 +112,6 @@ const JOBS_BY_KAT: Record<string, { slug: string; title: string; image: any }[]>
   ],
   andere: [
     { slug: "job-als-rettungssanitaeter-in", title: "Rettungssanitäter/in (RS)", image: fachkraefteStationImg },
-    { slug: "job-als-rettungsassistent-in-bzw-notfallsanitaeter-in", title: "Notfallsanitäter/in (NotSan/RA)", image: krankenpflegerImg },
     { slug: "medizinische-fachangestellte-mfa", title: "Medizinische/r Fachangestellte/r (MFA)", image: stationSchreibtImg },
     { slug: "job-als-sozialassistent-in", title: "Sozialassistent/in", image: pflegekraftMappeImg },
   ],

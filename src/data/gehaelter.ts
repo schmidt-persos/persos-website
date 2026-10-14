@@ -30,9 +30,11 @@ export const HOECHSTWERT: Record<string, Hoechstwert> = {
   "fgkp-psychiatrie": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
   "fgkp-rehabilitation-langzeit": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
   "fgkp-stroke-unit": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "job-als-imc-intensiv-kraft": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
   "job-als-ota-op-schwester": { kurz: "FK / OTA", wert: 35, stern: true },
   "job-als-pflegehelfer-in-ph": { kurz: "PH · PH / PH 200", wert: 17.8, stern: false },
+  // Owner 14.10.2026: Sitzwache wie Pflegehelfer, Stationsassistenz wie APH/KPH (Pflegehelfer-Verguetung).
+  "job-als-einzelbetreuer-in-sitzwache": { kurz: "PH", wert: 17.8, stern: false },
+  "job-als-stationsassistent-in-stat": { kurz: "PH", wert: 20.2, stern: true },
   "job-als-alten-und-krankenpflegehelfer-in-aph-kph": { kurz: "PH / APH · PH / KPH", wert: 20.2, stern: true },
   "job-als-pflegefachassistent-in": { kurz: "PH / PfA", wert: 20.2, stern: true },
   "job-als-rettungssanitaeter-in": { kurz: "PH / RS", wert: 20.2, stern: true },

@@ -7,18 +7,11 @@ export interface FaqEintrag {
   antwort: string;
 }
 
-// Stellen im Büro von Persos selbst: keine Schichtdienste in Einrichtungen. Für sie entfallen die
-// Sätze zu Dienstzuschlägen und Dienstplan; ein Ersatztext wird nicht erfunden (14.10.2026).
-const INTERN = ["buchhaltung-sachbearbeitung", "intern-bei-persos-personalmanagement"];
-
 export function stellenFaq(job: { title: string; slug?: string }): FaqEintrag[] {
-  const intern = !!job.slug && INTERN.includes(job.slug);
   const eintraege: FaqEintrag[] = [
     {
       frage: `Was verdiene ich als ${job.title} bei Persos?`,
-      antwort: intern
-        ? `Als ${job.title} bei Persos erhältst du eine außertarifliche Bezahlung deutlich über dem Branchendurchschnitt.`
-        : `Als ${job.title} bei Persos erhältst du eine außertarifliche Bezahlung deutlich über dem Branchendurchschnitt, plus steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste sowie Urlaubs- und Weihnachtsgeld nach TV GVP.`,
+      antwort: `Als ${job.title} bei Persos erhältst du eine außertarifliche Bezahlung deutlich über dem Branchendurchschnitt, plus steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste sowie Urlaubs- und Weihnachtsgeld nach TV GVP.`,
     },
     {
       frage: `Wie schnell kann ich als ${job.title} bei Persos starten?`,
@@ -34,5 +27,5 @@ export function stellenFaq(job: { title: string; slug?: string }): FaqEintrag[] 
       antwort: "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze. Keine aufgezwungenen Schichten.",
     },
   ];
-  return intern ? eintraege.filter((e) => !e.frage.includes("Dienstplan")) : eintraege;
+  return eintraege;
 }

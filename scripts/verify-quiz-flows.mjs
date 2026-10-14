@@ -684,34 +684,7 @@ const FORMULARE = [
       return klickeKnopfExakt('Anfrage senden');
     },
   },
-  {
-    deckt: 'RecruitingApplyModal', id: 'recruiting-modal', name: 'Bewerbung auf einer Recruiting-Seite', url: '/recruiting/altenpfleger',
-    async ablauf() {
-      await klickeKnopfEnthaelt('Jetzt in 60 Sekunden bewerben');
-      await sleep(1400);
-      await fillByName(kontaktFuer(this.id), "document.querySelector('[role=dialog]')");
-      await setzeCheckbox("document.querySelector('[role=dialog]')");
-      return klickeKnopfEnthaelt('Bewerbung jetzt absenden');
-    },
-  },
-  {
-    // Die DRITTE Recruiting-Seite. Sie stand nie im Pruefstand, und genau dort
-    // kennt BERUF_SLUG_ZU_BERUFSGRUPPE den Slug nicht — `berufsgruppe` geht leer
-    // raus, obwohl HubSpot das Feld als Pflichtfeld fuehrt (gemessen:
-    // research/healthcheck/data/pflichtfeld-beweis.json, HTTP 400 REQUIRED_FIELD).
-    // ACHTUNG: Dieser Weg allein wird NICHT rot. Die HubSpot-Antwort ist hier
-    // erfunden (siehe oben, Fetch-Abfang), also landet der Lauf auch mit leerem
-    // Pflichtfeld auf der Danke-Seite. Rot wird gate-hubspot-felder.mjs, das die
-    // echte Felddefinition kennt. Dieser Weg liefert dem Gate die Nutzlast.
-    deckt: 'RecruitingApplyModal', id: 'recruiting-rettungssanitaeter', name: 'Bewerbung Recruiting Rettungsdienst', url: '/recruiting/rettungssanitaeter',
-    async ablauf() {
-      await klickeKnopfEnthaelt('Jetzt in 60 Sekunden bewerben');
-      await sleep(1400);
-      await fillByName(kontaktFuer(this.id), "document.querySelector('[role=dialog]')");
-      await setzeCheckbox("document.querySelector('[role=dialog]')");
-      return klickeKnopfEnthaelt('Bewerbung jetzt absenden');
-    },
-  },
+
   {
     deckt: 'KlinikenAnfrageForm', id: 'einrichtungen-anfrage', name: 'Anfrage auf /einrichtungen', url: '/einrichtungen',
     async ablauf() {

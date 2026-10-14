@@ -20,7 +20,7 @@ const pflege2Stufen = [
     sub: "FGKP & Spezialisierung",
     emoji: "🎓",
     color: "blue",
-    slugs: ["fachkraefte-wb", "fgkp", "gkkp-spezialisierung", "fachkraefte-erfahrung"],
+    slugs: ["fachkraefte-wb", "fgkp", "fachkraefte-erfahrung"],
   },
   {
     label: "Hilfskräfte",
@@ -31,7 +31,7 @@ const pflege2Stufen = [
   },
   {
     label: "Rettungsdienst",
-    sub: "RS & Notfallsanitäter",
+    sub: "Rettungssanitäter/in",
     emoji: "🚑",
     color: "sky",
     slugs: ["rettungskraefte"],
@@ -60,7 +60,7 @@ const Header = () => {
 
   const isActive = (link: typeof navLinks[0]) => {
     if (link.href === "/pflegekraefte")
-      return pathname.startsWith("/pflegekraefte") || pathname.startsWith("/jobs/") || pathname.startsWith("/recruiting/");
+      return pathname.startsWith("/pflegekraefte") || pathname.startsWith("/jobs/");
     return pathname === link.href || pathname.startsWith(link.href + "/");
   };
 
@@ -68,16 +68,15 @@ const Header = () => {
   const getJobsForGroup = (groupIndex: number) => {
     // Category slug → which job slugs belong to it (static mapping, no jobsData import)
     const categoryJobMap: Record<string, string[]> = {
-      fachkraefte: ["job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp","job-als-examinierte-altenpfleger-in-ap","job-als-krankenschwester-und-krankenpfleger","job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp","job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp"],
-      "fachkraefte-wb": ["job-als-ota-op-schwester","job-als-imc-intensiv-kraft"],
+      fachkraefte: ["job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp","job-als-examinierte-altenpfleger-in-ap","job-als-krankenschwester-und-krankenpfleger","job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp"],
+      "fachkraefte-wb": ["job-als-ota-op-schwester"],
       fgkp: ["fgkp-geriatrie","fgkp-gerontopsychiatrie","fgkp-imc","fgkp-its","fgkp-neurologie-rehabilitation","fgkp-notfallpflege","fgkp-onkologie","fgkp-op-pflege","fgkp-palliativ-hospiz","fgkp-psychiatrie","fgkp-rehabilitation-langzeit","fgkp-stroke-unit"],
-      "gkkp-spezialisierung": ["gkkp-anaesthesie","gkkp-imc","gkkp-its-erwachsene"],
-      "fachkraefte-erfahrung": ["job-als-ota-op-schwester","job-als-imc-intensiv-kraft","job-als-rettungssanitaeter-in","job-in-wachkoma-beatmung"],
-      hilfskraefte: ["job-als-einzelbetreuer-in-sitzwache","job-als-stationsassistent-in-stat","job-als-pflegehelfer-in-ph","job-als-alten-und-krankenpflegehelfer-in-aph-kph","job-als-pflegefachassistent-in","job-als-sozialassistent-in"],
-      "hilfskraefte-ohne": ["job-als-pflegehelfer-in-ph","job-als-einzelbetreuer-in-sitzwache"],
+      "fachkraefte-erfahrung": ["job-als-ota-op-schwester","job-als-rettungssanitaeter-in"],
+      hilfskraefte: ["job-als-alten-und-krankenpflegehelfer-in-aph-kph","job-als-pflegefachassistent-in","job-als-sozialassistent-in"],
+      "hilfskraefte-ohne": ["job-als-einzelbetreuer-in-sitzwache","job-als-stationsassistent-in-stat","job-als-pflegehelfer-in-ph"],
       sozialassistenz: ["job-als-sozialassistent-in"],
       mfa: ["medizinische-fachangestellte-mfa","job-als-sozialassistent-in"],
-      rettungskraefte: ["job-als-rettungssanitaeter-in","job-als-rettungsassistent-in-bzw-notfallsanitaeter-in"],
+      rettungskraefte: ["job-als-rettungssanitaeter-in"],
     };
     const seen = new Set<string>();
     return pflege2Stufen[groupIndex].slugs.flatMap(catSlug => {

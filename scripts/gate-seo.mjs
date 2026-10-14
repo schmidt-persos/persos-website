@@ -56,7 +56,7 @@ const ALLE_ALTEN = ALTE_ADRESSEN.flatMap((p) => [p, p.replace(/\/$/, '')]);
 // Nicht pruefen, aber benennen, damit niemand sie fuer vergessen haelt.
 const BEWUSST_404 = ['/author/benjamin-haas/', '/category/uncategorized/', '/hello-world/', '/2017/10/08/'];
 
-const SITEMAP_ERWARTET_MIN = 45; // live 52 am 20.09.; weniger heisst: der Filter frisst Seiten
+const SITEMAP_ERWARTET_MIN = 35; // 39 seit 14.10.2026 (12 Seiten entfernt, siehe entfernteSeiten.ts); weniger heisst: der Filter frisst Seiten
 
 const befunde = [];
 // Messwerte fuer docs/STATUS.html (research/healthcheck/data/seo-<lokal|live>.json) —
@@ -129,6 +129,7 @@ function lokal() {
   eineAdresseJeStelle(alle, vercel);
   stellenDaten(alle);
   vorschauUndMarke(alle);
+  entfernteSeiten(alle, vercel, locs);
 
   console.log('\n3) Apex 308');
   hinweise.push('Apex (307/308) ist eine Vercel-Domain-Einstellung — nur mit --live pruefbar, hier UEBERSPRUNGEN.');
@@ -191,6 +192,7 @@ async function live() {
   console.log(`  ${locs.length} Adressen in der Sitemap, ${gelesen} mit HTTP 200 gelesen.`);
 
   stellenUndSchema(seiten);
+  await entfernteSeitenLive();
 
   console.log('\n3) Apex dauerhaft auf www');
   const a = await hole(`${APEX}/`); pruefe403(a, APEX);
@@ -212,7 +214,7 @@ async function live() {
 // Sitemap-Seiten, damit lokal gruen auch live gruen bedeutet.
 
 const MIN_EINGEHEND = 3;       // jede Stelle: Uebersicht/Menue + 2 Geschwister
-const MIN_STELLEN_START = 30;  // Startseite: das Pflege-Menue traegt 30 Stellen
+const MIN_STELLEN_START = 24;  // Startseite: seit 14.10.2026 alle 24 Stellen (9 entfernt, siehe entfernteSeiten.ts)
 // Seit 14.10.2026 leer: die zwei Bueroberufe stehen in der Fusszeile („Jobs bei Persos").
 // Jede Stelle mit zu wenig eingehenden Links ist wieder ein Befund.
 const BEKANNT_OHNE_LINKS = [];
@@ -469,6 +471,60 @@ function lohnangaben(seiten) {
   }
   zeile(!alt, `Keine alten Lohnangaben (60 %, Monatswerte) auf ${seiten.length} Seiten (${alt} Funde)`);
   zeile(!kopf, `Keine Lohnzahl in Titel/Beschreibung (${kopf} Funde)`);
+}
+
+// ---------------------------------------------------------------- Entfernte Seiten
+// Am 14.10.2026 auf Wunsch der Geschaeftsfuehrung entfernt (alter Stand: Zweig old-pages/alte-seiten).
+// Eine entfernte Seite darf nicht mehr gebaut, verlinkt oder in der Sitemap stehen, und ihre alte
+// Adresse muss dauerhaft auf ein echtes Ziel leiten — sonst landen Google, Anzeigen und Lesezeichen im 404.
+// Die Liste kommt aus src/data/entfernteSeiten.ts (per Textsuche, das Gate laeuft ohne TS-Lader).
+function entfernteListe() {
+  const datei = join(ROOT, 'src/data/entfernteSeiten.ts');
+  if (!existsSync(datei)) nichtGelaufen('src/data/entfernteSeiten.ts fehlt.');
+  const paare = [...readFileSync(datei, 'utf8').matchAll(/^\s+"(\/[^"]+)":\s*"(\/[^"]*)",?$/gm)].map((m) => [m[1], m[2]]);
+  if (!paare.length) nichtGelaufen('src/data/entfernteSeiten.ts: keine Eintraege gelesen.');
+  return paare;
+}
+function entfernteSeiten(alle, vercel, locs) {
+  console.log('\n10) Entfernte Seiten (gebaut? verlinkt? Sitemap? Weiterleitung?)');
+  const regeln = new Map((vercel.redirects ?? []).filter((r) => !r.source.includes(':')).map((r) => [r.source, r]));
+  let fehler = 0;
+  for (const [pfad, ziel] of entfernteListe()) {
+    const probleme = [];
+    if (seiteImBuild(pfad)) probleme.push('noch gebaut');
+    if (locs.some((l) => ohneEnde(l) === pfad)) probleme.push('in der Sitemap');
+    const linkRe = new RegExp(`href="(?:https://www\\.persos-personal\\.de)?${pfad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?(?:[#?][^"]*)?"`);
+    const verlinkt = alle.filter((x) => linkRe.test(x.html)).map((x) => x.pfad);
+    if (verlinkt.length) probleme.push(`verlinkt von ${verlinkt.slice(0, 3).join(', ')}${verlinkt.length > 3 ? ' …' : ''}`);
+    for (const v of [pfad, pfad + '/']) {
+      const r = regeln.get(v);
+      if (!r) probleme.push(`keine Regel fuer ${v}`);
+      else if (!r.permanent) probleme.push(`${v} nur voruebergehend`);
+      else if (r.destination !== ziel) probleme.push(`${v} → ${r.destination} statt ${ziel}`);
+      else if (!seiteImBuild(r.destination)) probleme.push(`Ziel ${r.destination} fehlt im Build`);
+    }
+    if (probleme.length) { fehler++; befunde.push(`Entfernt ${pfad}: ${probleme.join('; ')}`); }
+    zeile(!probleme.length, `${pfad} → ${ziel}${probleme.length ? ' — ' + probleme.join('; ') : ''}`);
+  }
+  messung.entfernteSeitenFehler = fehler;
+}
+async function entfernteSeitenLive() {
+  console.log('\n10) Entfernte Seiten (live: 308 → Ziel 200)');
+  let fehler = 0;
+  for (const [pfad, ziel] of entfernteListe()) for (const v of [pfad, pfad + '/']) {
+    const url = WWW + v;
+    const r1 = await hole(url); pruefe403(r1, url);
+    let ok = false, text = `${v} → ${r1.status}`;
+    if ([301, 308].includes(r1.status)) {
+      const z = new URL(r1.headers.get('location'), url);
+      const r2 = await hole(z.href); pruefe403(r2, z.href);
+      ok = z.pathname === ziel && r2.status === 200;
+      text += ` → ${z.pathname} ${r2.status}`;
+    }
+    if (!ok) { fehler++; befunde.push(`Entfernt live ${text} (erwartet 308 → ${ziel} 200)`); }
+    zeile(ok, text);
+  }
+  messung.entfernteSeitenFehler = fehler;
 }
 
 // ---------------------------------------------------------------- Ausgabe

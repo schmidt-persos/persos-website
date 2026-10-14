@@ -50,7 +50,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "Anästhesie-Fachkraft.\nAußertariflich bezahlt.*",
         subline: "Berliner OP-Kliniken suchen dich dauerhaft. Dein Profil setzt Bedingungen – nicht umgekehrt.",
         vorteile: ["Außertarifliche Vergütung über TV GVP", "Führende Berliner OP- & Anästhesie-Einrichtungen", "Wunschdienstplan ab Tag 1", "Kein Einspringen, kein Druck"],
-        jobHref: "/jobs/gkkp-anaesthesie/", jobLabel: "Anästhesie-Jobs ansehen", isFachkraft: true,
+        jobHref: "/pflegekraefte", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
       },
       "fgkp-imc": {
         label: "FGKP IMC",
@@ -95,7 +95,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP mit ITS-Erfahrung.\nDas stärkste Profil in Berlin.*",
         subline: "Kinderkliniken + ITS-Erfahrung: du bist das wertvollste Profil auf dem Markt.",
         vorteile: ["Höchste außertarifliche Vergütung", "Kinderkliniken + ITS-Einsätze möglich", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
-        jobHref: "/jobs/gkkp-its-erwachsene/", jobLabel: "GKKP ITS-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/fgkp-its/", jobLabel: "ITS-Jobs ansehen", isFachkraft: true,
       },
       "gkkp-anaesthesie": {
         label: "GKKP Anästhesie",
@@ -103,7 +103,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP Anästhesie.\nAußertariflich bezahlt.*",
         subline: "Anästhesie-Erfahrung als GKKP – in Berlin dauerhaft gefragt.",
         vorteile: ["Außertarifliche Vergütung", "Alle Berliner Anästhesie-Kliniken", "Wunschdienstplan", "Kein Einspringen"],
-        jobHref: "/jobs/gkkp-anaesthesie/", jobLabel: "GKKP Anästhesie-Jobs", isFachkraft: true,
+        jobHref: "/pflegekraefte", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
       },
       "gkkp-imc": {
         label: "GKKP IMC",
@@ -111,7 +111,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP IMC.\nAußertariflich in Berlin.*",
         subline: "Deine IMC-Erfahrung als GKKP öffnet die besten Berliner Kliniken.",
         vorteile: ["Außertarifliche Vergütung", "Kinderkliniken & IMC-Einsätze", "Wunschdienstplan", "200+ Einrichtungen"],
-        jobHref: "/jobs/gkkp-imc/", jobLabel: "GKKP IMC-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/fgkp-imc/", jobLabel: "IMC-Jobs ansehen", isFachkraft: true,
       },
       "gkkp-allgemein": {
         label: "GKKP",
@@ -119,7 +119,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP.\nAußertariflich bezahlt.*",
         subline: "Kinderkrankenpflege in ganz Berlin. Dein Wunschdienstplan, deine Klinik.",
         vorteile: ["Außertarifliche Vergütung", "Alle Berliner Kinderkliniken", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
-        jobHref: "/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp/", jobLabel: "GKKP-Jobs ansehen", isFachkraft: true,
+        jobHref: "/pflegekraefte", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
       },
     };
     return map[g] || map["gkkp-allgemein"];
