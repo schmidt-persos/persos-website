@@ -104,7 +104,7 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge, hoechstwer
           {/* Left: Text cluster */}
           <div className="flex-1 max-w-2xl">
             <AnimatedSection className="mb-4 md:mb-6 lg:mb-8">
-              <SectionLabel>{badge || "Für Pflegefachkräfte"}</SectionLabel>
+              <SectionLabel hell>{badge || "Für Pflegefachkräfte"}</SectionLabel>
               <h1 className="font-heading font-extrabold text-[28px] md:text-[48px] lg:text-[56px] leading-[1.1] tracking-[-0.03em] text-white mb-3">
                 {headline ? (
                   <span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">{headline}</span>
@@ -124,7 +124,7 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge, hoechstwer
             </AnimatedSection>
 
              <AnimatedSection>
-               <p className="font-heading font-medium text-[15px] md:text-[18px] text-white/70 mb-3 lg:whitespace-nowrap">
+               <p className="font-heading font-medium text-[15px] md:text-[18px] text-white/70 mb-3 max-w-xl">
                 {subheadline || "Mehr Lohn, Wunschdienstplan und jede Minute wird bezahlt."}
               </p>
 

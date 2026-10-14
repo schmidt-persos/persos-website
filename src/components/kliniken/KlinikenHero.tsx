@@ -68,7 +68,7 @@ const KlinikenHero = () => {
           {/* Left: Text */}
           <div className="flex-1 max-w-3xl">
             <AnimatedSection>
-              <SectionLabel>Für Kliniken & Einrichtungen</SectionLabel>
+              <SectionLabel hell>Für Kliniken & Einrichtungen</SectionLabel>
               <h1 className="font-heading font-extrabold text-[38px] md:text-[52px] lg:text-[64px] leading-[1.15] tracking-[-0.03em] text-white mb-5">
                 Ihr Personal.{" "}
                 <br />

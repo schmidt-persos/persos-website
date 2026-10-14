@@ -31,7 +31,7 @@ const FachkraefteHeroV2 = ({ onOpenModal }: FachkraefteHeroV2Props) => {
           {/* Left column */}
           <div className="flex-1 max-w-2xl">
             <AnimatedSection>
-              <SectionLabel>Für Pflegefachkräfte</SectionLabel>
+              <SectionLabel hell>Für Pflegefachkräfte</SectionLabel>
               <h1 className="font-heading font-extrabold text-[28px] md:text-[48px] lg:text-[56px] leading-[1.1] tracking-[-0.03em] text-foreground mb-1">
                 Examinierte
                 <br />
