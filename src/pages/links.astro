@@ -128,35 +128,20 @@ const ctaLinks = [
         --blue:   hsl(213, 72%, 45%);
         --orange: hsl(27, 96%, 61%);
         --white:  #ffffff;
+        /* Hell wie die Persos-Seite (global.css --background / --foreground), Owner 14.10.2026 */
+        --grund:  hsl(210, 40%, 99%);
+        --text:   hsl(222, 47%, 11%);
+        --leise:  #64748b;
+        --rand:   #e2e8f0;
       }
 
       html, body {
         min-height: 100%;
-        background: var(--navy);
+        background: var(--grund);
         font-family: 'Plus Jakarta Sans', sans-serif;
-        color: var(--white);
+        color: var(--text);
         -webkit-font-smoothing: antialiased;
         overscroll-behavior-y: none;
-      }
-
-      body {
-        background:
-          radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37,99,235,0.18) 0%, transparent 60%),
-          radial-gradient(ellipse 60% 40% at 80% 100%, rgba(249,115,22,0.10) 0%, transparent 60%),
-          var(--navy);
-      }
-
-      /* Grid dot pattern */
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-        background-size: 40px 40px;
-        pointer-events: none;
-        z-index: 0;
       }
 
       .page {
@@ -182,11 +167,7 @@ const ctaLinks = [
       }
 
       .logo-flaeche {
-        background: #fff;
-        border-radius: 16px;
-        padding: 10px 22px;
-        margin-bottom: 16px;
-        box-shadow: 0 8px 28px rgba(0,0,0,0.28), 0 0 0 1px rgba(255,255,255,0.08);
+        margin-bottom: 14px;
       }
 
       .logo-flaeche img {
@@ -200,27 +181,27 @@ const ctaLinks = [
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: rgba(255,255,255,0.4);
+        color: var(--leise);
         margin-bottom: 6px;
       }
 
       .brand-name {
         font-size: 22px;
         font-weight: 900;
-        color: var(--white);
+        color: var(--text);
         letter-spacing: -0.02em;
         margin-bottom: 8px;
       }
 
       .tagline {
         font-size: 14px;
-        color: rgba(255,255,255,0.55);
+        color: #475569;
         line-height: 1.5;
         max-width: 280px;
       }
 
       .tagline strong {
-        color: var(--orange);
+        color: #c2410c;
         font-weight: 700;
       }
 
@@ -239,11 +220,11 @@ const ctaLinks = [
         gap: 5px;
         padding: 4px 10px;
         border-radius: 100px;
-        background: rgba(255,255,255,0.07);
-        border: 1px solid rgba(255,255,255,0.1);
+        background: #fff;
+        border: 1px solid var(--rand);
         font-size: 11px;
         font-weight: 600;
-        color: rgba(255,255,255,0.6);
+        color: #475569;
         letter-spacing: 0.02em;
       }
 
@@ -290,11 +271,14 @@ const ctaLinks = [
       }
 
       .cta-btn.secondary {
-        background: rgba(255,255,255,0.08);
-        border: 1px solid rgba(255,255,255,0.15);
+        background: #fff;
+        border: 1px solid var(--rand);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(15,23,42,0.04);
       }
 
-      .cta-btn:hover.secondary { background: rgba(255,255,255,0.12); }
+      .cta-btn:hover.secondary { background: #f8fafc; }
+      .cta-btn.secondary .cta-btn-icon { background: #f1f5f9; }
 
       .cta-btn-icon {
         font-size: 20px;
@@ -334,7 +318,7 @@ const ctaLinks = [
         content: '';
         flex: 1;
         height: 1px;
-        background: rgba(255,255,255,0.1);
+        background: var(--rand);
       }
 
       .section-label span {
@@ -342,7 +326,7 @@ const ctaLinks = [
         font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: rgba(255,255,255,0.35);
+        color: var(--leise);
         white-space: nowrap;
       }
 
@@ -361,8 +345,9 @@ const ctaLinks = [
         padding: 16px;
         border-radius: 16px;
         text-decoration: none;
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.09);
+        background: #fff;
+        border: 1px solid var(--rand);
+        box-shadow: 0 1px 2px rgba(15,23,42,0.04);
         transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
         -webkit-tap-highlight-color: transparent;
         position: relative;
@@ -386,8 +371,8 @@ const ctaLinks = [
       }
 
       .job-card:hover {
-        background: rgba(255,255,255,0.08);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(15,23,42,0.08);
       }
 
       /* Volle Breite für letztes Element wenn ungerade */
@@ -412,7 +397,7 @@ const ctaLinks = [
       .job-title {
         font-size: 13px;
         font-weight: 700;
-        color: var(--white);
+        color: var(--text);
         line-height: 1.3;
         margin-bottom: 4px;
       }
@@ -420,8 +405,12 @@ const ctaLinks = [
       .job-sub {
         font-size: 11px;
         font-weight: 500;
-        color: rgba(255,255,255,0.45);
+        color: var(--leise);
         line-height: 1.3;
+      }
+
+      /* Nur die Lohnzeile bleibt einzeilig; andere Unterzeilen duerfen umbrechen. */
+      .job-sub.preis {
         white-space: nowrap;
       }
 
@@ -433,7 +422,7 @@ const ctaLinks = [
         margin-top: auto;
         padding-top: 10px;
         font-size: 16px;
-        color: rgba(255,255,255,0.2);
+        color: #94a3b8;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -456,14 +445,14 @@ const ctaLinks = [
         font-size: 12px;
         font-weight: 600;
         letter-spacing: 0.06em;
-        color: rgba(255,255,255,0.2);
+        color: #94a3b8;
         text-transform: uppercase;
       }
 
       .footer-disclaimer {
         margin-top: 8px;
         font-size: 10px;
-        color: rgba(255,255,255,0.15);
+        color: #94a3b8;
         line-height: 1.5;
       }
 
@@ -570,7 +559,7 @@ const ctaLinks = [
               <span class="job-emoji">{job.emoji}</span>
               <div>
                 <p class="job-title">{job.title}</p>
-                <p class="job-sub">{job.sub.endsWith(" Std.") ? <>{job.sub.slice(0, -4)}<abbr title="Stunde">Std.</abbr></> : job.sub}</p>
+                <p class={`job-sub${job.sub.includes("€") ? " preis" : ""}`}>{job.sub.endsWith(" Std.") ? <>{job.sub.slice(0, -4)}<abbr title="Stunde">Std.</abbr></> : job.sub}</p>
               </div>
               <span class="job-arrow">›</span>
             </a>
