@@ -82,6 +82,12 @@ const JobDetailPage = ({ job }: Props) => {
   const mwd = /\s*\(m\/w\/d\)\s*$/i;
   const titelOhneMwd = job.title.replace(mwd, "");
   const hatMwd = mwd.test(job.title);
+  const titelTrenn = titelOhneMwd.lastIndexOf(" ");
+  const titelRest = titelTrenn > 0 ? titelOhneMwd.slice(0, titelTrenn + 1) : "";
+  // Weiche Trennstellen an den Wortfugen langer Berufswörter (z. B. „Pflege·fach·assistent/in"): die
+  // automatische Silbentrennung greift bei „…/in" nicht, gebunden an „(m/w/d)" liefe das Wort sonst über den Rand.
+  const titelLetztes = titelOhneMwd.slice(titelTrenn + 1)
+    .replace(/(Alten|Kinder|kranken|Kranken|pflege|Pflege|fach|Fach|Rettungs|Stations|Sozial)(?=[a-zäöüß]{3,})/g, "$1\u00ad");
 
   return (
     <>
@@ -109,9 +115,16 @@ const JobDetailPage = ({ job }: Props) => {
             </nav>
           </AnimatedSection>
           <AnimatedSection delay={150}>
-            <h1 className="font-heading font-bold text-[28px] md:text-[48px] leading-tight text-white">
-              {titelOhneMwd}
-              {hatMwd && <>{" "}<span className="whitespace-nowrap text-[0.5em] font-medium text-white/60">(m/w/d)</span></>}
+            <h1 className="font-heading font-bold text-[28px] md:text-[48px] leading-tight text-white hyphens-auto" lang="de">
+              {hatMwd ? (
+                <>
+                  {titelRest}
+                  {/* Letztes Wort und „(m/w/d)" per geschütztem Leerzeichen gebunden, damit „(m/w/d)" am Handy
+                      nie allein steht. Lange Wörter („Krankenpflegehelfer/in") trennt der Browser dafür mit
+                      Bindestrich (hyphens: auto, lang="de" — Chrome, Safari, Firefox), statt über den Rand zu laufen. */}
+                  {titelLetztes}{"\u00a0"}<span className="text-[0.5em] font-medium text-white/60" data-mwd>(m/w/d)</span>
+                </>
+              ) : titelOhneMwd}
             </h1>
             {(job as any).subtitle && (
               <p className="mt-2 text-white/70 text-[16px] font-heading font-medium">{(job as any).subtitle}</p>
