@@ -79,6 +79,10 @@ const OHNE_LOADER = [
   '/pflegeleasing-berlin',
   '/krankenschwester-berlin',
   '/krankenpfleger-berlin',
+  // Stellenseiten: Einstieg aus Google und Google Jobs ist immer der erste Aufruf der Sitzung,
+  // die Blende kostete dort 1,5 s bis zum Hero (LCP). Link-Seite: Einstieg aus Instagram. (14.10.2026)
+  '/jobs/',
+  '/links',
 ];
 const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 
