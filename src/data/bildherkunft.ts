@@ -134,13 +134,13 @@ export const BILDHERKUNFT: Record<string, Bildeintrag> = {
   "arztpraxis-mvz": { herkunft: "gekauft", hinweis: "Unsplash-Lizenz" },
 
   // ── Echte Menschen aus dem Team ──────────────────────────────────────────
-  "angelina": { herkunft: "eigenes-foto" },
+  "tarik": { herkunft: "eigenes-foto" },
   "benjamin-haas": { herkunft: "eigenes-foto" },
   "benjamin-haas-16x9": { herkunft: "eigenes-foto" },
   "benjamin-haas-new": { herkunft: "eigenes-foto" },
   "bjoern": { herkunft: "eigenes-foto" },
   "daniel": { herkunft: "eigenes-foto" },
-  "darius": { herkunft: "eigenes-foto" },
+  "julius": { herkunft: "eigenes-foto" },
   "jacqueline": { herkunft: "eigenes-foto" },
   "lara": { herkunft: "eigenes-foto" },
   "maike": { herkunft: "eigenes-foto" },

@@ -12,8 +12,8 @@ import maikeImg from "@/assets/team/maike.webp";
 import bjoernImg from "@/assets/team/bjoern.webp";
 import jacquelineImg from "@/assets/team/jacqueline.webp";
 import marinaImg from "@/assets/team/marina.webp";
-import angelinaImg from "@/assets/team/angelina.webp";
-import dariusImg from "@/assets/team/darius.webp";
+import tarikImg from "@/assets/team/tarik.webp";
+import juliusImg from "@/assets/team/julius.webp";
 import laraImg from "@/assets/team/lara.webp";
 import personaldispositionImg from "@/assets/jobs/personaldisposition-office.webp";
 import personalmanagementImg from "@/assets/jobs/personalmanagement-vertrag.webp";
@@ -112,8 +112,8 @@ const teamMembers: TeamMember[] = [
   { name: "Björn", role: "Niederlassungsleitung", image: bjoernImg, email: "bjoern@persos-personal.de", phone: "+4930208475040" },
   { name: "Jacqueline", role: "Buchhaltung / Lohnbuchhaltung", image: jacquelineImg },
   { name: "Marina", role: "Personaldisposition / Buchhaltung", image: marinaImg, imagePosition: "center 25%" },
-  { name: "Angelina", role: "Disposition / Personalmanagement", image: angelinaImg, imagePosition: "top" },
-  { name: "Darius", role: "Sachbearbeitung", image: dariusImg, imagePosition: "top" },
+  { name: "Tarik", role: "Junior-Disponent", image: tarikImg, imagePosition: "center 30%" },
+  { name: "Julius", role: "Sachbearbeitung", image: juliusImg, imagePosition: "top" },
   { name: "Lara", role: "Recruiting / Personalbeschaffung", image: laraImg, email: "lara@persos-personal.de", phone: "+4930208475040", imagePosition: "center 20%" },
   { name: "Maike", role: "Junior Personalmanagerin", image: maikeImg, imagePosition: "center 20%" },
 ];
