@@ -1,5 +1,4 @@
 ---
-import { ANZEIGEN_HOECHSTWERT, KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -21,14 +20,12 @@ const imageVariants = await getImageVariants();
     showAdsSections={true}
     adsKeywordPlural="Krankenpfleger"
     adsKeywordShort="Krankenpfleger"
-    adsHoechstwert={ANZEIGEN_HOECHSTWERT}
     adsStat="48h"
     adsStatLabel="Bis zum Einsatzstart"
     adsSubheadline="Als Krankenpfleger in Berlin. Außertarifliche Vergütung. Wunschdienstplan. Deine Bedingungen."
     adsTrustCards={[{"icon": "💶", "title": "Außertariflich bezahlt", "text": "Krankenpfleger in Berlin verdienen bei Persos über dem TV GVP. Dazu kommen Zuschläge für Nacht und Wochenende."}, {"icon": "🗓️", "title": "Wunschdienstplan", "text": "Du gibst an wann du kannst. Wir planen danach. Kein Einspringen und kein Stress an freien Tagen."}, {"icon": "📍", "title": "Berliner Einrichtungen", "text": "Intensivstationen, Notaufnahmen, Allgemeinstationen. Über 200 Einrichtungen in ganz Berlin."}]}
     adsFaqs={[{"q": "Was verdiene ich als Krankenpfleger bei Persos?", "a": "Dein Gehalt besteht aus Grundlohn nach TV GVP, außertariflichen Vergütungsbestandteilen und steuerfreien Zuschlägen für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich nach Qualifikation, Berufserfahrung und Einsatzbereich. Wir rechnen dir alles konkret durch, offen und verständlich, vor Vertragsunterzeichnung."}, {"q": "Kann ich als Krankenpfleger wirklich Intensiveinsätze wählen?", "a": "Wenn du Intensiverfahrung mitbringst, bringen wir dich gezielt in Berliner Intensivstationen. Du gibst deine Präferenzen an. Einsätze die nicht passen nimmst du nicht an."}, {"q": "Wie läuft der Einstieg bei Persos ab?", "a": "Bewerbung in 30 Sekunden. Gespräch mit Team Persos innerhalb von 24 Stunden. Erster Einsatz oft innerhalb von 48 Stunden. Kein Lebenslauf, kein Anschreiben. Nur du und deine Vorstellungen."}]}
   />
-  <p id="anzeige-hinweis" class="container mx-auto px-4 py-6 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
   <section class="bg-slate-50 py-10 border-t border-slate-100">
     <div class="container mx-auto px-4 max-w-3xl">
       <p class="text-slate-500 text-[14px] leading-relaxed font-body">

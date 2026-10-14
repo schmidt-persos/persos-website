@@ -1,5 +1,4 @@
 ---
-import { ANZEIGEN_HOECHSTWERT, KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -22,14 +21,12 @@ const imageVariants = await getImageVariants();
     showAdsSections={true}
     adsKeywordPlural="Krankenschwestern"
     adsKeywordShort="Krankenschwester"
-    adsHoechstwert={ANZEIGEN_HOECHSTWERT}
     adsStat={reviewStats.ratingLabel}
     adsStatLabel="Google Bewertung"
     adsSubheadline="Als Krankenschwester in Berlin. Außertarifliche Vergütung. Wunschdienstplan. Deine Bedingungen."
     adsTrustCards={[{"icon": "💰", "title": "Außertarifliche Vergütung", "text": "Krankenschwester Jobs Berlin bei Persos werden außertariflich vergütet. Grundlohn nach TV GVP plus individuelle Bestandteile."}, {"icon": "🏥", "title": "Top Berliner Kliniken", "text": "Über 200 Einrichtungen in Berlin. Von Unikliniken bis zu spezialisierten Häusern. Du wählst den Einsatzort."}, {"icon": "⏰", "title": "Kein Einspringen", "text": "Deine freien Tage sind frei. Kein Anruf, kein Druck. Wunschdienstplan heißt bei uns wirklich Wunschdienstplan."}]}
     adsFaqs={[{"q": "Was verdiene ich als Krankenschwester bei Persos?", "a": "Dein Gehalt besteht aus Grundlohn nach TV GVP, außertariflichen Vergütungsbestandteilen und steuerfreien Zuschlägen für Nacht-, Sonn- und Feiertagsdienste. Die Höhe hängt von deiner Erfahrung und deinem Einsatzbereich ab. Wir rechnen dir alles konkret durch, vor Vertragsunterzeichnung."}, {"q": "Wie funktioniert der Wunschdienstplan als Krankenschwester in der Zeitarbeit?", "a": "Du teilst uns deine Verfügbarkeit mit. Wir planen ausschließlich nach deinen Angaben. Kein ungeplantes Einspringen. Wenn du an einem Tag nicht kannst, ist das kein Problem. Das steht so im Vertrag."}, {"q": "Ich war noch nie in der Zeitarbeit. Ist das kompliziert?", "a": "Nein. Du bringst deinen Berufsabschluss mit. Wir erklären alles: Vertrag, Einsätze und Abrechnung. Ein fester Ansprechpartner begleitet dich von Tag 1. Die meisten Krankenschwestern bei uns starten innerhalb von 48 Stunden."}]}
   />
-  <p id="anzeige-hinweis" class="container mx-auto px-4 py-6 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
   <section class="bg-slate-50 py-10 border-t border-slate-100">
     <div class="container mx-auto px-4 max-w-3xl">
       <p class="text-slate-500 text-[14px] leading-relaxed font-body">

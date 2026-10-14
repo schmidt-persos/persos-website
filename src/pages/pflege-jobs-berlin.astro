@@ -1,5 +1,4 @@
 ---
-import { ANZEIGEN_HOECHSTWERT, KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -21,14 +20,12 @@ const imageVariants = await getImageVariants();
     showAdsSections={true}
     adsKeywordPlural="Pflegefachkräfte"
     adsKeywordShort="Pflegefachkraft"
-    adsHoechstwert={ANZEIGEN_HOECHSTWERT}
     adsStat="200+"
     adsStatLabel="Berliner Einrichtungen"
     adsSubheadline="Pflege Jobs in Berlin. Außertarifliche Vergütung. Wunschdienstplan ab Tag 1."
     adsTrustCards={[{"icon": "💰", "title": "Außertarifliche Vergütung", "text": "Dein Gehalt besteht aus Grundlohn nach TV GVP, außertariflichen Bestandteilen und steuerfreien Schichtzulagen."}, {"icon": "📅", "title": "Dein Wunschdienstplan", "text": "Du gibst deine Verfügbarkeit an. Wir planen danach. Kein Einspringen ohne deine ausdrückliche Zustimmung."}, {"icon": "🤝", "title": "Persönliche Betreuung", "text": "Ein fester Ansprechpartner für alles. Erreichbar und verbindlich."}]}
     adsFaqs={[{"q": "Wie setzt sich mein Gehalt bei Persos zusammen?", "a": "Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Vergütungsbestandteilen und steuerfreien Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von deiner Qualifikation und deinem Einsatzbereich ab. Wir legen alles offen im ersten Gespräch."}, {"q": "Kann ich wirklich selbst bestimmen, wann ich arbeite?", "a": "Ja. Du gibst deine Verfügbarkeit an und wir planen danach. Kein Einspringen ohne deine ausdrückliche Zustimmung. Kein Anruf an freien Tagen. Das steht so im Vertrag."}, {"q": "Wie schnell starte ich?", "a": "Nach deiner Bewerbung meldet sich Team Persos innerhalb von 24 Stunden. Viele Pflegekräfte haben ihren ersten Einsatz innerhalb von 48 Stunden. Über 200 Berliner Einrichtungen sorgen dafür, dass es immer einen passenden Einsatz gibt."}]}
   />
-  <p id="anzeige-hinweis" class="container mx-auto px-4 py-6 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
   <section class="bg-slate-50 py-10 border-t border-slate-100">
     <div class="container mx-auto px-4 max-w-3xl">
       <p class="text-slate-500 text-[14px] leading-relaxed font-body">
