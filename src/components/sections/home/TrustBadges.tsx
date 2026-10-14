@@ -1,3 +1,4 @@
+import { bisZu, HOECHSTER_WERT } from "@/data/gehaelter";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
@@ -10,7 +11,7 @@ import {
 const benefitCards = [
   {
     Icon: TopPaymentHeroIcon, iconBg: "bg-orange-50",
-    highlight: "60% über Tarif", highlightGrad: "from-orange-400 to-orange-500",
+    highlight: `${bisZu(HOECHSTER_WERT)}*`, highlightGrad: "from-orange-400 to-orange-500",
     title: "Top-Bezahlung",
     desc: <><>Außertarifliche Vergütung</><PayAsterisk /> weit über dem Marktdurchschnitt</>,
   },
