@@ -1,4 +1,4 @@
-import { bisZu, WERT, EINORDNUNG } from "@/data/gehaelter";
+import { bisZu, WERT } from "@/data/gehaelter";
 import fachkraefteGkpImg from "@/assets/jobs/fachkraefte-gkp.webp";
 import pflegekraefteOutdoorImg from "@/assets/jobs/pflegekraefte-outdoor.webp";
 import intensivBeatmungImg from "@/assets/jobs/intensiv-beatmung.webp";
@@ -78,8 +78,8 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Gesundheits- und Krankenpflege in Berlin – mit außertariflicher Bezahlung, echten Benefits und einem Team, das dich kennt.",
     heroIntro: "Wir suchen dich: eine examinierte Pflegefachkraft mit Herz, Verstand und dem Wunsch nach fairen Bedingungen.",
     heroImages: [intensivBeatmungImg],
-    salary: bisZu(WERT.gkp),
-    salaryDetail: EINORDNUNG,
+    salary: `${bisZu(WERT.gkp)} pro Stunde`,
+    salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
     salaryNote: "Im Bereich ITS/OP sogar noch mehr",
     jobIntroText: "Als Gesundheits- und Krankenpfleger/in bei Persos übernimmst du verantwortungsvolle Aufgaben in renommierten Berliner Kliniken und Einrichtungen. Du arbeitest auf Station, in der Notaufnahme oder im OP-Bereich – je nach deiner Erfahrung und deinen Wünschen. Wir matchen dich mit dem Einsatzort, der zu dir passt. Kein Blindflug, kein Zufall.",
     tasks: [
@@ -121,8 +121,8 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Altenpflege mit Wertschätzung: außertarifliches Gehalt, maximal flexible Dienstpläne und ein Team, das zuhört.",
     heroIntro: "Wir suchen examinierte Altenpfleger/innen, die mehr wollen als den Standard.",
     heroImages: [pflegekraefteOutdoorImg],
-    salary: bisZu(WERT.ap),
-    salaryDetail: EINORDNUNG,
+    salary: `${bisZu(WERT.ap)} pro Stunde`,
+    salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
     jobIntroText: "Als Altenpfleger/in bei Persos betreust du Seniorinnen und Senioren in Berliner Pflegeheimen, Seniorenresidenzen und in der ambulanten Pflege. Du bist ihre Vertrauensperson, ihr Anker im Alltag. Ob Grundpflege, Medikamentengabe oder einfach ein gutes Gespräch – bei uns stehst du im Mittelpunkt, nicht die Bürokratie.",
     tasks: [
       { icon: "Heart", title: "Grundpflege & Betreuung", description: "Du unterstützt Seniorinnen und Senioren bei der täglichen Körperpflege, Ernährung und Mobilität – immer mit Würde, Geduld und Empathie. Jeder Mensch ist anders, und du gehst individuell auf die Bedürfnisse deiner Bewohner ein.", image: taskGrundpflegeImg },
@@ -163,8 +163,8 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Rettungsdienst in Berlin mit außertariflicher Bezahlung, planbaren Schichten und einem Arbeitgeber, der deine Leistung wertschätzt.",
     heroIntro: "Wir suchen Rettungssanitäter/innen mit Nervenstärke, Teamgeist und dem Willen, Leben zu retten.",
     heroImages: [opChirurgieImg],
-    salary: bisZu(WERT.rettung),
-    salaryDetail: EINORDNUNG,
+    salary: `${bisZu(WERT.rettung)} pro Stunde`,
+    salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
     jobIntroText: "Als Rettungssanitäter/in bei Persos bist du im Einsatz, wenn es zählt: auf dem RTW, im KTW oder in der Notaufnahme. Du sicherst die präklinische Versorgung, unterstützt Notärzte und bist die erste Anlaufstelle für Patienten in Notsituationen. Bei uns bekommst du planbare Schichten und Top Bezahlung – damit du dich voll auf deinen Job konzentrieren kannst.",
     tasks: [
       { icon: "Siren", title: "Notfalleinsätze", description: "Du fährst zu Notfällen in ganz Berlin und versorgst Patienten professionell und schnell am Einsatzort. Ob Verkehrsunfall, Herzinfarkt oder Sturz – du behältst die Ruhe und handelst entschlossen.", image: taskNotfalleinsatzImg },

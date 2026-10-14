@@ -1,4 +1,4 @@
-import { bisZu, EINORDNUNG, KURZ_FUSSNOTE } from "@/data/gehaelter";
+import { bisZu } from "@/data/gehaelter";
 import { useState, useEffect, useRef } from "react";
 import { imgSrc } from "@/lib/imageHelper";
 import { ResponsiveImg } from "@/components/shared/ImageVariants";
@@ -114,11 +114,10 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge, hoechstwer
               </h1>
               {hoechstwert !== undefined && (
                 <>
-                  <p className="font-heading font-bold text-[30px] md:text-[44px] leading-none text-white">
-                    {bisZu(hoechstwert)}
+                  <p className="font-heading font-bold text-[24px] md:text-[34px] leading-tight text-white">
+                    {bisZu(hoechstwert)} pro Stunde
                     <a href="#anzeige-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.45em] text-white/85 no-underline hover:text-white">*</a>
                   </p>
-                  <p className="mt-1 text-[13px] md:text-[15px] text-white/85">{EINORDNUNG}</p>
                 </>
               )}
             </AnimatedSection>
@@ -127,9 +126,6 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge, hoechstwer
                <p className="font-heading font-medium text-[15px] md:text-[18px] text-white/70 mb-3 lg:whitespace-nowrap">
                 {subheadline || "Mehr Lohn, Wunschdienstplan und jede Minute wird bezahlt."}
               </p>
-              {hoechstwert !== undefined && (
-                <p id="anzeige-hinweis" className="mb-4 max-w-xl text-[12px] text-white/75 leading-relaxed scroll-mt-24">* {KURZ_FUSSNOTE}</p>
-              )}
 
 
               <div className="flex flex-col sm:flex-row gap-3 mb-2">

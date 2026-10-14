@@ -1,5 +1,5 @@
 ---
-import { ANZEIGENGRUPPE } from '@/data/gehaelter';
+import { ANZEIGENGRUPPE, KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -28,6 +28,7 @@ const imageVariants = await getImageVariants();
     adsTrustCards={[{"icon": "🏥", "title": "Freie Einsatzwahl", "text": "Über 200 Berliner Einrichtungen stehen dir offen. Kliniken, Pflegeheime, ambulant. Du wählst was zu dir passt."}, {"icon": "💰", "title": "Außertarifliche Vergütung", "text": "Pflegeleasing Berlin bei Persos zahlt weit über dem Tarif. Dazu kommen steuerfreie Zuschläge für Nacht und Wochenende."}, {"icon": "📋", "title": "Wunschdienstplan", "text": "Ab Tag 1 bestimmst du deinen Dienstplan. Kein Einspringen ohne Zustimmung."}]}
     adsFaqs={[{"q": "Was bedeutet außertarifliche Vergütung beim Pflegeleasing?", "a": "Dein Gehalt liegt über dem, was der TV GVP als Mindestlohn vorschreibt. Es setzt sich aus Grundlohn, außertariflichen Bestandteilen und steuerfreien Zuschlägen zusammen. Die konkrete Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab. Alles wird im Vertrag festgehalten."}, {"q": "Habe ich beim Pflegeleasing wirklich eine Wahl, wo ich eingesetzt werde?", "a": "Ja. Wir besprechen jeden Einsatz vorher. Du kannst Einrichtungstypen, Stadtteile und Schichtzeiten angeben. Einsätze die nicht zu dir passen lehnst du ab. Ziel ist ein Match, der dauerhaft funktioniert."}, {"q": "Was unterscheidet Pflegeleasing von normaler Zeitarbeit?", "a": "Im Kern dasselbe. Du bist fest bei Persos angestellt und wirst in Berliner Einrichtungen eingesetzt. Der Begriff Pflegeleasing wird oft für längerfristige Einsätze verwendet. Bei uns zählen deine Bedingungen, nicht der Begriff."}]}
   />
+  <p id="anzeige-hinweis" class="container mx-auto px-4 py-6 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
   <section class="bg-slate-50 py-10 border-t border-slate-100">
     <div class="container mx-auto px-4 max-w-3xl">
       <p class="text-slate-500 text-[14px] leading-relaxed font-body">

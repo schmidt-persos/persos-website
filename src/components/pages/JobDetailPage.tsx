@@ -110,18 +110,12 @@ const JobDetailPage = ({ job }: Props) => {
             )}
           </AnimatedSection>
           {hoechst && (
-            <div className="mt-5 inline-flex flex-col gap-1 rounded-2xl border border-white/25 bg-slate-900/45 px-4 py-3 md:px-6 md:py-4 backdrop-blur-sm">
-              <p className="font-heading font-bold text-[30px] md:text-[44px] leading-none text-white">
-                Bis zu {euro(hoechst.wert)}
-                {hoechst.stern && (
-                  <a href={`#${FUSSNOTE_ID}`} aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.45em] text-white/85 no-underline hover:text-white">*</a>
-                )}
-              </p>
-              <p className="text-[13px] md:text-[15px] text-white/85">
-                {hoechst.stern ? "rechnerischer Bruttovergleichswert pro Stunde" : "Bruttostundenlohn"}
-                {hoechst.zusatz ? ` · ${hoechst.zusatz}` : ""}
-              </p>
-            </div>
+            <p className="mt-3 font-heading font-bold text-[22px] md:text-[32px] leading-tight text-white">
+              Bis zu {euro(hoechst.wert)} pro Stunde
+              {hoechst.stern && (
+                <a href={`#${FUSSNOTE_ID}`} aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.55em] text-white/85 no-underline hover:text-white">*</a>
+              )}
+            </p>
           )}
         </div>
       </section>

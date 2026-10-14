@@ -1,5 +1,5 @@
 ---
-import { ANZEIGENGRUPPE } from '@/data/gehaelter';
+import { ANZEIGENGRUPPE, KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -28,6 +28,7 @@ const imageVariants = await getImageVariants();
     adsTrustCards={[{"icon": "🔄", "title": "Maximale Flexibilität", "text": "Du bestimmst deine Verfügbarkeit. Wir finden passende Einsätze in Berliner Kliniken und Pflegeheimen."}, {"icon": "💶", "title": "Außertarifliche Bezahlung", "text": "Zeitarbeit Pflege Berlin zahlt bei Persos weit über Tarif. Zuschläge nach TV GVP plus individuelle Vereinbarung."}, {"icon": "🛡️", "title": "Volle Absicherung", "text": "Krankenversicherung, Rentenversicherung, Urlaubsanspruch. Alles wie in einer Festanstellung."}]}
     adsFaqs={[{"q": "Verdiene ich in der Zeitarbeit wirklich mehr als in der Festanstellung?", "a": "In der Regel ja. Dein Gehalt setzt sich aus Grundlohn nach TV GVP, außertariflichen Bestandteilen und steuerfreien Zuschlägen zusammen. Nachtdienste und Wochenenddienste werden zusätzlich vergütet. Was genau für dich herauskommt, besprechen wir konkret und ohne Schönrechnung."}, {"q": "Was bedeutet Wunschdienstplan in der Zeitarbeit konkret?", "a": "Du gibst an, welche Tage, Schichten und Einrichtungstypen du bevorzugst. Wir planen ausschließlich auf Basis deiner Angaben. Einsätze die nicht passen lehnst du ab, ohne Konsequenzen."}, {"q": "Was brauche ich um bei Persos anzufangen?", "a": "Deinen Berufsabschluss, deine Approbation und deine Vorstellungen. Keinen Lebenslauf, kein Anschreiben. Das Gespräch mit uns dauert 20 Minuten. Danach wissen beide Seiten ob es passt."}]}
   />
+  <p id="anzeige-hinweis" class="container mx-auto px-4 py-6 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
   <section class="bg-slate-50 py-10 border-t border-slate-100">
     <div class="container mx-auto px-4 max-w-3xl">
       <p class="text-slate-500 text-[14px] leading-relaxed font-body">

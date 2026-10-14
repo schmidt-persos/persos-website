@@ -1,4 +1,4 @@
-import { bisZu, bisZuKlein, WERT, EINORDNUNG, KURZ_FUSSNOTE } from "@/data/gehaelter";
+import { bisZu, bisZuKlein, WERT, KURZ_FUSSNOTE } from "@/data/gehaelter";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
@@ -125,7 +125,7 @@ const BerlinBerufeTabs = () => {
                       Deine Vorteile in Berlin
                     </div>
                     <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}<a href="#berlin-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="align-super text-[0.4em] font-medium text-slate-500 no-underline">*</a></div>
-                    <div className="text-[13px] font-body text-slate-600">{EINORDNUNG}</div>
+                    <div className="text-[13px] font-body text-slate-600">pro Stunde</div>
                   </div>
 
                   <div className="space-y-2">
@@ -173,7 +173,7 @@ const BerlinBerufeTabs = () => {
       </div>
       <div className="container mx-auto px-4 mt-6">
         <p className="text-[13px] text-slate-600">
-          Höchstwerte je Beruf: GKP {bisZuKlein(WERT.gkp)}* · Altenpflege {bisZuKlein(WERT.ap)}* · Fachweiterbildung {bisZuKlein(WERT.fwb)}* · OTA {bisZuKlein(WERT.ota)}* · Rettungssanitäter {bisZuKlein(WERT.rettung)}* · Pflegehilfe {bisZuKlein(WERT.hilfe)}* ({EINORDNUNG}).
+          Höchstwerte je Beruf: GKP {bisZuKlein(WERT.gkp)}* · Altenpflege {bisZuKlein(WERT.ap)}* · Fachweiterbildung {bisZuKlein(WERT.fwb)}* · OTA {bisZuKlein(WERT.ota)}* · Rettungssanitäter {bisZuKlein(WERT.rettung)}* · Pflegehilfe {bisZuKlein(WERT.hilfe)}* pro Stunde.
         </p>
         <p id="berlin-hinweis" className="mt-2 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
       </div>
