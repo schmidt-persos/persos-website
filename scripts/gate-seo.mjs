@@ -21,7 +21,7 @@
 //   --live — misst die Wirkung: echte Statuscodes, echter Apex, echtes Robots-Meta.
 //
 // Drei Zustaende: 0 sauber · 1 konnte nicht laufen · 2 Befund.
-import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -121,6 +121,11 @@ function lokal() {
   console.log(`  ${locs.length} Adressen in der Sitemap, ${geprueft} Seiten gelesen.`);
 
   stellenUndSchema(locs.filter((p) => seiteImBuild(p)).map((p) => ({ pfad: p, html: readFileSync(seiteImBuild(p), 'utf8') })));
+  // Lohnangaben auf ALLEN gebauten Seiten (auch noindex-Anzeigenseiten): die Anzeige zeigt dorthin.
+  const alle = [];
+  const lauf = (d) => { for (const n of readdirSync(d)) { const f = join(d, n); if (statSync(f).isDirectory()) lauf(f); else if (n.endsWith('.html')) alle.push({ pfad: '/' + f.slice(DIST.length + 1).replace(/index\.html$/, ''), html: readFileSync(f, 'utf8') }); } };
+  lauf(DIST);
+  lohnangaben(alle);
 
   console.log('\n3) Apex 308');
   hinweise.push('Apex (307/308) ist eine Vercel-Domain-Einstellung — nur mit --live pruefbar, hier UEBERSPRUNGEN.');
@@ -343,6 +348,30 @@ function stellenUndSchema(seiten) {
   Object.assign(messung, { titelAbgeschnitten: abgeschnitten.length });
   zeile(!abgeschnitten.length, `Seitentitel ohne Auslassungszeichen (${abgeschnitten.length} abgeschnitten)`);
   zeile(!einheitsGehalt && !gehaltFehler, `baseSalary je Stelle echt: ${[...gehaelter.values()].flat().length} Stellen mit Gehalt, groesste gleiche Gruppe ${groessteGruppe}, ${gehaltFehler} Formfehler`);
+}
+
+// ---------------------------------------------------------------- Lohnangaben
+// Vorgabe der Geschaeftsfuehrung 14.10.2026: Hoechstwert mit Sternchen, keine Prozent-/Monatswerte.
+// „60 % ueber Tarif", Persos-Monatswerte (3.600–6.200 €) und „+38 %"-Vergleiche duerfen nirgends mehr
+// stehen; ein Hoechstwert mit Sternchen nie in Titel, Beschreibung oder JSON-LD (SEO S-026).
+const TARIF_TABELLE = ['/blog/gkp-gehalt-berlin-2025/'];
+function lohnangaben(seiten) {
+  console.log('\n6) Lohnangaben (alle gebauten Seiten)');
+  const ALT = [/60\s?%\s?(ueber|über)\s?Tarif/i, /(3\.600|4\.200|4\.500|4\.800|5\.200|5\.400|5\.800|6\.000|6\.200)\s?€?\s?(brutto|\/Monat)/i, /\+\d{2}\s?%\s?(ueber|über)/i];
+  let alt = 0, kopf = 0;
+  for (const s of seiten) {
+    const text = sichtbarerText(s.html);
+    for (const r of ALT) if (r.test(text)) {
+      // Tarif-Tabelle (TV GVP 2025, mit Quellenhinweis im Artikel) ist keine Persos-Zahl — benannt statt verschwiegen.
+      if (TARIF_TABELLE.includes(s.pfad) && r === ALT[1]) { hinweise.push(`${s.pfad}: Monatswerte der TV-GVP-Tarif-Tabelle — BEKANNT (Quelle im Artikel, Primärquelle offen, U-033)`); continue; }
+      alt++; befunde.push(`${s.pfad}: alte Lohnangabe sichtbar (${text.match(r)[0]})`);
+    }
+    const titel = (s.html.match(/<title>([^<]*)<\/title>/) || [, ''])[1];
+    const beschr = (s.html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
+    if (/\d,\d\d\s?€|60\s?%/.test(titel + ' ' + beschr)) { kopf++; befunde.push(`${s.pfad}: Lohnzahl in Titel/Beschreibung`); }
+  }
+  zeile(!alt, `Keine alten Lohnangaben (60 %, Monatswerte) auf ${seiten.length} Seiten (${alt} Funde)`);
+  zeile(!kopf, `Keine Lohnzahl in Titel/Beschreibung (${kopf} Funde)`);
 }
 
 // ---------------------------------------------------------------- Ausgabe
