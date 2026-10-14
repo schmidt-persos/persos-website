@@ -1,3 +1,4 @@
+import { bisZu, WERT, EINORDNUNG, KURZ_FUSSNOTE } from "@/data/gehaelter";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
@@ -8,7 +9,7 @@ const BERUFE = [
   {
     id: "gkp", label: "GKP", icon: "🩺",
     full: "Gesundheits- & Krankenpfleger/in",
-    gehalt: "bis 5.200€", diff: "+38%",
+    gehalt: bisZu(WERT.gkp),
     color: "bg-sky-500",
     highlights: ["Alle Berliner Kliniken", "Wunschdienstplan ab Tag 1", "ITS/ZNA-Einsätze möglich"],
     jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
@@ -17,7 +18,7 @@ const BERUFE = [
   {
     id: "ap", label: "AP", icon: "🤝",
     full: "Altenpfleger/in",
-    gehalt: "bis 4.800€", diff: "+35%",
+    gehalt: bisZu(WERT.ap),
     color: "bg-blue-600",
     highlights: ["Pflegeheime & ambulant Berlin", "Wohnortnah eingesetzt", "Dauereinsätze möglich"],
     jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap",
@@ -26,7 +27,7 @@ const BERUFE = [
   {
     id: "fgkp", label: "FGKP", icon: "🎓",
     full: "Fachkraft mit Weiterbildung",
-    gehalt: "bis 5.800€", diff: "+48%",
+    gehalt: bisZu(WERT.fwb),
     color: "bg-indigo-600",
     highlights: ["ITS, Anästhesie, IMC, OP", "Höchste außertarifliche Vergütung", "Berlins Top-Kliniken"],
     jobHref: "/jobs/fgkp-its",
@@ -35,7 +36,7 @@ const BERUFE = [
   {
     id: "ota", label: "OTA", icon: "🔬",
     full: "Operationstechnische/r Assistent/in",
-    gehalt: "bis 5.400€", diff: "+42%",
+    gehalt: bisZu(WERT.ota),
     color: "bg-sky-600",
     highlights: ["OP-Pflege & Funktionsdienst", "Alle Berliner Klinik-Verbünde", "Direkteinsatz möglich"],
     jobHref: "/jobs/job-als-ota-op-schwester",
@@ -44,7 +45,7 @@ const BERUFE = [
   {
     id: "rettung", label: "Rettung", icon: "🚑",
     full: "RS / Notfallsanitäter/in",
-    gehalt: "bis 4.500€", diff: "+32%",
+    gehalt: bisZu(WERT.rettung),
     color: "bg-orange-500",
     highlights: ["Berliner Rettungsdienst", "Notaufnahmen & ZNA", "Flexible Einsatzplanung"],
     jobHref: "/jobs/job-als-rettungssanitaeter-in",
@@ -53,7 +54,7 @@ const BERUFE = [
   {
     id: "hilfe", label: "Hilfskräfte", icon: "🧑‍⚕️",
     full: "Pflegefachassistent/in & Helfer",
-    gehalt: "bis 3.600€", diff: "+28%",
+    gehalt: bisZu(WERT.hilfe),
     color: "bg-emerald-600",
     highlights: ["Top Bezahlung über Markt", "Alle Einrichtungstypen", "Einstieg auch ohne Vorerfahrung"],
     jobHref: "/jobs/job-als-pflegehelfer-in-ph",
@@ -123,12 +124,8 @@ const BerlinBerufeTabs = () => {
                     <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-slate-400 mb-1">
                       Deine Vorteile in Berlin
                     </div>
-                    <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}<PayAsterisk /></div>
-                    <div className="text-[13px] font-body text-slate-400">brutto/Monat<PayAsterisk /> inkl. steuerfreier Zuschläge</div>
-                  </div>
-
-                  <div className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-heading font-bold mb-6 ${b.color} text-white`}>
-                    Außertariflich {b.diff} über Tarif
+                    <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}<a href="#berlin-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="align-super text-[0.4em] font-medium text-slate-500 no-underline">*</a></div>
+                    <div className="text-[13px] font-body text-slate-600">{EINORDNUNG}</div>
                   </div>
 
                   <div className="space-y-2">
@@ -173,6 +170,12 @@ const BerlinBerufeTabs = () => {
           </div>
         </AnimatedSection>
 
+      </div>
+      <div className="container mx-auto px-4 mt-6">
+        <p className="text-[13px] text-slate-600">
+          Höchstwerte je Beruf: GKP {bisZu(WERT.gkp)}* · Altenpflege {bisZu(WERT.ap)}* · Fachweiterbildung {bisZu(WERT.fwb)}* · OTA {bisZu(WERT.ota)}* · Rettungssanitäter {bisZu(WERT.rettung)}* · Pflegehilfe {bisZu(WERT.hilfe)}* ({EINORDNUNG}).
+        </p>
+        <p id="berlin-hinweis" className="mt-2 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
       </div>
     </section>
   );

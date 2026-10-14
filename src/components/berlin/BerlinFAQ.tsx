@@ -10,7 +10,7 @@ import laraImg from "@/assets/team/lara.webp";
 const FAQS: { q: string; a: ReactNode }[] = [
   {
     q: "Was verdiene ich als GKP in der Berliner Zeitarbeit?",
-    a: <>Als GKP mit 3–5 Jahren Erfahrung kannst du bei Persos außertariflich bis zu 5.200€ brutto im Monat<PayAsterisk /> erzielen – inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich nach Qualifikation und Erfahrung. Das sind bis zu 38% mehr als im Berliner Festanstellungs-Durchschnitt.</>,
+    a: <>Als GKP bekommst du bei Persos eine außertarifliche Bezahlung, dazu steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich nach Qualifikation und Erfahrung; den Höchstwert nennt jede Stellenseite.</>,
   },
   {
     q: "Kostet mich die Vermittlung etwas?",
