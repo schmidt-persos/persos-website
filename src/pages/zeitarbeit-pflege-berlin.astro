@@ -1,4 +1,5 @@
 ---
+import { ANZEIGENGRUPPE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -20,6 +21,7 @@ const imageVariants = await getImageVariants();
     showAdsSections={true}
     adsKeywordPlural="Pflegekräfte in der Zeitarbeit"
     adsKeywordShort="Pflegekraft Zeitarbeit"
+    adsHoechstwert={ANZEIGENGRUPPE.pflegefachkraftMitZq}
     adsStat="48h"
     adsStatLabel="Bis zum Einsatzstart"
     adsSubheadline="Zeitarbeit Pflege Berlin. Mehr Freiheit, mehr Geld und echte Planbarkeit."

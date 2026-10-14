@@ -1,3 +1,4 @@
+import { bisZu, EINORDNUNG, KURZ_FUSSNOTE } from "@/data/gehaelter";
 import { useState, useEffect, useRef } from "react";
 import { imgSrc } from "@/lib/imageHelper";
 import { ResponsiveImg } from "@/components/shared/ImageVariants";
@@ -33,9 +34,11 @@ interface FachkraefteHeroProps {
   headline?: string;
   subheadline?: string;
   badge?: string;
+  /** Höchstwert der Anzeigengruppe (nur Anzeigen-Seiten) — dieselbe Zahl wie die Anzeige (L-003). */
+  hoechstwert?: number;
 }
 
-const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge }: FachkraefteHeroProps) => {
+const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge, hoechstwert }: FachkraefteHeroProps) => {
   const [current, setCurrent] = useState(0);
   // Alle Slides liegen inset-0 übereinander, sind also im Viewport — loading="lazy"
   // verschiebt hier nichts. Vorher luden deshalb alle 5 Fotos (~340 KB) sofort,
@@ -109,12 +112,24 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge }: Fachkrae
                   <>Examinierte<br /><span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">Pflegefachkraft in Berlin.</span></>
                 )}
               </h1>
+              {hoechstwert !== undefined && (
+                <>
+                  <p className="font-heading font-bold text-[30px] md:text-[44px] leading-none text-white">
+                    {bisZu(hoechstwert)}
+                    <a href="#anzeige-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="ml-0.5 align-super text-[0.45em] text-white/85 no-underline hover:text-white">*</a>
+                  </p>
+                  <p className="mt-1 text-[13px] md:text-[15px] text-white/85">{EINORDNUNG}</p>
+                </>
+              )}
             </AnimatedSection>
 
              <AnimatedSection>
                <p className="font-heading font-medium text-[15px] md:text-[18px] text-white/70 mb-3 lg:whitespace-nowrap">
                 {subheadline || "Mehr Lohn, Wunschdienstplan und jede Minute wird bezahlt."}
               </p>
+              {hoechstwert !== undefined && (
+                <p id="anzeige-hinweis" className="mb-4 max-w-xl text-[12px] text-white/75 leading-relaxed scroll-mt-24">* {KURZ_FUSSNOTE}</p>
+              )}
 
 
               <div className="flex flex-col sm:flex-row gap-3 mb-2">

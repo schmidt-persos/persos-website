@@ -39,6 +39,8 @@ interface FuerFachkraefteProps {
   hideFaq?: boolean;
   showAdsSections?: boolean;
   adsStat?: string;
+  /** Höchstwert der Anzeigengruppe im Hero (L-003). */
+  adsHoechstwert?: number;
   adsStatLabel?: string;
   adsSubheadline?: string;
   adsTrustCards?: { icon: string; title: string; text: string }[];
@@ -49,13 +51,13 @@ interface FuerFachkraefteProps {
   imageVariants?: ImageVariantMap;
 }
 
-const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort, adsKeywordPlural, imageVariants }: FuerFachkraefteProps = {}) => {
+const FuerFachkraefte = ({ headline, subheadline, badge, hideFaq, showAdsSections, adsStat, adsHoechstwert, adsStatLabel, adsSubheadline, adsTrustCards, adsFaqs, adsKeywordShort, adsKeywordPlural, imageVariants }: FuerFachkraefteProps = {}) => {
   const [quickApplyOpen, setQuickApplyOpen] = useState(false);
 return (
   <ImageVariantsProvider value={imageVariants}>
     <main>
       {/* SEKTION 1: HERO */}
-      <FachkraefteHero onOpenModal={() => setQuickApplyOpen(true)} headline={headline} subheadline={subheadline} badge={badge} />
+      <FachkraefteHero onOpenModal={() => setQuickApplyOpen(true)} headline={headline} subheadline={subheadline} badge={badge} hoechstwert={adsHoechstwert} />
 
       {/* SEKTIONEN 2-8: BENEFITS + CTAs (SchnellerPitch → CTA → DetailBenefits → QualKarten → CTA → WeitereVorteile → CTA) */}
       <BenefitsShowcase onOpenModal={() => setQuickApplyOpen(true)} />

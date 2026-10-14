@@ -1,4 +1,5 @@
 ---
+import { ANZEIGENGRUPPE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -20,6 +21,7 @@ const imageVariants = await getImageVariants();
     showAdsSections={true}
     adsKeywordPlural="Pflegefachkräfte"
     adsKeywordShort="Pflegefachkraft"
+    adsHoechstwert={ANZEIGENGRUPPE.pflegefachkraftOhneZq}
     adsStat="200+"
     adsStatLabel="Berliner Einrichtungen"
     adsSubheadline="Pflege Jobs in Berlin. Außertarifliche Vergütung. Wunschdienstplan ab Tag 1."
