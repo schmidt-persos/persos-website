@@ -1,4 +1,3 @@
-import { lohnSatz } from "@/data/gehaelter";
 import {
   googleRatingClaim,
   googleRatingClaimShort,
@@ -476,7 +475,7 @@ export const jobsData: JobData[] = [
     heroStats: "40+ Altenpfleger bei Persos • Top Bezahlung • Wertschätzung",
     introText: "Als examinierte Altenpflegekraft schenkst du älteren Menschen Würde, Lebensqualität und professionelle Pflege. Du bist Vertrauensperson, medizinische Fachkraft und oft der wichtigste Mensch im Leben deiner Bewohner.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("job-als-examinierte-altenpfleger-in-ap") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("job-als-examinierte-altenpfleger-in-ap") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
       googleRatingClaim,
@@ -518,7 +517,7 @@ export const jobsData: JobData[] = [
     heroStats: "80+ GKP bei Persos • Flexible Einsatzorte • Top-Konditionen",
     introText: "Als examinierte Pflegefachkraft bist du der Fels in der Brandung für Patienten und Angehörige. Deine Fachkompetenz und Menschlichkeit machen den Unterschied zwischen guter und exzellenter Versorgung.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
       googleRatingClaim,
@@ -561,7 +560,7 @@ export const jobsData: JobData[] = [
     heroStats: "Alle Altersgruppen willkommen • Quereinsteiger mit Anerkennung • Top Bezahlung",
     introText: "Du bist staatlich anerkannte Krankenschwester oder Krankenpfleger und suchst einen Arbeitgeber, der deine Erfahrung schätzt? Bei Persos bekommst du überdurchschnittliche Bezahlung und echte Anerkennung!",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("job-als-krankenschwester-und-krankenpfleger") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("job-als-krankenschwester-und-krankenpfleger") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – du bestimmst, wann du arbeitest",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
       googleRatingClaim,
@@ -641,7 +640,7 @@ export const jobsData: JobData[] = [
     categorySlug: "fachkraefte-wb",
     heroTagline: "Höchste Pflegestufe • Komplexe Fälle • Jede Sekunde zählt",
     heroStats: "Top-Gehalt • Modernste Intensivstationen • Elite-Team",
-    introText: `Du hast eine Fachweiterbildung oder einschlägige Erfahrung in der Intensivpflege (inkl. A&I Qualifikation) und suchst einen Arbeitgeber, der deine Expertise wertschätzt? Bei Persos verdienst du ${lohnSatz("job-als-imc-intensiv-kraft")} – weil du es kannst!`,
+    introText: `Du hast eine Fachweiterbildung oder einschlägige Erfahrung in der Intensivpflege (inkl. A&I Qualifikation) und suchst einen Arbeitgeber, der deine Expertise wertschätzt? Bei Persos wird deine Expertise außertariflich bezahlt – weil du es kannst!`,
     highlights: [
       "💰 Außertarifliche Bezahlung – Spezialisten verdienen mehr",
       "📅 Wunschdienstplan – maximale Flexibilität",
@@ -684,7 +683,7 @@ export const jobsData: JobData[] = [
     heroStats: "Top-Kliniken Berlin • Wunschdienstplan • 24/7 Ansprechpartner",
     introText: "Beatmungspflege ist das anspruchsvollste was die Pflege zu bieten hat. Du arbeitest mit beatmungspflichtigen Patienten, überwachst Beatmungsgeräte und triffst Entscheidungen die zählen. Persos bringt dich in die passende Einrichtung in Berlin, zahlt was du verdienst und lässt dich selbst bestimmen wann du arbeitest.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("job-in-wachkoma-beatmung") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("job-in-wachkoma-beatmung") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – auch Nacht- und Wochenenddienste nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – 24/7 erreichbar",
       googleRatingClaimShort,
@@ -892,7 +891,7 @@ export const jobsData: JobData[] = [
     heroStats: "Geriatrie-Fachkräfte bei Persos besonders gefragt • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Du hast die Fachweiterbildung Geriatrie abgeschlossen und weißt, dass ältere Menschen mehr brauchen als Grundpflege – sie brauchen Expertise. Bei Persos wirst du als Fachspezialist eingesetzt, fair bezahlt und gezielt in Berlins besten geriatrischen Einrichtungen vermittelt.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-geriatrie") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-geriatrie") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Früh, Spät, Nacht – du bestimmst deinen Rhythmus",
       "🤝 Fester Ansprechpartner – kennt den Geriatrie-Bereich, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1021,7 +1020,7 @@ export const jobsData: JobData[] = [
     heroStats: "ITS-Fachkräfte dringend gesucht • Bis zu 60% über Tarif • Top-Berliner Kliniken",
     introText: "Intensivpflege ist die Königsdisziplin der Pflege. Du pflegst beatmete, polytraumatisierte und kritisch kranke Patienten auf Spezialistenniveau. Deine Weiterbildung Anästhesie und Intensivpflege hat dich geprägt – und bei Persos öffnet sie dir die Türen zu Berlins besten Intensivstationen.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-its") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-its") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Intensivdienste in Berlins Top-Kliniken nach deinen Präferenzen",
       "🤝 Fester Ansprechpartner – versteht ITS-Alltag, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1064,7 +1063,7 @@ export const jobsData: JobData[] = [
     heroStats: "Neurologie-Fachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Du pflegst Menschen nach Schlaganfall, Schädel-Hirn-Trauma oder mit chronischen neurologischen Erkrankungen – und begleitest sie auf dem Weg zurück ins Leben. Neurologie und Rehabilitation ist einer der bedeutsamsten Bereiche der Pflege. Bei Persos wird dein spezialisiertes Wissen entsprechend vergütet.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-neurologie-rehabilitation") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-neurologie-rehabilitation") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Neurologische Stationen und Reha-Einrichtungen in ganz Berlin",
       "🤝 Fester Ansprechpartner – kennt dein Fachgebiet, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1107,7 +1106,7 @@ export const jobsData: JobData[] = [
     heroStats: "ZNA-Fachkräfte in Berlin sehr gesucht • Bis zu 60% über Tarif • Top-Kliniken",
     introText: "Die Zentrale Notaufnahme ist das Herzstück jedes Krankenhauses. Du triagierst, stabilisierst und priorisierst unter extremem Druck – und triffst dabei täglich Entscheidungen, die Leben retten. Mit deiner Fachweiterbildung Notfallpflege bist du in Berlin sehr gefragt. Bei Persos wird das entsprechend vergütet.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-notfallpflege") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-notfallpflege") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – ZNA-Dienste in Berlins Top-Notaufnahmen nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – kennt den ZNA-Alltag, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1150,7 +1149,7 @@ export const jobsData: JobData[] = [
     heroStats: "Onkologie-Fachkräfte Berlin stark gesucht • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Onkologische Pflege ist mehr als medizinische Versorgung – du begleitest Menschen durch die vielleicht schwerste Zeit ihres Lebens. Mit deiner Fachweiterbildung Onkologie kennst du Zytostatika, Nebenwirkungsmanagement und Palliativpflege. Dein Wissen rettet nicht nur Leben – es gibt Würde.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-onkologie") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-onkologie") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – onkologische Stationen und Tageskliniken in Berlin nach deinen Präferenzen",
       "🤝 Fester Ansprechpartner – versteht die Besonderheiten onkologischer Pflege, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1193,7 +1192,7 @@ export const jobsData: JobData[] = [
     heroStats: "OP-Pflegefachkräfte Berlin dringend gesucht • Bis zu 60% über Tarif • Top-OPs",
     introText: "OP-Pflege ist Präzisionsarbeit. Als Instrumentier- oder Circulations-Pflegekraft bist du integraler Teil jedes Eingriffs – deine Vorbereitung, dein Überblick und deine Fachkompetenz machen erfolgreiche Operationen erst möglich. Bei Persos wirst du für diese anspruchsvolle Arbeit entsprechend bezahlt.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-op-pflege") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-op-pflege") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – OP-Dienste in Berlins besten Kliniken nach deinen Präferenzen",
       "🤝 Fester Ansprechpartner – kennt den OP-Bereich, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1236,7 +1235,7 @@ export const jobsData: JobData[] = [
     heroStats: "Palliativfachkräfte in Berlin sehr gefragt • Bis zu 60% über Tarif • Sinnvolle Arbeit",
     introText: "Palliativpflege ist eine Berufung. Du begleitest Menschen am Ende ihres Lebens so, dass jeder letzte Moment Würde und Ruhe hat. Deine Fachweiterbildung Palliativpflege macht dich zu einem der wertvollsten Spezialisten im Pflegesystem – und bei Persos wird das wirklich honoriert.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-palliativ-hospiz") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-palliativ-hospiz") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Palliativstationen, Hospize und SAPV-Teams in Berlin nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – versteht die Besonderheiten der Palliativpflege, 24/7 erreichbar",
       googleRatingClaimTeam,
@@ -1279,7 +1278,7 @@ export const jobsData: JobData[] = [
     heroStats: "Psychiatrie-Fachkräfte in Berlin stark nachgefragt • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Psychiatrische Pflege ist eine der komplexesten und gesellschaftlich wichtigsten Disziplinen. Du pflegst Menschen in psychischen Krisen, begleitest sie durch die Behandlung und hilfst ihnen zurück in ein stabiles Leben. Deine Fachweiterbildung Psychiatrie ist in Berlin sehr gefragt – und bei Persos wirst du dafür bezahlt.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-psychiatrie") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-psychiatrie") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – psychiatrische Stationen und Tageskliniken in ganz Berlin",
       "🤝 Fester Ansprechpartner – versteht psychiatrische Besonderheiten, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1322,7 +1321,7 @@ export const jobsData: JobData[] = [
     heroStats: "Reha-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "In der Rehabilitation und Langzeitpflege begleitest du Menschen über lange Zeiträume – und erlebst echte Fortschritte. Du förderst Selbstständigkeit, erhältst Lebensqualität und arbeitest eng mit einem multidisziplinären Team zusammen. Deine Geduld und Fachkompetenz machen den Unterschied.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-rehabilitation-langzeit") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-rehabilitation-langzeit") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Reha-Einrichtungen und Langzeitpflegezentren in Berlin nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – kennt dein Fachgebiet, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1365,7 +1364,7 @@ export const jobsData: JobData[] = [
     heroStats: "Stroke-Unit-Fachkräfte in Berlin gesucht • Bis zu 60% über Tarif • Top-Kliniken",
     introText: "Auf der Stroke Unit zählt jede Minute. Du erkennst neurologische Verschlechterungen sofort, beherrschst Schlaganfall-spezifisches Monitoring und arbeitest im schnellsten medizinischen Team der Klinik. Deine Spezialisierung rettet Gehirnzellen – und bei Persos wird sie entsprechend vergütet.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("fgkp-stroke-unit") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("fgkp-stroke-unit") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Stroke Units in Berlins Top-Neurologiezentren",
       "🤝 Fester Ansprechpartner – versteht neurologische Akutpflege, 24/7 erreichbar",
       googleRatingClaimYou,
@@ -1409,7 +1408,7 @@ export const jobsData: JobData[] = [
     heroStats: "GKKP Anästhesie in Berlin sehr gefragt • Bis zu 60% über Tarif • Wunschdienstplan",
     introText: "Kinder in der Anästhesie zu begleiten ist eine der verantwortungsvollsten Aufgaben in der Pflege. Du verbindest kindgerechte Zuwendung mit hochspezialisiertem Anästhesie-Know-how – und gibst Kindern und Eltern in einem angstbesetzten Moment das Gefühl von Sicherheit.",
     highlights: [
-      `💰 Außertarifliche Bezahlung – ${lohnSatz("gkkp-anaesthesie") ?? "inkl. steuerfreier Zuschläge"}${lohnSatz("gkkp-anaesthesie") ? ", inkl. steuerfreier Zuschläge" : ""}`,
+      "💰 Außertarifliche Bezahlung – inkl. steuerfreier Zuschläge",
       "📅 Wunschdienstplan – Pädiatrische Anästhesie in Berlins Kinderkliniken nach deinen Wünschen",
       "🤝 Fester Ansprechpartner – kennt den pädiatrischen Anästhesiebereich, 24/7 erreichbar",
       googleRatingClaimYou,
