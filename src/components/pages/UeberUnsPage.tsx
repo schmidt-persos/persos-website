@@ -4,6 +4,7 @@ import unternehmensplanung from "@/assets/extern/unternehmensplanung.jpg";
 import berlinWilmersdorf from "@/assets/extern/berlin-wilmersdorf.jpg";
 import pflegeteamEinsatz from "@/assets/extern/pflegeteam-im-einsatz.jpg";
 import { useEffect, useState, useCallback } from "react";
+import StatsSectionV2 from "@/components/sections/home/StatsSectionV2";
 
 
 import { ArrowRight, MapPin, Clock, Mail, Phone, Linkedin } from "lucide-react";
@@ -22,7 +23,6 @@ import GradientText from "@/components/ui/GradientText";
 import GradientButton from "@/components/ui/GradientButton";
 import SectionLabel from "@/components/ui/SectionLabel";
 import AnimatedSection from "@/components/ui/AnimatedSection";
-import AnimatedCounter from "@/components/home/AnimatedCounter";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import { CheckmarkIcon, HeartHandsIcon, HandshakeStarIcon, DiamondCheckIcon } from "@/components/icons/UtilityIcons";
 
@@ -156,13 +156,6 @@ const usps = [
   "Persönlicher Kontakt statt Callcenter",
   "24/7 erreichbar – auch am Wochenende",
   "Gegründet und verwurzelt in Berlin",
-];
-
-const stats = [
-  { end: 120, suffix: "k+", label: "Besetzte Schichten" },
-  { end: 100, suffix: "+", label: "Partner-Einrichtungen" },
-  { end: 48, prefix: "<", suffix: "h", label: "Besetzungszeit" },
-  { end: 24, suffix: "/7", label: "Erreichbarkeit" },
 ];
 
 const UeberUns = () => {
@@ -388,20 +381,8 @@ useEffect(() => {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-16 bg-gradient-to-br from-slate-900 to-sky-900 relative overflow-hidden">
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((stat, i) => (
-              <AnimatedSection key={stat.label} delay={i * 100}>
-                <AnimatedCounter end={stat.end} suffix={stat.suffix} prefix={stat.prefix} />
-                <p className="text-white/50 text-sm mt-2 font-medium">{stat.label}</p>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Zahlen: dieselbe Sektion wie auf der Startseite (Owner 14.10.2026) */}
+      <StatsSectionV2 />
 
       {/* CTA */}
       <section className="py-16 md:py-24">

@@ -190,8 +190,14 @@ const GrosseKarte = ({ eintrag }: { eintrag: StatEintrag }) => {
  * gelegt — genau wie bei ClinicsTeaser.tsx:12. getImageVariants() laeuft nur
  * im Astro-Frontmatter; eine Island kann es nicht selbst aufrufen.
  */
-const StatsSectionV2 = ({ imageVariants }: { imageVariants?: ImageVariantMap } = {}) => {
-  const [schichten, partner, besetzung, hotline] = STATS;
+const StatsSectionV2 = ({
+  imageVariants,
+  fuerEinrichtungen = false,
+}: { imageVariants?: ImageVariantMap; fuerEinrichtungen?: boolean } = {}) => {
+  const [s0, p0, besetzung, hotline] = STATS;
+  // Auf /einrichtungen: Sie-Form, und der Partner-Link zeigte auf die Seite selbst.
+  const schichten = fuerEinrichtungen && s0.textSie ? { ...s0, text: s0.textSie } : s0;
+  const partner = fuerEinrichtungen ? { ...p0, link: undefined } : p0;
 
   return (
     <ImageVariantsProvider value={imageVariants}>

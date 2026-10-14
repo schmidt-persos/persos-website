@@ -36,6 +36,7 @@ import ServiceCards from "@/components/kliniken/ServiceCards";
 import KlinikenAnfrageForm from "@/components/kliniken/KlinikenAnfrageForm";
 import BjoernSection from "@/components/shared/BjoernSection";
 import SocialProofSection from "@/components/shared/SocialProofSection";
+import StatsSectionV2 from "@/components/sections/home/StatsSectionV2";
 
 const FuerKlinikenEinrichtungen = () => {
 return (
@@ -48,6 +49,8 @@ return (
       <BjoernSection variant="primary" />
       <FacilityTypesSection />
       <SocialProofSection variant="b2b" />
+      {/* Zahlen: dieselbe Sektion wie auf der Startseite, in der Sie-Form (Owner 14.10.2026) */}
+      <StatsSectionV2 fuerEinrichtungen />
       <BjoernSection variant="secondary" />
       <ProcessSection />
       <ServicesSection />

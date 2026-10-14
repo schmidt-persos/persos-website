@@ -1,3 +1,5 @@
+import { euroKurz, HOECHSTER_WERT } from './gehaelter';
+
 /**
  * Die eine Quelle fuer die beiden Vertrauens-Sektionen der Startseite:
  * "Zahlen, die fuer sich sprechen" und "Was dich bei uns erwartet".
@@ -13,10 +15,10 @@
  * OFFEN (Owner): 100+ oder 200+? Hier steht bewusst der konservativere Wert,
  * bis das entschieden ist. Ebenso der Zeitbezug zu den 120.000 Schichten.
  *
- * WORTLAUT: "bis zu 60 %" ist Pflicht, nicht Geschmack — PERSOS_STANDARD.md:319-330
- * erlaubt nur "bis zu 60% ueber Tariflohn*", und das Sternchen muss auf das
- * Gesamtverguetungsmodell zeigen (PayAsterisk). Eine unbedingte Angabe waere
- * eine irrefuehrende geschaeftliche Handlung.
+ * WORTLAUT LOHN (Geschaeftsfuehrung 14.10.2026): keine Prozentangabe ("60 % ueber
+ * Tarif" ist entfallen), sondern der hoechste Hoechstwert aus gehaelter.ts mit
+ * Sternchen auf das Gesamtverguetungsmodell (PayAsterisk) — dieselbe Zahl wie im
+ * Hero der Startseite.
  *
  * LINKZIELE: nur gemessene Anker. Auf /pflegekraefte existiert allein
  * id="bewerbung", auf /einrichtungen id="anfrage" / "arbeitnehmerueberlassung"
@@ -38,6 +40,8 @@ export interface StatEintrag {
   suffix?: string;
   label: string;
   text: string;
+  /** Fassung in der Sie-Form fuer die Einrichtungen-Seite (dort spricht die Seite ihre Leser mit Sie an). */
+  textSie?: string;
   link?: TrustLink;
 }
 
@@ -55,6 +59,7 @@ export const STATS: readonly StatEintrag[] = [
     suffix: '+',
     label: 'Schichten besetzt',
     text: 'Weil hinter jeder Schicht ein Mensch steht: Dank dir und unserem Netzwerk sorgen wir täglich für eine verlässliche Versorgung in Pflegeeinrichtungen und Kliniken.',
+    textSie: 'Weil hinter jeder Schicht ein Mensch steht: Mit unserem Netzwerk sorgen wir täglich für eine verlässliche Versorgung in Pflegeeinrichtungen und Kliniken.',
   },
   {
     id: 'partner',
@@ -109,7 +114,7 @@ export const BENEFITS: readonly BenefitEintrag[] = [
   {
     id: 'verguetung',
     vorsatz: 'bis zu',
-    highlight: '60 % über Tarif',
+    highlight: `${euroKurz(HOECHSTER_WERT)} pro Stunde`,
     sternchen: true,
     titel: 'Top-Bezahlung',
     text: 'Du erhältst eine Vergütung deutlich über dem Marktdurchschnitt – für deine wertvolle Arbeit.',

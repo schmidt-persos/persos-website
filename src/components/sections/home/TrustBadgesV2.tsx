@@ -18,9 +18,8 @@ import '@/components/trust/trust-assets.css';
  *
  * ZWEI ABWEICHUNGEN VOM MOCKUP, beide begruendet:
  *
- * 1. "bis zu 60 % ueber Tarif" statt "60% ueber Tarif". PERSOS_STANDARD.md:319-330
- *    laesst nur die eingeschraenkte Form zu, und der Hero sagt sie bereits
- *    (HeroSection.tsx:25). Eine unbedingte Spitzenangabe waere irrefuehrend.
+ * 1. Lohn als Hoechstwert pro Stunde mit Sternchen statt "60% ueber Tarif"
+ *    (Geschaeftsfuehrung 14.10.2026: keine Prozentangaben; Zahl aus gehaelter.ts).
  *
  * 2. Kein "Mehr erfahren" an jeder Karte. Acht gleichlautende Links sind fuer
  *    Screenreader und Suchmaschinen wertlos, und gemessen gibt es die Ziele gar

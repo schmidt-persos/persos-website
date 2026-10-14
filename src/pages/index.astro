@@ -2,9 +2,9 @@
 import { KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/sections/home/HeroSection.tsx';
-import TrustBadges from '../components/sections/home/TrustBadges.tsx';
+import TrustBadgesV2 from '../components/sections/home/TrustBadgesV2.tsx';
 import ClinicsTeaser from '../components/sections/home/ClinicsTeaser.tsx';
-import StatsSection from '../components/sections/home/StatsSection.tsx';
+import StatsSectionV2 from '../components/sections/home/StatsSectionV2.tsx';
 import FinalCTA from '../components/sections/home/FinalCTA.tsx';
 import GoogleReviews from '../components/shared/GoogleReviews.astro';
 import { buildReviewSchema } from '@/data/reviewStats';
@@ -92,10 +92,10 @@ const localBusinessSchema = buildReviewSchema({
   <div class="-mt-[100svh] md:mt-0">
     <HeroSection heroSlides={heroSlides} client:load />
   </div>
-  <TrustBadges client:visible />
+  <TrustBadgesV2 imageVariants={imageVariants} client:visible />
   <ClinicsTeaser imageVariants={imageVariants} client:visible />
   <GoogleReviews />
-  <StatsSection client:visible />
+  <StatsSectionV2 imageVariants={imageVariants} client:visible />
   <FinalCTA client:visible />
   <p id="hoechstwert-hinweis" class="container mx-auto px-4 py-6 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
 </BaseLayout>
