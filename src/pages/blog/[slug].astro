@@ -29,7 +29,7 @@ const articleSchema = {
   "description": post.data.description,
   "datePublished": post.data.pubDate,
   "author": { "@type": "Organization", "name": "PERSOS Personal Services GmbH", "url": "https://www.persos-personal.de" },
-  "publisher": { "@type": "Organization", "name": "PERSOS Personal Services GmbH", "logo": { "@type": "ImageObject", "url": "https://www.persos-personal.de/logo-persos.png" } },
+  "publisher": { "@type": "Organization", "name": "PERSOS Personal Services GmbH", "logo": { "@type": "ImageObject", "url": "https://www.persos-personal.de/persos-logo.png" } },
   "image": post.data.heroImage ? new URL(post.data.heroImage.src, Astro.site).href : new URL("/og-persos.png", Astro.site).href,
   "mainEntityOfPage": { "@type": "WebPage", "@id": `https://www.persos-personal.de/blog/${post.slug}/` }
 };
@@ -48,7 +48,7 @@ const breadcrumbSchema = {
 <BaseLayout
   title={clamp(post.data.seoTitle ?? post.data.title, TITLE_MAX - 9) + ' | PERSOS'}
   description={clamp(post.data.description, DESCRIPTION_MAX)}
-  ogTitle={`${post.data.title} | PERSOS Pflege-Ratgeber`}
+  ogTitle={post.data.title}
   structuredData={[articleSchema, breadcrumbSchema] as any}
 >
 

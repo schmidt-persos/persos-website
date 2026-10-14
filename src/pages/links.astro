@@ -2,11 +2,12 @@
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import { bisZu, WERT, KURZ_FUSSNOTE } from '@/data/gehaelter';
-import logoZeichen from '@/assets/logo-persos.webp';
+import schriftlogo from '@/assets/persos-logo.webp';
 
-// Quadratisches Persos-Zeichen für den runden Ring; vorher zeigte <img> auf /persos-logo.webp,
-// die es in public/ nie gab (live 404). 144 px = 2× für den 72-px-Ring.
-const logo = await getImage({ src: logoZeichen, width: 144, height: 144, format: 'webp' });
+// Blaues Schriftlogo auf weißer Fläche (Owner 14.10.: überall das Schriftlogo, kein 3D-Logo).
+// Vorher zeigte <img> auf /persos-logo.webp, die es in public/ nie gab (live 404).
+// Originalgröße 300 px — größer würde es unscharf.
+const logo = await getImage({ src: schriftlogo, width: 300, format: 'webp' });
 
 const BASE = "https://www.persos-personal.de";
 
@@ -102,12 +103,17 @@ const ctaLinks = [
     <title>Persos Personal – Pflegejobs Berlin</title>
     <meta name="description" content="Pflegejobs Berlin – außertariflich bezahlt. Wähle deinen Job und bewirb dich in 30 Sekunden." />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" href="/logo-persos.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- OG für Instagram Link-in-Bio -->
     <meta property="og:title" content="Persos Personal – Pflegejobs Berlin" />
     <meta property="og:description" content="Außertariflich bezahlt. Wunschdienstplan. Kein Einspringen." />
-    <meta property="og:image" content="https://www.persos-personal.de/logo-persos.png" />
+    <meta property="og:image" content="https://www.persos-personal.de/og-persos.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Persos Personal Logo" />
     <meta property="og:url" content="https://www.persos-personal.de/links" />
 
     <style>
@@ -175,24 +181,18 @@ const ctaLinks = [
         animation: fadeUp 0.6s ease both;
       }
 
-      .logo-ring {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--blue), var(--orange));
-        padding: 2px;
-        margin-bottom: 14px;
-        box-shadow: 0 0 32px rgba(249,115,22,0.25);
+      .logo-flaeche {
+        background: #fff;
+        border-radius: 16px;
+        padding: 10px 22px;
+        margin-bottom: 16px;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.28), 0 0 0 1px rgba(255,255,255,0.08);
       }
 
-      .logo-ring img {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        object-fit: contain;
-        background: #fff;
-        padding: 8px;
-        box-sizing: border-box;
+      .logo-flaeche img {
+        display: block;
+        width: 180px;
+        height: auto;
       }
 
       .handle {
@@ -514,8 +514,8 @@ const ctaLinks = [
 
       <!-- Header -->
       <header class="header">
-        <div class="logo-ring">
-          <img src={logo.src} width="72" height="72" alt="Persos Personal" />
+        <div class="logo-flaeche">
+          <img src={logo.src} width="180" height="75" alt="Persos Personal" />
         </div>
         <p class="handle">@persos.personal</p>
         <h1 class="brand-name">Persos Personal</h1>
