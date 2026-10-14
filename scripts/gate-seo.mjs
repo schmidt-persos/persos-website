@@ -300,6 +300,8 @@ function stellenUndSchema(seiten) {
         const sig = JSON.stringify([v.value, v.minValue, v.maxValue, v.unitText]);
         gehaelter.set(sig, [...(gehaelter.get(sig) ?? []), s.pfad]);
       }
+      // Hoechstwert mit Sternchen (rechnerischer Bruttovergleichswert) nie in strukturierten Daten (SEO S-026).
+      if (/\d,\d\d\s?€\*|Bruttovergleichswert/.test(JSON.stringify(x))) befunde.push(`${s.pfad}: Vergleichswert im Schema (${x['@type']})`);
       // Schema-Inhalt muss auf der Seite stehen; FAQ-Rich-Results gibt es fuer PERSOS ohnehin nicht.
       if (x['@type'] === 'FAQPage') {
         const fehlt = (x.mainEntity ?? []).filter((q) => !text.includes(String(q.name).replace(/\s+/g, ' ').trim()));
