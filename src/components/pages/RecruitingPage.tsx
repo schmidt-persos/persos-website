@@ -107,7 +107,7 @@ const RecruitingPage = ({ data }: Props) => {
 
         <div className="relative z-10 container mx-auto px-4 py-24 md:py-32">
           <div className="max-w-2xl">
-            <AnimatedSection><SectionLabel className="text-white/80 mb-4">Deine Karriere bei Persos</SectionLabel></AnimatedSection>
+            <AnimatedSection><SectionLabel hell className="mb-4">Deine Karriere bei Persos</SectionLabel></AnimatedSection>
             <AnimatedSection delay={100}>
               <h1 className="font-heading font-extrabold text-[32px] md:text-[48px] lg:text-[56px] leading-[1.1] tracking-[-0.02em] text-white mb-4">{data.heroH1}</h1>
             </AnimatedSection>
