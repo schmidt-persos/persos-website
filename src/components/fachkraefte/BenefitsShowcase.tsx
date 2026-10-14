@@ -276,7 +276,7 @@ const QualifikationsKarten = () => {
                 {active.jobs.map((job, i) => (
                   <motion.a
                     key={job.slug}
-                    href={`/jobs/${job.slug}`}
+                    href={`/jobs/${job.slug}/`}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.045, duration: 0.2, ease: QUAL_EASE }}

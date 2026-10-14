@@ -7,10 +7,10 @@ import GradientButton from "@/components/ui/GradientButton";
 import logoPersos from "@/assets/persos-logo.webp";
 
 const TOP_JOBS = [
-  { label: "GKP Jobs Berlin", href: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp" },
-  { label: "Altenpfleger/in", href: "/jobs/job-als-examinierte-altenpfleger-in-ap" },
-  { label: "ITS / Intensivpflege", href: "/jobs/fgkp-its" },
-  { label: "Rettungsdienst", href: "/jobs/job-als-rettungssanitaeter-in" },
+  { label: "GKP Jobs Berlin", href: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/" },
+  { label: "Altenpfleger/in", href: "/jobs/job-als-examinierte-altenpfleger-in-ap/" },
+  { label: "ITS / Intensivpflege", href: "/jobs/fgkp-its/" },
+  { label: "Rettungsdienst", href: "/jobs/job-als-rettungssanitaeter-in/" },
 ];
 
 const NotFoundPage = () => {

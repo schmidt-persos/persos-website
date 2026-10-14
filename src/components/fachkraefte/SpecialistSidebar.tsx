@@ -196,7 +196,7 @@ export const SpecialistSidebar = () => {
               {active.jobs.map((job, i) => (
                 <motion.a
                   key={job.slug}
-                  href={`/jobs/${job.slug}`}
+                  href={`/jobs/${job.slug}/`}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04, duration: 0.2, ease: EASE }}

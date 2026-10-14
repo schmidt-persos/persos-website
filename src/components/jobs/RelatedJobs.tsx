@@ -37,7 +37,7 @@ const RelatedJobs = ({ currentSlug, categorySlug, category }: RelatedJobsProps) 
             return (
               <AnimatedSection key={job.slug} delay={i * 80}>
                 <a
-                  href={`/jobs/${job.slug}`}
+                  href={`/jobs/${job.slug}/`}
                   className="block persos-card overflow-hidden group h-full"
                 >
                   <div className="relative h-[180px] overflow-hidden">

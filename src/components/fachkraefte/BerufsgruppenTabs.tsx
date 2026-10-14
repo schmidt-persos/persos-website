@@ -229,7 +229,7 @@ const BerufsgruppenTabs = () => {
             {(JOBS_BY_KAT[kat.id] || []).map((job, i) => (
               <a
                 key={`${job.slug}-${i}`}
-                href={`/jobs/${job.slug}`}
+                href={`/jobs/${job.slug}/`}
                 className="persos-reveal-line group relative rounded-xl overflow-hidden flex items-center gap-4 border border-slate-100 bg-white hover:border-sky-200 hover:shadow-[0_4px_24px_rgba(14,165,233,0.10)] transition-all duration-200 p-3"
               >
                 {/* Job thumbnail */}

@@ -178,7 +178,7 @@ const Header = () => {
                           {getJobsForGroup(gi).map((job) => (
                             <a
                               key={`${job.slug}-${job.shortTitle}`}
-                              href={`/jobs/${job.slug}`}
+                              href={`/jobs/${job.slug}/`}
                               className="flex items-center gap-2 text-[13px] text-slate-600 py-1.5 px-2 -mx-2 rounded-lg hover:bg-sky-50 hover:text-sky-600 transition-all duration-150 group"
                             >
                               <ChevronRight className="w-3 h-3 text-slate-300 group-hover:text-sky-400 shrink-0 transition-colors" />
@@ -367,7 +367,7 @@ const Header = () => {
                 {getJobsForGroup(mobileTab).map((job) => (
                   <a
                     key={`mob-${job.slug}-${job.shortTitle}`}
-                    href={`/jobs/${job.slug}`}
+                    href={`/jobs/${job.slug}/`}
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-sky-50 group transition-colors"
                   >

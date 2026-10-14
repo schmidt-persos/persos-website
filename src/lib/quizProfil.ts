@@ -42,7 +42,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "Die höchste außertarifliche\nVergütung in Berlin.*",
         subline: "Als ITS-Fachkraft bist du das gefragteste Profil auf dem Berliner Pflegemarkt.",
         vorteile: ["Außertariflich – weit über dem TV GVP-Minimum", "Berlins führende ITS-Kliniken & Unikliniken", "Wunschdienstplan: Nacht, Tag oder gemischt", "Kein ungeplantes Einspringen"],
-        jobHref: "/jobs/fgkp-its", jobLabel: "ITS-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/fgkp-its/", jobLabel: "ITS-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-anaesthesie": {
         label: "FGKP Anästhesie",
@@ -50,7 +50,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "Anästhesie-Fachkraft.\nAußertariflich bezahlt.*",
         subline: "Berliner OP-Kliniken suchen dich dauerhaft. Dein Profil setzt Bedingungen – nicht umgekehrt.",
         vorteile: ["Außertarifliche Vergütung über TV GVP", "Führende Berliner OP- & Anästhesie-Einrichtungen", "Wunschdienstplan ab Tag 1", "Kein Einspringen, kein Druck"],
-        jobHref: "/jobs/gkkp-anaesthesie", jobLabel: "Anästhesie-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/gkkp-anaesthesie/", jobLabel: "Anästhesie-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-imc": {
         label: "FGKP IMC",
@@ -58,7 +58,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "IMC-Fachkraft.\nAußertariflich in Berlin.*",
         subline: "Berlins größte Klinikverbünde suchen IMC-Fachkräfte. Du wählst, wo du arbeitest.",
         vorteile: ["Außertarifliche Vergütung", "Alle großen Berliner Kliniken", "Wunschdienstplan", "Wohnortnahe Einsätze möglich"],
-        jobHref: "/jobs/fgkp-imc", jobLabel: "IMC-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/fgkp-imc/", jobLabel: "IMC-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-op": {
         label: "FGKP OP-Pflege",
@@ -66,7 +66,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "OP-Pflege.\nAußertariflich in Bestlage.*",
         subline: "Führende Berliner OP-Einrichtungen. Dein Wunschdienstplan, deine Einrichtung.",
         vorteile: ["Außertarifliche Vergütung", "Viele Berliner OP-Einrichtungen zur Wahl", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
-        jobHref: "/jobs/fgkp-op-pflege", jobLabel: "OP-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/fgkp-op-pflege/", jobLabel: "OP-Jobs ansehen", isFachkraft: true,
       },
       "fgkp-notfall": {
         label: "FGKP Notfallpflege",
@@ -74,7 +74,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "ZNA-Fachkraft.\nAußertariflich bezahlt.*",
         subline: "Berliner Notaufnahmen & ZNA. Du entscheidest welche – und wann.",
         vorteile: ["Außertarifliche Vergütung", "Berliner Notaufnahmen & ZNA", "Wunschdienstplan", "200+ Einrichtungen zur Wahl"],
-        jobHref: "/jobs/fgkp-notfallpflege", jobLabel: "ZNA-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/fgkp-notfallpflege/", jobLabel: "ZNA-Jobs ansehen", isFachkraft: true,
       },
     };
     return map[f] || {
@@ -95,7 +95,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP mit ITS-Erfahrung.\nDas stärkste Profil in Berlin.*",
         subline: "Kinderkliniken + ITS-Erfahrung: du bist das wertvollste Profil auf dem Markt.",
         vorteile: ["Höchste außertarifliche Vergütung", "Kinderkliniken + ITS-Einsätze möglich", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
-        jobHref: "/jobs/gkkp-its-erwachsene", jobLabel: "GKKP ITS-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/gkkp-its-erwachsene/", jobLabel: "GKKP ITS-Jobs ansehen", isFachkraft: true,
       },
       "gkkp-anaesthesie": {
         label: "GKKP Anästhesie",
@@ -103,7 +103,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP Anästhesie.\nAußertariflich bezahlt.*",
         subline: "Anästhesie-Erfahrung als GKKP – in Berlin dauerhaft gefragt.",
         vorteile: ["Außertarifliche Vergütung", "Alle Berliner Anästhesie-Kliniken", "Wunschdienstplan", "Kein Einspringen"],
-        jobHref: "/jobs/gkkp-anaesthesie", jobLabel: "GKKP Anästhesie-Jobs", isFachkraft: true,
+        jobHref: "/jobs/gkkp-anaesthesie/", jobLabel: "GKKP Anästhesie-Jobs", isFachkraft: true,
       },
       "gkkp-imc": {
         label: "GKKP IMC",
@@ -111,7 +111,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP IMC.\nAußertariflich in Berlin.*",
         subline: "Deine IMC-Erfahrung als GKKP öffnet die besten Berliner Kliniken.",
         vorteile: ["Außertarifliche Vergütung", "Kinderkliniken & IMC-Einsätze", "Wunschdienstplan", "200+ Einrichtungen"],
-        jobHref: "/jobs/gkkp-imc", jobLabel: "GKKP IMC-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/gkkp-imc/", jobLabel: "GKKP IMC-Jobs ansehen", isFachkraft: true,
       },
       "gkkp-allgemein": {
         label: "GKKP",
@@ -119,7 +119,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP.\nAußertariflich bezahlt.*",
         subline: "Kinderkrankenpflege in ganz Berlin. Dein Wunschdienstplan, deine Klinik.",
         vorteile: ["Außertarifliche Vergütung", "Alle Berliner Kinderkliniken", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
-        jobHref: "/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp", jobLabel: "GKKP-Jobs ansehen", isFachkraft: true,
+        jobHref: "/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp/", jobLabel: "GKKP-Jobs ansehen", isFachkraft: true,
       },
     };
     return map[g] || map["gkkp-allgemein"];
@@ -133,7 +133,7 @@ export function getProfil(answers: AnswerMap): Profil {
 ${bisZu(WERT.gkp)}*`,
       subline: "Wunschdienstplan. Kein Einspringen. Nachtdienste steuerfrei.",
       vorteile: [`Außertariflich – ${bisZu(WERT.gkp)}* pro Stunde`, "Wunschdienstplan: du entscheidest", "Kein ungeplantes Einspringen", "Nachtdienste brutto = netto (§ 3 EStG)"],
-      jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", jobLabel: "GKP-Jobs ansehen", isFachkraft: true,
+      jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/", jobLabel: "GKP-Jobs ansehen", isFachkraft: true,
     },
     ap: {
       label: "Altenpfleger/in",
@@ -141,7 +141,7 @@ ${bisZu(WERT.gkp)}*`,
       headline: "Außertariflich.\nAltenpflege ohne Dauerstress.*",
       subline: "Dein Plan, deine Einrichtung, deine Bedingungen. Ab Tag 1.",
       vorteile: [`Außertariflich – ${bisZu(WERT.ap)}* pro Stunde`, "Pflegeheime & ambulant: deine Wahl", "Wunschdienstplan – du entscheidest", "Kein ungeplantes Einspringen"],
-      jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap", jobLabel: "AP-Jobs ansehen", isFachkraft: true,
+      jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap/", jobLabel: "AP-Jobs ansehen", isFachkraft: true,
     },
     ota: {
       label: "OTA",
@@ -149,7 +149,7 @@ ${bisZu(WERT.gkp)}*`,
       headline: "OTA.\nAußertariflich in Berlin.*",
       subline: "Viele Berliner OP-Einrichtungen. Wunschdienstplan. Du wählst die Einrichtung.",
       vorteile: ["Außertarifliche Vergütung", "Führende Berliner OP-Einrichtungen", "Wunschdienstplan ab Tag 1", "Kein Einspringen"],
-      jobHref: "/jobs/job-als-ota-op-schwester", jobLabel: "OTA-Jobs ansehen", isFachkraft: true,
+      jobHref: "/jobs/job-als-ota-op-schwester/", jobLabel: "OTA-Jobs ansehen", isFachkraft: true,
     },
     rettung: {
       label: "Rettungsdienst",
@@ -157,7 +157,7 @@ ${bisZu(WERT.gkp)}*`,
       headline: "Rettungsdienst.\nAußertariflich bezahlt.*",
       subline: "Notaufnahmen, ZNA, Rettung – planbar und fair vergütet.",
       vorteile: ["Außertarifliche Vergütung", "Notaufnahmen & ZNA in ganz Berlin", "Planbare Schichten nach Wunsch", "200+ Berliner Einrichtungen"],
-      jobHref: "/jobs/job-als-rettungssanitaeter-in", jobLabel: "Rettungsdienst-Jobs ansehen", isFachkraft: true,
+      jobHref: "/jobs/job-als-rettungssanitaeter-in/", jobLabel: "Rettungsdienst-Jobs ansehen", isFachkraft: true,
     },
     hilfskraft: {
       label: "Pflegeassistent/in",
@@ -165,7 +165,7 @@ ${bisZu(WERT.gkp)}*`,
       headline: "Top Bezahlung.\nDirekt. Ohne Umwege.*",
       subline: "Kein Lebenslauf. Kein Warten. Einstieg oft in 48 Stunden.",
       vorteile: ["Top Bezahlung über Marktdurchschnitt", "Kein Lebenslauf nötig", "Planbare Einsätze, kein Dauerstress", "Persönliche Betreuung durch Team Persos"],
-      jobHref: "/jobs/job-als-pflegehelfer-in-ph", jobLabel: "Hilfskraft-Jobs ansehen", isFachkraft: false,
+      jobHref: "/jobs/job-als-pflegehelfer-in-ph/", jobLabel: "Hilfskraft-Jobs ansehen", isFachkraft: false,
     },
     mfa: {
       label: "MFA",
@@ -173,7 +173,7 @@ ${bisZu(WERT.gkp)}*`,
       headline: "MFA.\nTop Bezahlt in Berlin.*",
       subline: "MVZ, Praxen, ambulante Einrichtungen – flexible Einsätze nach deinem Plan.",
       vorteile: ["Top Bezahlung über Marktdurchschnitt", "MVZ, Praxen & ambulant in Berlin", "Flexible Arbeitszeiten nach Wunsch", "Persönliche Betreuung durch Team Persos"],
-      jobHref: "/jobs/medizinische-fachangestellte-mfa", jobLabel: "MFA-Jobs ansehen", isFachkraft: false,
+      jobHref: "/jobs/medizinische-fachangestellte-mfa/", jobLabel: "MFA-Jobs ansehen", isFachkraft: false,
     },
     other: {
       label: "Pflegekraft",

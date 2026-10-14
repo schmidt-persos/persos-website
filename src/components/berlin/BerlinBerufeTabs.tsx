@@ -12,7 +12,7 @@ const BERUFE = [
     gehalt: bisZu(WERT.gkp),
     color: "bg-sky-500",
     highlights: ["Alle Berliner Kliniken", "Wunschdienstplan ab Tag 1", "ITS/ZNA-Einsätze möglich"],
-    jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
+    jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/",
     offene: 12,
   },
   {
@@ -21,7 +21,7 @@ const BERUFE = [
     gehalt: bisZu(WERT.ap),
     color: "bg-blue-600",
     highlights: ["Pflegeheime & ambulant Berlin", "Wohnortnah eingesetzt", "Dauereinsätze möglich"],
-    jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap",
+    jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap/",
     offene: 8,
   },
   {
@@ -30,7 +30,7 @@ const BERUFE = [
     gehalt: bisZu(WERT.fwb),
     color: "bg-indigo-600",
     highlights: ["ITS, Anästhesie, IMC, OP", "Höchste außertarifliche Vergütung", "Berlins Top-Kliniken"],
-    jobHref: "/jobs/fgkp-its",
+    jobHref: "/jobs/fgkp-its/",
     offene: 6,
   },
   {
@@ -39,7 +39,7 @@ const BERUFE = [
     gehalt: bisZu(WERT.ota),
     color: "bg-sky-600",
     highlights: ["OP-Pflege & Funktionsdienst", "Alle Berliner Klinik-Verbünde", "Direkteinsatz möglich"],
-    jobHref: "/jobs/job-als-ota-op-schwester",
+    jobHref: "/jobs/job-als-ota-op-schwester/",
     offene: 4,
   },
   {
@@ -48,7 +48,7 @@ const BERUFE = [
     gehalt: bisZu(WERT.rettung),
     color: "bg-orange-500",
     highlights: ["Berliner Rettungsdienst", "Notaufnahmen & ZNA", "Flexible Einsatzplanung"],
-    jobHref: "/jobs/job-als-rettungssanitaeter-in",
+    jobHref: "/jobs/job-als-rettungssanitaeter-in/",
     offene: 3,
   },
   {
@@ -57,7 +57,7 @@ const BERUFE = [
     gehalt: bisZu(WERT.hilfe),
     color: "bg-emerald-600",
     highlights: ["Top Bezahlung über Markt", "Alle Einrichtungstypen", "Einstieg auch ohne Vorerfahrung"],
-    jobHref: "/jobs/job-als-pflegehelfer-in-ph",
+    jobHref: "/jobs/job-als-pflegehelfer-in-ph/",
     offene: 5,
   },
 ];

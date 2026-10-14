@@ -236,6 +236,7 @@
       "source": "/vendor/:path*",
       "destination": "/404",
       "permanent": false
-    }
+    },
+    { "source": "/jobs/:slug([a-z0-9-]+)", "destination": "/jobs/:slug/", "permanent": true }
   ]
 }
