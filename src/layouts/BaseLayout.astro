@@ -130,12 +130,17 @@ const orgSchema = {
   // nicht aus und kollidierte mit den abweichenden Zahlen einzelner Seiten.
   // Das eine, generierte AggregateRating steht in src/pages/index.astro.
 };
+// Build-Stempel (14.10.2026): aendert jede HTML-Seite bei jedem Ausliefern und damit ihren ETag.
+// Anlass: Browser hatten sich beim Umschalten eines Deploys eine falsche Antwort (Text statt HTML)
+// gemerkt und per 304 weiterverwendet. Ein neuer ETag zwingt jeden Browser, die Seite frisch zu holen.
+const BUILD_STEMPEL = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? new Date().toISOString();
 ---
 
 <!doctype html>
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
+    <meta name="build" content={BUILD_STEMPEL} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light only" />
 
