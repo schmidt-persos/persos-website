@@ -70,7 +70,9 @@ const Header = () => {
   const getJobsForGroup = (groupIndex: number) => {
     // Category slug → which job slugs belong to it (static mapping, no jobsData import)
     const categoryJobMap: Record<string, string[]> = {
-      fachkraefte: ["job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp","job-als-examinierte-altenpfleger-in-ap","job-als-krankenschwester-und-krankenpfleger","job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp"],
+      // Reihenfolge = Spalten von oben nach unten (Desktop spaltenweise, Handy als Liste):
+      // links Pflegefachmann/-frau ueber GKP, rechts KS/KP ueber AP (Owner 14.10.2026).
+      fachkraefte: ["pflegefachkraft-berlin","job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp","job-als-krankenschwester-und-krankenpfleger","job-als-examinierte-altenpfleger-in-ap"],
       "fachkraefte-wb": ["job-als-ota-op-schwester"],
       fgkp: ["fgkp-geriatrie","fgkp-gerontopsychiatrie","fgkp-imc","fgkp-its","fgkp-neurologie-rehabilitation","fgkp-notfallpflege","fgkp-onkologie","fgkp-op-pflege","fgkp-palliativ-hospiz","fgkp-psychiatrie","fgkp-rehabilitation-langzeit","fgkp-stroke-unit"],
       "fachkraefte-erfahrung": ["job-als-ota-op-schwester","job-als-rettungssanitaeter-in"],
@@ -175,11 +177,11 @@ const Header = () => {
                       <div className="p-4">
                         {/* Alle Gruppen im HTML, nur die gewaehlte sichtbar (wie bisher). */}
                         {pflege2Stufen.map((_, gi) => (
-                        <div key={gi} className={`grid grid-cols-2 gap-x-4 gap-y-0.5 transition-all duration-150${gi === activeGroup ? "" : " hidden"}`}>
+                        <div key={gi} className={`grid grid-cols-2 gap-x-4 gap-y-0.5 transition-all duration-150${gi === 0 ? " grid-flow-col grid-rows-2" : ""}${gi === activeGroup ? "" : " hidden"}`}>
                           {getJobsForGroup(gi).map((job) => (
                             <a
                               key={`${job.slug}-${job.shortTitle}`}
-                              href={`/jobs/${job.slug}/`}
+                              href={job.href ?? `/jobs/${job.slug}/`}
                               className="flex items-center gap-2 text-[13px] text-slate-600 py-1.5 px-2 -mx-2 rounded-lg hover:bg-sky-50 hover:text-sky-600 transition-all duration-150 group"
                             >
                               <ChevronRight className="w-3 h-3 text-slate-300 group-hover:text-sky-400 shrink-0 transition-colors" />
@@ -368,7 +370,7 @@ const Header = () => {
                 {getJobsForGroup(mobileTab).map((job) => (
                   <a
                     key={`mob-${job.slug}-${job.shortTitle}`}
-                    href={`/jobs/${job.slug}/`}
+                    href={job.href ?? `/jobs/${job.slug}/`}
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-sky-50 group transition-colors"
                   >
