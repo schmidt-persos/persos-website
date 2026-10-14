@@ -110,7 +110,7 @@ export const jobCategories: JobCategory[] = [
     { slug: "job-als-imc-intensiv-kraft", shortTitle: "Intensivstation (ITS)" },
     { slug: "job-als-rettungssanitaeter-in", shortTitle: "Zentrale Notaufnahme / Rettungsstelle (ZNA/RS)" },
     { slug: "job-in-wachkoma-beatmung", shortTitle: "Wachkoma & Beatmung" },
-    { slug: "job-als-imc-intensiv-kraft", shortTitle: "Fachpfleger/in für Onkologie" },
+    { slug: "fgkp-onkologie", shortTitle: "Fachpfleger/in für Onkologie" },
   ]},
   { slug: "hilfskraefte-ohne", name: "Pflegehilfskräfte", jobs: [
     { slug: "job-als-einzelbetreuer-in-sitzwache", shortTitle: "Einzelbetreuer/in – Sitzwache" },
