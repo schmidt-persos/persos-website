@@ -1,6 +1,12 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import { bisZu, WERT, KURZ_FUSSNOTE } from '@/data/gehaelter';
+import logoZeichen from '@/assets/logo-persos.webp';
+
+// Quadratisches Persos-Zeichen für den runden Ring; vorher zeigte <img> auf /persos-logo.webp,
+// die es in public/ nie gab (live 404). 144 px = 2× für den 72-px-Ring.
+const logo = await getImage({ src: logoZeichen, width: 144, height: 144, format: 'webp' });
 
 const BASE = "https://www.persos-personal.de";
 
@@ -8,29 +14,29 @@ const jobs = [
   {
     emoji: "🩺",
     title: "GKP / Pflegefachkraft",
-    sub: `${bisZu(WERT.gkp)}* pro Stunde`,
-    href: `${BASE}/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp`,
+    sub: `${bisZu(WERT.gkp)}* pro Std.`,
+    href: `${BASE}/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/`,
     accent: "#38bdf8",
   },
   {
     emoji: "👴",
     title: "Altenpfleger/in",
-    sub: `${bisZu(WERT.ap)}* pro Stunde`,
-    href: `${BASE}/jobs/job-als-examinierte-altenpfleger-in-ap`,
+    sub: `${bisZu(WERT.ap)}* pro Std.`,
+    href: `${BASE}/jobs/job-als-examinierte-altenpfleger-in-ap/`,
     accent: "#a78bfa",
   },
   {
     emoji: "👶",
     title: "Kinderkrankenpflege (GKKP)",
     sub: "Pädiatrie, ITS, Anästhesie",
-    href: `${BASE}/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp`,
+    href: `${BASE}/jobs/job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp/`,
     accent: "#34d399",
   },
   {
     emoji: "🔬",
     title: "OTA / OP-Pflege",
     sub: "Spezialisierung OP & Anästhesie",
-    href: `${BASE}/jobs/job-als-ota-op-schwester`,
+    href: `${BASE}/jobs/job-als-ota-op-schwester/`,
     accent: "#f472b6",
   },
   {
@@ -43,15 +49,15 @@ const jobs = [
   {
     emoji: "🚑",
     title: "Rettungsdienst",
-    sub: `${bisZu(WERT.rettung)}* pro Stunde`,
-    href: `${BASE}/jobs/job-als-rettungssanitaeter-in`,
+    sub: `${bisZu(WERT.rettung)}* pro Std.`,
+    href: `${BASE}/jobs/job-als-rettungssanitaeter-in/`,
     accent: "#f87171",
   },
   {
     emoji: "🤝",
     title: "Pflegehilfskräfte",
     sub: "Mit & ohne Ausbildung",
-    href: `${BASE}/jobs/job-als-pflegehelfer-in-ph`,
+    href: `${BASE}/jobs/job-als-pflegehelfer-in-ph/`,
     accent: "#fbbf24",
   },
   {
@@ -183,8 +189,10 @@ const ctaLinks = [
         width: 100%;
         height: 100%;
         border-radius: 50%;
-        object-fit: cover;
-        background: var(--navy2);
+        object-fit: contain;
+        background: #fff;
+        padding: 8px;
+        box-sizing: border-box;
       }
 
       .handle {
@@ -414,6 +422,11 @@ const ctaLinks = [
         font-weight: 500;
         color: rgba(255,255,255,0.45);
         line-height: 1.3;
+        white-space: nowrap;
+      }
+
+      .job-sub abbr {
+        text-decoration: none;
       }
 
       .job-arrow {
@@ -502,7 +515,7 @@ const ctaLinks = [
       <!-- Header -->
       <header class="header">
         <div class="logo-ring">
-          <img src="/persos-logo.webp" alt="Persos Personal" />
+          <img src={logo.src} width="72" height="72" alt="Persos Personal" />
         </div>
         <p class="handle">@persos.personal</p>
         <h1 class="brand-name">Persos Personal</h1>
@@ -557,7 +570,7 @@ const ctaLinks = [
               <span class="job-emoji">{job.emoji}</span>
               <div>
                 <p class="job-title">{job.title}</p>
-                <p class="job-sub">{job.sub}</p>
+                <p class="job-sub">{job.sub.endsWith(" Std.") ? <>{job.sub.slice(0, -4)}<abbr title="Stunde">Std.</abbr></> : job.sub}</p>
               </div>
               <span class="job-arrow">›</span>
             </a>
