@@ -23,6 +23,8 @@ const { job } = Astro.props;
 // Manipulationsversuch; im Extremfall fliegt die Domain aus der Jobbox.
 // Baseline ist der Tag, an dem die Stellen ins Repo kamen (Git: 2026-04-06).
 const JOB_BASELINE_DATE = '2026-04-06';
+// Stellen im eigenen Haus (Buero), nicht in Einrichtungen ueberlassen.
+const INTERN = ['buchhaltung-sachbearbeitung', 'intern-bei-persos-personalmanagement'];
 const datePosted = job.datePosted ?? JOB_BASELINE_DATE;
 
 // Google for Jobs will eine moeglichst vollstaendige Beschreibung, nicht nur den
@@ -84,12 +86,15 @@ const jobSchema = {
     "@type": "Organization",
     "name": "PERSOS Personal Services GmbH",
     "sameAs": "https://www.persos-personal.de",
-    "logo": "https://www.persos-personal.de/og-persos.png"
+    // Quadratisches Logo (1500×1500) statt des Querformat-OG-Bilds — Google zeigt das Logo in der Jobbox quadratisch.
+    "logo": "https://www.persos-personal.de/logo-persos.png"
   },
   "jobLocation": {
     "@type": "Place",
     "address": {
       "@type": "PostalAddress",
+      // Anschrift laut Impressum; ohne Strasse meldet die Search Console die Adresse als unvollstaendig.
+      "streetAddress": "Joachimsthaler Straße 17",
       "addressLocality": "Berlin",
       "addressRegion": "Berlin",
       "postalCode": "10719",
@@ -99,7 +104,8 @@ const jobSchema = {
   // CONTRACTOR entfernt: Persos stellt sozialversicherungspflichtig nach AUeG an,
   // das ist ausdruecklich KEIN freies Dienst-/Werkverhaeltnis. PART_TIME ergaenzt,
   // weil Teilzeit ueberall angeboten wird ("Vollzeit oder Teilzeit").
-  "employmentType": ["FULL_TIME", "PART_TIME", "TEMPORARY"],
+  // Interne Stellen bei Persos selbst sind keine Arbeitnehmerueberlassung, also ohne TEMPORARY.
+  "employmentType": INTERN.includes(job.slug) ? ["FULL_TIME", "PART_TIME"] : ["FULL_TIME", "PART_TIME", "TEMPORARY"],
   "industry": "Gesundheitswesen & Pflege",
   "occupationalCategory": job.category,
   "workHours": "Vollzeit oder Teilzeit",
