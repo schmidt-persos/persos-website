@@ -11,7 +11,7 @@
  *
  * WORTLAUT-REGELN (PERSOS_STANDARD.md:315-345), hier eingehalten:
  * - kein "fair", kein "wertschaetzend", keine Gedankenstriche als Satzzeichen
- * - Verguetung "bis zu 60 % ueber Tariflohn*" mit Sternchen (Owner 26.09.2026).
+ * - Verguetung als Hero-Pitch "Bis zu ca. 33,05 €°" (Owner 08.10.2026); keine Prozentangabe (GF 14.10.2026).
  *   Owner 08.10.2026: Hero-Pitch "Bis zu ca. 33,05 €" (rechnerischer
  *   Bruttovergleichswert, Sternchen `°`). Den Aufklapper mit dem tatsaechlichen
  *   Lohn (27,75 €) hat Ben am 09.10.2026 abgelehnt: die Zahl steht nicht auf der Seite.
@@ -98,9 +98,9 @@ export const START = {
   h2: 'So arbeitest du bei Persos.',
   /** Wer-ist-Persos-Satz (GEO/AEO): Firma, Art, Ort, Beruf in einem Absatz, frueh auf der Seite. */
   unterzeile:
-    'Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du sagst uns, wann du arbeiten möchtest, wir planen danach, und jede Minute wird bezahlt. Dazu bis zu 60 % über Tariflohn*.',
+    'Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du sagst uns, wann du arbeiten möchtest, wir planen danach, und jede Minute wird bezahlt. Dazu bis zu ca. 33,05 €° pro Stunde.',
   karten: [
-    { icon: 'coins', titel: 'Vergütung', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
+    { icon: 'coins', titel: 'Vergütung', text: 'Bis zu ca. 33,05 €° pro Stunde, mit steuerfreien Zusatzleistungen.' },
     { icon: 'calendar', titel: 'Wunschdienstplan', text: 'Du sagst, wann du arbeitest. Kein Einspringen ohne dein Ja.' },
     { icon: 'map-pin', titel: 'Einsatzorte', text: 'Krankenhaus, Pflegeheim, ambulant oder Intensiv, möglichst nah an deinem Zuhause.' },
     /** Disposition rund um die Uhr: Owner bestaetigt 08.10.2026. */
@@ -131,7 +131,7 @@ export const BENTO = {
       id: 'verguetung',
       icon: 'coins',
       titel: 'Außertarifliche Vergütung',
-      text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste.',
+      text: 'Bis zu ca. 33,05 €° pro Stunde, mit steuerfreien Zuschlägen für Nacht-, Sonn- und Feiertagsdienste.',
     },
     {
       id: 'einsatz',
@@ -159,63 +159,39 @@ export const BENTO = {
 } as const;
 
 /**
- * S6 Verguetungs-Buehne (Runde 3, Owner 26.09.2026: "muss ein Banger werden").
- * Scrollytelling nach Immo Homies /denkmal: die Buehne klebt, der Text scrollt, der
- * Absatz an der Leselinie schaltet den Takt. Die Saeule baut sich Stein fuer Stein
- * bis zur Marke "bis zu +60 %" auf; dann zaehlt die Zahl, dann packt "Dein Paket"
- * Extra fuer Extra, am Ende wird das Paket zur Bewerbungskarte (Runde 4). Kein
- * Foto, kein Zitat in der Buehne.
- *
- * Belege: "bis zu 60 % ueber Tariflohn*" PERSOS_STANDARD.md:326 (nur mit Sternchen,
- * "inkl. steuerfreier Zuschlaege" immer dabei); "aussertariflich nur Fachkraefte"
- * PERSOS_STANDARD.md 6.1; § 3b EStG ist die Norm fuer steuerfreie Zuschlaege fuer
- * Sonntags-, Feiertags- und Nachtarbeit (NICHT § 3 Nr. 31, das steht falsch in
- * PERSOS_STANDARD.md:337, Owner-Entscheid O7). Die Saeule ist schematisch: keine
- * Eurobetraege, keine Anteile; nur Basis 100 und Marke +60.
+ * S6 „Dein Einkommen" (Owner 14.10.2026): ruhiger Abschnitt statt der Scroll-Buehne vom 26.09./09.10.
+ * Drei Bausteine als schematische Saeule (keine Eurobetraege, keine Anteile), daneben der Hero-Pitch,
+ * darunter „Dein Paket" und der Abschluss mit Wortmarke. § 3b EStG ist die Norm fuer steuerfreie
+ * Zuschlaege fuer Sonntags-, Feiertags- und Nachtarbeit (Owner-Entscheid O7).
  */
 export const VERGUETUNG = {
   eyebrow: 'Dein Einkommen',
   h2: 'So setzt sich dein Gehalt zusammen.',
   unterzeile:
     'Dein Gehalt setzt sich aus drei Bausteinen zusammen. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab.',
+  /**
+   * Ruhiger Abschnitt (Owner 14.10.2026): keine Scroll-Animation mehr, auf jedem Geraet dasselbe Bild.
+   * Keine Prozentangabe (Geschaeftsfuehrung 14.10.2026: „60 % ueber Tariflohn" entfaellt) — die Zahl
+   * ist der Hero-Pitch, mit demselben Sternchen (° = rechnerischer Bruttovergleichswert).
+   */
   karte: {
     klein: 'Vergütung Pflegefachkraft (m/w/d)',
-    vor: 'bis zu',
-    ziffer: 60,
-    mittel: 'über Tariflohn*',
-    zusatz: 'inklusive steuerfreier Zuschläge',
+    zahl: HERO.pitch.zahl,
+    einheit: HERO.pitch.einheit,
   },
-  /** Von unten nach oben in der Saeule. */
+  /** Von unten nach oben in der Saeule; die Texte sind die Absaetze der frueheren Takte 1–3. */
   bausteine: [
-    { kurz: 'Grundlohn', lang: 'Grundlohn nach TV\u00a0GVP' },
-    { kurz: 'Außertariflich', lang: 'Außertarifliche Bestandteile' },
-    { kurz: 'Zuschläge', lang: 'Steuerfreie Zuschläge (§ 3b EStG)' },
+    { kurz: 'Grundlohn', lang: 'Grundlohn nach TV\u00a0GVP', text: 'Du startest auf dem Grundlohn nach TV GVP. Die Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab.' },
+    { kurz: 'Außertariflich', lang: 'Außertarifliche Bestandteile', text: 'Als examinierte Pflegefachkraft bekommst du außertarifliche Bestandteile zusätzlich zum Tariflohn.' },
+    { kurz: 'Zuschläge', lang: 'Steuerfreie Zuschläge (§ 3b EStG)', text: 'Für Nacht-, Sonn- und Feiertagsdienste gibt es Zuschläge, im gesetzlichen Rahmen steuerfrei nach § 3b EStG.' },
   ],
-  /**
-   * Lohn-Buehne 09.10.2026 (Konzept docs/KONZEPT-2026-10-09-lohnbuehne-motion.md, A-E05/B-E05):
-   * Wortwechsel unter dem Titel von Takt 2. Nur die Dienstarten aus dem Absatz von Takt 2
-   * („Nacht-, Sonn- und Feiertagsdienste“), keine neue Aussage.
-   */
-  wechsel: ['Nacht', 'Sonntag', 'Feiertag'],
-  marke: 'bis zu +60 %',
-  basis: 'Tariflohn',
   schema: 'Schematische Darstellung',
-  /** Ein Absatz je Takt; Takt 3 ist der Hoehepunkt, Takt 5 das Finale mit CTA. */
-  takte: [
-    { kicker: 'Das Fundament', text: 'Du startest auf dem Grundlohn nach TV GVP. Die Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab.' },
-    { kicker: 'Obendrauf', text: 'Als examinierte Pflegefachkraft bekommst du außertarifliche Bestandteile zusätzlich zum Tariflohn.' },
-    { kicker: 'Steuerfrei', text: 'Für Nacht-, Sonn- und Feiertagsdienste gibt es Zuschläge, im gesetzlichen Rahmen steuerfrei nach § 3b EStG.' },
-    { kicker: 'Zusammen', text: 'Bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge.' },
-    { kicker: 'Und dazu', text: 'Dazu kommen fünf Extras.' },
-    /** Runde 5: der Text von Takt 5 wiederholt die Karte nicht, er ergaenzt sie. */
-    { kicker: 'Deine Bewerbung', text: 'In 2 Minuten erledigt.' },
-  ],
   /**
-   * Takt 4 "Dein Paket" (Runde 4): jedes Extra eine Karte, eine nach der anderen.
-   * Keine Betraege. Belege: jobsData.ts expandableBenefits (GKP), recruitingData.ts:104
-   * (BVG-Abo), BENTO.navy + PERSOS_STANDARD.md:335 (jede Minute, TV GVP).
+   * „Dein Paket" (Runde 4): jedes Extra eine Karte. Keine Betraege. Belege: jobsData.ts
+   * expandableBenefits (GKP), BVG-Abo, BENTO.navy + PERSOS_STANDARD.md:335 (jede Minute, TV GVP).
    */
   paketLabel: 'Dein Paket',
+  paketText: 'Dazu kommen fünf Extras.',
   extras: [
     { icon: 'minute', titel: 'Jede Minute bezahlt', text: 'Minutengenau nach TV\u00a0GVP. Auch die Übergabe.' },
     { icon: 'urlaub', titel: 'Urlaubs- und Weihnachtsgeld', text: 'Zusätzlich zum Monatsgehalt.' },
@@ -223,16 +199,8 @@ export const VERGUETUNG = {
     { icon: 'vorsorge', titel: 'Betriebliche Altersvorsorge', text: 'Vorsorge fürs Alter, direkt über deinen Arbeitgeber.' },
     { icon: 'kita', titel: 'Kita-Zuschuss möglich', text: 'Für Eltern: Zuschuss zu den Betreuungskosten möglich.' },
   ] as { icon: ExtraIconName; titel: string; text: string }[],
-  /**
-   * Takt 5 "Bewirb dich jetzt" (Runde 4). Ersetzt das KI-Foto mit der echten
-   * Google-Bewertung (Owner 26.09.2026: KI-Foto + echte Person passt nicht zusammen).
-   * Die Karte zeigt nur Feldnamen, keine Beispieldaten.
-   */
+  /** Abschluss mit Wortmarke (Runde 5, Ben 09.10.2026 abgesegnet). */
   finale: {
-    /** Karte in Takt 5: genau die drei Schritte des echten Formulars
-     *  (KarriereBewerbung.tsx:48-50 "Basis", "Beruf", "Wünsche"). */
-    karte: { kopf: 'Deine Bewerbung', dauer: 'ca. 2 Minuten', zeilen: ['Basis: Name und Kontakt', 'Beruf: Pflegefachkraft', 'Deine Wünsche'] },
-    /** Finale-Block nach der Buehne (Runde 5): zentriert, mit Wortmarke. */
     logoAlt: 'Persos Personal',
     kicker: 'Dein nächster Schritt',
     gross: 'Bewirb dich jetzt.',
@@ -242,7 +210,7 @@ export const VERGUETUNG = {
   cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
 } as const;
 
-/** Form der Lohn-Buehne, damit eine andere Berufsseite sie mit EIGENEN belegten Fakten fuellen kann. */
+/** Form des Gehaltsabschnitts, damit eine andere Berufsseite ihn mit EIGENEN belegten Fakten fuellen kann. */
 export type VerguetungDaten = typeof VERGUETUNG;
 
 /** § 4 PflBG nennen: Owner 26.09. gestrichen, Ben 09.10.2026 (Punkt 7): Ja. */
@@ -345,7 +313,7 @@ export const FAQ = {
     {
       frage: 'Wie viel verdiene ich als Pflegefachkraft bei Persos?',
       antwort:
-        'Du bekommst bis zu 60 % über Tariflohn*, inklusive steuerfreier Zuschläge. Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
+        'Du bekommst bis zu ca. 33,05 €° pro Stunde. Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
       schemaAntwort:
         'Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
     },

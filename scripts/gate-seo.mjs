@@ -315,7 +315,9 @@ function stellenUndSchema(seiten) {
         gehaelter.set(sig, [...(gehaelter.get(sig) ?? []), s.pfad]);
       }
       // Hoechstwert mit Sternchen (rechnerischer Bruttovergleichswert) nie in strukturierten Daten (SEO S-026).
-      if (/\d(?:,\d\d)?(?:\s|\\u00a0|&nbsp;)?€\*|Bruttovergleichswert/.test(JSON.stringify(x))) befunde.push(`${s.pfad}: Vergleichswert im Schema (${x['@type']})`);
+      // Der BEGRIFF darf erklaert werden (FAQ der Seite Pflegefachkraft: „Was bedeutet …?"), ein WERT nie:
+      // rot bei Zahl mit Sternchen oder beim Begriff mit einer Zahl in der Naehe.
+      if (/\d(?:,\d\d)?(?:\s|\\u00a0|&nbsp;)?€\*|Bruttovergleichswert[^"]{0,60}\d|\d[^"]{0,60}Bruttovergleichswert/.test(JSON.stringify(x))) befunde.push(`${s.pfad}: Vergleichswert im Schema (${x['@type']})`);
       // Schema-Inhalt muss auf der Seite stehen; FAQ-Rich-Results gibt es fuer PERSOS ohnehin nicht.
       if (x['@type'] === 'FAQPage') {
         const fehlt = (x.mainEntity ?? []).filter((q) => !text.includes(String(q.name).replace(/\s+/g, ' ').trim()));
