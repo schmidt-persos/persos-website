@@ -67,7 +67,7 @@ export const STATS: readonly StatEintrag[] = [
     suffix: '+',
     label: 'Kooperationspartner',
     text: 'Wir arbeiten mit Pflegeeinrichtungen, Kliniken und sozialen Trägern in ganz Deutschland zusammen.',
-    link: { text: 'Für Einrichtungen: so arbeiten wir zusammen', href: '/einrichtungen' },
+    link: { text: 'Für Einrichtungen: so arbeiten wir zusammen', href: '/einrichtungen/' },
   },
   {
     id: 'besetzung',
@@ -76,14 +76,14 @@ export const STATS: readonly StatEintrag[] = [
     suffix: 'h',
     label: 'Besetzungszeit',
     text: 'Von der Anfrage bis zum Einsatz – wir kümmern uns schnell und unkompliziert.',
-    link: { text: 'Einsatz anfragen', href: '/einrichtungen#anfrage' },
+    link: { text: 'Einsatz anfragen', href: '/einrichtungen/#anfrage' },
   },
   {
     id: 'hotline',
     statisch: '24/7',
     label: 'Notfall-Hotline',
     text: 'Unsere Disposition ist rund um die Uhr erreichbar – auch an Wochenenden und Feiertagen.',
-    link: { text: 'Kontakt und Erreichbarkeit', href: '/kontakt' },
+    link: { text: 'Kontakt und Erreichbarkeit', href: '/kontakt/' },
   },
 ];
 
@@ -107,7 +107,7 @@ export const BENEFITS_KOPF = {
   unterzeile:
     'Mehr als nur ein Job. Wir schaffen Rahmenbedingungen, in denen du dich fachlich, persönlich und finanziell weiterentwickeln kannst.',
   notiz: ['Mehr als ein Job.', 'Dein nächster Schritt.'],
-  cta: { text: 'Alle Leistungen für Pflegekräfte', href: '/pflegekraefte' },
+  cta: { text: 'Alle Leistungen für Pflegekräfte', href: '/pflegekraefte/' },
 } as const;
 
 export const BENEFITS: readonly BenefitEintrag[] = [

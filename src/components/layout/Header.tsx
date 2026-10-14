@@ -59,9 +59,11 @@ const Header = () => {
   };
 
   const isActive = (link: typeof navLinks[0]) => {
-    if (link.href === "/pflegekraefte")
+    if (link.href === "/pflegekraefte/")
       return pathname.startsWith("/pflegekraefte") || pathname.startsWith("/jobs/");
-    return pathname === link.href || pathname.startsWith(link.href + "/");
+    // Links stehen in Canonical-Form mit "/" (gate-seo 7b); Vergleich auf den Pfad ohne Endung.
+    const basis = link.href.replace(/\/$/, "");
+    return pathname === basis || pathname.startsWith(basis + "/");
   };
 
   // Get jobs for active group
@@ -187,10 +189,10 @@ const Header = () => {
                         </div>
                         ))}
                         <div className="border-t border-slate-100 pt-3 mt-3 flex items-center justify-between">
-                          <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
+                          <a href="/pflegekraefte/#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-slate-400 hover:text-sky-600 transition-colors">
                             Alle Jobs ansehen <ArrowRight className="w-3 h-3" />
                           </a>
-                          <a href="/pflegekraefte#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-orange-700 hover:text-orange-600 transition-colors">
+                          <a href="/pflegekraefte/#bewerbung" className="inline-flex items-center gap-1.5 text-[12px] font-heading font-semibold text-orange-700 hover:text-orange-600 transition-colors">
                             Jetzt bewerben <ArrowRight className="w-3 h-3" />
                           </a>
                         </div>
@@ -219,7 +221,7 @@ const Header = () => {
                           </a>
                         ))}
                         <div className="border-t border-slate-100 pt-2 mt-2">
-                          <a href="/einrichtungen#anfrage" className="flex items-center justify-center gap-1.5 text-[13px] font-heading font-semibold text-white py-2 px-3 rounded-xl transition-all" style={{ background: "var(--gradient-brand)" }}>
+                          <a href="/einrichtungen/#anfrage" className="flex items-center justify-center gap-1.5 text-[13px] font-heading font-semibold text-white py-2 px-3 rounded-xl transition-all" style={{ background: "var(--gradient-brand)" }}>
                             Personal anfragen <ArrowRight className="w-3.5 h-3.5" />
                           </a>
                         </div>
@@ -255,7 +257,7 @@ const Header = () => {
             <a href="tel:+4930208475040" className="flex items-center gap-1.5 text-[13px] font-heading font-semibold text-slate-600 hover:text-sky-600 transition-colors px-2">
               <Phone className="w-4 h-4" /> +49 30 208 475 040
             </a>
-            <a href="/pflegekraefte#bewerbung"
+            <a href="/pflegekraefte/#bewerbung"
               className="flex items-center gap-1.5 px-4 py-2.5 text-[14px] font-heading font-semibold text-white rounded-xl transition-all hover:opacity-90 shadow-sm"
               style={{ background: "var(--gradient-brand)" }}>
               Jetzt bewerben <ArrowRight className="w-4 h-4" />
@@ -296,7 +298,7 @@ const Header = () => {
 
             {/* ── 2 große CTAs ── */}
             <div className="px-4 pt-4 pb-3 grid grid-cols-2 gap-2.5">
-              <a href="/pflegekraefte#bewerbung" onClick={() => setMobileOpen(false)}
+              <a href="/pflegekraefte/#bewerbung" onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center h-[50px] rounded-2xl text-[15px] font-heading font-bold text-white"
                 style={{ background: "linear-gradient(135deg,hsl(27,96%,61%),hsl(25,95%,53%))" }}>
                 Jetzt bewerben
@@ -309,7 +311,7 @@ const Header = () => {
 
             {/* ── Quiz – full width featured ── */}
             <div className="px-4 pb-4">
-              <a href="/quiz" onClick={() => setMobileOpen(false)}
+              <a href="/quiz/" onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-white"
                 style={{ background: "linear-gradient(135deg, hsl(217,45%,12%), hsl(215,45%,18%))" }}>
                 <div className="flex items-center gap-3">
@@ -387,11 +389,11 @@ const Header = () => {
               <p className="text-[10px] font-heading font-bold uppercase tracking-[0.12em] text-slate-400 mb-3">Für Einrichtungen & Weiteres</p>
               <div className="space-y-0.5">
                 {[
-                  { label: "Personal anfragen", href: "/einrichtungen#anfrage", sub: "Fachkräfte kurzfristig buchen", icon: "📋" },
-                  { label: "Bedarfsanalyse starten", href: "/quiz/einrichtung", sub: "3 Min. · Björn antwortet in 2h", icon: "📊" },
-                  { label: "Ratgeber & Blog", href: "/blog", sub: "TV GVP, Gehälter, Zeitarbeit", icon: "📖" },
-                  { label: "Über Persos", href: "/ueber-uns", sub: "Team & Geschichte seit 2017", icon: "🏢" },
-                  { label: "Kontakt", href: "/kontakt", sub: "+49 30 208 475 040 · 24/7", icon: "📞" },
+                  { label: "Personal anfragen", href: "/einrichtungen/#anfrage", sub: "Fachkräfte kurzfristig buchen", icon: "📋" },
+                  { label: "Bedarfsanalyse starten", href: "/quiz/einrichtung/", sub: "3 Min. · Björn antwortet in 2h", icon: "📊" },
+                  { label: "Ratgeber & Blog", href: "/blog/", sub: "TV GVP, Gehälter, Zeitarbeit", icon: "📖" },
+                  { label: "Über Persos", href: "/ueber-uns/", sub: "Team & Geschichte seit 2017", icon: "🏢" },
+                  { label: "Kontakt", href: "/kontakt/", sub: "+49 30 208 475 040 · 24/7", icon: "📞" },
                 ].map((item) => (
                   <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 group transition-colors">

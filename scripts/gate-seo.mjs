@@ -130,6 +130,7 @@ function lokal() {
   lauf(DIST);
   lohnangaben(alle);
   eineAdresseJeStelle(alle, vercel);
+  eineAdresseJeSeite(alle, vercel);
   stellenDaten(alle);
   vorschauUndMarke(alle);
   entfernteSeiten(alle, vercel, locs);
@@ -392,6 +393,48 @@ function eineAdresseJeStelle(alle, vercel) {
   if (linksOhne) befunde.push(`${linksOhne} interne Links auf Stellen ohne Schraegstrich, z. B. ${[...beispiele].join(' · ')}`);
   Object.assign(messung, { stellenOhneWeiterleitung: fehltWeiter, stellenLinksOhneSchraegstrich: linksOhne });
   zeile(!linksOhne, `Interne Links auf Stellen in Canonical-Schreibweise (${linksOhne} ohne Schraegstrich)`);
+}
+
+// ---------------------------------------------------------------- Eine Adresse je Seite (alle Seiten, lokal)
+//
+// WARUM (Search-Console-Export 14.10.2026, Stand 09.10.): /blog, /einrichtungen, /pflegekraefte …
+// lieferten mit UND ohne Schraegstrich 200; Kopf/Fuss verlinkten die Form ohne, Canonical und
+// Sitemap die mit. Genau diese Seiten standen unter „Gefunden – zurzeit nicht indexiert".
+// Punkt 7 deckte nur /jobs/* ab. Die allgemeine Regel steht als LETZTE in vercel.json
+// (erste passende Regel gewinnt), damit alle Spezialregeln davor greifen.
+const SEITEN_REGEL = '/:path((?!_astro|_vercel|404$)[a-z0-9_-]+(?:/[a-z0-9_-]+)*)';
+
+function eineAdresseJeSeite(alle, vercel) {
+  console.log('\n7b) Eine Adresse je Seite (alle Seiten: Weiterleitung, Ziele und Links mit Schraegstrich)');
+  const regeln = vercel.redirects ?? [];
+  const allgemein = regeln.findIndex((r) => r.source === SEITEN_REGEL);
+  const regelOk = allgemein === regeln.length - 1 && regeln[allgemein].destination === '/:path/' && regeln[allgemein].permanent;
+  if (!regelOk) befunde.push(`vercel.json: allgemeine Schraegstrich-Regel fehlt oder steht nicht zuletzt (${SEITEN_REGEL} → /:path/)`);
+  zeile(regelOk, 'Allgemeine Regel „ohne / → mit /" steht als letzte Weiterleitung');
+
+  const seiten = new Set(alle.map((s) => s.pfad).filter((p) => p !== '/' && p.endsWith('/') && !/^\/404/.test(p)));
+  // Exakte Regeln fuer die Form ohne / duerfen nur auf die eigene Form mit / zeigen (sonst greift die allgemeine nie).
+  let fremd = 0;
+  for (const p of seiten) {
+    const r = regeln.find((x) => x.source === p.slice(0, -1));
+    if (r && r.destination !== p) { fremd++; befunde.push(`${r.source}: exakte Regel zeigt auf ${r.destination}, nicht auf ${p}`); }
+  }
+  zeile(!fremd, `${seiten.size} Seiten: ${fremd} mit abweichender Regel fuer die Form ohne Schraegstrich`);
+
+  // Ziele von Weiterleitungen in Canonical-Form, sonst entsteht eine Kette (Regel → ohne / → mit /).
+  const kette = regeln.filter((r) => !r.source.includes(':') && seiten.has(r.destination.replace(/[#?].*$/, '') + '/'));
+  for (const r of kette) befunde.push(`${r.source} → ${r.destination}: Ziel ohne Schraegstrich (Kette)`);
+  zeile(!kette.length, `Weiterleitungsziele in Canonical-Form (${kette.length} ohne Schraegstrich)`);
+
+  let linksOhne = 0;
+  const beispiele = new Set();
+  for (const s of alle) for (const m of s.html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
+    const pfad = (m[1].startsWith(WWW) ? m[1].slice(WWW.length) : m[1]).replace(/[#?].*$/, '');
+    if (pfad.startsWith('/') && !pfad.endsWith('/') && seiten.has(pfad + '/')) { linksOhne++; if (beispiele.size < 4) beispiele.add(`${s.pfad} → ${m[1]}`); }
+  }
+  if (linksOhne) befunde.push(`${linksOhne} interne Links ohne Schraegstrich, z. B. ${[...beispiele].join(' · ')}`);
+  Object.assign(messung, { seitenLinksOhneSchraegstrich: linksOhne, weiterleitungsKetten: kette.length });
+  zeile(!linksOhne, `Interne Links auf Seiten in Canonical-Schreibweise (${linksOhne} ohne Schraegstrich)`);
 }
 
 function stellenDaten(alle) {

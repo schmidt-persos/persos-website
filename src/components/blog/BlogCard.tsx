@@ -16,7 +16,7 @@ const BlogCard = ({ slug, title, description, category, pubDate, readingTime, he
 
   if (featured) {
     return (
-      <a href={`/blog/${slug}`} className="group block">
+      <a href={`/blog/${slug}/`} className="group block">
         <div className="persos-gradient-border transition-all duration-300 group-hover:scale-[1.01]">
           <div className="persos-gradient-border-overlay group-hover:opacity-0 transition-opacity duration-300" />
           <div className="persos-gradient-border-inner !p-0 overflow-hidden">
@@ -62,7 +62,7 @@ const BlogCard = ({ slug, title, description, category, pubDate, readingTime, he
   }
 
   return (
-    <a href={`/blog/${slug}`} className="group block h-full">
+    <a href={`/blog/${slug}/`} className="group block h-full">
       <div className="persos-gradient-border h-full transition-all duration-300 group-hover:scale-[1.02]">
         <div className="persos-gradient-border-overlay group-hover:opacity-0 transition-opacity duration-300" />
         <div className="persos-gradient-border-inner !p-0 overflow-hidden flex flex-col h-full">

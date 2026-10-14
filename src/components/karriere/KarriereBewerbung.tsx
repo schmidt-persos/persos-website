@@ -118,7 +118,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standar
     if (!gesendet) { meldeSendefehler("karriere_bewerbung"); return; }
     reset();
     pushFormSubmitSuccess({ form_id: "karriere_bewerbung", berufsgruppe: data.berufsgruppe });
-    window.location.href = "/bewerbung_gesendet";
+    window.location.href = "/bewerbung_gesendet/";
   };
 
   return (
@@ -296,7 +296,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standar
             <h3 className="font-heading font-bold text-sm text-slate-800">Zustimmung</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               Wir verwenden deine Angaben ausschließlich zur Bearbeitung deiner Bewerbung und zur Kontaktaufnahme durch Persos Personal GmbH. Deine Daten werden vertraulich behandelt. Weitere Informationen findest du in unserer{" "}
-              <a href="/datenschutz" className="text-sky-500 hover:text-sky-600 underline">Datenschutzerklärung</a>.
+              <a href="/datenschutz/" className="text-sky-500 hover:text-sky-600 underline">Datenschutzerklärung</a>.
             </p>
             <div className="flex items-start gap-3">
               <Checkbox
@@ -307,7 +307,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standar
               />
               <Label htmlFor="k-datenschutz" className="text-[13px] text-slate-500 leading-relaxed cursor-pointer">
                 Ich habe die{" "}
-                <a href="/datenschutz" className="text-sky-500 hover:text-sky-600 underline">Datenschutzerklärung</a>{" "}
+                <a href="/datenschutz/" className="text-sky-500 hover:text-sky-600 underline">Datenschutzerklärung</a>{" "}
                 gelesen und akzeptiere sie. *
               </Label>
             </div>

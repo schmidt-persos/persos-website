@@ -761,7 +761,7 @@ for (const spec of PATHS) {
     skip('genau-einer', 'genau-ein-request', 'kein Request abgesetzt');
     skip('payload', 'payload-vollstaendig', 'kein Request abgesetzt');
   }
-  t('landung', 'landung', rec.landing === '/bewerbung_gesendet', rec.landing || '?');
+  t('landung', 'landung', rec.landing === '/bewerbung_gesendet/', rec.landing || '?');
   t('ergebnisseite', 'ergebnis-auf-dankeseite', !!rec.ergebnisseiteGezeigt, rec.ergebnisseiteGezeigt ? 'personalisiertes Ergebnis sichtbar' : 'Danke-Seite zeigt kein personalisiertes Ergebnis');
   info('konsole', 'keine-konsolenspur', `${rec.diagnostics.consoleErrors.length} console.error, ${rec.diagnostics.pageErrors.length} pageerror`);
 }
@@ -785,7 +785,7 @@ if (ONLY) {
       t('genau-einer', 'genau-ein-request', rec.submit.count === 1, `${rec.submit.count} Requests`);
       t('payload', 'payload-vollstaendig', !!rec.submit.fields && rec.submit.fields.length >= 4, `${rec.submit.fields?.length ?? 0} Felder`);
       pruefeNutzlast(rec);
-      t('landung', 'landung', rec.landing === '/bewerbung_gesendet', rec.landing || '?');
+      t('landung', 'landung', rec.landing === '/bewerbung_gesendet/', rec.landing || '?');
     } else {
       skip('genau-einer', 'genau-ein-request', 'kein Request abgesetzt');
       skip('payload', 'payload-vollstaendig', 'kein Request abgesetzt');
@@ -846,8 +846,8 @@ for (const id of (ECHT ? [] : [PATHS[0].id, PATHS.find((p) => p.quiz === 'einric
   curPath = `${id}/ablehnung`;
   const rec = await runPath(spec);
   t('ablehnung-erkannt', `ablehnung-wird-nicht-als-erfolg-gemeldet (${id})`,
-    rec.landing !== '/bewerbung_gesendet',
-    rec.landing === '/bewerbung_gesendet'
+    !/^\/bewerbung_gesendet\/?$/.test(rec.landing || ''),
+    /^\/bewerbung_gesendet\/?$/.test(rec.landing || '')
       ? 'Danke-Seite trotz Ablehnung — ein Ausfall bliebe unsichtbar'
       : `bleibt auf ${rec.landing}, Nutzer bekommt eine Meldung`);
 }

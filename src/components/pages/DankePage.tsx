@@ -337,7 +337,7 @@ const ErgebnisEinrichtung = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
           Was als Nächstes passiert
         </h3>
         <Schritte schritte={sofort ? SCHRITTE_B2B_SOFORT : SCHRITTE_B2B} />
-        <Aktionen href="/einrichtungen" label="Alle Leistungen ansehen" sieDuzen={false} />
+        <Aktionen href="/einrichtungen/" label="Alle Leistungen ansehen" sieDuzen={false} />
         <Vertrauenszeile />
       </AnimatedSection>
     </>
@@ -355,7 +355,7 @@ const AllgemeinerDank = () => (
       Deine nächsten Schritte
     </h3>
     <Schritte schritte={SCHRITTE_B2C} />
-    <Aktionen href="/pflegekraefte" label="Jobs ansehen" />
+    <Aktionen href="/pflegekraefte/" label="Jobs ansehen" />
     <Vertrauenszeile />
   </AnimatedSection>
 );

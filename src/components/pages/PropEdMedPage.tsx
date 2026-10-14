@@ -313,12 +313,12 @@ return (
 
                   {/* CTA */}
                   <div className="mt-10 pt-8 border-t border-white/8">
-                    <a href="/pflegekraefte">
+                    <a href="/pflegekraefte/">
                       <GradientButton variant="accent" className="w-full justify-center">
                         Zu Persos Personal <ArrowRight className="w-4 h-4" />
                       </GradientButton>
                     </a>
-                    <a href="/ueber-uns" className="block text-center text-[13px] text-white/40 hover:text-white/70 transition-colors mt-3">
+                    <a href="/ueber-uns/" className="block text-center text-[13px] text-white/40 hover:text-white/70 transition-colors mt-3">
                       Team kennenlernen
                     </a>
                   </div>
@@ -409,12 +409,12 @@ return (
               Mehr über unsere <GradientText>operative Einheit</GradientText>
             </h2>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/pflegekraefte">
+              <a href="/pflegekraefte/">
                 <GradientButton variant="accent" className="w-full sm:w-auto">
                   Pflegekräfte <ArrowRight className="w-4 h-4" />
                 </GradientButton>
               </a>
-              <a href="/ueber-uns">
+              <a href="/ueber-uns/">
                 <GradientButton variant="primary" className="w-full sm:w-auto">
                   Über Persos <ArrowRight className="w-4 h-4" />
                 </GradientButton>

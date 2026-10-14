@@ -680,7 +680,7 @@ const QuizTeaserEinrichtung = () => (
               </div>
             ))}
           </div>
-          <a href="/quiz/einrichtung"
+          <a href="/quiz/einrichtung/"
             className="inline-flex items-center gap-2 h-[52px] px-7 rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
             Bedarfsanalyse starten – 3 Min. <ArrowRight className="w-4 h-4" />
           </a>

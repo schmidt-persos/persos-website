@@ -100,7 +100,7 @@ return (
             <p className="font-heading font-bold text-slate-900 text-[15px]">💡 Bist du GKP, OTA, FGKP oder Altenpfleger/in?</p>
             <p className="text-slate-500 text-[13px] font-body">Finde in 2 Minuten deinen passenden Job – und was dir wirklich zusteht.</p>
           </div>
-          <a href="/quiz"
+          <a href="/quiz/"
             className="shrink-0 inline-flex items-center gap-2 px-5 h-[44px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-200 shadow-sm whitespace-nowrap">
             Passende Jobs finden →
           </a>

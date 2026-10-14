@@ -103,7 +103,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
     }
     if (!gesendet) { meldeSendefehler("quick_apply_modal"); return; }
     pushFormSubmitSuccess({ form_id: "quick_apply_modal", berufsgruppe: data.berufsgruppe });
-    window.location.href = "/bewerbung_gesendet";
+    window.location.href = "/bewerbung_gesendet/";
   };
 
   const handleClose = () => {
@@ -117,7 +117,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
 
   const handleViewJobs = () => {
     handleClose();
-    window.location.href = "/pflegekraefte#jobs";
+    window.location.href = "/pflegekraefte/#jobs";
   };
 
   const titles: Record<1 | 2 | 3, string> = {
@@ -267,7 +267,7 @@ const QuickApplyModal = ({ isOpen, onClose }: QuickApplyModalProps) => {
                 />
                 <Label className="text-xs text-muted-foreground leading-relaxed cursor-pointer">
                   Ich stimme der Verarbeitung meiner Daten zur Kontaktaufnahme gemäß{" "}
-                  <a href="/datenschutz" className="text-sky-500 underline">
+                  <a href="/datenschutz/" className="text-sky-500 underline">
                     Datenschutzerklärung
                   </a>{" "}
                   zu. *

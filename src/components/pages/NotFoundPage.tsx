@@ -35,12 +35,12 @@ const NotFoundPage = () => {
 
         {/* Primary CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-          <a href="/quiz">
+          <a href="/quiz/">
             <GradientButton variant="accent">
               <span>💡</span> Vorteile berechnen <ArrowRight className="w-4 h-4" />
             </GradientButton>
           </a>
-          <a href="/pflegekraefte">
+          <a href="/pflegekraefte/">
             <GradientButton variant="primary">
               <Briefcase className="w-4 h-4" /> Alle Jobs ansehen
             </GradientButton>

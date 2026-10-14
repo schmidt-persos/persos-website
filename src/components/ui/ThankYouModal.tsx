@@ -12,7 +12,7 @@ interface ThankYouModalProps {
 }
 
 // redirectTo default war "/karriere" – Route existiert nicht → fix auf "/pflegekraefte"
-const ThankYouModal = ({ isOpen, onClose, redirectTo = "/pflegekraefte", redirectLabel = "Weitere Jobs ansehen →" }: ThankYouModalProps) => {
+const ThankYouModal = ({ isOpen, onClose, redirectTo = "/pflegekraefte/", redirectLabel = "Weitere Jobs ansehen →" }: ThankYouModalProps) => {
   const handleCTA = () => {
     onClose();
     // useNavigate ersetzt durch window.location.href (kein React Router in Astro)

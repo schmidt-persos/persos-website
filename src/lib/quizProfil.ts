@@ -50,7 +50,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "Anästhesie-Fachkraft.\nAußertariflich bezahlt.*",
         subline: "Berliner OP-Kliniken suchen dich dauerhaft. Dein Profil setzt Bedingungen – nicht umgekehrt.",
         vorteile: ["Außertarifliche Vergütung über TV GVP", "Führende Berliner OP- & Anästhesie-Einrichtungen", "Wunschdienstplan ab Tag 1", "Kein Einspringen, kein Druck"],
-        jobHref: "/pflegekraefte", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
+        jobHref: "/pflegekraefte/", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
       },
       "fgkp-imc": {
         label: "FGKP IMC",
@@ -83,7 +83,7 @@ export function getProfil(answers: AnswerMap): Profil {
       headline: "Fachweiterbildung.\nAußertariflich anerkannt.*",
       subline: "Deine Spezialisierung ist in Berlin gefragt. Wir bringen sie dahin wo sie am meisten zählt.",
       vorteile: ["Außertarifliche Vergütung", "Spezialisierung vollständig anerkannt", "Wunschdienstplan", "Kein Einspringen"],
-      jobHref: "/pflegekraefte", jobLabel: "FGKP-Jobs ansehen", isFachkraft: true,
+      jobHref: "/pflegekraefte/", jobLabel: "FGKP-Jobs ansehen", isFachkraft: true,
     };
   }
 
@@ -103,7 +103,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP Anästhesie.\nAußertariflich bezahlt.*",
         subline: "Anästhesie-Erfahrung als GKKP – in Berlin dauerhaft gefragt.",
         vorteile: ["Außertarifliche Vergütung", "Alle Berliner Anästhesie-Kliniken", "Wunschdienstplan", "Kein Einspringen"],
-        jobHref: "/pflegekraefte", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
+        jobHref: "/pflegekraefte/", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
       },
       "gkkp-imc": {
         label: "GKKP IMC",
@@ -119,7 +119,7 @@ export function getProfil(answers: AnswerMap): Profil {
         headline: "GKKP.\nAußertariflich bezahlt.*",
         subline: "Kinderkrankenpflege in ganz Berlin. Dein Wunschdienstplan, deine Klinik.",
         vorteile: ["Außertarifliche Vergütung", "Alle Berliner Kinderkliniken", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen"],
-        jobHref: "/pflegekraefte", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
+        jobHref: "/pflegekraefte/", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
       },
     };
     return map[g] || map["gkkp-allgemein"];
@@ -181,7 +181,7 @@ ${bisZu(WERT.gkp)}*`,
       headline: "Außertariflich.\nIn Berlin richtig bezahlt.*",
       subline: "Wir finden das passende Angebot – egal welche Qualifikation.",
       vorteile: ["Außertarifliche oder Top-Bezahlung", "Wunschdienstplan ab Tag 1", "Kein ungeplantes Einspringen", "200+ Berliner Einrichtungen"],
-      jobHref: "/pflegekraefte", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
+      jobHref: "/pflegekraefte/", jobLabel: "Alle Jobs ansehen", isFachkraft: true,
     },
   };
   return profilMap[b] || profilMap["other"];

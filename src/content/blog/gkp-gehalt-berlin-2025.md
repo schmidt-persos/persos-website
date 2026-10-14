@@ -48,7 +48,7 @@ Wer keine Nacht- und Wochenenddienste macht, verzichtet auf echtes Geld. Wer die
 
 > 💡 **Du arbeitest als GKP in Berlin?**
 > Bei Persos bekommst du bis zu 30 €* pro Stunde – plus Wunschdienstplan.
-> [Jetzt kostenlos bewerben →](/pflegekraefte) oder ruf an: **030 208 475 040**
+> [Jetzt kostenlos bewerben →](/pflegekraefte/) oder ruf an: **030 208 475 040**
 
 ---
 
@@ -130,7 +130,7 @@ Du arbeitest genauso hart wie vor drei Jahren – aber dein Gehalt fühlt sich k
 ---
 
 > 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
-> [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit)
+> [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit/)
 
 <!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->
 \* Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.

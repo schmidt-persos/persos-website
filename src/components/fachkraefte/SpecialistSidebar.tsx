@@ -224,7 +224,7 @@ export const SpecialistSidebar = () => {
               ))}
 
               <motion.a
-                href="/pflegekraefte#bewerbung"
+                href="/pflegekraefte/#bewerbung"
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: active.jobs.length * 0.04 + 0.05, duration: 0.2, ease: EASE }}

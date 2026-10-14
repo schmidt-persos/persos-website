@@ -125,7 +125,7 @@ const openPositions = [
 
 const OpenPositionCard = ({ position, delay }: { position: typeof openPositions[number]; delay: number }) => (
   <AnimatedSection delay={delay}>
-    <a href="/kontakt" className="block h-full">
+    <a href="/kontakt/" className="block h-full">
       <div className="group bg-slate-900/90 border border-white/10 rounded-2xl overflow-hidden hover:-translate-y-1 hover:border-sky-400/30 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-300 h-full flex flex-col">
         <div className="relative h-[220px] md:h-[280px] overflow-hidden">
           <img
@@ -393,13 +393,13 @@ useEffect(() => {
                 Bereit für den nächsten Schritt?
               </h2>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/pflegekraefte#bewerbung">
+                <a href="/pflegekraefte/#bewerbung">
                   <GradientButton variant="accent">
                     Teil unseres Teams werden
                     <ArrowRight className="w-4 h-4" />
                   </GradientButton>
                 </a>
-                <a href="/einrichtungen#anfrage">
+                <a href="/einrichtungen/#anfrage">
                   <GradientButton variant="primary">
                     Personal anfragen
                     <ArrowRight className="w-4 h-4" />

@@ -114,7 +114,7 @@ const KlinikenAnfrageForm = () => {
     reset();
     formStarted.current = false;
     pushFormSubmitSuccess({ form_id: "kliniken_anfrage" });
-    window.location.href = "/bewerbung_gesendet";
+    window.location.href = "/bewerbung_gesendet/";
   };
 
   const onError = () => {
@@ -254,7 +254,7 @@ const KlinikenAnfrageForm = () => {
           />
           <Label htmlFor="kl-datenschutz" className="text-sm text-slate-600 leading-relaxed cursor-pointer">
             Ich habe die{" "}
-            <a href="/datenschutz" className="text-sky-500 hover:text-sky-600 underline">
+            <a href="/datenschutz/" className="text-sky-500 hover:text-sky-600 underline">
               Datenschutzerklärung
             </a>{" "}
             gelesen und akzeptiert. *
@@ -271,7 +271,7 @@ const KlinikenAnfrageForm = () => {
     <ThankYouModal
       isOpen={thankYouOpen}
       onClose={() => setThankYouOpen(false)}
-      redirectTo="/einrichtungen"
+      redirectTo="/einrichtungen/"
       redirectLabel="Zurück zu unseren Leistungen"
     />
     </>

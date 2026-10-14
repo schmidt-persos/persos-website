@@ -47,7 +47,7 @@ const ClinicsTeaser = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
                     </li>
                   ))}
                 </ul>
-                <a href="/pflegekraefte#bewerbung" onClick={() => trackEvent("cta_click", { label: "clinics_teaser_mitarbeiter" })}>
+                <a href="/pflegekraefte/#bewerbung" onClick={() => trackEvent("cta_click", { label: "clinics_teaser_mitarbeiter" })}>
                   <GradientButton variant="primary" className="w-full">
                     Dann bewirb dich jetzt <ArrowRight className="w-4 h-4" />
                   </GradientButton>
@@ -75,7 +75,7 @@ const ClinicsTeaser = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
                     </li>
                   ))}
                 </ul>
-                <a href="/einrichtungen" onClick={() => trackEvent("cta_click", { label: "clinics_teaser_kunden" })}>
+                <a href="/einrichtungen/" onClick={() => trackEvent("cta_click", { label: "clinics_teaser_kunden" })}>
                   <GradientButton variant="accent" className="w-full">
                     Kostenlose Beratung anfragen <ArrowRight className="w-4 h-4" />
                   </GradientButton>

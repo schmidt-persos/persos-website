@@ -78,7 +78,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
     if (!gesendet) { meldeSendefehler("leistung_anfrage"); return; }
     reset();
     pushFormSubmitSuccess({ form_id: "leistung_anfrage" });
-    window.location.href = "/bewerbung_gesendet";
+    window.location.href = "/bewerbung_gesendet/";
   };
 
   return (
@@ -169,7 +169,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
                   />
                   <Label htmlFor="datenschutz" className="text-[13px] text-slate-500 leading-relaxed cursor-pointer">
                     Ich stimme der Verarbeitung meiner Daten gemäß der{" "}
-                    <a href="/datenschutz" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
+                    <a href="/datenschutz/" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
                   </Label>
                 </div>
                 {errors.datenschutz && <p className="text-xs text-red-500">{errors.datenschutz.message}</p>}
@@ -186,7 +186,7 @@ const LeistungAnfrageForm = ({ service, bedarfPlaceholder }: LeistungAnfrageForm
       <ThankYouModal
         isOpen={thankYouOpen}
         onClose={() => setThankYouOpen(false)}
-        redirectTo="/einrichtungen"
+        redirectTo="/einrichtungen/"
         redirectLabel="Zurück zu unseren Leistungen"
       />
     </>

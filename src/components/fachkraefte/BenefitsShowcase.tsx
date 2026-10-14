@@ -302,7 +302,7 @@ const QualifikationsKarten = () => {
               </div>
 
               <motion.a
-                href="/pflegekraefte#bewerbung"
+                href="/pflegekraefte/#bewerbung"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: active.jobs.length * 0.045 + 0.06, duration: 0.2, ease: QUAL_EASE }}
@@ -437,7 +437,7 @@ const QuizTeaserSection = () => (
             <p className="text-white/55 text-[14px] font-body mb-7 max-w-md mx-auto leading-relaxed">
               Unser Vorteils-Quiz zeigt dir auf Basis deines Berufs und deiner Erfahrung, was dir bei Persos wirklich zusteht. Kostenlos. Unverbindlich.
             </p>
-            <a href="/quiz"
+            <a href="/quiz/"
               className="inline-flex items-center justify-center gap-2 h-[52px] px-8 rounded-xl font-heading font-bold text-[15px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 shadow-[0_4px_20px_rgba(249,115,22,0.3)]">
               <span>✨</span> In 2 Minuten zum passenden Job
             </a>

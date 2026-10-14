@@ -31,7 +31,7 @@ const services = [
       "24/7 Notfall-Hotline",
     ],
     cta: "Mehr erfahren",
-    link: "/einrichtungen/arbeitnehmerueberlassung",
+    link: "/einrichtungen/arbeitnehmerueberlassung/",
     ctaBtnClass: "bg-gradient-to-r from-sky-400 to-blue-500",
   },
   {
@@ -58,7 +58,7 @@ const services = [
       "Von Pflegehilfskraft bis PDL",
     ],
     cta: "Mehr erfahren",
-    link: "/einrichtungen/personalvermittlung",
+    link: "/einrichtungen/personalvermittlung/",
     ctaBtnClass: "bg-gradient-to-r from-blue-500 to-blue-600",
   },
   {
@@ -86,7 +86,7 @@ const services = [
       "Messbare Ergebnisse",
     ],
     cta: "Coaching entdecken",
-    link: "/einrichtungen/team-coaching",
+    link: "/einrichtungen/team-coaching/",
     ctaBtnClass: "bg-gradient-to-r from-orange-400 to-orange-500",
   },
 ];

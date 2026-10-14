@@ -86,12 +86,12 @@ const BerlinHero = () => (
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 mb-5">
-            <a href="/pflegekraefte#bewerbung" onClick={() => trackEvent("cta_click", { label: "berlin_hero_primary" })}>
+            <a href="/pflegekraefte/#bewerbung" onClick={() => trackEvent("cta_click", { label: "berlin_hero_primary" })}>
               <GradientButton variant="accent" className="w-full sm:w-auto !h-[54px] !text-[15px]">
                 Jetzt bewerben – 30 Sek. <ArrowRight className="w-4 h-4" />
               </GradientButton>
             </a>
-            <a href="/quiz" onClick={() => trackEvent("cta_click", { label: "berlin_hero_quiz" })}
+            <a href="/quiz/" onClick={() => trackEvent("cta_click", { label: "berlin_hero_quiz" })}
               className="inline-flex items-center justify-center gap-2 h-[54px] px-7 rounded-xl font-heading font-semibold text-[15px] text-white border border-white/25 hover:bg-white/10 hover:border-white/40 transition-all duration-200">
               <span>💡</span> Vorteile berechnen
             </a>

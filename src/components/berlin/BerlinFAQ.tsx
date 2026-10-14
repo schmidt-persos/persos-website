@@ -127,7 +127,7 @@ const BerlinFAQ = () => {
                   ))}
                 </div>
 
-                <a href="/pflegekraefte#bewerbung"
+                <a href="/pflegekraefte/#bewerbung"
                   className="block w-full h-[46px] rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white text-[14px] font-heading font-bold text-center flex items-center justify-center transition-all duration-200 mb-3">
                   Gespräch buchen
                 </a>

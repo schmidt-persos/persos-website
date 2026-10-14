@@ -31,14 +31,14 @@ Was Pflegekräfte bei uns konkret angeben:
 
 - **Nur Tagdienst** – wegen Familie, Nebenjob oder persönlicher Präferenz
 - **Früh- und Spätschicht** – kein Nachtdienst, aber flexibel sonst
-- **Nächte gezielt** – weil sie [steuerfrei besser bezahlt werden](/blog/gkp-gehalt-berlin-2025) und du tagsüber frei sein willst
+- **Nächte gezielt** – weil sie [steuerfrei besser bezahlt werden](/blog/gkp-gehalt-berlin-2025/) und du tagsüber frei sein willst
 - **Wochenenden ja, Feiertage nein** – oder umgekehrt
 - **Vollzeit in drei Tagen** – lange Schichten, dafür vier Tage frei
 
 Kein Profil passt für jede Einrichtung. Aber weil wir mit vielen Berliner Häusern zusammenarbeiten, finden wir fast immer einen Match.
 
 > 💡 **Du willst deinen Dienstplan selbst bestimmen?**
-> Ruf Lara an: **030 208 475 040** – oder [bewirb dich direkt hier](/pflegekraefte). Kostenlos, unverbindlich, kein Lebenslauf nötig.
+> Ruf Lara an: **030 208 475 040** – oder [bewirb dich direkt hier](/pflegekraefte/). Kostenlos, unverbindlich, kein Lebenslauf nötig.
 
 ---
 
@@ -105,7 +105,7 @@ Ruf Lara an: **030 208 475 040**. Klingt gut, oder?
 ---
 
 > 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
-> [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit)
+> [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit/)
 
 <!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->
 \* Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.

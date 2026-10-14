@@ -24,9 +24,9 @@ import logoPersos from "@/assets/persos-logo.webp";
       <div>
         <h2 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-700 mb-5">Für Fachkräfte</h2>
         <ul class="space-y-3 text-[15px]">
-          <li><a href="/pflegekraefte#bewerbung" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">Zeitarbeit</a></li>
-          <li><a href="/pflegekraefte#bewerbung" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">Festanstellung</a></li>
-          <li><a href="/blog" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block font-semibold">Ratgeber & Blog</a></li>
+          <li><a href="/pflegekraefte/#bewerbung" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">Zeitarbeit</a></li>
+          <li><a href="/pflegekraefte/#bewerbung" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">Festanstellung</a></li>
+          <li><a href="/blog/" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block font-semibold">Ratgeber & Blog</a></li>
         </ul>
       </div>
 
@@ -35,14 +35,14 @@ import logoPersos from "@/assets/persos-logo.webp";
         <h2 class="text-[14px] font-heading font-semibold uppercase tracking-[0.08em] text-sky-700 mb-5">Für Einrichtungen</h2>
         <ul class="space-y-3 text-[15px]">
           {[
-            { label: "Arbeitnehmerüberlassung", href: "/einrichtungen/arbeitnehmerueberlassung" },
-            { label: "Personalvermittlung", href: "/einrichtungen/personalvermittlung" },
-            { label: "Weiterbildung & Coaching", href: "/einrichtungen/team-coaching" },
-            { label: "Personal anfragen", href: "/einrichtungen#anfrage" },
+            { label: "Arbeitnehmerüberlassung", href: "/einrichtungen/arbeitnehmerueberlassung/" },
+            { label: "Personalvermittlung", href: "/einrichtungen/personalvermittlung/" },
+            { label: "Weiterbildung & Coaching", href: "/einrichtungen/team-coaching/" },
+            { label: "Personal anfragen", href: "/einrichtungen/#anfrage" },
           ].map((item) => (
             <li><a href={item.href} class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block">{item.label}</a></li>
           ))}
-          <li><a href="/prop-ed-med" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block font-semibold">PROP ED MED</a></li>
+          <li><a href="/prop-ed-med/" class="text-slate-500 hover:text-slate-900 transition-all duration-200 hover:translate-x-1 inline-block font-semibold">PROP ED MED</a></li>
         </ul>
       </div>
 
@@ -78,9 +78,9 @@ import logoPersos from "@/assets/persos-logo.webp";
     <div class="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-600">
       <span>© 2026 Persos Personal Services. Alle Rechte vorbehalten.</span>
       <div class="flex gap-4">
-        <a href="/impressum" class="hover:text-slate-900 transition-colors">Impressum</a>
-        <a href="/datenschutz" class="hover:text-slate-900 transition-colors">Datenschutz</a>
-        <a href="/bildnachweis" class="hover:text-slate-900 transition-colors">Bildnachweis</a>
+        <a href="/impressum/" class="hover:text-slate-900 transition-colors">Impressum</a>
+        <a href="/datenschutz/" class="hover:text-slate-900 transition-colors">Datenschutz</a>
+        <a href="/bildnachweis/" class="hover:text-slate-900 transition-colors">Bildnachweis</a>
         <button
           onclick="localStorage.removeItem('persos_cookie_consent'); window.location.reload();"
           class="hover:text-slate-900 transition-colors cursor-pointer"

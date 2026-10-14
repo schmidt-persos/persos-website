@@ -69,11 +69,11 @@ const BerlinQuizTeaser = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/quiz"
+            <a href="/quiz/"
               className="inline-flex items-center justify-center gap-2.5 h-[58px] px-10 rounded-2xl font-heading font-bold text-[16px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 shadow-[0_8px_32px_rgba(249,115,22,0.35)]">
               <span>✨</span> Dein Vorteilsprofil berechnen <ArrowRight className="w-4 h-4" />
             </a>
-            <a href="/pflegekraefte#bewerbung"
+            <a href="/pflegekraefte/#bewerbung"
               className="inline-flex items-center justify-center gap-2 h-[58px] px-8 rounded-2xl font-heading font-semibold text-[15px] text-white/70 border border-white/15 hover:border-white/30 hover:text-white/90 transition-all duration-200">
               Direkt bewerben
             </a>

@@ -48,7 +48,7 @@ const CookieConsent = () => {
         <p className="text-sm text-muted-foreground leading-relaxed mb-4">
           Für eine bessere Nutzererfahrung und anonyme Analyse verwenden wir Cookies. Du kannst jederzeit widerrufen.{" "}
           {/* Link → <a> – kein React Router */}
-          <a href="/datenschutz" className="text-primary underline underline-offset-2">
+          <a href="/datenschutz/" className="text-primary underline underline-offset-2">
             Datenschutzerklärung
           </a>
         </p>

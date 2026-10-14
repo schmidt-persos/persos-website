@@ -41,20 +41,20 @@ const HeroSection = ({ heroSlides }: HeroSectionProps) => (
             </p>
             <p className="text-[15px] md:text-[16px] text-white/60 italic mb-6">Klingt gut, oder?</p>
             <div className="flex flex-col sm:flex-row gap-3 mb-4">
-              <a href="/pflegekraefte#bewerbung" className="w-full sm:w-auto"
+              <a href="/pflegekraefte/#bewerbung" className="w-full sm:w-auto"
                 onClick={() => trackEvent("cta_click", { label: "hero_cta", category: "homepage" })}>
                 <GradientButton variant="blue" className="w-full sm:w-auto">
                   Dann bewirb dich jetzt <ArrowRight className="w-4 h-4" />
                 </GradientButton>
               </a>
-              <a href="/pflegekraefte" className="w-full sm:w-auto"
+              <a href="/pflegekraefte/" className="w-full sm:w-auto"
                 onClick={() => trackEvent("cta_click", { label: "hero_cta_job", category: "homepage" })}>
                 <GradientButton variant="accent" className="w-full sm:w-auto">
                   Einen Job finden <ArrowRight className="w-4 h-4" />
                 </GradientButton>
               </a>
             </div>
-            <a href="/quiz"
+            <a href="/quiz/"
               onClick={() => trackEvent("cta_click", { label: "hero_quiz", category: "homepage" })}
               className="inline-flex items-center gap-2 text-white/55 hover:text-white/85 text-[13px] font-heading transition-colors duration-200 group">
               <span className="text-base">💡</span>

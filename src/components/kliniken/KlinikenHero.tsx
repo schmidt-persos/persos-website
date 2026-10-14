@@ -92,7 +92,7 @@ const KlinikenHero = () => {
                   Unsere Services
                 </GradientButton>
               </div>
-              <a href="/quiz/einrichtung"
+              <a href="/quiz/einrichtung/"
                 className="inline-flex items-center gap-2 text-white/55 hover:text-white/85 text-[13px] font-heading transition-colors duration-200 group">
                 <span className="text-base">📋</span>
                 Erst Bedarf analysieren – 3 Minuten

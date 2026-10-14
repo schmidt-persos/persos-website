@@ -22,7 +22,7 @@ const FinalCTA = () => (
           Bewirb dich jetzt in unter 3 Minuten – oder ruf uns direkt an.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-          <a href="/pflegekraefte#bewerbung">
+          <a href="/pflegekraefte/#bewerbung">
             <button
               onClick={() => trackEvent("cta_click", { label: "hero_cta", category: "homepage" })}
               className="inline-flex items-center justify-center gap-2 bg-white text-slate-900 font-heading font-semibold rounded-xl px-8 h-[52px] text-[15px] transition-shadow duration-300 hover:shadow-[0_4px_20px_-4px_rgba(255,255,255,0.4)]"

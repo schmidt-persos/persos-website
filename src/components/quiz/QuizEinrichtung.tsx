@@ -198,7 +198,7 @@ function LeadForm({ answers, onSubmit, loading }: {
 // ── Result Screen ────────────────────────────────────────────────────────────
 function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vorname: string; nachname: string } }) {
   useEffect(() => {
-    const t = setTimeout(() => { window.location.href = "/bewerbung_gesendet"; }, 5000);
+    const t = setTimeout(() => { window.location.href = "/bewerbung_gesendet/"; }, 5000);
     return () => clearTimeout(t);
   }, []);
   const dringlichkeit = answers.dringlichkeit;
@@ -262,11 +262,11 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
         </p>
       </div>
 
-      <a href="/einrichtungen#anfrage"
+      <a href="/einrichtungen/#anfrage"
         className="block w-full h-[42px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-orange-400 to-orange-500 hover:from-orange-500 hover:to-orange-600 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(249,115,22,0.3)] mb-3">
         Weitere Anfrage stellen <ArrowRight className="w-4 h-4" />
       </a>
-      <a href="/einrichtungen"
+      <a href="/einrichtungen/"
         className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[14px] text-white/60 border border-white/15 hover:border-white/30 hover:text-white/80 transition-all duration-200 flex items-center justify-center">
         Alle Leistungen ansehen
       </a>
@@ -383,7 +383,7 @@ export default function QuizEinrichtung() {
       gesendet = false;
     }
     if (!gesendet) { setLoading(false); meldeSendefehler("quiz_einrichtung"); return; }
-    setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_einrichtung", extra: { form_type: "quiz_einrichtung" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "einrichtung", answers, vorname: data.vorname, nachname: data.nachname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
+    setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_einrichtung", extra: { form_type: "quiz_einrichtung" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "einrichtung", answers, vorname: data.vorname, nachname: data.nachname })); } catch(_) {} window.location.href = "/bewerbung_gesendet/"; }
   };
 
   const slideVariants = {

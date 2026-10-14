@@ -174,7 +174,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
     }
     if (!gesendet) { meldeSendefehler("kontakt"); return; }
     pushFormSubmitSuccess({ form_id: "kontakt_pflegekraft" });
-    window.location.href = "/bewerbung_gesendet";
+    window.location.href = "/bewerbung_gesendet/";
   };
 
   if (submitted) return <SuccessState name={watch("vorname")} onReset={() => { reset(); setSubmitted(false); onBack(); }} />;
@@ -243,7 +243,7 @@ const FachkraftForm = ({ onBack }: { onBack: () => void }) => {
               <Checkbox id="ds-fk" onCheckedChange={(v) => setValue("datenschutz", v === true as any)} />
               <Label htmlFor="ds-fk" className="text-[13px] text-slate-500 leading-relaxed cursor-pointer">
                 Ich stimme der Verarbeitung meiner Daten gemäß der{" "}
-                <a href="/datenschutz" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
+                <a href="/datenschutz/" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
               </Label>
             </div>
             {errors.datenschutz && <p className="text-xs text-red-500">{errors.datenschutz.message}</p>}
@@ -292,7 +292,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
     }
     if (!gesendet) { meldeSendefehler("kontakt"); return; }
     pushFormSubmitSuccess({ form_id: "kontakt_einrichtung" });
-    window.location.href = "/bewerbung_gesendet";
+    window.location.href = "/bewerbung_gesendet/";
   };
 
   if (submitted) return <SuccessState name={watch("vorname")} onReset={() => { reset(); setSubmitted(false); onBack(); }} />;
@@ -367,7 +367,7 @@ const EinrichtungForm = ({ onBack }: { onBack: () => void }) => {
               <Checkbox id="ds-er" onCheckedChange={(v) => setValue("datenschutz", v === true as any)} />
               <Label htmlFor="ds-er" className="text-[13px] text-slate-500 leading-relaxed cursor-pointer">
                 Ich stimme der Verarbeitung meiner Daten gemäß der{" "}
-                <a href="/datenschutz" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
+                <a href="/datenschutz/" className="text-sky-700 hover:underline">Datenschutzerklärung</a> zu. *
               </Label>
             </div>
             {errors.datenschutz && <p className="text-xs text-red-500">{errors.datenschutz.message}</p>}

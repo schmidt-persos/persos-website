@@ -27,14 +27,14 @@ const BlogSidebarCTA = () => (
         Du hast Fragen? Ruf Team Persos direkt an – kostenlos, unverbindlich, kein Lebenslauf nötig.
       </p>
 
-      <a href="/pflegekraefte#bewerbung" className="block mb-3">
+      <a href="/pflegekraefte/#bewerbung" className="block mb-3">
         <GradientButton variant="accent" className="w-full text-[13px]">
           Jetzt bewerben <ArrowRight className="w-3.5 h-3.5" />
         </GradientButton>
       </a>
 
       <a
-        href="/quiz"
+        href="/quiz/"
         className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-[13px] font-heading font-bold text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-sky-600 hover:border-sky-200 transition-colors mb-3"
       >
         <span>💡</span> Vorteile berechnen

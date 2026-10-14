@@ -52,7 +52,7 @@ export const KONTAKT = {
 export const HERO = {
   brotkrumen: [
     { text: 'Start', href: '/' },
-    { text: 'Pflegekräfte', href: '/pflegekraefte' },
+    { text: 'Pflegekräfte', href: '/pflegekraefte/' },
     { text: 'Pflegefachkraft in Berlin' },
   ],
   eyebrow: 'Pflege-Zeitarbeit in Berlin',

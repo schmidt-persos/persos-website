@@ -28,7 +28,7 @@ const WAHRHEITEN = [
     sub: "Das unterschätzen fast alle.",
     body: "Zuschläge für Nacht-, Sonn- und Feiertagsdienste sind nach § 3 Nr. 31 EStG steuerfrei. Was du bekommst, behältst du. Wer bei Persos gezielt Nächte wählt, wählt damit auch gezielt mehr Geld – ohne Abzüge. Und weil du deinen Dienstplan selbst gestaltest, kannst du das auch wirklich nutzen.",
     proof: "§ 3 Nr. 31 EStG – Steuerfreiheit von Schichtzuschlägen",
-    cta: "/quiz",
+    cta: "/quiz/",
   },
 ];
 

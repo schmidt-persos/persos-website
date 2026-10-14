@@ -154,7 +154,7 @@ const BerlinBerufeTabs = () => {
                   </div>
 
                   <div className="space-y-3">
-                    <a href="/pflegekraefte#bewerbung"
+                    <a href="/pflegekraefte/#bewerbung"
                       className={`block w-full h-[50px] rounded-xl ${b.color} hover:opacity-90 text-white text-[14px] font-heading font-bold text-center flex items-center justify-center gap-2 transition-all duration-200`}>
                       Als {b.label} bewerben <ArrowRight className="w-4 h-4" />
                     </a>

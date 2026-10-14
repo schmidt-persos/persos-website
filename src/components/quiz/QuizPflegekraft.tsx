@@ -306,7 +306,7 @@ function LeadForm({ answers, onSubmit, loading }: {
 // ── Result Screen ─────────────────────────────────────────────────────────────
 function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vorname: string } }) {
   useEffect(() => {
-    const t = setTimeout(() => { window.location.href = "/bewerbung_gesendet"; }, 5000);
+    const t = setTimeout(() => { window.location.href = "/bewerbung_gesendet/"; }, 5000);
     return () => clearTimeout(t);
   }, []);
   const profil = getProfil(answers);
@@ -411,7 +411,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       </div>
 
       {/* CTAs */}
-      <a href="/pflegekraefte#bewerbung"
+      <a href="/pflegekraefte/#bewerbung"
         className="block w-full h-[40px] rounded-xl font-heading font-bold text-[13px] text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(37,99,235,0.3)] mb-3">
         Jetzt bewerben <ArrowRight className="w-4 h-4" />
       </a>
@@ -422,7 +422,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
 
       {/* WhatsApp Share – ohne € */}
       <a
-        href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – ${profil.isFachkraft ? "außertariflich, " : ""}Wunschdienstplan, kein Einspringen. Mach den Check: https://www.persos-personal.de/quiz`)}`}
+        href={`https://wa.me/?text=${encodeURIComponent(`Ich hab gerade rausgefunden was mir als ${profil.label} bei Persos Berlin zusteht – ${profil.isFachkraft ? "außertariflich, " : ""}Wunschdienstplan, kein Einspringen. Mach den Check: https://www.persos-personal.de/quiz/`)}`}
         target="_blank" rel="noopener noreferrer"
         className="block w-full h-[46px] rounded-xl font-heading font-semibold text-[13px] text-emerald-400 border border-emerald-500/25 hover:border-emerald-400/50 hover:bg-emerald-500/8 transition-all duration-200 flex items-center justify-center gap-2">
         <span>📲</span> Ergebnis per WhatsApp teilen
@@ -529,7 +529,7 @@ export default function QuizPflegekraft() {
       gesendet = false;
     }
     if (!gesendet) { setLoading(false); meldeSendefehler("quiz_pflegekraft"); return; }
-    recordSubmit("quiz-pflegekraft"); setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_pflegekraft", extra: { form_type: "quiz_pflegekraft" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "pflegekraft", answers, vorname: data.vorname })); } catch(_) {} window.location.href = "/bewerbung_gesendet"; }
+    recordSubmit("quiz-pflegekraft"); setLoading(false); if (typeof window !== "undefined") { pushFormSubmitSuccess({ form_id: "quiz_pflegekraft", extra: { form_type: "quiz_pflegekraft" } }); try { sessionStorage.setItem("persosQuizResult", JSON.stringify({ quiz: "pflegekraft", answers, vorname: data.vorname })); } catch(_) {} window.location.href = "/bewerbung_gesendet/"; }
   };
 
   const slideVariants = {
