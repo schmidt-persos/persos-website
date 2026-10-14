@@ -1,0 +1,44 @@
+---
+/**
+ * S14 Bewerbung. Das Formular ist das bestehende KarriereBewerbung (HubSpot
+ * Form C) in der Darstellungsvariante "landing"; Felder, Pflichtfelder und
+ * Sendeweg sind unveraendert, der Pruefstand kennt sie schon.
+ *
+ * Abweichung vom Mockup: Das Feld "Nachricht (optional)" gibt es nicht. Form C
+ * kennt kein freies message-Feld (es wird aus Berufsgruppe und Arbeitsmodell
+ * gebaut), ein Freitext wuerde still verworfen. An seiner Stelle steht das
+ * Pflichtfeld Arbeitsmodell.
+ *
+ * Reihenfolge mobil: Text, Formular, dann Foto. Wer bis hierher scrollt, will
+ * das Formular sehen, nicht zuerst noch ein Bild.
+ */
+import { BEWERBUNG } from '@/data/pflegefachkraft-berlin';
+import KarriereBewerbung from '@/components/karriere/KarriereBewerbung.tsx';
+import PfkIcon from './PfkIcon.astro';
+import PfkLabel from './PfkLabel.astro';
+import PfkBild from './PfkBild.astro';
+import foto from '@/assets/pflegefachkraft/pfk-bewerbung.webp';
+const CHIP_ICONS = ['clock', 'check', 'lock'] as const;
+---
+<section id="bewerbung" class="pfk-sektion pfk-sektion--eng" aria-labelledby="pfk-bew-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-rahmen pfk-bew">
+      <div class="pfk-bew__text">
+        <PfkLabel>{BEWERBUNG.eyebrow}</PfkLabel>
+        <h2 id="pfk-bew-h2" class="pfk-h2">{BEWERBUNG.h2.map((z) => <span class="block">{z}</span>)}</h2>
+        <p class="pfk-unterzeile">{BEWERBUNG.text}</p>
+      </div>
+      <div class="pfk-bew__form">
+        <KarriereBewerbung client:visible variante="landing" defaultBerufsgruppe={BEWERBUNG.berufsgruppe} absendenText={BEWERBUNG.absenden} />
+      </div>
+      <div class="pfk-bew__bild">
+        <PfkBild src={foto} alt={BEWERBUNG.bildAlt} sizes="(min-width: 1024px) 30vw, 100vw" class="pfk-cover pfk-cover--oben" hinweisKlasse="pfk-ki-oben" />
+        <ul class="pfk-bew__chips">
+          {BEWERBUNG.chips.map((c, i) => (
+            <li><PfkIcon name={CHIP_ICONS[i]} size={16} />{c}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

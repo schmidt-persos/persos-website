@@ -54,9 +54,19 @@ interface KarriereBewerbungProps {
   className?: string;
   /** Vorbelegung aus Job-Slug oder Anzeigen-Keyword. */
   defaultBerufsgruppe?: string;
+  /**
+   * Nur Darstellung. "landing" (Seite Pflegefachkraft Berlin) laesst die
+   * Schrittanzeige und die eigene Ueberschrift weg, weil die Sektion drumherum
+   * beides schon sagt, und nimmt den schweren Schatten zurueck. Felder,
+   * Pruefung und Sendeweg sind in beiden Varianten identisch.
+   */
+  variante?: "standard" | "landing";
+  /** Text des Absende-Knopfs. Standard "Bewerbung jetzt absenden" (verify-quiz-flows klickt ihn). */
+  absendenText?: string;
 }
 
-const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbungProps = {}) => {
+const KarriereBewerbung = ({ className, defaultBerufsgruppe, variante = "standard", absendenText = "Bewerbung jetzt absenden" }: KarriereBewerbungProps = {}) => {
+  const landing = variante === "landing";
   const [thankYouOpen, setThankYouOpen] = useState(false);
   const tracking = useTrackingParams();
 
@@ -117,7 +127,9 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
         className="relative bg-white overflow-hidden"
         style={{
           borderRadius: "24px",
-          boxShadow: "0 32px 80px rgba(0,0,0,0.50)",
+          boxShadow: landing
+            ? "0 24px 60px -24px rgba(27,95,173,0.28), 0 0 0 1px rgba(15,23,42,0.04)"
+            : "0 32px 80px rgba(0,0,0,0.50)",
         }}
       >
         <div className="p-5 md:p-9">
@@ -132,6 +144,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
         />
 
         {/* Progress indicator */}
+        {!landing && (
         <div className="hidden md:flex items-center gap-2 mb-6">
           {progressSteps.map((step, i) => (
             <div key={step.label} className="flex items-center gap-2 flex-1">
@@ -166,7 +179,10 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
           ))}
         </div>
 
+        )}
+
         {/* Heading + Subtext */}
+        {!landing && (
         <div className="mb-6">
           <h2 className="font-heading font-extrabold text-xl text-slate-900 mb-1">
             Bereit durchzustarten?
@@ -175,6 +191,7 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
             Ohne Lebenslauf. Ohne Anschreiben. 100% unverbindlich.
           </p>
         </div>
+        )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-5">
           {/* Name */}
@@ -300,12 +317,12 @@ const KarriereBewerbung = ({ className, defaultBerufsgruppe }: KarriereBewerbung
           {/* Submit */}
           <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
             <GradientButton
-              variant="accent"
+              variant={landing ? "blue" : "accent"}
               className="w-full !h-14 !text-[16px] mt-2"
               type="submit"
             >
               <Heart className="w-5 h-5" />
-              Bewerbung jetzt absenden
+              {absendenText}
               <ArrowRight className="w-[18px] h-[18px]" />
             </GradientButton>
           </motion.div>

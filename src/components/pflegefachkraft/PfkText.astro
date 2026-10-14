@@ -1,0 +1,32 @@
+---
+/**
+ * Text mit Sternchen. Jedes `*` wird zum Knopf, der das bestehende Modal
+ * "Hinweis zur Gesamtverguetung" oeffnet (PayDisclaimerProvider.tsx, global
+ * im Layout). Gleicher Mechanismus wie <PayAsterisk>: ein CustomEvent auf
+ * window. Der Klick-Handler haengt einmal pro Seite am Dokument
+ * (pflegefachkraft-seite.ts), deshalb braucht dieser Knopf kein Island.
+ *
+ * PERSOS_STANDARD.md:326: "bis zu 60% ueber Tariflohn*" nur MIT Sternchen.
+ *
+ * Zwei Zeichen, beide erscheinen als "*":
+ *   `*` -> Hinweis "Gesamtverguetung" (60 % ueber Tariflohn)
+ *   `°` -> Hinweis "Bruttovergleichswert" (Owner-Pitch 33,05 €, Owner 08.10.2026)
+ */
+interface Props {
+  text: string;
+  /** Sternchen auf dunklem Grund heller setzen. */
+  hell?: boolean;
+}
+const { text, hell = false } = Astro.props;
+const teile = text.split(/([*°])/);
+---
+{teile.map((teil) =>
+  teil === '*' || teil === '°' ? (
+    <button
+      type="button"
+      class:list={['pfk-stern', { 'pfk-stern--hell': hell }]}
+      data-pfk-stern={teil === '°' ? 'vergleichswert' : 'gesamt'}
+      aria-label={teil === '°' ? 'Hinweis zum rechnerischen Bruttovergleichswert' : 'Hinweis zur Vergütung'}
+    >*</button>
+  ) : teil
+)}

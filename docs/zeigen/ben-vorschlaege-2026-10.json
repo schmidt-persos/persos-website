@@ -1,0 +1,113 @@
+{
+  "id": "ben-vorschlaege-2026-10-v3",
+  "an": "Ben",
+  "anrede": "sie",
+  "titel": "Fünf Verbesserungen für die Website",
+  "satz": "Fünf kleine Änderungen an der Website und zwei Fragen. Bei jedem Punkt: ansehen, Ja oder Nein klicken. Dauert fünf Minuten.",
+  "stand": "Stand 7. Oktober 2026 · noch nichts davon ist live",
+  "dran": [
+    {
+      "text": "Bei jedem Punkt Ja oder Nein klicken"
+    },
+    {
+      "text": "Wenn Ihnen etwas einfällt: ins Feld darunter schreiben"
+    },
+    {
+      "text": "Am Ende per E-Mail oder WhatsApp an Shawn schicken"
+    }
+  ],
+  "bilder": "screenshots/freigabe-2026-10-02/ausschnitt/",
+  "karten": [
+    {
+      "titel": "Knopf „Unsere Services“ repariert",
+      "nutzen": "Einrichtungen, die auf „Unsere Services“ klicken, landen jetzt bei Ihren Leistungen.",
+      "vorher": {
+        "text": "Klick auf den Knopf: nichts passiert.",
+        "bild": "c1-vorher.webp"
+      },
+      "nachher": {
+        "text": "Klick führt direkt zu Ihren drei Leistungen.",
+        "bild": "c1-nachher.webp"
+      },
+      "prompt": "Commit 66e1f41 (KlinikenHero.tsx). Ja: bleibt. Nein: git revert 66e1f41. Änderung: Notiz umsetzen."
+    },
+    {
+      "titel": "OP-Schwester steht im Menü",
+      "nutzen": "Die OP-Stelle wird bei Google am häufigsten gesucht, stand aber nicht im Menü.",
+      "vorher": {
+        "text": "OP-Schwester fehlt in der Liste.",
+        "bild": "c2-vorher.webp"
+      },
+      "nachher": {
+        "text": "OP-Schwester steht ganz oben.",
+        "bild": "c2-nachher.webp"
+      },
+      "prompt": "Commit 75b0a4b (headerJobs.ts). Ja: bleibt. Nein: git revert 75b0a4b. Notiz zur Menü-Doppelung beachten, falls Ben das Aufräumen wünscht (eigener Commit)."
+    },
+    {
+      "titel": "Vergütung auf der OP-Stelle",
+      "nutzen": "Bewerber sehen auf der OP-Stelle sofort, was sie verdienen – mit Ihrem Text.",
+      "vorher": {
+        "text": "Kein Betrag auf der Seite.",
+        "bild": "c6-vorher.webp"
+      },
+      "nachher": {
+        "text": "„Bis zu ca. 36,66 €“ mit Erklärung darunter.",
+        "bild": "c6-nachher.webp"
+      },
+      "prompt": "Vergütungs-Block OTA = Teil von Commit 30b82b6 (src/data/verguetung.ts, Einbindung in jobs/[slug].astro) plus Feinschliff fa8d5bb. Nein: nur den Vergütungs-Block entfernen, die FAQ aus Punkt 4 bleibt. Änderung: Wortlaut laut Notiz in verguetung.ts anpassen."
+    },
+    {
+      "titel": "Häufige Fragen auf jeder Stelle",
+      "nutzen": "Google verlangt, dass diese Fragen auch sichtbar auf der Seite stehen.",
+      "vorher": {
+        "text": "Keine Fragen auf der Stellenseite.",
+        "bild": "c7-vorher.webp"
+      },
+      "nachher": {
+        "text": "Vier Fragen zum Aufklappen, auf allen 33 Stellen.",
+        "bild": "c7-nachher.webp"
+      },
+      "prompt": "Sichtbare FAQ = Teil von Commit 30b82b6 (src/data/stellenFaq.ts, StellenFaq.tsx) plus fa8d5bb. Nein: nur die sichtbare FAQ entfernen, Vergütungs-Block aus Punkt 3 bleibt. Arbeitsvertrags-Satz NICHT ändern (Owner-Entscheidung 19.09.)."
+    },
+    {
+      "titel": "Klarere Texte bei Google",
+      "nutzen": "So erscheint Persos bei Google: ein klarer Satz statt abgeschnittener Werbung.",
+      "vorher": {
+        "text": "Werbespruch, mitten im Satz abgeschnitten.",
+        "google": [
+          "FGKP Geriatrie Jobs Berlin | PERSOS",
+          "Erfahrung in der Altenpflege · Fachweiterbildung Geriatrie · Top-Gehalt in Berlin. Du hast die Fachweiterbildung Geriatrie abgeschlossen und weißt, dass…",
+          "persos-personal.de › jobs › fgkp-geriatrie"
+        ]
+      },
+      "nachher": {
+        "text": "Ein klarer Satz: Beruf, Berlin, Vorteile.",
+        "google": [
+          "FGKP Geriatrie Jobs Berlin | PERSOS",
+          "Fachkrankenpfleger/in Geriatrie in Berlin: außertarifliche Bezahlung für deine Fachweiterbildung, Wunschdienstplan, Urlaubsgeld. Jetzt bewerben.",
+          "persos-personal.de › jobs › fgkp-geriatrie"
+        ]
+      },
+      "prompt": "Commits 9c15a8a (Google-Texte, src/lib/seo.ts) und 9913a2b (Blogtitel). Nein: beide reverten. Änderung: einzelne Texte laut Notiz in src/lib/seo.ts anpassen, danach gate-seo."
+    },
+    {
+      "titel": "Frage: 27,75 € auch für andere?",
+      "frage": true,
+      "text": "Gilt der Stundenlohn der Pflegefachkraft (27,75 €) auch für Altenpfleger/innen und für Gesundheits- und Kinderkrankenpfleger/innen?",
+      "nutzen": "Dann zeigen wir ihn auch bei diesen Stellen an Google.",
+      "prompt": "Ja: baseSalary 27,75 €/h auch für Altenpflege- und GKKP-Stellen in src/data/jobsData.ts eintragen (wie Z. 519/563), Prüfregel baseSalary laufen lassen. Nein: nichts ändern. Anders: Betrag laut Notiz."
+    },
+    {
+      "titel": "Frage: Vergütung auf mehr Stellen?",
+      "frage": true,
+      "text": "Soll der Vergütungs-Abschnitt aus Punkt 3 später auch auf weiteren Stellen stehen?",
+      "nutzen": "Dafür bräuchten wir je Beruf den Lohn wie bei der OP-Stelle.",
+      "prompt": "Ja: beim Owner je Beruf tatsächlichen Lohn + Vergleichswert anfordern (eine Zeigen-Seite), dann verguetung.ts erweitern. Nein: nichts tun."
+    }
+  ],
+  "prompt": {
+    "kopf": "ORT: /Users/shawn/dev/persos-sichtbarkeit · ZWEIG: feat/sichtbarkeit-stufe-1-2\nLies zuerst docs/HANDOFF-2026-10-02-stufe-1-2-freigabe.md. Setze Bens Rückmeldung unten um: Ja = Änderung bleibt · Nein = genau diesen Teil zurücknehmen · Ja, mit Änderung = Notiz umsetzen. Je Punkt ein Commit. Kein Push, kein Deploy ohne ausdrückliches Wort des Owners.",
+    "fuss": "Danach: npm run vorflug (im Hintergrund). Ergebnis dem Owner als neue Zeigen-Seite zeigen (node /Users/shawn/dev/persos/docs/vorlage/zeigen-bauen.mjs), Vorher/Nachher je geänderten Punkt."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-06T08:33:57.448Z",
+  "generatedAt": "2026-10-08T22:32:47.238Z",
   "runnable": true,
   "coverage": {
     "hsformsMentions": 9,
@@ -56,10 +56,11 @@
           "/pflege-jobs-berlin",
           "/pflegekraefte",
           "/pflegekraefte-v2",
+          "/pflegekraefte/pflegefachkraft/berlin",
           "/pflegeleasing-berlin",
           "/zeitarbeit-pflege-berlin"
         ],
-        "builtPages": 41,
+        "builtPages": 42,
         "orphan": false
       }
     },

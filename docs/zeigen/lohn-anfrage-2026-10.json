@@ -1,0 +1,76 @@
+{
+  "id": "lohn-anfrage-2026-10-v1",
+  "an": "Ben",
+  "anrede": "sie",
+  "titel": "Löhne für die Stellenseiten",
+  "satz": "Sie wollen den Vergütungs-Abschnitt wie bei der OP-Stelle auch auf anderen Stellen. Dafür brauchen wir je Berufsgruppe zwei Angaben.",
+  "stand": "Stand 7. Oktober 2026 · noch nichts davon ist live",
+  "dran": [
+    { "text": "Je Gruppe ins Feld schreiben: Stundenlohn brutto und Zusatzleistungen (zum Beispiel Verpflegungsgeld pro Dienst)" },
+    { "text": "Gilt ein Lohn für mehrere Gruppen: einfach „wie oben“ schreiben" },
+    { "text": "Am Ende per E-Mail oder WhatsApp an Shawn schicken. Den Vergleichswert rechnen wir aus." }
+  ],
+  "prompt": {
+    "kopf": "ORT: /Users/shawn/dev/persos-sichtbarkeit · ZWEIG: feat/sichtbarkeit-stufe-1-2\nBens Löhne je Berufsgruppe (Antwort auf Frage 7 vom 07.10.). Je Gruppe: tatsächlichen Bruttostundenlohn als gehalt in src/data/jobsData.ts eintragen (wie Z. 519/563/608, nur tatsächlicher Lohn, nie Vergleichswert), Vergütungs-Block in src/data/verguetung.ts nach Muster OTA (Zusatzleistung mit 7,8 h Dienst und 49 % Nettoanteil umrechnen). Leere Gruppe = nichts ändern. Je Gruppe ein Commit, danach gate-seo und npm run vorflug. Kein Push ohne Owner-Wort.",
+    "fuss": "Danach: Vorher/Nachher je geänderter Stelle als Zeigen-Seite (node /Users/shawn/dev/persos/docs/vorlage/zeigen-bauen.mjs)."
+  },
+  "karten": [
+    {
+      "titel": "Pflegefachkräfte",
+      "zustand": "offen",
+      "text": "Krankenpfleger/innen und Krankenschwestern: 27,75 € kennen wir schon. Es fehlen die Zusatzleistungen. Bei Altenpflege und Kinderkrankenpflege fehlt beides.",
+      "fertig": ["Gesundheits- und Krankenpfleger/in: 27,75 €", "Krankenschwester/-pfleger: 27,75 €"],
+      "fehlt": ["Zusatzleistungen für beide", "Altenpfleger/in: Lohn und Zusatzleistungen", "Kinderkrankenpfleger/in: Lohn und Zusatzleistungen"],
+      "naechster": "Bitte ins Feld schreiben.",
+      "prompt": "Slugs: job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp, job-als-krankenschwester-und-krankenpfleger (gehalt 27,75 vorhanden, nur verguetung.ts), job-als-examinierte-altenpfleger-in-ap, job-als-examinierte-gesundheits-kinderkrankenschwester-gkkp."
+    },
+    {
+      "titel": "Fachweiterbildung (zwölf Stellen)",
+      "zustand": "offen",
+      "text": "Geriatrie, Gerontopsychiatrie, IMC, ITS, Neurologie, Notaufnahme, Onkologie, OP, Palliativ, Psychiatrie, Reha und Stroke Unit.",
+      "fehlt": ["Stundenlohn brutto (gleich für alle zwölf?)", "Zusatzleistungen"],
+      "naechster": "Bitte ins Feld schreiben.",
+      "prompt": "Slugs: fgkp-geriatrie, fgkp-gerontopsychiatrie, fgkp-imc, fgkp-its, fgkp-neurologie-rehabilitation, fgkp-notfallpflege, fgkp-onkologie, fgkp-op-pflege, fgkp-palliativ-hospiz, fgkp-psychiatrie, fgkp-rehabilitation-langzeit, fgkp-stroke-unit."
+    },
+    {
+      "titel": "Kinderkrankenpflege mit Erfahrung",
+      "zustand": "offen",
+      "text": "Erfahrung in Anästhesie, IMC oder Intensivstation für Erwachsene.",
+      "fehlt": ["Stundenlohn brutto", "Zusatzleistungen"],
+      "naechster": "Bitte ins Feld schreiben.",
+      "prompt": "Slugs: gkkp-anaesthesie, gkkp-imc, gkkp-its-erwachsene."
+    },
+    {
+      "titel": "Intensivpflege und Beatmung",
+      "zustand": "offen",
+      "text": "Fachkräfte für IMC und Intensivstation sowie für Wachkoma und Beatmung.",
+      "fehlt": ["Stundenlohn brutto", "Zusatzleistungen"],
+      "naechster": "Bitte ins Feld schreiben.",
+      "prompt": "Slugs: job-als-imc-intensiv-kraft, job-in-wachkoma-beatmung."
+    },
+    {
+      "titel": "Pflegehilfe",
+      "zustand": "offen",
+      "text": "Pflegehelfer/innen, Alten- und Krankenpflegehelfer/innen, Pflegefachassistenz, Stationsassistenz und Sitzwache.",
+      "fehlt": ["Stundenlohn brutto je Beruf", "Zusatzleistungen"],
+      "naechster": "Bitte ins Feld schreiben.",
+      "prompt": "Slugs: job-als-pflegehelfer-in-ph, job-als-alten-und-krankenpflegehelfer-in-aph-kph, job-als-pflegefachassistent-in, job-als-stationsassistent-in-stat, job-als-einzelbetreuer-in-sitzwache."
+    },
+    {
+      "titel": "Rettungsdienst",
+      "zustand": "offen",
+      "text": "Rettungssanitäter/innen sowie Notfallsanitäter/innen und Rettungsassistent/innen.",
+      "fehlt": ["Stundenlohn brutto je Beruf", "Zusatzleistungen"],
+      "naechster": "Bitte ins Feld schreiben.",
+      "prompt": "Slugs: job-als-rettungssanitaeter-in, job-als-rettungsassistent-in-bzw-notfallsanitaeter-in."
+    },
+    {
+      "titel": "Praxis und Soziales",
+      "zustand": "offen",
+      "text": "Medizinische Fachangestellte und Sozialassistent/innen.",
+      "fehlt": ["Stundenlohn brutto je Beruf", "Zusatzleistungen"],
+      "naechster": "Bitte ins Feld schreiben.",
+      "prompt": "Slugs: medizinische-fachangestellte-mfa, job-als-sozialassistent-in."
+    }
+  ]
+}

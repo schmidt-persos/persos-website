@@ -83,13 +83,23 @@ const OHNE_LOADER = [
   // die Blende kostete dort 1,5 s bis zum Hero (LCP). Link-Seite: Einstieg aus Instagram. (14.10.2026)
   '/jobs/',
   '/links',
+  // Funnel-Seite Pflegefachkraft Berlin (26.09.2026): Hero und CTA sofort bedienbar.
+  '/pflegekraefte/pflegefachkraft/berlin',
 ];
 const showLoader = !OHNE_LOADER.some((p) => Astro.url.pathname.startsWith(p));
 
 // Der schwebende "Jetzt bewerben"-Knopf ist auf der Danke-Seite eine Sackgasse:
 // Der Besucher HAT gerade beworben. Dieselbe Pfad-Mechanik wie beim Loader.
-const OHNE_FLOATING_CTA = ['/bewerbung_gesendet'];
+// Funnel-Seite Pflegefachkraft Berlin: der sticky Landing-Kopf traegt den CTA, der
+// schwebende Knopf wuerde doppeln und Inhalt verdecken (Owner 26.09.2026).
+const OHNE_FLOATING_CTA = ['/bewerbung_gesendet', '/pflegekraefte/pflegefachkraft/berlin'];
 const showFloatingCTA = !OHNE_FLOATING_CTA.some((p) => Astro.url.pathname.startsWith(p));
+
+// Funnel-Seite /pflegekraefte/pflegefachkraft/berlin: Landing-Kopf und -Fuss ohne
+// Wege aus dem Funnel (PfkKopf.astro, PfkFuss.astro). Die Danke-Seite behaelt hier
+// bewusst ihren Rahmen (der Danke-Umbau ist nicht Teil dieses Zweigs).
+const OHNE_SEITENRAHMEN = ['/pflegekraefte/pflegefachkraft/berlin'];
+const zeigeSeitenrahmen = !OHNE_SEITENRAHMEN.some((p) => Astro.url.pathname.startsWith(p));
 
 // Social-Plattformen folgen relativen Pfaden nicht — og:image/twitter:image
 // muessen absolut sein. Vorher stand hier "/logo-persos.png" (relativ, 972 KB,
@@ -418,13 +428,13 @@ e.addEventListener("animationend",function(v){v.animationName==="site-loader-out
     <!-- PayDisclaimer Provider – muss als Island laufen damit Modal global verfügbar ist -->
     <PayDisclaimerWrapper client:load />
 
-    <Header client:load />
+    {zeigeSeitenrahmen && <Header client:load />}
 
     <main id="main-content" class="flex-1 flex flex-col min-h-screen">
       <slot />
     </main>
 
-    <Footer />
+    {zeigeSeitenrahmen && <Footer />}
 
     {showFloatingCTA && <FloatingCTA client:idle />}
     <ScrollProgressBar client:idle />

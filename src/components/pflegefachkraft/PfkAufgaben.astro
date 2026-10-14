@@ -1,0 +1,32 @@
+---
+/**
+ * S7 Aufgaben. Die vier Schritte des Pflegeprozesses.
+ * ABWEICHUNG zur Vorlage: Der Satz zu § 4 PflBG war am 26.09.2026 auf Owner-Wunsch
+ * entfallen ("fuer Bewerber ohne Wert"). Copy-Deck v2 (Auftrag 08.10.) schlaegt ihn als
+ * Unterzeile wieder vor, weil er die Aufgaben von Lehrbuch zu Fakt macht (GEO/E-E-A-T).
+ * Steht in der Vorher/Nachher-Seite als eigene Frage; bei Nein: AUFGABEN.unterzeile
+ * und `vorbehalten` zuruecksetzen.
+ */
+import { AUFGABEN } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkLabel from './PfkLabel.astro';
+---
+<section class="pfk-sektion" aria-labelledby="pfk-aufg-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-kopf" data-pfk-reveal>
+      <PfkLabel>{AUFGABEN.eyebrow}</PfkLabel>
+      <h2 id="pfk-aufg-h2" class="pfk-h2">{AUFGABEN.h2.map((z) => <span class="block">{z}</span>)}</h2>
+      <p class="pfk-unterzeile">{AUFGABEN.unterzeile}</p>
+    </div>
+    <ol class="pfk-aufg">
+      {AUFGABEN.eintraege.map((a, i) => (
+        <li data-pfk-reveal style={`--pfk-delay:${i * 80}ms`}>
+          <span class="pfk-icon-kachel pfk-icon-kachel--gross"><PfkIcon name={a.icon} size={30} /></span>
+          <h3>{a.titel}</h3>
+          {a.vorbehalten && <span class="pfk-aufg__marke">Vorbehaltene Aufgabe</span>}
+          <p>{a.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

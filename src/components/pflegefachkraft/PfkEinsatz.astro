@@ -1,0 +1,33 @@
+---
+/** S8 Einsatzbereiche, vier Fotokarten. Bilder: Brief A6 im Konzept, alle KI-erzeugt und gekennzeichnet. */
+import { EINSATZ } from '@/data/pflegefachkraft-berlin';
+import PfkLabel from './PfkLabel.astro';
+import PfkBild from './PfkBild.astro';
+import krankenhaus from '@/assets/pflegefachkraft/pfk-einsatz-krankenhaus.webp';
+import pflegeheim from '@/assets/pflegefachkraft/pfk-einsatz-pflegeheim.webp';
+import ambulant from '@/assets/pflegefachkraft/pfk-einsatz-ambulant.webp';
+import intensiv from '@/assets/pflegefachkraft/pfk-einsatz-intensiv.webp';
+const BILDER = { krankenhaus, pflegeheim, ambulant, intensiv } as const;
+---
+<section id="einsatzbereiche" class="pfk-sektion" aria-labelledby="pfk-eins-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-kopf" data-pfk-reveal>
+      <PfkLabel>{EINSATZ.eyebrow}</PfkLabel>
+      <h2 id="pfk-eins-h2" class="pfk-h2">{EINSATZ.h2}</h2>
+      <p class="pfk-unterzeile">{EINSATZ.unterzeile}</p>
+    </div>
+    <ul class="pfk-einsatz">
+      {EINSATZ.karten.map((k, i) => (
+        <li class="pfk-einsatz__karte" data-pfk-reveal style={`--pfk-delay:${i * 80}ms`}>
+          <div class="pfk-einsatz__bild">
+            <PfkBild src={BILDER[k.bild]} alt={k.alt} sizes="(min-width: 1024px) 22vw, 50vw" breiten={[320, 480, 720]} class="pfk-cover" />
+          </div>
+          <div class="pfk-einsatz__text">
+            <h3>{k.titel}</h3>
+            <p>{k.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

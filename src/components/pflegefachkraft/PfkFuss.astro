@@ -1,0 +1,23 @@
+---
+/**
+ * Landing-Fuss. Ersetzt den Website-Footer (16 Links, die aus dem Funnel fuehren).
+ * Uebrig bleiben die Pflichtangaben Impressum, Datenschutz und Bildnachweis, dazu der Widerruf
+ * der Cookie-Einwilligung (wie im Website-Footer, Footer.astro:87). Muster: Fussleiste in DankePage.tsx.
+ */
+import logo from '@/assets/persos-logo.webp';
+---
+<footer class="pfk-fuss">
+  <div class="pfk-fuss__innen">
+    <span class="pfk-fuss__marke">
+      <img src={logo.src} alt="Persos Personal" width="300" height="125" loading="lazy" class="pfk-fuss__logo" />
+      <span class="pfk-fuss__claim">Menschen machen Pflege.</span>
+    </span>
+    <p class="pfk-fuss__recht">
+      <a href="/impressum">Impressum</a><span aria-hidden="true">·</span>
+      <a href="/datenschutz">Datenschutz</a><span aria-hidden="true">·</span>
+      <a href="/bildnachweis">Bildnachweis</a><span aria-hidden="true">·</span>
+      <button type="button" onclick="localStorage.removeItem('persos_cookie_consent'); window.location.reload();" aria-label="Cookies widerrufen – Cookie-Einstellungen zurücksetzen">Cookies widerrufen</button><span aria-hidden="true">·</span>
+      <span>© {new Date().getFullYear()} Persos Personal Services GmbH</span>
+    </p>
+  </div>
+</footer>

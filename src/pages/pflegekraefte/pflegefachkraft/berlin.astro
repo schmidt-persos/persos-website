@@ -1,0 +1,75 @@
+---
+/**
+ * /pflegekraefte/pflegefachkraft/berlin
+ * "Pflegefachmann & Pflegefachfrau: Jobs in Berlin." nach dem Owner-Mockup
+ * vom 26.09.2026 (docs/mockups/2026-09-26-pflegefachkraft-berlin.png).
+ *
+ * Konzept, Wortlaut und jede Abweichung vom Mockup mit Beleg:
+ * docs/KONZEPT-2026-09-26-pflegefachkraft-berlin.md
+ *
+ * Indexierbar und in der Sitemap seit der Freigabe durch Ben (09.10.2026).
+ * Alle Texte stehen in src/data/pflegefachkraft-berlin.ts.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GoogleReviews from '@/components/shared/GoogleReviews.astro';
+import PfkHero from '@/components/pflegefachkraft/PfkHero.astro';
+import PfkNetzwerk from '@/components/pflegefachkraft/PfkNetzwerk.astro';
+import PfkStart from '@/components/pflegefachkraft/PfkStart.astro';
+import PfkBento from '@/components/pflegefachkraft/PfkBento.astro';
+import PfkVerguetung from '@/components/pflegefachkraft/PfkVerguetung.astro';
+import PfkAufgaben from '@/components/pflegefachkraft/PfkAufgaben.astro';
+import PfkEinsatz from '@/components/pflegefachkraft/PfkEinsatz.astro';
+import PfkBerlin from '@/components/pflegefachkraft/PfkBerlin.astro';
+import PfkSchritte from '@/components/pflegefachkraft/PfkSchritte.astro';
+import PfkVoraussetzungen from '@/components/pflegefachkraft/PfkVoraussetzungen.astro';
+import PfkFaq from '@/components/pflegefachkraft/PfkFaq.astro';
+import PfkBewerbung from '@/components/pflegefachkraft/PfkBewerbung.astro';
+import PfkSchluss from '@/components/pflegefachkraft/PfkSchluss.astro';
+import PfkKopf from '@/components/pflegefachkraft/PfkKopf.astro';
+import PfkFuss from '@/components/pflegefachkraft/PfkFuss.astro';
+import { SEITE, strukturierteDaten } from '@/data/pflegefachkraft-berlin';
+import { getImage } from 'astro:assets';
+import heroQuer from '@/assets/pflegefachkraft/pfk-hero-quer.webp';
+import '@/components/pflegefachkraft/pflegefachkraft.css';
+import '@/components/pflegefachkraft/pfk-verguetung.css';
+
+// Das LCP-Bild frueh anfordern, mit DEMSELBEN srcset/sizes wie PfkHero/PfkBild
+// (Breiten 640/960/1280/1600 + Original, webp, Qualitaet 76). Mit nur einer festen
+// Datei (bis 08.10.: 1280w) waehlt der Browser im <img> je nach Breite und Pixeldichte
+// oft eine andere und laedt das Bild doppelt. Mobil laedt das Hochformat aus <picture>,
+// deshalb nur ab 768 px.
+const breiten = [640, 960, 1280, 1600].filter((b) => b < heroQuer.width).concat(heroQuer.width);
+const varianten = await Promise.all(breiten.map((width) => getImage({ src: heroQuer, width, format: 'webp', quality: 76 })));
+const vorab = varianten[Math.min(1, varianten.length - 1)];
+const vorabSrcset = varianten.map((v, i) => `${v.src} ${breiten[i]}w`).join(', ');
+---
+<BaseLayout
+  title={SEITE.title}
+  description={SEITE.description}
+  noIndex={SEITE.noIndex}
+  structuredData={strukturierteDaten()}
+  preloadImage={{ href: vorab.src, imagesrcset: vorabSrcset, imagesizes: '(min-width: 1024px) 50vw, 100vw', media: '(min-width: 768px)' }}
+>
+  <PfkKopf />
+  <div class="pfk-seite">
+    <PfkHero />
+    <PfkNetzwerk />
+    <PfkStart />
+    <PfkBento />
+    <PfkVerguetung />
+    <PfkAufgaben />
+    <PfkEinsatz />
+    <PfkBerlin />
+    <GoogleReviews variante="landing" />
+    <PfkSchritte />
+    <PfkVoraussetzungen />
+    <PfkFaq />
+    <PfkBewerbung />
+    <PfkSchluss />
+  </div>
+  <PfkFuss />
+</BaseLayout>
+
+<script>
+  import '@/components/pflegefachkraft/pflegefachkraft-seite.ts';
+</script>

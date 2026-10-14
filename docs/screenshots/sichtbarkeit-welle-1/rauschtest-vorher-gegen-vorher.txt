@@ -1,0 +1,58 @@
+gleich   menue-gruppe-0.png
+gleich   menue-gruppe-0.txt (736 Elemente)
+gleich   menue-gruppe-1.png
+gleich   menue-gruppe-1.txt (826 Elemente)
+gleich   menue-gruppe-2.png
+gleich   menue-gruppe-2.txt (751 Elemente)
+ANDERS   menue-gruppe-3.png: 12 Pixel, Bereich (591, 4, 599, 266)
+gleich   menue-gruppe-3.txt (730 Elemente)
+gleich   menue-wieder-zu.txt (694 Elemente)
+gleich   menue-zu.txt (694 Elemente)
+gleich   reiter-0-1440.png
+gleich   reiter-0-1440.txt (688 Elemente)
+ANDERS   reiter-0-390.png: 500 Pixel, Bereich (0, 18, 358, 285)
+gleich   reiter-0-390.txt (642 Elemente)
+ANDERS   reiter-1-1440.png: 4 Pixel, Bereich (767, 95, 873, 96)
+gleich   reiter-1-1440.txt (821 Elemente)
+gleich   reiter-1-390.png
+gleich   reiter-1-390.txt (775 Elemente)
+ANDERS   reiter-2-1440.png: 779 Pixel, Bereich (667, 80, 1355, 272)
+gleich   reiter-2-1440.txt (714 Elemente)
+ANDERS   reiter-2-390.png: 683 Pixel, Bereich (0, 64, 358, 822)
+ANDERS   reiter-2-390.txt: 4 Zeilen
+         -...DIV 387,3664 3x279
+         -...DIV 389,3940 7x7
+         +...DIV 387,3664 3x311
+         +...DIV 389,3972 7x7
+ANDERS   reiter-3-1440.png: 174 Pixel, Bereich (474, 28, 1348, 82)
+gleich   reiter-3-1440.txt (681 Elemente)
+gleich   reiter-3-390.png
+ANDERS   reiter-3-390.txt: 4 Zeilen
+         -...DIV 387,3664 3x311
+         -...DIV 389,3972 7x7
+         +...DIV 387,3664 3x323
+         +...DIV 389,3984 7x7
+gleich   seite-berlin_pflege-zeitarbeit-1440.txt (816 Elemente)
+gleich   seite-berlin_pflege-zeitarbeit-390.txt (772 Elemente)
+gleich   seite-blog-1440.txt (262 Elemente)
+gleich   seite-blog-390.txt (228 Elemente)
+gleich   seite-blog_gkp-gehalt-berlin-2025-1440.txt (425 Elemente)
+gleich   seite-blog_gkp-gehalt-berlin-2025-390.txt (391 Elemente)
+gleich   seite-einrichtungen-1440.txt (1027 Elemente)
+gleich   seite-einrichtungen-390.txt (1004 Elemente)
+gleich   seite-einrichtungen_arbeitnehmerueberlassung-1440.txt (567 Elemente)
+gleich   seite-einrichtungen_arbeitnehmerueberlassung-390.txt (539 Elemente)
+gleich   seite-jobs_job-als-einzelbetreuer-in-sitzwache-1440.txt (507 Elemente)
+gleich   seite-jobs_job-als-einzelbetreuer-in-sitzwache-390.txt (542 Elemente)
+gleich   seite-jobs_job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp-1440.txt (499 Elemente)
+gleich   seite-jobs_job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp-390.txt (534 Elemente)
+gleich   seite-jobs_job-als-ota-op-schwester-1440.txt (512 Elemente)
+gleich   seite-jobs_job-als-ota-op-schwester-390.txt (548 Elemente)
+gleich   seite-pflegekraefte-1440.txt (687 Elemente)
+gleich   seite-pflegekraefte-390.txt (641 Elemente)
+gleich   seite-quiz-1440.txt (86 Elemente)
+gleich   seite-quiz-390.txt (86 Elemente)
+gleich   seite-start-1440.txt (694 Elemente)
+gleich   seite-start-390.txt (678 Elemente)
+
+48 Bilder, 8 abweichend

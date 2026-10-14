@@ -1,0 +1,16 @@
+---
+/**
+ * Eyebrow ueber einer Ueberschrift. Markup und Klassen 1:1 wie
+ * src/components/ui/SectionLabel.tsx, damit die Seite dieselbe Handschrift
+ * traegt wie der Rest der Website. Variante `navy` fuer dunkle Flaechen.
+ */
+interface Props { navy?: boolean; class?: string }
+const { navy = false, class: klasse = '' } = Astro.props;
+---
+<div class:list={['flex items-center gap-3 mb-4', klasse]}>
+  <div class:list={['w-[3px] h-5 rounded-full', navy ? 'bg-gradient-to-b from-orange-300 to-orange-500' : 'bg-gradient-to-b from-sky-400 to-blue-500']}></div>
+  <span class:list={[
+    'text-[13px] font-heading font-semibold uppercase tracking-[0.1em]',
+    navy ? 'text-white/80' : 'bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent',
+  ]}><slot /></span>
+</div>

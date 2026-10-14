@@ -1,0 +1,32 @@
+---
+/**
+ * S3 Einsatzorte-Leiste "Hier kannst du arbeiten", direkt unter dem Hero.
+ *
+ * Ersetzt die Klinik-Logos des Mockups (Charite, Vivantes, DRK, Helios, Sana,
+ * vitos). Keiner dieser Namen ist als Partner belegt; bildherkunft.ts fuehrt
+ * die vorhandenen Logos als "fremde Marke, derzeit nicht eingebunden", und
+ * trust.ts sagt ausdruecklich: keine Einrichtungsnamen, keine Logos.
+ *
+ * Runde 3 (Owner 26.09.2026: "animiert, geilere Icons, groesser"): fuenf Kacheln
+ * mit eigenen Duoton-Icons (PfkOrtIcon), jede mit einer Mikro-Animation, einmal
+ * gestaffelt beim Hereinscrollen. Handy 3 + 2 (zweite Reihe mittig), ab 768 px
+ * eine Reihe. Kein Querwischen. Ausloeser: [data-pfk-orte] in
+ * pflegefachkraft-seite.ts, spielt auch ab, wenn die Leiste beim Laden schon im
+ * Bild steht (Desktop).
+ */
+import { NETZWERK } from '@/data/pflegefachkraft-berlin';
+import PfkOrtIcon from './PfkOrtIcon.astro';
+---
+<div class="container mx-auto px-4">
+  <div class="pfk-netz">
+    <p class="pfk-netz__label" id="pfk-netz-label">{NETZWERK.label}</p>
+    <ul class="pfk-orte" data-pfk-orte aria-labelledby="pfk-netz-label">
+      {NETZWERK.eintraege.map((e, i) => (
+        <li class="pfk-ort" style={`--i:${i}`}>
+          <span class="pfk-ort__kachel"><PfkOrtIcon name={e.icon} /></span>
+          <span class="pfk-ort__text">{e.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

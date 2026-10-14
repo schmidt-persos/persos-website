@@ -1,0 +1,258 @@
+---
+/**
+ * S6 Lohn-Buehne „Dein Einkommen“ als Motion-Graphics-Film (09.10.2026).
+ * Konzept: docs/KONZEPT-2026-10-09-lohnbuehne-motion.md (Owner-Freigabe 09.10.2026), Einstellungen E01–E15.
+ *
+ * Owner 09.10.2026: „Muss einfach waermer sein … diese Buehne und der Hintergrund … wirkt einfach so, als wenn
+ * das kein Teil der Seite ist.“ Deshalb: kein Kasten mehr, die Buehne liegt auf einer warmen Flaeche, die oben
+ * und unten aus dem Weiss der Seite kommt; Bauteile der Seite (Haarrand blau→orange, Chips, Schalter, Balken).
+ *
+ * Zwei Varianten zur Vorschau (Prop `variante`), Texte und Takte gleich:
+ *   licht  A „Goldene Stunde“ — Licht erzaehlt: Sonne steigt mit dem Lohn, geht unter, Logo geht in der Nacht auf
+ *   film   B „Lohn-Film“      — ein oranger Punkt traegt die Geschichte (Satzpunkt → Fuellkopf → Kreis → Marke → Logo)
+ * Nach der Owner-Wahl wird die andere Variante vollstaendig entfernt (Markup hier, pfk-vb-licht.css / pfk-vb-film.css).
+ *
+ * Treiber unveraendert: leselinie() setzt data-takt (−1…6) und data-punkt (0…4), dazu je Bild --t (Takt + Anteil)
+ * fuer Licht und Kamera (Option fluss, nie bei reduzierter Bewegung). Takte:
+ *   −1 Anlauf · 0 Fundament · 1 Obendrauf · 2 Steuerfrei · 3 Zusammen (Hoehepunkt, Zahl zaehlt 0 → 60)
+ *    4 Dein Paket (fuenf Extras, je Punkt eines) · 5 Deine Bewerbung · 6 Ausklang · danach Finale mit Logo und Knopf
+ *
+ * Unveraendert (Pruefer aufnehmen-verguetung-takte.cjs): .pfk-vb__karte mit .ist-vorn je Punkt, [data-pfk-ziffer],
+ * Buehne in Takt 6 ausgeblendet, Finale-Knopf und Logo mittig, kein Foto und kein Zitat in der Buehne (Runde 4).
+ * Ohne JS steht das Endbild (volle Saeule bzw. Leiste, 60 %, Extras als Liste), nichts klebt. Die Ziffer ist
+ * aria-hidden; der ganze Satz steht als .sr-only. Die Saeule/Leiste ist schematisch (Vermerk „Schematische Darstellung“).
+ */
+import { VERGUETUNG, type VerguetungDaten } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkText from './PfkText.astro';
+import PfkLabel from './PfkLabel.astro';
+import PfkExtraIcon from './PfkExtraIcon.astro';
+import logo from '@/assets/persos-logo.webp';
+import './pfk-vb-licht.css';
+import './pfk-vb-film.css';
+
+interface Props { daten?: VerguetungDaten; variante?: 'licht' | 'film' }
+const { daten: V = VERGUETUNG, variante = 'licht' } = Astro.props;
+const licht = variante === 'licht';
+const film = variante === 'film';
+const [b1, b2, b3] = V.bausteine;
+const k = V.karte;
+const letzter = V.takte.length - 1;
+const PAKET = 4;
+const f = V.finale;
+// H2 Wort fuer Wort aus Masken (Anthropic-Muster); der Satzpunkt ist in B die Hauptfigur
+const h2Woerter = V.h2.replace(/\.$/, '').split(' ');
+const h2Punkt = V.h2.endsWith('.');
+const woerter = (s: string) => s.split(' ');
+const mond = 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z';
+---
+<section id="verguetung" class="pfk-vb" data-pfk-verg data-variante={variante} aria-labelledby="pfk-verg-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-vb__kopf" data-pfk-reveal>
+      <PfkLabel>{V.eyebrow}</PfkLabel>
+      <h2 id="pfk-verg-h2" class="pfk-vb__h2">
+        {h2Woerter.map((w, i) => (
+          <><span class="pfk-vb__wort" style={`--w:${i}`}><span>{w}{i === h2Woerter.length - 1 && h2Punkt && <span class="pfk-vb__satzpunkt">.</span>}</span></span>{i < h2Woerter.length - 1 && ' '}</>
+        ))}
+      </h2>
+      <p class="pfk-vb__unterzeile">{V.unterzeile}</p>
+    </div>
+
+    <div class="pfk-vb__raster">
+      <div class="pfk-vb__rahmen">
+        <div class="pfk-vb__buehne" data-pfk-reveal>
+          <div class="pfk-vb__szene">
+            {licht && (
+              <div class="pfk-vb__himmel" aria-hidden="true">
+                <i class="pfk-vb__sonne"></i>
+              </div>
+            )}
+            {licht && <i class="pfk-vb__boden" aria-hidden="true"></i>}
+            {licht && <i class="pfk-vb__horizont" aria-hidden="true"></i>}
+
+            <figure class="pfk-vb__saeule" aria-label={`Aufbau der Vergütung: ${b1.lang}, ${b2.lang}, ${b3.lang}`}>
+              {licht ? (
+                <div class="pfk-vb__achse" aria-hidden="true">
+                  <span class="pfk-vb__bloecke">
+                    <span class="pfk-vb__block pfk-vb__block--1"><b>{b1.kurz}</b></span>
+                    <span class="pfk-vb__block pfk-vb__block--2"><b>{b2.kurz}</b></span>
+                    <span class="pfk-vb__block pfk-vb__block--3"><b>{b3.kurz}</b><svg class="pfk-vb__nacht" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={mond} /></svg></span>
+                  </span>
+                  <span class="pfk-vb__marke"><em>{V.marke}</em></span>
+                  <span class="pfk-vb__basis"><em>{V.basis}</em></span>
+                </div>
+              ) : (
+                <div class="pfk-vb__leiste" aria-hidden="true">
+                  <span class="pfk-vb__chips">
+                    {V.bausteine.map((b, i) => (
+                      <span class="pfk-vb__chip" data-baustein={i}>
+                        {b.kurz}
+                        {i === 2 && (
+                          <span class="pfk-vb__symbole">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d={mond} /></svg>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" /></svg>
+                          </span>
+                        )}
+                      </span>
+                    ))}
+                  </span>
+                  <span class="pfk-vb__marke"><em>{V.marke}</em></span>
+                  <span class="pfk-vb__basis"><em>{V.basis}</em></span>
+                  <span class="pfk-vb__spur">
+                    <i class="pfk-vb__fuell pfk-vb__fuell--1"></i><i class="pfk-vb__fuell pfk-vb__fuell--2"></i><i class="pfk-vb__fuell pfk-vb__fuell--3"></i>
+                    <span class="pfk-vb__kopf-spur"><span class="pfk-vb__punkt-x"><i class="pfk-vb__punkt"></i></span></span>
+                  </span>
+                </div>
+              )}
+              <figcaption>{V.schema}</figcaption>
+            </figure>
+          </div>
+
+          {film && <i class="pfk-vb__kreis" aria-hidden="true"></i>}
+
+          <div class="pfk-vb__titel-buehne" aria-hidden="true">
+            {V.bausteine.map((b, i) => (
+              <p class="pfk-vb__titel" data-baustein={i}>
+                {woerter(b.lang).map((w, x) => <><span class="pfk-vb__wort" style={`--w:${x}`}><span>{w}</span></span>{' '}</>)}
+              </p>
+            ))}
+            <p class="pfk-vb__wechsel">{V.wechsel.map((w, i) => <span style={`--w:${i}`}>{w}</span>)}</p>
+            <ol class="pfk-vb__legende">
+              {V.bausteine.map((_, i) => <li data-baustein={i}>{i + 1}</li>)}
+            </ol>
+          </div>
+
+          <div class="pfk-vb__zahl">
+            <p class="pfk-vb__klein">{k.klein}</p>
+            <p class="pfk-vb__gross" aria-hidden="true">
+              <span class="pfk-vb__vor">{k.vor}</span>
+              <span class="pfk-vb__ziffer" data-pfk-ziffer data-ziel={k.ziffer}>{k.ziffer}</span><span class="pfk-vb__prozent">&nbsp;%</span>
+            </p>
+            <p class="sr-only">{k.vor} {k.ziffer} % {k.mittel.replace('*', '')} {k.zusatz}</p>
+            <p class="pfk-vb__mittel"><PfkText text={k.mittel} /></p>
+            <p class="pfk-vb__zusatz">{k.zusatz}</p>
+          </div>
+
+          <div class="pfk-vb__paket" aria-hidden="true">
+            <div class="pfk-vb__paket-kopf">
+              <span>{V.paketLabel}</span>
+              <span class="pfk-vb__zaehler">
+                Extra <b data-pfk-extra-nr>1</b> von {V.extras.length}
+                <i>{V.extras.map((_, x) => <em style={`--k:${x}`}></em>)}</i>
+              </span>
+            </div>
+            <div class="pfk-vb__deck">
+              {V.extras.map((e, x) => (
+                <div class="pfk-vb__karte" data-karte={x} style={`--k:${x}`}>
+                  <span class="pfk-vb__karte-icon"><PfkExtraIcon name={e.icon} /></span>
+                  <p class="pfk-vb__karte-titel">{e.titel}</p>
+                  <p class="pfk-vb__karte-text">{e.text}</p>
+                </div>
+              ))}
+            </div>
+            <div class="pfk-vb__ablage">
+              <span>Im Paket</span>
+              <ol>{V.extras.map((e, x) => <li style={`--k:${x}`}><PfkExtraIcon name={e.icon} /></li>)}</ol>
+            </div>
+          </div>
+
+          {film && (
+            <div class="pfk-vb__paketkarte" aria-hidden="true">
+              <div class="pfk-vb__pk-kopf">
+                <span class="pfk-vb__pk-a">{V.paketLabel}</span>
+                <strong class="pfk-vb__pk-b">{f.karte.kopf}</strong>
+                <span class="pfk-vb__zaehler pfk-vb__pk-a">
+                  Extra <b data-pfk-extra-nr>1</b> von {V.extras.length}
+                  <i>{V.extras.map((_, x) => <em style={`--k:${x}`}></em>)}</i>
+                </span>
+                <span class="pfk-vb__pk-dauer pfk-vb__pk-b">{f.karte.dauer}</span>
+              </div>
+              <ol class="pfk-vb__zeilen">
+                {V.extras.map((e, x) => (
+                  <li class="pfk-vb__zeile" data-k={x} style={`--k:${x}`}>
+                    <span class="pfk-vb__zeile-icon"><PfkExtraIcon name={e.icon} /></span>
+                    <span class="pfk-vb__zeile-text">
+                      <strong class="pfk-vb__zeile-a">{e.titel}</strong>
+                      {x < f.karte.zeilen.length && <strong class="pfk-vb__zeile-b">{f.karte.zeilen[x]}</strong>}
+                      <span class="pfk-vb__zeile-mehr"><small>{e.text}</small></span>
+                    </span>
+                    {/* Kritiker-Runde 09.10.: Schalter versprachen eine Bedienung und wirkten kalt → oranger Haken „im Paket“,
+                        der in Takt 5 gruen wird („erledigt“) */}
+                    <svg class="pfk-vb__zhaken" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" class="pfk-vb__bring" /><path d="m7.5 12.5 3 3 6-6.5" pathLength="1" class="pfk-vb__bhaken" /></svg>
+                  </li>
+                ))}
+              </ol>
+              <div class="pfk-vb__pk-balken"><span></span><i></i></div>
+            </div>
+          )}
+
+          <div class="pfk-vb__bewerbung">
+            <div class="pfk-vb__glut" aria-hidden="true"></div>
+            <div class="pfk-vb__bkarte">
+              <div class="pfk-vb__bkopf">
+                <strong>{f.karte.kopf}</strong>
+                <span>{f.karte.dauer}</span>
+              </div>
+              <ul class="pfk-vb__bzeilen" aria-hidden="true">
+                {f.karte.zeilen.map((z, x) => (
+                  <li style={`--k:${x}`}>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" class="pfk-vb__bring" /><path d="m7.5 12.5 3 3 6-6.5" pathLength="1" class="pfk-vb__bhaken" /></svg>
+                    {z}
+                  </li>
+                ))}
+              </ul>
+              <div class="pfk-vb__balken" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pfk-vb__text">
+        <div class="pfk-vb__vorspann" aria-hidden="true"></div>
+        {V.takte.map((t, i) => (
+          <article class:list={['pfk-vb__schritt', { 'pfk-vb__schritt--hoch': i === 3, 'pfk-vb__schritt--paket': i === PAKET, 'pfk-vb__schritt--ende': i === letzter }]} data-schritt={i}>
+            <div class="pfk-vb__klebt">
+              <p class="pfk-vb__kicker"><span>{String(i + 1).padStart(2, '0')}</span>{t.kicker}</p>
+              <p class="pfk-vb__absatz"><PfkText text={t.text} /></p>
+            </div>
+            {i === PAKET && (
+              <>
+                <ol class="pfk-vb__extras">
+                  {V.extras.map((e) => (
+                    <li>
+                      <span class="pfk-vb__extra-icon" aria-hidden="true"><PfkExtraIcon name={e.icon} /></span>
+                      <span><strong>{e.titel}</strong><small>{e.text}</small></span>
+                    </li>
+                  ))}
+                </ol>
+                {V.extras.map((_, x) => <div class="pfk-vb__extra" data-punkt={x} aria-hidden="true"></div>)}
+              </>
+            )}
+          </article>
+        ))}
+        <div class="pfk-vb__schritt pfk-vb__schritt--aus" data-schritt={V.takte.length} aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finale: ausserhalb des .container, damit der Himmel (A) randlos ist. Inhalt mittig, hoechstens 760 px. -->
+  <div class="pfk-vb__finale">
+    <div class="pfk-vb__finale-inhalt">
+      <!-- IntersectionObserver beobachtet den Wrapper, nie das beschnittene Bild (Falle io-clip-path-meldet-nie) -->
+      <div class="pfk-vb__logo-buehne" data-pfk-reveal>
+        <div class="pfk-vb__finale-glut" aria-hidden="true"></div>
+        {film && <i class="pfk-vb__finale-punkt" aria-hidden="true"></i>}
+        <img src={logo.src} width="300" height="125" alt={f.logoAlt} class="pfk-vb__logo" loading="lazy" decoding="async" />
+      </div>
+      <p class="pfk-vb__finale-kicker" data-pfk-reveal style="--pfk-delay:90ms">{f.kicker}</p>
+      <h3 class="pfk-vb__finale-gross" data-pfk-reveal style="--pfk-delay:180ms">{f.gross}</h3>
+      <p class="pfk-vb__finale-text" data-pfk-reveal style="--pfk-delay:270ms">{f.text}</p>
+      <div class="pfk-vb__finale-cta" data-pfk-reveal style="--pfk-delay:360ms">
+        <a href={V.cta.href} class:list={['pfk-btn', licht ? 'pfk-btn--leucht' : 'pfk-btn--blau', 'pfk-vb__finale-knopf']}>{V.cta.text}<PfkIcon name="arrow" size={18} /></a>
+      </div>
+      <ul class="pfk-vb__finale-mikro" data-pfk-reveal style="--pfk-delay:450ms">
+        {f.mikro.map((m) => <li><PfkIcon name="check" size={14} />{m}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

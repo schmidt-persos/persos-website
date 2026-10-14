@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERSOS Personal — Website — Status</title>
+<style>
+  :root{--bg:#fff;--fg:#14161a;--fg2:#5c6470;--linie:#e3e6ea;--flaeche:#f7f8fa;
+        --akzent:#1d4ed8;--gruen:#0f7b3d;--gelb:#9a6700;--rot:#b42318;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+        --bg:#0e1013;--fg:#eef1f5;--fg2:#9aa3b0;--linie:#242a32;--flaeche:#161a20;
+        --akzent:#7ea2ff;--gruen:#4ade80;--gelb:#fbbf24;--rot:#f87171;}}
+  :root[data-theme="dark"]{--bg:#0e1013;--fg:#eef1f5;--fg2:#9aa3b0;--linie:#242a32;
+        --flaeche:#161a20;--akzent:#7ea2ff;--gruen:#4ade80;--gelb:#fbbf24;--rot:#f87171;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:44px 22px 100px}
+  header.kopf{border-bottom:2px solid var(--linie);padding-bottom:26px;margin-bottom:34px}
+  h1{font-size:2.5rem;line-height:1.1;margin:0 0 8px;letter-spacing:-.025em}
+  .unter{color:var(--fg2);margin:0}
+  .stand{color:var(--fg2);font-size:.85rem;margin-top:14px}
+  h2{font-size:1.45rem;margin:52px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--linie)}
+  h4{font-size:1.02rem;margin:26px 0 8px}
+  p{margin:0 0 12px}
+  p,li,td,th,blockquote{overflow-wrap:anywhere}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  a{color:var(--akzent)}
+  code{font:500 .87em ui-monospace,SFMono-Regular,Menlo,monospace;
+       background:var(--flaeche);padding:1px 5px;border-radius:4px}
+  ul{margin:0 0 14px;padding-left:22px} li{margin:4px 0}
+  blockquote{margin:16px 0;padding:12px 18px;background:var(--flaeche);
+             border-left:3px solid var(--akzent);border-radius:0 8px 8px 0}
+  blockquote p{margin:0}
+  .kzband{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:28px 0}
+  .kz{background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;padding:16px}
+  .kz b{display:block;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .kz span{color:var(--fg2);font-size:.83rem}
+  .tabellenrahmen{overflow-x:auto;margin:0 0 18px;border:1px solid var(--linie);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  table.kompakt{font-size:.85rem}
+  th{text-align:left;background:var(--flaeche);font-weight:600;white-space:nowrap}
+  th,td{padding:8px 12px;border-bottom:1px solid var(--linie);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ampel{font-size:1.05em}
+  .leer{color:var(--fg2);font-style:italic}
+  nav.sprung{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  nav.sprung a{display:inline-block;padding:6px 13px;background:var(--flaeche);
+    border:1px solid var(--linie);border-radius:99px;text-decoration:none;
+    font-size:.85rem;color:var(--fg)}
+  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--linie);
+         color:var(--fg2);font-size:.85rem}
+</style>
+<div class="wrap">
+  <header class="kopf">
+    <h1>PERSOS Personal — Website</h1>
+    <p class="unter">www.persos-personal.de · Pflege-Zeitarbeit Berlin · Astro statisch auf Vercel, Push auf main = live</p>
+    <p class="stand">Stand: <strong>09.10.2026, 10:22 Uhr</strong> · erzeugt aus gemessenen Daten,
+      nicht aus Erinnerung · <code>node docs/status/build.mjs</code></p>
+    <nav class="sprung">
+      <a href="#lage">Wie es gerade steht</a><a href="#nutzerwege">Kann ein Nutzer …?</a><a href="#features">Feature-Matrix</a><a href="#defekte">Defekte</a><a href="#entscheidungen">Offene Entscheidungen</a><a href="#naechstes">Was als Nächstes zählt</a>
+      <a href="#seo">SEO-Messung</a><a href="#routen">Routen</a><a href="#verlauf">Verlauf</a>
+    </nav>
+  </header>
+
+  <div class="kzband"><div class="kz"><b>31</b><span>Stellenlinks im HTML der Startseite (vorher 0)</span></div><div class="kz"><b>50</b><span>eingehende Links je Stelle, Median (vorher 2)</span></div><div class="kz"><b>2</b><span>Stellen ohne internen Link (vorher 13)</span></div><div class="kz"><b>33</b><span>Stellenseiten mit JobPosting</span></div><div class="kz"><b>3</b><span>davon mit tatsächlichem Gehalt laut Owner (Rest: Feld weggelassen statt Schätzung)</span></div><div class="kz"><b>0</b><span>Seitentitel mit „…“ abgeschnitten</span></div><div class="kz"><b>0</b><span>Befunde SEO-Prüfer lokal (vorher 92)</span></div><div class="kz"><b>32.113</b><span>Zeilen eigener Code (218 Dateien)</span></div><div class="kz"><b>2.061.794</b><span>Zeilen Code gesamt inkl. Bibliotheken</span></div><div class="kz"><b>9.006</b><span>Zeilen Projektdokumentation (56 Dateien)</span></div><div class="kz"><b>0</b><span>Befunde Flaggschiff-Prüfer Seite Pflegefachkraft (18 Punkte)</span></div><div class="kz"><b>2</b><span>Seiten, die auf die Seite Pflegefachkraft verlinken</span></div></div>
+
+  <section id="lage"><h2>Wie es gerade steht</h2><p><strong>Was gerade wahr ist (09.10.2026 nachts):</strong> Live ist unverändert der alte Stand. Neu: die Lohn-Bühne ist in zwei Varianten warm umgebaut (Zweig <code>feat/pfk-lohnbuehne-motion</code>), der Owner wählt. Lokal liegt <strong>ein</strong> pushbarer Zweig <code>feat/flaggschiff-pflegefachkraft</code> (Worktree <code>~/dev/persos-flaggschiff</code>, ohne Upstream): Bens Paket vom 07.10. (Welle 1 + 5 freigegebene Punkte) <strong>plus</strong> die Seite Pflegefachkraft Berlin, von Ben am 09.10. abgesegnet, indexierbar, in der Sitemap, alle Knöpfe blau, Hero hell. <code>npm run vorflug</code> 11/11 grün auf dem Auslieferungsstand. <strong>Wartet nur auf das Owner-Wort „hochladen“.</strong></p>
+<p>Grundlage: <code>docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md</code> (Prüfkatalog 57 Punkte, Spam-Updates Aug/Sep 2026, SEO-Grundsätze G1–G13, Copy-Deck v2) und <code>docs/zeigen/flaggschiff-pflegefachkraft-2026-10-antwort-ben.md</code> (Bens Entscheidungen).</p></section>
+<section id="nutzerwege"><h2>Kann ein Nutzer …?</h2><div class="tabellenrahmen"><table><thead><tr><th>Ampel</th><th>Kann …</th><th>Stand</th></tr></thead><tbody>
+<tr><td><span class="ampel">🟡</span></td><td>… Google von jeder Seite aus die Pflege-Stellen finden?</td><td>lokal ja (Menü im HTML), <strong>live noch nein</strong> — wartet auf „hochladen“</td></tr>
+<tr><td><span class="ampel">🟡</span></td><td>… eine Pflegefachkraft die Seite Pflegefachkraft Berlin über Google finden?</td><td>lokal indexierbar, in der Sitemap, 2 Links führen hin; <strong>live 404</strong> bis „hochladen“</td></tr>
+<tr><td><span class="ampel">🟢</span></td><td>… sich auf der Seite Pflegefachkraft bewerben?</td><td>Formular C, Knopf „Jetzt als Pflegefachkraft bewerben“, Knopf im ersten Bildschirm bei 8 Handygrößen (lokal)</td></tr>
+<tr><td><span class="ampel">🟡</span></td><td>… Google die Büro-Stellen (Buchhaltung, Intern) finden?</td><td>nein, kein Link irgendwo; nur sichtbar lösbar (Abklärung)</td></tr>
+<tr><td><span class="ampel">🟢</span></td><td>… sich bewerben (alle Formularwege)?</td><td>ja, laut <code>vorflug</code></td></tr>
+<tr><td><span class="ampel">⚪</span></td><td>… eine Pflegekraft PERSOS im Google-Jobs-Kasten sehen?</td><td><strong>ungeprüft</strong> — Owner-Screenshot fehlt</td></tr>
+<tr><td><span class="ampel">⚪</span></td><td>… eine Klinik PERSOS bei „Pflegeleasing Berlin“ finden?</td><td><strong>ungeprüft</strong> — www-Property-Daten fehlen</td></tr>
+<tr><td><span class="ampel">🔴</span></td><td>… eine Klinik auf <code>/einrichtungen</code> „Unsere Services“ benutzen?</td><td>live nein; im Zweig behoben, wartet auf „hochladen“</td></tr>
+</tbody></table></div></section>
+<section id="features"><h2>Feature-Matrix</h2><div class="tabellenrahmen"><table><thead><tr><th>Funktion</th><th>gebaut</th><th>verdrahtet</th><th>befüllt</th><th>sichtbar (live)</th></tr></thead><tbody>
+<tr><td>Pflege-Menü im HTML (Stufe 0)</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟡</span> nach Push</td></tr>
+<tr><td>Reiter <code>/pflegekraefte</code> im HTML (Stufe 0)</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟡</span> nach Push</td></tr>
+<tr><td>Brotkrumen in Canonical-Schreibweise</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟡</span> nach Push</td></tr>
+<tr><td>Feld <code>offen</code> (geschlossene Stelle ohne JobPosting)</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">⚪</span> alle offen, Owner-Bestätigung fehlt</td><td><span class="ampel">🟡</span></td></tr>
+<tr><td>SEO-Prüfer Stellen/Schema</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span> in <code>vorflug</code></td><td><span class="ampel">🟢</span></td><td>—</td></tr>
+<tr><td>Gehalt im JobPosting nur tatsächlich (OTA, GKP, Krankenschwester)</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟡</span> 3 von 33, Rest wartet auf Owner</td><td><span class="ampel">🟡</span> nach Push</td></tr>
+<tr><td>Sichtbare FAQ auf Stellen (Stufe 2)</td><td><span class="ampel">🟢</span> Zweig</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🔴</span> wartet auf Freigabe</td></tr>
+<tr><td>Vergütungs-Block OTA (Stufe 2)</td><td><span class="ampel">🟢</span> Zweig</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🔴</span> wartet auf Freigabe</td></tr>
+<tr><td>Klare Google-Texte 34 Seiten (Stufe 1)</td><td><span class="ampel">🟢</span> Zweig</td><td><span class="ampel">🟢</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🔴</span> wartet auf Freigabe</td></tr>
+<tr><td>Stellenübersicht <code>/jobs/</code> (Stufe 3)</td><td><span class="ampel">🔴</span></td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Seite Pflegefachkraft Berlin</td><td><span class="ampel">🟢</span> Branch</td><td><span class="ampel">🟡</span></td><td><span class="ampel">🟢</span></td><td><span class="ampel">🔴</span> nicht live</td></tr>
+<tr><td>Ratgeber Pflegereform</td><td><span class="ampel">🟢</span> Branch</td><td><span class="ampel">🟡</span></td><td><span class="ampel">🟡</span> Textfreigabe</td><td><span class="ampel">🔴</span> nicht live</td></tr>
+</tbody></table></div></section>
+<section id="defekte"><h2>Defekte</h2><p>Im Zweig <code>feat/flaggschiff-pflegefachkraft</code> behoben, live bis „hochladen“:</p>
+<ul>
+<li><span class="ampel">🔴</span> <code>/einrichtungen</code>: Knopf „Unsere Services“ ohne Ziel (<code>src/components/kliniken/KlinikenHero.tsx</code>).</li>
+<li><span class="ampel">🟡</span> OTA / OP-Schwester fehlt im Pflege-Menü (<code>src/data/headerJobs.ts</code>).</li>
+<li><span class="ampel">🟡</span> FAQ-Schema der Stellen ohne sichtbare Fragen.</li>
+<li><span class="ampel">🟡</span> Fünf Seitentitel mit „…“ abgeschnitten.</li>
+<li><span class="ampel">🟡</span> Einheitsgehalt 2.800–6.200 € im JobPosting aller Stellen.</li>
+</ul>
+<p>Offen:</p>
+<ul>
+<li><span class="ampel">🟡</span> Pflege-Menü zeigt viele Stellen doppelt (z. B. „IMC“ und „FGKP IMC“) — nicht angefasst.</li>
+<li><span class="ampel">🟡</span> Büro-Stellen ohne internen Link.</li>
+<li><span class="ampel">🟡</span> GKP-Stelle (live) enthält „Wertschätzung“ (laut PERSOS_STANDARD 6.1 verboten) — nicht angefasst.</li>
+<li><span class="ampel">🟡</span> Website sagt „60 %“ und „38 %“ über Tarif (Inventur 30.09.) — nicht Teil dieser Runde.</li>
+</ul></section>
+<section id="entscheidungen"><h2>Offene Entscheidungen</h2><ul>
+<li><strong>E-LB — Lohn-Bühne: Variante A „Goldene Stunde“ oder B „Lohn-Film“?</strong> (beide gebaut auf <code>feat/pfk-lohnbuehne-motion</code>, Vorschau lokal, Entscheidungsseite <code>docs/OWNER-2026-10-09-lohnbuehne-wahl.html</code>; Empfehlung A). Danach Ben Vorher/Nachher.</li>
+<li><strong>E0 — „hochladen“</strong>: Owner 09.10. nachts: <strong>alles zusammen</strong> (Bens Paket + Seite Pflegefachkraft + Lohn-Bühne), erst nach Wahl und Bens Ja. Push dann von <code>feat/pfk-lohnbuehne-motion</code> (ohne Vorschau-Commit).</li>
+<li><strong>Lohn bei Google (GKP-Stelle):</strong> steht „genau 27,75 €“; Owner-Text sagt „bis zu 27,75 €“. So lassen?</li>
+<li><strong>FAQ „Erfährt mein jetziger Arbeitgeber davon?“</strong> nur mit Owner-Bestätigung.</li>
+<li><strong>Löhne je Berufsgruppe für den Vergütungs-Block</strong> (Ben 07.10.: Ja): Anfrage liegt bei Ben.</li>
+<li><strong>E4 — Welche Stellen sind wirklich offen?</strong> · <strong>G1 — Search Console www-Property</strong> · <strong>G2 — Screenshot „Sitzwache Jobs Berlin“</strong>.</li>
+</ul></section>
+<section id="naechstes"><h2>Was als Nächstes zählt</h2><p>1. Owner wählt A oder B → andere Variante und Vorschau-Commit entfernen → Ben Vorher/Nachher (Zeigen-Vorlage) → <code>npm run vorflug</code>. 2. Owner-Wort „hochladen“ → Push → <code>gate-seo --live</code> (45 s Abstand) → Seite live messen (200, indexierbar, Sitemap, Formular, Lohn-Bühne). 3. Owner reicht <code>sitemap-index.xml</code> in der Search Console ein und beantragt die Prüfung der neuen Seite. 4. jev-seo einmal von außen; danach PostHog (Bauweise Immo Homies).</p></section>
+
+  <section id="seo">
+    <h2>SEO-Messung — automatisch</h2>
+    <p class="unter">Aus <code>scripts/gate-seo.mjs</code>: gezählt wird nur, was im ausgelieferten HTML steht —
+      genau das, was Google ohne Klick sieht. ⚪ = in dieser Umgebung noch nicht gemessen.</p>
+    <div class="tabellenrahmen"><table class="kompakt"><thead><tr><th>Messgröße</th><th>vorher (Build 01.10.)</th><th>jetzt lokal</th><th>live</th></tr></thead><tbody><tr><td>Stellenlinks im HTML der Startseite</td><td class="num">0</td><td class="num">31</td><td class="num">0</td></tr><tr><td>eingehende Links je Stelle (Median)</td><td class="num">2</td><td class="num">50</td><td class="num">2</td></tr><tr><td>Stellen ohne jeden internen Link</td><td class="num">13</td><td class="num">2</td><td class="num">13</td></tr><tr><td>Seiten mit JobPosting</td><td class="num">33</td><td class="num">33</td><td class="num">33</td></tr><tr><td>JobPosting abgelaufen</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>Brotkrumen ohne Schrägstrich</td><td class="num">75</td><td class="num">0</td><td class="num">75</td></tr><tr><td>Seiten mit unsichtbarem FAQ-Schema</td><td class="num">33</td><td class="num">0</td><td class="num">33</td></tr><tr><td>Befunde des Prüfers</td><td class="num">92</td><td class="num">0</td><td class="num">92</td></tr><tr><td>gemessen am</td><td class="num">2026-10-01 21:49 UTC</td><td class="num">2026-10-08 23:29 UTC</td><td class="num">2026-10-01 21:54 UTC</td></tr></tbody></table></div>
+  </section>
+
+  <section id="routen">
+    <h2>Routen</h2>
+    <p class="leer">⚪ Ungeprüft: Eine automatische Routenmessung (Status, Zeichen, Konsolenfehler, lokal gegen live)
+      gibt es in diesem Repo noch nicht. Die Sitemap-Adressen prüft <code>gate-seo --live</code> auf HTTP 200 und noindex.</p>
+  </section>
+
+  <section id="verlauf">
+    <h2>Verlauf</h2>
+    <h4>09.10.2026 nachts — Lohn-Bühne warm, zwei Varianten zur Wahl (nichts gepusht)</h4>
+<ul>
+<li>Owner: „muss wärmer sein … wirkt, als wenn das kein Teil der Seite ist … Motion Graphic … Banger“. Konzept als Art-Direction mit der Motion Engine (Stilfamilien, Lexikon, Regiebuch), Bild für Bild: <code>docs/KONZEPT-2026-10-09-lohnbuehne-motion.md</code>.</li>
+<li>Zwei Varianten auf eigenem Zweig <code>feat/pfk-lohnbuehne-motion</code>: A „Goldene Stunde“ (Licht erzählt, Logo geht im Bernstein-Abend auf) und B „Lohn-Film“ (ein Punkt trägt die Geschichte, bleibt hell). Vorschau nur lokal unter <code>/vorschau/lohnbuehne-licht</code> und <code>-film</code>.</li>
+<li>Neuer Prüfer <code>pruefen-lohnbuehne-waerme.cjs</code> (12 Prüfungen, 15 Einstellungen, Chrome/WebKit/Firefox): auf dem alten Stand rot bei Naht, Kasten und Wärme, auf beiden Varianten grün; drei unabhängige Kritiker-Runden eingearbeitet.</li>
+<li><strong>Was das bedeutet:</strong> Der Owner wählt A oder B, Ben sieht Vorher/Nachher, dann geht alles zusammen auf „hochladen“ live. Live ist unverändert.</li>
+</ul>
+<h4>09.10.2026 — Seite Pflegefachkraft fertig für den Livegang</h4>
+<ul>
+<li>Seite Pflegefachkraft Berlin in einen frischen Zweig übernommen (ohne Danke-Seite und Vertrauens-Sektionen), Owner-Lohn „Bis zu ca. 33,05 €* pro Stunde“, Copy-Deck v2, § 4 PflBG, zwei Links hin, alle Knöpfe blau, Hero hell.</li>
+<li>Ben hat am 09.10. entschieden (5× Ja, 2× Nein); Aufklapper mit 27,75 € und neue Vorteile-Überschrift entfallen.</li>
+<li>Neuer Flaggschiff-Prüfer in <code>scripts/gate-seo.mjs</code> (18 Punkte), Gegenproben rot/grün. <code>vorflug</code> 11/11.</li>
+<li><strong>Bedeutung:</strong> Ein Push bringt Bens Paket und die Seite live; vorher ändert sich live nichts.</li>
+</ul>
+<h4>07.10.2026 — Ben gibt alle fünf Punkte frei</h4>
+<ul>
+<li>Punkte 1–5 Ja: Knopf, OP-Schwester im Menü, Vergütung OTA, sichtbare FAQ, klare Google-Texte bleiben unverändert. Kein Code geändert.</li>
+<li>Frage 27,75 € für Altenpflege/GKKP: später. Frage Vergütung auf mehr Stellen: Ja — Lohn-Anfrage je Berufsgruppe an Ben gebaut.</li>
+<li><strong>Was das bedeutet:</strong> Beide Zweige sind fertig und abgesegnet; live geht es mit dem Push-Wort.</li>
+</ul>
+<h4>02.10.2026 abends — Ohne Gehaltstabelle weiter, Vorschläge für Ben gebaut (nichts gepusht)</h4>
+<ul>
+<li><strong>Welle 1</strong> (unsichtbar): Einheitsgehalt raus; <code>baseSalary</code> nur noch bei 3 Stellen mit tatsächlichem Owner-Lohn. Prüfregel zuerst rot (33 von 33 gleich), Gegenprobe min &gt; max rot.</li>
+<li><strong>Zweig <code>stufe-1-2</code></strong> (sichtbar, Freigabe offen): toter Knopf, OTA im Menü, Vergütungs-Block OTA nach Owner-Text, sichtbare FAQ, klare Google-Texte für 34 Seiten; 0 Titel noch abgeschnitten (vorher 5, Prüfregel neu).</li>
+<li><code>vorflug</code> 11/11 grün. Zwei Mängel in den Handy-Aufnahmen selbst gefunden und behoben (Euro-Zeichen allein in der Zeile, Naht im FAQ).</li>
+<li><strong>Was das bedeutet:</strong> Alles ist fertig gebaut; live geht es erst mit Bens Häkchen und dem Push-Wort.</li>
+</ul>
+<h4>02.10.2026 — Push zurückgestellt</h4>
+<ul>
+<li>Owner: Welle 1 noch nicht auf <code>main</code>; die genauen Gehälter kommen zuerst. Branch bleibt lokal, ohne Upstream.</li>
+</ul>
+<h4>01.10.2026 — Welle 1 „unsichtbar“ gebaut (nicht gepusht)</h4>
+<ul>
+<li><strong>Befund:</strong> Im ausgelieferten HTML verlinkte die Startseite 0 Stellen; 13 Stellen hatten keinen einzigen internen Link. Ursache: Menü und Reiter entstehen erst durch Hover/Klick, Google interagiert nicht mit Seiten.</li>
+<li><strong>Gebaut:</strong> Pflege-Menü und Reiter stehen jetzt vollständig im HTML (zugeklappt wie bisher); Brotkrumen in Canonical-Schreibweise; Feld <code>offen</code> für Stellen; SEO-Prüfer um Stellen-, JobPosting-, FAQ- und Brotkrumen-Regeln erweitert (zuerst rot auf dem alten Stand, lokal und live identisch; Gegenprobe mit eingebauten Defekten rot).</li>
+<li><strong>Ergebnis lokal:</strong> Startseite 31 Stellenlinks, Median 50 eingehende Links je Stelle, 2 Stellen ohne Link (die zwei Büro-Stellen, nur sichtbar lösbar).</li>
+<li><strong>Korrigiert gegenüber dem Konzeptentwurf:</strong> kein <code>validThrough</code> (Google: bei unbefristet ausgeschriebenen Stellen weglassen); FAQ-Schema bleibt bis zur Owner-Entscheidung.</li>
+<li><strong>Was das bedeutet:</strong> Der Mechanismus ist behoben, sobald es live ist. Ob daraus Klicks werden, zeigt erst die Search Console nach 2–6 Wochen.</li>
+</ul>
+  </section>
+
+  <footer>
+    Diese Seite wird bei jeder Änderung am Projekt neu gebaut und liegt immer unter
+    <code>docs/STATUS.html</code>. Urteil und Entscheidungen stehen in
+    <code>docs/status/lage.md</code>, der Verlauf in <code>docs/status/verlauf.md</code>,
+    die Messwerte in <code>research/healthcheck/data/</code> (<code>seo-*.json</code> aus
+    <code>scripts/gate-seo.mjs</code>, <code>zeilen.json</code> aus <code>docs/status/zeilen.mjs</code>).
+  </footer>
+</div>

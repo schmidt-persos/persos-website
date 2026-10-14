@@ -1,0 +1,68 @@
+---
+/**
+ * Die fuenf Einsatzort-Icons der Leiste "Hier kannst du arbeiten" (Runde 3).
+ *
+ * Bildsprache wie PfkProzessIcon (viewBox 64, Linie currentColor 2.2, runde Enden,
+ * Flaeche sky-50, Akzent orange). Jedes Icon hat Teile mit Klassen (pfk-oi-*), die
+ * pflegefachkraft.css einmal animiert, sobald die Leiste .is-an bekommt:
+ *   krankenhaus  Kontur zeichnet sich, das Kreuz leuchtet orange auf
+ *   pflegeheim   Haus zeichnet sich, das Herz schlaegt zweimal
+ *   ambulant     das Auto faehrt von links an die Tuer
+ *   intensiv     die EKG-Linie laeuft einmal durch
+ *   reha         die Figur richtet sich auf, der Pfeil steigt
+ * Ohne JS und bei reduzierter Bewegung steht der Endzustand.
+ */
+import type { OrtIconName } from './pfk-icon-namen';
+interface Props { name: OrtIconName }
+const { name } = Astro.props;
+---
+<svg class={`pfk-oi pfk-oi--${name}`} viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === 'krankenhaus' && (<>
+    <path d="M10 58V22h44v36Z" class="pfk-pi-flaeche" />
+    <path class="pfk-oi-zug" pathLength="1" d="M10 58V22h44v36M4 58h56" />
+    <path d="M18 31h6M40 31h6M18 41h6M40 41h6" />
+    <path d="M27 58V47h10v11" />
+    <g class="pfk-oi-kreuz">
+      <rect x="24" y="4" width="16" height="16" rx="4.5" class="pfk-oi-kreuzflaeche" />
+      <path d="M32 8v8M28 12h8" class="pfk-oi-kreuzlinie" />
+    </g>
+  </>)}
+  {name === 'pflegeheim' && (<>
+    <path d="M14 27v30h36V27" class="pfk-pi-flaeche" />
+    <path class="pfk-oi-zug" pathLength="1" d="M7 31 32 10l25 21M14 27v30h36V27" />
+    <path d="M4 57h56" />
+    <g class="pfk-oi-herz">
+      <path d="M32 49s-9.5-5.6-9.5-11.6a5.2 5.2 0 0 1 9.5-2.9 5.2 5.2 0 0 1 9.5 2.9C41.5 43.4 32 49 32 49Z" class="pfk-pi-akzentflaeche" />
+    </g>
+  </>)}
+  {name === 'ambulant' && (<>
+    <path d="M40 28v19h17V28" class="pfk-pi-flaeche" />
+    <path d="M35 32 48.5 20 62 32M40 28v19h17V28M46 47v-8h5v8" />
+    <path d="M3 51h58" />
+    <g class="pfk-oi-auto">
+      <path d="M5 46v-8l5-8h15l6 8h3v8Z" class="pfk-pi-flaeche" />
+      <path d="M11 33.5h6v4.5h-9" />
+      <path d="M22 34v6M19 37h6" class="pfk-oi-autokreuz" />
+      <circle cx="12" cy="47" r="3.8" fill="#fff" />
+      <circle cx="28" cy="47" r="3.8" fill="#fff" />
+    </g>
+  </>)}
+  {name === 'intensiv' && (<>
+    <rect x="6" y="9" width="52" height="37" rx="6" class="pfk-pi-flaeche" />
+    <path d="M26 56h12M32 46v10" />
+    <path class="pfk-oi-ekg" pathLength="1" d="M12 29h9l3.5-8 5 17 4.5-13 3 4H52" />
+    <circle cx="50" cy="16" r="2" fill="currentColor" stroke="none" class="pfk-oi-led" />
+  </>)}
+  {name === 'reha' && (<>
+    <path d="M6 57h52" />
+    <path d="M8 43h24" class="pfk-oi-gelaender" />
+    <g class="pfk-oi-figur">
+      <circle cx="22" cy="11" r="5" class="pfk-pi-flaeche" />
+      <path d="M22 17v19M22 36l-6 20M22 36l6 20M13 27l9-5 9 5" />
+    </g>
+    <g class="pfk-oi-pfeil">
+      <path d="M39 50 55 22" />
+      <path d="M47 21h8.5v8.5" />
+    </g>
+  </>)}
+</svg>

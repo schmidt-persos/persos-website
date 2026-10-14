@@ -5,8 +5,12 @@ import { createContext, useContext, useState, useEffect, useCallback, lazy, Susp
 // Statisch importiert lag die komplette Animationsbibliothek im kritischen Pfad.
 const PersosModal = lazy(() => import("@/components/ui/PersosModal"));
 
+/** "gesamt" = bisheriger Hinweis (60 % ueber Tariflohn). "vergleichswert" = Owner-Text zum
+ *  rechnerischen Bruttovergleichswert (Seite Pflegefachkraft Berlin, Owner 08.10.2026). */
+export type PayDisclaimerVariante = "gesamt" | "vergleichswert";
+
 interface PayDisclaimerContextType {
-  open: () => void;
+  open: (variante?: PayDisclaimerVariante) => void;
 }
 
 const PayDisclaimerContext = createContext<PayDisclaimerContextType | null>(null);
@@ -20,20 +24,35 @@ export const usePayDisclaimer = () => {
 const DISCLAIMER_TEXT =
   "Berechnet im Rahmen unseres Gesamtvergütungsmodells. Dieses setzt sich aus einem Grundlohn, außertariflichen Vergütungsbestandteilen sowie zusätzlichen steuerfreien Bausteinen zusammen. Hinzu kommen – je nach Einsatz und persönlicher Situation – Zuschüsse zum ÖPNV, GVP-konformes Urlaubs- und Weihnachtsgeld sowie Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die Angaben beziehen sich auf eine Tätigkeit im regulären, sozialversicherungspflichtigen Beschäftigungsverhältnis. Die Höhe der Gesamtvergütung richtet sich insbesondere nach Qualifikation, Einsatzbereich und einschlägiger Berufserfahrung, sodass sich je nach individuellem Profil unterschiedliche Einstiegsniveaus ergeben können.";
 
+// Owner-Text (OTA-Fussnote, allgemeiner Teil), Wort fuer Wort. Gedankenstriche des
+// Originals durch Kommas ersetzt (PERSOS_STANDARD 6.1).
+const VERGLEICHSWERT_TEXT =
+  "Der rechnerische Bruttovergleichswert berücksichtigt neben der regulären Bruttovergütung zusätzliche steuerfreie bzw. steuerbegünstigte Vergütungsbestandteile und dient der besseren Vergleichbarkeit der Gesamtvergütung. Er stellt keinen tatsächlich ausgezahlten Bruttostundenlohn dar. In dem ausgewiesenen Vergleichswert sind Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie das Urlaubs- und Weihnachtsgeld gemäß GVP noch nicht berücksichtigt. Diese zusätzlichen Vergütungsbestandteile können, abhängig von Einsatz, Arbeitszeit und individuellen Voraussetzungen, zusätzlich hinzukommen.";
+
+const HINWEISE: Record<PayDisclaimerVariante, { titel: string; text: string }> = {
+  gesamt: { titel: "Hinweis zur Gesamtvergütung", text: DISCLAIMER_TEXT },
+  vergleichswert: { titel: "Hinweis zum Bruttovergleichswert", text: VERGLEICHSWERT_TEXT },
+};
+
 export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => {
   const [isOpen, setIsOpen] = useState(false);
   // Getrennt von isOpen: steuert nur, OB der Lazy-Chunk geladen wird. Bleibt nach
   // dem ersten Öffnen true, damit AnimatePresence die Exit-Animation spielen kann.
   const [isMounted, setIsMounted] = useState(false);
+  const [variante, setVariante] = useState<PayDisclaimerVariante>("gesamt");
 
-  const open = useCallback(() => {
+  const open = useCallback((v: PayDisclaimerVariante = "gesamt") => {
+    setVariante(v);
     setIsMounted(true);
     setIsOpen(true);
   }, []);
 
   // Lausche auf Custom Events von Islands außerhalb des Provider-Baums
   useEffect(() => {
-    const handler = () => open();
+    const handler = (e: Event) => {
+      const v = (e as CustomEvent<{ variante?: PayDisclaimerVariante }>).detail?.variante;
+      open(v === "vergleichswert" ? "vergleichswert" : "gesamt");
+    };
     window.addEventListener("persos:pay-disclaimer", handler);
     return () => window.removeEventListener("persos:pay-disclaimer", handler);
   }, [open]);
@@ -46,13 +65,13 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
           <PersosModal
             isOpen={isOpen}
             onClose={() => setIsOpen(false)}
-            title="Hinweis zur Gesamtvergütung"
+            title={HINWEISE[variante].titel}
             subtitle="Transparenz ist uns wichtig"
             accentColor="brand"
             size="md"
           >
             <p className="text-[15px] text-slate-600 leading-relaxed">
-              {DISCLAIMER_TEXT}
+              {HINWEISE[variante].text}
             </p>
           </PersosModal>
         </Suspense>

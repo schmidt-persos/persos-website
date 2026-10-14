@@ -75,6 +75,16 @@ const KATEGORIEN = [
 ];
 
 // ── Alle Jobs nach Kategorie ──────────────────────────────────────────────────
+// Ausfuehrliche Berufsseite je Kategorie, als erster Eintrag der Liste (Auftrag 2026-10-08,
+// Bereich 7). Steht wie die Stellen immer im HTML, auch bei zugeklapptem Reiter.
+const BERUFSSEITE: Record<string, { href: string; titel: string; text: string }> = {
+  fachkraefte: {
+    href: "/pflegekraefte/pflegefachkraft/berlin/",
+    titel: "Alles zur Arbeit als Pflegefachkraft in Berlin",
+    text: "Lohn, Dienste, Einsatzorte, Bewerbung in 2 Minuten",
+  },
+};
+
 const JOBS_BY_KAT: Record<string, { slug: string; title: string; image: any }[]> = {
   fachkraefte: [
     { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", title: "Pflegefachmann/-frau", image: fachkraefteGkpImg },
@@ -215,6 +225,21 @@ const BerufsgruppenTabs = () => {
         {KATEGORIEN.map((kat) => (
         <div key={activeKat === kat.id ? `aktiv-${kat.id}` : kat.id} hidden={activeKat !== kat.id}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {BERUFSSEITE[kat.id] && (
+              <a
+                href={BERUFSSEITE[kat.id].href}
+                className="persos-reveal-line group relative rounded-xl flex items-center gap-4 border border-sky-200 bg-sky-50 hover:border-sky-300 hover:shadow-[0_4px_24px_rgba(14,165,233,0.12)] transition-all duration-200 p-3 sm:col-span-2 lg:col-span-3 min-h-[80px]"
+              >
+                <div className="w-14 h-14 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <ArrowRight className="w-5 h-5 text-white" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-heading font-bold text-[14px] md:text-[15px] text-slate-800 group-hover:text-sky-700 transition-colors">{BERUFSSEITE[kat.id].titel}</p>
+                  <p className="text-slate-500 text-[12px] font-body mt-0.5">{BERUFSSEITE[kat.id].text}</p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" />
+              </a>
+            )}
             {(JOBS_BY_KAT[kat.id] || []).map((job, i) => (
               <a
                 key={`${job.slug}-${i}`}

@@ -1,0 +1,31 @@
+---
+/**
+ * S9 Berlin-Banner. Die zwoelf Bezirke stehen als Text (lokale Entitaeten);
+ * Links darauf kommen, sobald es die Bezirksseiten gibt. Kein "und Umland",
+ * weil das nicht belegt ist.
+ */
+import { BERLIN } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkLabel from './PfkLabel.astro';
+import PfkBild from './PfkBild.astro';
+import quer from '@/assets/pflegefachkraft/pfk-skyline-quer.webp';
+import mobil from '@/assets/pflegefachkraft/pfk-skyline-mobil.webp';
+---
+<section class="pfk-sektion pfk-sektion--eng" aria-labelledby="pfk-berlin-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-berlin" data-pfk-reveal>
+      <div class="pfk-berlin__bild">
+        <PfkBild src={quer} mobil={mobil} alt={BERLIN.bildAlt} sizes="(min-width: 1024px) 1200px, 100vw" breiten={[640, 1024, 1600, 2000]} class="pfk-cover" hinweisKlasse="pfk-ki-oben" />
+      </div>
+      <div class="pfk-berlin__inhalt">
+        <PfkLabel navy>{BERLIN.eyebrow}</PfkLabel>
+        <h2 id="pfk-berlin-h2" class="pfk-h2 pfk-h2--hell">{BERLIN.h2}</h2>
+        <p class="pfk-berlin__text">{BERLIN.text}</p>
+        <ul class="pfk-berlin__bezirke" aria-label="Berliner Bezirke">
+          {BERLIN.bezirke.map((b) => <li>{b}</li>)}
+        </ul>
+        <a href={BERLIN.cta.href} class="pfk-btn pfk-btn--blau">{BERLIN.cta.text}<PfkIcon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </div>
+</section>

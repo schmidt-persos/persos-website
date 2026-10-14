@@ -67,6 +67,12 @@ export type JobData = {
    */
   offen?: boolean;
   // Lohn je Stelle: NICHT hier, sondern in src/data/gehaelter.ts (eine Quelle fuer Seite und Schema).
+  /**
+   * Link auf die ausfuehrliche Berufsseite (Landingpage), unter dem Verguetungsblock.
+   * Nur dort, wo es die Seite gibt; nie auf allen Stellen (sonst Vorlagen-Muster).
+   * Auftrag 2026-10-08 Bereich 7: Hierarchie Pflegekraefte -> Beruf -> Stelle.
+   */
+  landingpage?: { href: string; text: string };
 };
 
 export type JobCategory = {
@@ -453,6 +459,7 @@ export const jobsData: JobData[] = [
   // 9. GKP
   {
     slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
+    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Examinierte/r Gesundheits- und Krankenpfleger/in (m/w/d)",
     seoBerufLang: "Gesundheits- und Krankenpfleger/in (m/w/d)",
     seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner rund um die Uhr"],

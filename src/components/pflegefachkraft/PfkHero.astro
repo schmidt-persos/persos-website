@@ -1,0 +1,108 @@
+---
+/**
+ * S2 Hero. Statisch, ohne Island: das Foto ist das LCP-Element.
+ *
+ * TEXTSTIL = SEITENSTIL (Skill mockup-hero, Regel 1), gemessen am 26.09.2026 per
+ * getComputedStyle gegen FachkraefteHero.tsx auf /pflegekraefte:
+ *   H1   Jakarta 800, 28 / 48 / 56 px, line-height 1.1, letter-spacing -0.03em
+ *   Lead Jakarta 500, 15 / 18 px, line-height 1.5, EINE Zeile
+ *   CTA  Jakarta 600 15 px, 52 px hoch, Radius 16, Innenabstand 28, Verlauf orange nach rechts
+ *   Mikro DM Sans 13 px kursiv
+ *
+ * HIERARCHIE MOBIL (Owner-Beanstandung 26.09.2026): wie auf allen Persos-Seiten traegt
+ * das Foto den Titel. Foto vollflaechig, Eyebrow + H1 + Lead + CTA liegen unten AUF dem
+ * Foto, der CTA steht auch bei 375x553 im ersten Bildschirm. Desktop behaelt die
+ * Mockup-Komposition: heller Kasten, Text links, Foto rechts.
+ *
+ * Das Markup ist fuer beide gleich; .pfk-hero__buehne ist mobil ein Stapel (Foto und
+ * Text in derselben Rasterzelle) und ab 1024 px `display: contents`, sodass Text und
+ * Foto direkt im Zwei-Spalten-Raster des Kastens liegen.
+ *
+ * Die Brotkrumen stehen nicht mehr sichtbar auf der Seite (sie fuehrten weg); das
+ * BreadcrumbList-Schema bleibt.
+ *
+ * RUNDE 3 (Owner 26.09.2026, "mobil geklatscht und ueberladen"): ein Ziel, ein Knopf.
+ * Der Zweitknopf "Vergütung ansehen" ist weg. Unter dem Foto steht mobil nur noch die
+ * Bewertungszeile; Haekchen und Handschrift bleiben dem Desktop (Mockup-Zeile).
+ */
+import { HERO } from '@/data/pflegefachkraft-berlin';
+import { reviewStats } from '@/data/reviewStats';
+import PfkIcon from './PfkIcon.astro';
+import PfkText from './PfkText.astro';
+import PfkBild from './PfkBild.astro';
+import quer from '@/assets/pflegefachkraft/pfk-hero-quer.webp';
+import hoch from '@/assets/pflegefachkraft/pfk-hero-hoch.webp';
+const [z1, z2, z3] = HERO.h1;
+---
+<section class="pfk-hero" aria-labelledby="pfk-h1">
+  <div class="pfk-hero__rahmen">
+    <div class="pfk-hero__kasten">
+      <div class="pfk-hero__buehne">
+        <div class="pfk-hero__bild">
+          <PfkBild
+            src={quer}
+            mobil={hoch}
+            alt={HERO.bildAlt}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            breiten={[640, 960, 1280, 1600]}
+            class="pfk-hero__img"
+            prioritaet
+            hinweisKlasse="pfk-hero__ki"
+          />
+          <div class="pfk-hero__verlauf" aria-hidden="true"></div>
+          <div class="pfk-hero__chip">
+            <PfkIcon name="clock" size={18} />
+            <span>{HERO.chip}</span>
+          </div>
+          <div class="pfk-hero__badge">
+            <span class="pfk-sterne" role="img" aria-label={`${reviewStats.ratingLabel} von 5 Sternen`}>
+              {[1, 2, 3, 4, 5].map(() => <PfkIcon name="star" size={15} />)}
+            </span>
+            <span class="pfk-hero__badge-text">
+              <strong>{reviewStats.ratingLabel} von 5</strong>
+              <span>{reviewStats.count} Google-Bewertungen</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="pfk-hero__text">
+          <div class="pfk-hero__eyebrow">
+            <span class="pfk-hero__eyebrow-strich" aria-hidden="true"></span>
+            <span class="pfk-hero__eyebrow-text">{HERO.eyebrow}</span>
+          </div>
+          <h1 id="pfk-h1" class="pfk-hero__h1">
+            <span class="block">{z1}</span>
+            <span class="block">{z2}</span>
+            <span class="block pfk-hero__h1-akzent">{z3}</span>
+          </h1>
+          <div class="pfk-hero__pitch">
+            <p class="pfk-hero__pitch-zahl"><span class="pfk-hero__pitch-betrag"><PfkText text={HERO.pitch.zahl} hell /></span> <span class="pfk-hero__pitch-einheit">{HERO.pitch.einheit}</span></p>
+          </div>
+          <div class="pfk-hero__ctas">
+            <a href={HERO.ctaPrimaer.href} class="pfk-btn pfk-btn--blau pfk-hero__cta">
+              {HERO.ctaPrimaer.text}<PfkIcon name="arrow" size={16} />
+            </a>
+          </div>
+          <p class="pfk-hero__mikro">{HERO.mikro}</p>
+        </div>
+      </div>
+
+      <div class="pfk-hero__extra">
+        <div class="pfk-hero__pitch-mehr">
+          <p class="pfk-hero__pitch-ziel">{HERO.pitch.zielgruppe}</p>
+          <p class="pfk-hero__pitch-argumente">{HERO.pitch.argumente.join(' · ')}</p>
+        </div>
+        <p class="pfk-hero__bewertung">
+          <span class="pfk-sterne" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <PfkIcon name="star" size={14} />)}</span>
+          <strong>{reviewStats.ratingLabel} von 5</strong>
+          <span>· {reviewStats.count} Google-Bewertungen</span>
+        </p>
+        <ul class="pfk-hero__haken">
+          {HERO.haekchen.map((h) => (
+            <li><span class="pfk-haken"><PfkIcon name="check" size={12} /></span>{h}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

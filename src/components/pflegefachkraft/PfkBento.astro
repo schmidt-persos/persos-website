@@ -1,0 +1,99 @@
+---
+/**
+ * S5 Bento "Mehr als nur ein Job", das Kernstueck der Seite.
+ *
+ * Raster wie StatsSectionV2.tsx (grid sm:2 / lg:4 Spalten, gap-5), Kacheln mit
+ * persos-gradient-border wie dort. Anordnung nach Mockup:
+ *   Zeile 1-2 links:  Dienstplan (2 Spalten x 2 Zeilen)
+ *   rechts:           Verguetung, darunter Einsatzbereiche
+ *   Zeile 3:          Betreuung links, Navy-Kachel rechts
+ * Die ganze Sektion liegt wie im Mockup in einer hellblauen Rahmenflaeche.
+ *
+ * Runde 3: ohne die vier Textlinks der Kacheln ("… im Detail", "… entdecken",
+ * "Kontakt aufnehmen"). Sie sprangen quer durch die Seite und nahmen dem einzigen
+ * Knopf "Jetzt bewerben" die Aufmerksamkeit. Die Kette 1-2-3 der Verguetung lebt
+ * jetzt gross in der Verguetungs-Buehne direkt darunter.
+ *
+ * Abweichung: "Wertschaetzung erleben" ist ein verbotenes Wort
+ * (PERSOS_STANDARD.md:315). Die Navy-Kachel traegt stattdessen die belegte
+ * Kernaussage "Jede Minute zaehlt." (DreiWahrheiten.tsx:9-12).
+ */
+import { BENTO } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import PfkText from './PfkText.astro';
+import PfkLabel from './PfkLabel.astro';
+import PfkDienstplan from './PfkDienstplan.astro';
+
+const [verguetung, einsatz, betreuung] = BENTO.karten;
+const d = BENTO.dienstplan;
+---
+<section class="pfk-sektion pfk-sektion--eng" aria-labelledby="pfk-bento-h2">
+  <div class="container mx-auto px-4">
+    <div class="pfk-rahmen">
+      <div class="pfk-kopf" data-pfk-reveal>
+        <PfkLabel>{BENTO.eyebrow}</PfkLabel>
+        <h2 id="pfk-bento-h2" class="pfk-h2">
+          {BENTO.h2.map((z) => <span class="block">{z}</span>)}
+        </h2>
+      </div>
+
+      <div class="pfk-bento">
+        <article id="dienstplan" class="persos-gradient-border pfk-bento__plan" data-pfk-reveal>
+          <div class="persos-gradient-border-inner pfk-kachel">
+            <div class="pfk-kachel__kopf">
+              <span class="pfk-icon-kachel"><PfkIcon name="calendar" size={26} /></span>
+              <span class="pfk-kachel__label">{d.label}</span>
+            </div>
+            <h3 class="pfk-kachel__titel pfk-kachel__titel--gross">{d.titel}</h3>
+            <PfkDienstplan />
+            <p class="pfk-kachel__text">{d.text}</p>
+          </div>
+        </article>
+
+        {[verguetung, einsatz].map((k, i) => (
+          <article class="persos-gradient-border pfk-bento__breit" data-pfk-reveal style={`--pfk-delay:${80 + i * 80}ms`}>
+            <div class="persos-gradient-border-inner pfk-kachel pfk-kachel--quer">
+              <span class="pfk-icon-kachel pfk-icon-kachel--gross"><PfkIcon name={k.icon} size={30} /></span>
+              <div>
+                <h3 class="pfk-kachel__titel">{k.titel}</h3>
+                <p class="pfk-kachel__text"><PfkText text={k.text} /></p>
+                {'motiv' in k && (
+                  <ul class="pfk-chips" aria-label="Einsatzbereiche">
+                    {k.motiv.map((m) => <li>{m}</li>)}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+
+        <article class="persos-gradient-border pfk-bento__breit" data-pfk-reveal>
+          <div class="persos-gradient-border-inner pfk-kachel pfk-kachel--quer">
+            <span class="pfk-icon-kachel pfk-icon-kachel--gross"><PfkIcon name={betreuung.icon} size={30} /></span>
+            <div>
+              <h3 class="pfk-kachel__titel">{betreuung.titel}</h3>
+              <p class="pfk-kachel__text">{betreuung.text}</p>
+              <p class="pfk-live">
+                <span class="pfk-live__punkt" aria-hidden="true"></span>
+                <span><strong>{betreuung.motiv[0]}</strong><small>{betreuung.motiv[1]}</small></span>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pfk-bento__breit pfk-navy-kachel" data-pfk-reveal style="--pfk-delay:80ms">
+          <div class="pfk-navy-kachel__kopf">
+            <h3 class="pfk-navy-kachel__titel">{BENTO.navy.titel}</h3>
+            <span class="pfk-navy-kachel__icon"><PfkIcon name="clock" size={28} /></span>
+          </div>
+          <p class="pfk-navy-kachel__text">{BENTO.navy.text}</p>
+        </article>
+      </div>
+
+      <div class="pfk-cta-zeile" data-pfk-reveal>
+        <a href={BENTO.cta.href} class="pfk-btn pfk-btn--blau">{BENTO.cta.text}<PfkIcon name="arrow" size={16} /></a>
+        <p>{BENTO.cta.zusatz}</p>
+      </div>
+    </div>
+  </div>
+</section>
