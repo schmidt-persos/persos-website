@@ -35,6 +35,14 @@ const escape = (t: string) =>
 // Nur der tatsaechliche Bruttostundenlohn darf ins Schema (S-022); der Hoechstwert mit Sternchen nie (S-026).
 const tatsaechlich = TATSAECHLICH[job.slug];
 
+// Seitentitel auch als Vorschau-Titel (WhatsApp/Instagram kuerzen nach ~65 Zeichen; vorher bis 102).
+const seoTitel = jobSeoTitle(job.title, job.seoBeruf);
+// Titel in Google Jobs: Berufsname, hoechstens 60 Zeichen, sonst kuerzt die Jobkarte am Handy
+// (Owner 14.10.). Reihenfolge: eigenes Feld jobsTitel → seoBerufLang + (m/w/d) → voller Titel.
+const MWD = /\s*\(m\/w\/d\)\s*/gi;
+const jobsTitel = job.jobsTitel
+  ?? (job.title.length > 60 && job.seoBerufLang ? `${job.seoBerufLang.replace(MWD, ' ').trim()} (m/w/d)` : job.title);
+
 const jobDescriptionHtml = [
   `<p>${escape(job.introText)}</p>`,
   job.aufgaben?.length
@@ -57,7 +65,7 @@ const jobDescriptionHtml = [
 const jobSchema = {
   "@context": "https://schema.org",
   "@type": "JobPosting",
-  "title": job.title,
+  "title": jobsTitel,
   "description": jobDescriptionHtml,
   // Eindeutige, stabile Kennung der Stelle — Google nutzt sie zur Deduplizierung.
   "identifier": {
@@ -86,8 +94,8 @@ const jobSchema = {
     "@type": "Organization",
     "name": "PERSOS Personal Services GmbH",
     "sameAs": "https://www.persos-personal.de",
-    // Quadratisches Logo (1500×1500) statt des Querformat-OG-Bilds — Google zeigt das Logo in der Jobbox quadratisch.
-    "logo": "https://www.persos-personal.de/logo-persos.png"
+    // Blaues Schriftlogo (Owner 14.10.: ueberall das Schriftlogo, kein 3D-Logo), gebaut von scripts/bau-markenbilder.mjs.
+    "logo": "https://www.persos-personal.de/persos-logo.png"
   },
   "jobLocation": {
     "@type": "Place",
@@ -144,9 +152,9 @@ const structuredData = job.offen === false ? [breadcrumbSchema, faqSchema] : [jo
 ---
 
 <BaseLayout
-  title={jobSeoTitle(job.title, job.seoBeruf)}
+  title={seoTitel}
   description={jobSeoDescriptionFuer(job)}
-  ogTitle={`${job.title} in Berlin – PERSOS Personal`}
+  ogTitle={seoTitel}
   structuredData={structuredData as any}
 >
   <JobDetailPage job={job} client:load />

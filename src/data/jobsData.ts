@@ -40,6 +40,8 @@ export type JobData = {
   seoBeruf?: string;
   /** Beruf in der Meta-Description, wortwoertlich VOR " in Berlin" (inkl. "(m/w/d)", wo gewollt). Fehlt: title. */
   seoBerufLang?: string;
+  /** Titel in Google Jobs (JobPosting.title), wenn seoBerufLang + "(m/w/d)" ueber 60 Zeichen laege. */
+  jobsTitel?: string;
   /** Zusatz direkt nach "in Berlin" in der Meta-Description, z. B. ", mit oder ohne Basiskurs". */
   seoZusatz?: string;
   /** 2-4 kurze Vorteile (Kleinschreibung) fuer die Meta-Description. Jeder muss in highlights/expandableBenefits stehen. Fehlt: alte Description. */
@@ -1311,6 +1313,7 @@ export const jobsData: JobData[] = [
   // 28. FGKP Rehabilitation / Langzeitpflege
   {
     slug: "fgkp-rehabilitation-langzeit",
+    jobsTitel: "Fachkrankenpfleger/in Reha und Langzeitpflege (m/w/d)",
     title: "Fachgesundheits- und Krankenpfleger/in für Rehabilitation und Langzeitpflege (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Rehabilitation und Langzeitpflege",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -1484,6 +1487,7 @@ export const jobsData: JobData[] = [
   // 32. GKKP ITS Erwachsene
   {
     slug: "gkkp-its-erwachsene",
+    jobsTitel: "Kinderkrankenpfleger/in mit ITS-Erfahrung Erwachsene (m/w/d)",
     title: "Gesundheits- und Kinderkrankenpfleger/in mit Erfahrung ITS Erwachsene (m/w/d)",
     seoBerufLang: "Kinderkrankenpfleger/in mit ITS-Erfahrung (Erwachsene) (m/w/d)",
     seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner"],
