@@ -23,6 +23,13 @@ const urls = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>([^<]
   .map((m) => m[1])
   .filter((u) => new URL(u).pathname.startsWith('/jobs/'));
 urls.push(`https://${HOST}/sitemap-index.xml`);
+// Dazu (14.10.2026): die Berufsseite Pflegefachkraft und die entfernten Adressen — fuer sie meldet
+// IndexNow die Aenderung, die Suchmaschine sieht dann die dauerhafte Weiterleitung (src/data/entfernteSeiten.ts).
+const weitere = ['/pflegekraefte/pflegefachkraft/berlin/'];
+if (existsSync('src/data/entfernteSeiten.ts')) {
+  for (const m of readFileSync('src/data/entfernteSeiten.ts', 'utf8').matchAll(/^\s+"(\/[^"]+)":/gm)) weitere.push(m[1].endsWith('/') ? m[1] : m[1] + '/');
+}
+for (const pfad of weitere) { const u = `https://${HOST}${pfad}`; if (!urls.includes(u)) urls.push(u); }
 
 console.log(`IndexNow — ${SENDEN ? 'SENDEN' : 'Trockenlauf'} · ${urls.length} URLs · Schluessel ${key.slice(0, 6)}…`);
 for (const u of urls) console.log('  ' + u);
