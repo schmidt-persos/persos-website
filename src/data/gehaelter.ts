@@ -83,3 +83,5 @@ export const ANZEIGENGRUPPE = {
   pflegefachkraftMitZq: HOECHSTWERT["job-als-krankenschwester-und-krankenpfleger"].wert,
   ota: HOECHSTWERT["job-als-ota-op-schwester"].wert,
 };
+/** „bis zu 30,00 €" — klein, für die Mitte eines Satzes. */
+export const bisZuKlein = (wert: number) => `bis zu ${euro(wert)}`;

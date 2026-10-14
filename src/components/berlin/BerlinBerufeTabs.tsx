@@ -1,4 +1,4 @@
-import { bisZu, WERT, EINORDNUNG, KURZ_FUSSNOTE } from "@/data/gehaelter";
+import { bisZu, bisZuKlein, WERT, EINORDNUNG, KURZ_FUSSNOTE } from "@/data/gehaelter";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
@@ -173,7 +173,7 @@ const BerlinBerufeTabs = () => {
       </div>
       <div className="container mx-auto px-4 mt-6">
         <p className="text-[13px] text-slate-600">
-          Höchstwerte je Beruf: GKP {bisZu(WERT.gkp)}* · Altenpflege {bisZu(WERT.ap)}* · Fachweiterbildung {bisZu(WERT.fwb)}* · OTA {bisZu(WERT.ota)}* · Rettungssanitäter {bisZu(WERT.rettung)}* · Pflegehilfe {bisZu(WERT.hilfe)}* ({EINORDNUNG}).
+          Höchstwerte je Beruf: GKP {bisZuKlein(WERT.gkp)}* · Altenpflege {bisZuKlein(WERT.ap)}* · Fachweiterbildung {bisZuKlein(WERT.fwb)}* · OTA {bisZuKlein(WERT.ota)}* · Rettungssanitäter {bisZuKlein(WERT.rettung)}* · Pflegehilfe {bisZuKlein(WERT.hilfe)}* ({EINORDNUNG}).
         </p>
         <p id="berlin-hinweis" className="mt-2 text-[12px] text-slate-600 scroll-mt-24">* {KURZ_FUSSNOTE}</p>
       </div>

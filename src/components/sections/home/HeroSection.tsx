@@ -1,4 +1,4 @@
-import { bisZu, HOECHSTER_WERT, EINORDNUNG, KURZ_FUSSNOTE } from "@/data/gehaelter";
+import { bisZuKlein, HOECHSTER_WERT, EINORDNUNG, KURZ_FUSSNOTE } from "@/data/gehaelter";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowRight, Star } from "lucide-react";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
@@ -23,7 +23,7 @@ const HeroSection = ({ heroSlides }: HeroSectionProps) => (
             <h1 className="font-heading font-extrabold text-[28px] md:text-[46px] lg:text-[60px] leading-[1.15] tracking-[-0.03em] text-white mb-5">
               Pflege-Jobs in Berlin –<br />
               <span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">
-                {bisZu(HOECHSTER_WERT)}
+                {bisZuKlein(HOECHSTER_WERT)}
               </span>
               <a href="#hoechstwert-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="align-super text-[0.45em] text-white/85 no-underline hover:text-white">*</a>
             </h1>
