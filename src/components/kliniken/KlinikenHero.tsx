@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import krankenhausModern from "@/assets/extern/krankenhaus-modern.jpg";
 import beratungsgespraech from "@/assets/extern/beratungsgespraech.jpg";
-import pflegeteamArbeit from "@/assets/extern/pflegeteam-bei-der-arbeit.jpg";
 import pflegeteamEinsatz from "@/assets/extern/pflegeteam-im-einsatz.jpg";
 import { ArrowRight, Star } from "lucide-react";
 
@@ -9,10 +8,10 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 import GradientButton from "@/components/ui/GradientButton";
 
+// Owner 14.10.2026: das Foto mit dem Arzt im weissen Kittel (pflegeteam-bei-der-arbeit.jpg) ist entfernt.
 const SLIDES = [
   { src: krankenhausModern.src, alt: "Modernes Krankenhaus" },
   { src: beratungsgespraech.src, alt: "Geschäftliches Beratungsgespräch" },
-  { src: pflegeteamArbeit.src, alt: "Pflegeteam bei der Arbeit" },
   { src: pflegeteamEinsatz.src, alt: "Professionelle Pflege" },
 ];
 
