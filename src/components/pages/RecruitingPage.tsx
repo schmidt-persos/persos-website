@@ -1,5 +1,6 @@
 // RecruitingPage.tsx – Astro-kompatibler Wrapper für RecruitingLanding
 // useParams/Navigate entfernt – data kommt direkt als Props von Astro
+import { KURZ_FUSSNOTE } from "@/data/gehaelter";
 import { useState, useRef, ReactNode } from "react";
 import {
   ArrowRight, Star, Phone, Clock, ChevronLeft, ChevronRight,
@@ -125,7 +126,7 @@ const RecruitingPage = ({ data }: Props) => {
             <AnimatedSection delay={350}>
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-5 py-3 inline-flex flex-col gap-1 mb-8">
                 <div className="flex items-center gap-3">
-                  <span className="font-heading font-extrabold text-[22px] md:text-[26px] text-white">{data.salary}<PayAsterisk /></span>
+                  <span className="font-heading font-extrabold text-[22px] md:text-[26px] text-white">{data.salary}<a href="#recruiting-hinweis" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" className="align-super text-[0.5em] text-white/85 no-underline">*</a></span>
                   <span className="text-[13px] text-white/60">{data.salaryDetail}</span>
                 </div>
                 {(data as any).salaryNote && (
@@ -268,9 +269,8 @@ const RecruitingPage = ({ data }: Props) => {
 
       {/* BENEFITS DISCLAIMER */}
       <div className="container mx-auto px-4 pb-2">
-        <p className="text-[11px] text-slate-400 leading-relaxed max-w-3xl">
-          * Gehaltsangaben beziehen sich auf Bruttoverdienste bei Vollzeittätigkeit (151,67 Std./Monat) im sozialversicherungspflichtigen Beschäftigungsverhältnis. Die tatsächliche Vergütung richtet sich nach Qualifikation, einschlägiger Berufserfahrung und Einsatzbereich gemäß TV GVP/DGB. Angaben sind unverbindlich und dienen der Orientierung.
-        </p>
+        <p id="recruiting-hinweis" className="text-[12px] text-slate-600 leading-relaxed max-w-3xl">
+          * {KURZ_FUSSNOTE}</p>
       </div>
 
       {/* REQUIREMENTS */}

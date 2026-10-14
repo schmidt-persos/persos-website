@@ -1,3 +1,4 @@
+import { bisZu, WERT, EINORDNUNG } from "@/data/gehaelter";
 import fachkraefteGkpImg from "@/assets/jobs/fachkraefte-gkp.webp";
 import pflegekraefteOutdoorImg from "@/assets/jobs/pflegekraefte-outdoor.webp";
 import intensivBeatmungImg from "@/assets/jobs/intensiv-beatmung.webp";
@@ -77,8 +78,8 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Gesundheits- und Krankenpflege in Berlin – mit außertariflicher Bezahlung, echten Benefits und einem Team, das dich kennt.",
     heroIntro: "Wir suchen dich: eine examinierte Pflegefachkraft mit Herz, Verstand und dem Wunsch nach fairen Bedingungen.",
     heroImages: [intensivBeatmungImg],
-    salary: "Bis zu 5.200€ brutto",
-    salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
+    salary: bisZu(WERT.gkp),
+    salaryDetail: EINORDNUNG,
     salaryNote: "Im Bereich ITS/OP sogar noch mehr",
     jobIntroText: "Als Gesundheits- und Krankenpfleger/in bei Persos übernimmst du verantwortungsvolle Aufgaben in renommierten Berliner Kliniken und Einrichtungen. Du arbeitest auf Station, in der Notaufnahme oder im OP-Bereich – je nach deiner Erfahrung und deinen Wünschen. Wir matchen dich mit dem Einsatzort, der zu dir passt. Kein Blindflug, kein Zufall.",
     tasks: [
@@ -97,14 +98,14 @@ export const recruitingPages: RecruitingPageData[] = [
       "Gute Deutschkenntnisse (mind. B2)",
     ],
     benefits: [
-      { icon: "money", title: "Bis zu 5.200€ brutto* + Zuschläge", subtitle: "Im Bereich ITS/OP sogar noch mehr.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen. *Je nach Qualifikation, Erfahrung und Einsatzbereich." },
+      { icon: "money", title: `${bisZu(WERT.gkp)}* + Zuschläge`, subtitle: "Im Bereich ITS/OP sogar noch mehr.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen. *Je nach Qualifikation, Erfahrung und Einsatzbereich." },
       { icon: "sun", title: "Bis zu 32 Urlaubstage", subtitle: "Erholung ist kein Luxus.", description: "Mehr Urlaub als im Tarifvertrag – damit du wirklich abschalten kannst, bevor der nächste Einsatz beginnt." },
       { icon: "user", title: "Dein Dienstplan, deine Regeln", subtitle: "Maximale Flexibilität, null Zwang.", description: "Du sagst uns, wann du arbeiten willst. Wir finden den Einsatz, der dazu passt. Kein aufgezwungener Dienstplan, kein schlechtes Gewissen." },
       { icon: "briefcase", title: "Festanstellung möglich", subtitle: "Perspektive von Anfang an.", description: "Eine Übernahme in eine Festanstellung ist möglich und wird aktiv angestrebt – nach einer erfolgreichen Zusammenarbeit." },
       { icon: "car", title: "Fahrtkostenübernahme*", subtitle: "BVG-Abo bei Vollzeit.", description: "Bei Vollzeit (151,67 Std./Monat) übernehmen wir das BVG-Abo vollständig. Bei weniger Stunden anteilig." },
     ],
     faqs: [
-      { q: "Was verdiene ich als GKP bei Persos?", a: "Bis zu 5.200€ brutto/Monat* plus alle Zuschläge – im Bereich ITS/OP sogar noch mehr. *Je nach Qualifikation, Erfahrung und Einsatzbereich." },
+      { q: "Was verdiene ich als GKP bei Persos?", a: "Außertarifliche Bezahlung plus alle Zuschläge für Nacht-, Sonn- und Feiertagsarbeit. Die Höhe richtet sich nach Qualifikation, Erfahrung und Einsatzbereich; den Höchstwert nennt jede Stellenseite." },
       { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze." },
       { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara. Wir kümmern uns um alles." },
       { q: "In welchen Einrichtungen werde ich eingesetzt?", a: "Wir arbeiten mit Berlins führenden Kliniken, Krankenhäusern und Pflegeeinrichtungen zusammen. Du kannst mitentscheiden, wo du arbeiten möchtest." },
@@ -120,8 +121,8 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Altenpflege mit Wertschätzung: außertarifliches Gehalt, maximal flexible Dienstpläne und ein Team, das zuhört.",
     heroIntro: "Wir suchen examinierte Altenpfleger/innen, die mehr wollen als den Standard.",
     heroImages: [pflegekraefteOutdoorImg],
-    salary: "Bis zu 4.800€ brutto",
-    salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
+    salary: bisZu(WERT.ap),
+    salaryDetail: EINORDNUNG,
     jobIntroText: "Als Altenpfleger/in bei Persos betreust du Seniorinnen und Senioren in Berliner Pflegeheimen, Seniorenresidenzen und in der ambulanten Pflege. Du bist ihre Vertrauensperson, ihr Anker im Alltag. Ob Grundpflege, Medikamentengabe oder einfach ein gutes Gespräch – bei uns stehst du im Mittelpunkt, nicht die Bürokratie.",
     tasks: [
       { icon: "Heart", title: "Grundpflege & Betreuung", description: "Du unterstützt Seniorinnen und Senioren bei der täglichen Körperpflege, Ernährung und Mobilität – immer mit Würde, Geduld und Empathie. Jeder Mensch ist anders, und du gehst individuell auf die Bedürfnisse deiner Bewohner ein.", image: taskGrundpflegeImg },
@@ -139,14 +140,14 @@ export const recruitingPages: RecruitingPageData[] = [
       "Gute Deutschkenntnisse (mind. B2)",
     ],
     benefits: [
-      { icon: "money", title: "Bis zu 4.800€ brutto* + Zuschläge", subtitle: "Top-Verdienst in der Altenpflege.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen." },
+      { icon: "money", title: `${bisZu(WERT.ap)}* + Zuschläge`, subtitle: "Top-Verdienst in der Altenpflege.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen." },
       { icon: "sun", title: "Bis zu 32 Urlaubstage", subtitle: "Erholung ist kein Luxus.", description: "Mehr Urlaub als im Tarifvertrag – damit du wirklich abschalten kannst, bevor der nächste Einsatz beginnt." },
       { icon: "user", title: "Dein Dienstplan, deine Regeln", subtitle: "Maximale Flexibilität, null Zwang.", description: "Du sagst uns, wann du arbeiten willst. Wir finden den Einsatz, der dazu passt. Kein aufgezwungener Dienstplan." },
       { icon: "briefcase", title: "Festanstellung möglich", subtitle: "Perspektive von Anfang an.", description: "Eine Übernahme in eine Festanstellung ist möglich und wird aktiv angestrebt – nach einer erfolgreichen Zusammenarbeit." },
       { icon: "car", title: "Fahrtkostenübernahme*", subtitle: "BVG-Abo bei Vollzeit.", description: "Bei Vollzeit (151,67 Std./Monat) übernehmen wir das BVG-Abo vollständig. Bei weniger Stunden anteilig." },
     ],
     faqs: [
-      { q: "Was verdiene ich in der Altenpflege bei Persos?", a: "Bis zu 4.800€ brutto/Monat* plus alle Zuschläge für Nacht-, Sonn- und Feiertagsarbeit. *Je nach Qualifikation, Erfahrung und Einsatzbereich." },
+      { q: "Was verdiene ich in der Altenpflege bei Persos?", a: "Außertarifliche Bezahlung plus alle Zuschläge für Nacht-, Sonn- und Feiertagsarbeit. Die Höhe richtet sich nach Qualifikation, Erfahrung und Einsatzbereich; den Höchstwert nennt jede Stellenseite." },
       { q: "Kann ich meinen Dienstplan selbst bestimmen?", a: "Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze." },
       { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara." },
       { q: "In welchen Einrichtungen werde ich eingesetzt?", a: "Berliner Pflegeheime, Seniorenresidenzen und ambulante Pflegedienste. Du kannst mitentscheiden." },
@@ -162,8 +163,8 @@ export const recruitingPages: RecruitingPageData[] = [
     heroSub: "Rettungsdienst in Berlin mit außertariflicher Bezahlung, planbaren Schichten und einem Arbeitgeber, der deine Leistung wertschätzt.",
     heroIntro: "Wir suchen Rettungssanitäter/innen mit Nervenstärke, Teamgeist und dem Willen, Leben zu retten.",
     heroImages: [opChirurgieImg],
-    salary: "Bis zu 4.200€ brutto",
-    salaryDetail: "zzgl. Nacht-, Sonn- & Feiertagszuschläge",
+    salary: bisZu(WERT.rettung),
+    salaryDetail: EINORDNUNG,
     jobIntroText: "Als Rettungssanitäter/in bei Persos bist du im Einsatz, wenn es zählt: auf dem RTW, im KTW oder in der Notaufnahme. Du sicherst die präklinische Versorgung, unterstützt Notärzte und bist die erste Anlaufstelle für Patienten in Notsituationen. Bei uns bekommst du planbare Schichten und Top Bezahlung – damit du dich voll auf deinen Job konzentrieren kannst.",
     tasks: [
       { icon: "Siren", title: "Notfalleinsätze", description: "Du fährst zu Notfällen in ganz Berlin und versorgst Patienten professionell und schnell am Einsatzort. Ob Verkehrsunfall, Herzinfarkt oder Sturz – du behältst die Ruhe und handelst entschlossen.", image: taskNotfalleinsatzImg },
@@ -181,14 +182,14 @@ export const recruitingPages: RecruitingPageData[] = [
       "Gute Deutschkenntnisse (mind. B2)",
     ],
     benefits: [
-      { icon: "money", title: "Bis zu 4.200€ brutto* + Zuschläge", subtitle: "Top Bezahlung für Lebensretter.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen." },
+      { icon: "money", title: `${bisZu(WERT.rettung)}* + Zuschläge`, subtitle: "Top Bezahlung für Lebensretter.", description: "Außertarifliche Bezahlung ab dem ersten Tag. Dazu Nacht-, Sonn- und Feiertagszuschläge, die sich wirklich lohnen." },
       { icon: "sun", title: "Bis zu 32 Urlaubstage", subtitle: "Erholung ist kein Luxus.", description: "Mehr Urlaub als im Tarifvertrag – damit du wirklich abschalten kannst." },
       { icon: "user", title: "Planbare Schichten", subtitle: "Maximale Flexibilität, null Zwang.", description: "Du sagst uns, wann du arbeiten willst. Wir finden den Einsatz, der dazu passt." },
       { icon: "briefcase", title: "Festanstellung möglich", subtitle: "Perspektive von Anfang an.", description: "Eine Übernahme in eine Festanstellung ist möglich und wird aktiv angestrebt – nach einer erfolgreichen Zusammenarbeit." },
       { icon: "car", title: "Fahrtkostenübernahme*", subtitle: "BVG-Abo bei Vollzeit.", description: "Bei Vollzeit (151,67 Std./Monat) übernehmen wir das BVG-Abo vollständig. Bei weniger Stunden anteilig." },
     ],
     faqs: [
-      { q: "Was verdiene ich als Rettungssanitäter bei Persos?", a: "Bis zu 4.200€ brutto/Monat* plus alle Zuschläge für Nacht-, Sonn- und Feiertagsarbeit. *Je nach Qualifikation, Erfahrung und Einsatzbereich." },
+      { q: "Was verdiene ich als Rettungssanitäter bei Persos?", a: "Außertarifliche Bezahlung plus alle Zuschläge für Nacht-, Sonn- und Feiertagsarbeit. Die Höhe richtet sich nach Qualifikation, Erfahrung und Einsatzbereich; den Höchstwert nennt jede Stellenseite." },
       { q: "Kann ich meine Schichten selbst planen?", a: "Ja. Du gibst uns deine Verfügbarkeiten und wir finden passende Einsätze. Keine aufgezwungenen Schichten." },
       { q: "Wie schnell kann ich anfangen?", a: "In der Regel innerhalb von 48 Stunden nach deinem persönlichen Gespräch mit Lara." },
       { q: "Was kostet mich die Vermittlung?", a: "Für dich ist unser gesamter Service komplett kostenlos – immer." },
