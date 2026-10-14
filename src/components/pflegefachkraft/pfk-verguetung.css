@@ -19,8 +19,10 @@
 .pfk-ver__klein { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.85); }
 .pfk-ver__gross {
   margin-top: 14px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800;
-  font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; color: #fff;
+  font-size: 32px; line-height: 1.05; letter-spacing: -0.03em; color: #fff;
+  white-space: nowrap; /* „€" nie allein in der naechsten Zeile (Handy 390 px gemessen) */
 }
+@media (min-width: 420px) { .pfk-ver__gross { font-size: 38px; } }
 @media (min-width: 768px) { .pfk-ver__gross { font-size: 52px; } }
 .pfk-ver__einheit { margin-top: 6px; font-size: 18px; font-weight: 500; color: rgba(255,255,255,.92); }
 .pfk-ver__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
