@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import { standFuer } from './src/data/stellenStand.ts';
 
 // Seiten, die NICHT in die Sitemap gehoeren: Conversion-Funnels, interne Seiten
 // und die auf noindex stehenden Google-Ads-Landingpages.
@@ -29,6 +30,11 @@ export default defineConfig({
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '');
         return !SITEMAP_EXCLUDE.some((ex) => path === ex || path.startsWith(ex + '/'));
+      },
+      // lastmod nur fuer Stellenseiten, aus dem gepflegten Stand (src/data/stellenStand.ts).
+      serialize: (item) => {
+        const m = new URL(item.url).pathname.match(/^\/jobs\/([a-z0-9-]+)\/?$/);
+        return m ? { ...item, lastmod: standFuer(m[1]) } : item;
       },
     }),
   ],
