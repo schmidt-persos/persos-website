@@ -21,8 +21,6 @@ const SITEMAP_EXCLUDE = [
   '/krankenpfleger-berlin',
   // /pflegekraefte/pflegefachkraft/berlin ist seit Bens Freigabe (09.10.2026) indexierbar
   // und gehoert in die Sitemap (Flaggschiff-Pruefer, scripts/gate-seo.mjs Punkt 4).
-  // NUR VORSCHAU Lohn-Buehne (09.10.2026), wird mit src/pages/vorschau/ vor dem Livegang entfernt.
-  '/vorschau',
 ];
 
 export default defineConfig({
