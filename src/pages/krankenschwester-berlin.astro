@@ -1,5 +1,5 @@
 ---
-import { ANZEIGENGRUPPE, KURZ_FUSSNOTE } from '@/data/gehaelter';
+import { ANZEIGEN_HOECHSTWERT, KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -22,7 +22,7 @@ const imageVariants = await getImageVariants();
     showAdsSections={true}
     adsKeywordPlural="Krankenschwestern"
     adsKeywordShort="Krankenschwester"
-    adsHoechstwert={ANZEIGENGRUPPE.pflegefachkraftOhneZq}
+    adsHoechstwert={ANZEIGEN_HOECHSTWERT}
     adsStat={reviewStats.ratingLabel}
     adsStatLabel="Google Bewertung"
     adsSubheadline="Als Krankenschwester in Berlin. Außertarifliche Vergütung. Wunschdienstplan. Deine Bedingungen."

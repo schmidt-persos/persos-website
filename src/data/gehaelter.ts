@@ -85,5 +85,9 @@ export const ANZEIGENGRUPPE = {
   pflegefachkraftMitZq: HOECHSTWERT["job-als-krankenschwester-und-krankenpfleger"].wert,
   ota: HOECHSTWERT["job-als-ota-op-schwester"].wert,
 };
+/** Zahl im Hero ALLER Anzeigen-Seiten: der höchste Höchstwert (heute 35 €*, OTA), wie auf der Startseite.
+ *  Owner 14.10.2026: „mit dem Höchstsatz werben" — ersetzt die vorläufige Zuordnung je Anzeigengruppe.
+ *  Die Anzeigen im Ads-Konto müssen dieselbe Zahl nennen (WORTLAUT L-003). */
+export const ANZEIGEN_HOECHSTWERT = HOECHSTER_WERT;
 /** „bis zu 30 €" — klein, für die Mitte eines Satzes. */
 export const bisZuKlein = (wert: number) => `bis zu ${euroKurz(wert)}`;

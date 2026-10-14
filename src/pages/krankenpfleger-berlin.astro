@@ -1,5 +1,5 @@
 ---
-import { ANZEIGENGRUPPE, KURZ_FUSSNOTE } from '@/data/gehaelter';
+import { ANZEIGEN_HOECHSTWERT, KURZ_FUSSNOTE } from '@/data/gehaelter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuerFachkraeftePage from '../components/pages/FuerFachkraeftePage.tsx';
 import { getImageVariants } from '@/lib/imageVariants';
@@ -21,7 +21,7 @@ const imageVariants = await getImageVariants();
     showAdsSections={true}
     adsKeywordPlural="Krankenpfleger"
     adsKeywordShort="Krankenpfleger"
-    adsHoechstwert={ANZEIGENGRUPPE.pflegefachkraftOhneZq}
+    adsHoechstwert={ANZEIGEN_HOECHSTWERT}
     adsStat="48h"
     adsStatLabel="Bis zum Einsatzstart"
     adsSubheadline="Als Krankenpfleger in Berlin. Außertarifliche Vergütung. Wunschdienstplan. Deine Bedingungen."
