@@ -128,6 +128,7 @@ function lokal() {
   lohnangaben(alle);
   eineAdresseJeStelle(alle, vercel);
   stellenDaten(alle);
+  vorschauUndMarke(alle);
 
   console.log('\n3) Apex 308');
   hinweise.push('Apex (307/308) ist eine Vercel-Domain-Einstellung — nur mit --live pruefbar, hier UEBERSPRUNGEN.');
@@ -404,6 +405,46 @@ function stellenDaten(alle) {
   for (const e of ohne) befunde.push(`Sitemap ${(e.match(/<loc>([^<]+)/) || [])[1]}: lastmod fehlt oder liegt in der Zukunft`);
   Object.assign(messung, { jobPostingAdresseFehlt: adresse, datePostedFehler: datum, sitemapStellen: jobs.length, sitemapStellenOhneLastmod: ohne.length });
   zeile(jobs.length > 0 && !ohne.length, `Sitemap: ${jobs.length} Stellen, ${jobs.length - ohne.length} mit gueltigem lastmod`);
+}
+
+// ---------------------------------------------------------------- Vorschau, Titelbreite, Marke (lokal)
+//
+// WARUM (Owner 14.10.2026: „Ist der Titel korrekt und nicht abgeschnitten?" · „überall das blaue
+// Schriftlogo"): Google kuerzt Titel am Computer ab ~580 px (Arial 20 px), WhatsApp/Instagram
+// kuerzen Vorschau-Titel nach ~65 Zeichen, die Google-Jobs-Karte am Handy nach ~60 Zeichen.
+// Breiten: Arial/Helvetica-Metrik (AFM, 1/1000 em) — gleiche Werte wie Canvas measureText im Browser (±2 px).
+const ARIAL = { ' ': 278, '!': 278, '"': 355, '#': 556, '$': 556, '%': 889, '&': 667, "'": 191, '(': 333, ')': 333, '*': 389, '+': 584, ',': 278, '-': 333, '.': 278, '/': 278,
+  ':': 278, ';': 278, '<': 584, '=': 584, '>': 584, '?': 556, '@': 1015, '[': 278, '\\': 278, ']': 278, '^': 469, '_': 556, '`': 333, '{': 334, '|': 260, '}': 334, '~': 584,
+  A: 667, B: 667, C: 722, D: 722, E: 667, F: 611, G: 778, H: 722, I: 278, J: 500, K: 667, L: 556, M: 833, N: 722, O: 778, P: 667, Q: 778, R: 722, S: 667, T: 611, U: 722, V: 667, W: 944, X: 667, Y: 667, Z: 611,
+  a: 556, b: 556, c: 500, d: 556, e: 556, f: 278, g: 556, h: 556, i: 222, j: 222, k: 500, l: 222, m: 833, n: 556, o: 556, p: 556, q: 556, r: 333, s: 500, t: 278, u: 556, v: 500, w: 722, x: 500, y: 500, z: 500,
+  'Ä': 667, 'Ö': 778, 'Ü': 722, 'ä': 556, 'ö': 556, 'ü': 556, 'ß': 611, '–': 556, '—': 1000, '€': 556, '·': 278, '„': 333, '“': 333, '…': 1000, 'é': 556 };
+const breitePx = (text, px = 20) => Math.round([...text].reduce((s, z) => s + (/[0-9]/.test(z) ? 556 : ARIAL[z] ?? 556), 0) * px / 1000);
+const TITEL_MAX_PX = 580, OG_TITEL_MAX = 65, JOBS_TITEL_MAX = 60;
+const entity = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'");
+
+function vorschauUndMarke(alle) {
+  console.log('\n9) Vorschau, Titelbreite, Marke');
+  let breit = 0, og = 0, jobs = 0, drei = 0, ogBekannt = 0;
+  for (const s of alle) {
+    const robots = (s.html.match(/<meta name="robots" content="([^"]*)"/) || [, ''])[1];
+    const titel = entity((s.html.match(/<title>([^<]*)<\/title>/) || [, ''])[1]);
+    if (titel && !/noindex/i.test(robots) && breitePx(titel) > TITEL_MAX_PX) { breit++; befunde.push(`${s.pfad}: Seitentitel ${breitePx(titel)} px > ${TITEL_MAX_PX} px („${titel}")`); }
+    const ogt = entity((s.html.match(/property="og:title" content="([^"]*)"/) || [, ''])[1]);
+    if (ogt.length > OG_TITEL_MAX) {
+      // Ratgeber-Titel sind Redaktion (60–84 Zeichen) — benannt statt verschwiegen.
+      if (s.pfad.startsWith('/blog/')) ogBekannt++;
+      else { og++; befunde.push(`${s.pfad}: og:title ${ogt.length} Zeichen > ${OG_TITEL_MAX}`); }
+    }
+    for (const x of jsonLd(s.html)) if (x['@type'] === 'JobPosting' && String(x.title).length > JOBS_TITEL_MAX) { jobs++; befunde.push(`${s.pfad}: JobPosting-Titel ${String(x.title).length} Zeichen > ${JOBS_TITEL_MAX}`); }
+    // 3D-Logo (logo-persos.png / og-Bild alt) darf in keinem ausgelieferten Bild-Verweis mehr stehen.
+    if (/(src|href|content)="[^"]*logo-persos\.png"|"(url|logo)":\s*"[^"]*logo-persos\.png"/.test(s.html)) { drei++; befunde.push(`${s.pfad}: verweist auf das 3D-Logo logo-persos.png`); }
+  }
+  if (ogBekannt) hinweise.push(`${ogBekannt} Ratgeber mit Vorschau-Titel > ${OG_TITEL_MAX} Zeichen — BEKANNT (Artikeltitel ist Redaktion)`);
+  Object.assign(messung, { titelZuBreit: breit, ogTitelZuLang: og, jobsTitelZuLang: jobs, dreiDLogoVerweise: drei });
+  zeile(!breit, `Seitentitel ≤ ${TITEL_MAX_PX} px (${breit} zu breit)`);
+  zeile(!og, `Vorschau-Titel ≤ ${OG_TITEL_MAX} Zeichen (${og} zu lang)`);
+  zeile(!jobs, `Google-Jobs-Titel ≤ ${JOBS_TITEL_MAX} Zeichen (${jobs} zu lang)`);
+  zeile(!drei, `Kein Verweis auf das 3D-Logo (${drei} Seiten)`);
 }
 
 // ---------------------------------------------------------------- Lohnangaben
