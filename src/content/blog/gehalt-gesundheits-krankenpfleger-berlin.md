@@ -24,7 +24,7 @@ Das Thema Gehalt ist in der Pflege lange ein Tabu gewesen. Wir brechen damit –
 
 | | Festanstellung | Zeitarbeit (Persos) |
 |---|---|---|
-| Grundgehalt | ~3.100 € | bis zu 30,00 €* pro Stunde |
+| Grundgehalt | ~3.100 € | bis zu 30 €* pro Stunde |
 | Nachtschicht | +30% | +30% steuerfrei |
 | Sonntagszuschlag | +35% | +35% steuerfrei |
 | Feiertagszuschlag | +100% | +100% steuerfrei |
@@ -32,7 +32,7 @@ Das Thema Gehalt ist in der Pflege lange ein Tabu gewesen. Wir brechen damit –
 | Weihnachtsgeld | Ja | Ja (TV GVP) |
 | Urlaubsgeld | Ja | Ja (TV GVP) |
 
-**Bei Persos: bis zu 30,00 €* pro Stunde (rechnerischer Bruttovergleichswert), dazu Zuschläge.**
+**Bei Persos: bis zu 30 €* pro Stunde (rechnerischer Bruttovergleichswert), dazu Zuschläge.**
 
 ## Warum verdient man in der Zeitarbeit mehr?
 
@@ -53,7 +53,7 @@ Wenn du mehr als 2.900 € brutto im Monat verdienst UND keine Nacht-/Wochenendd
 
 Ruf uns an: **030 208 47 50 40**. Wir machen dir innerhalb von 24 Stunden ein konkretes Gehaltsangebot auf Basis deiner Qualifikation und deines Wunschdienstplans.
 
-> **Fazit:** Ein GKP in Berlin kann mit dem richtigen Arbeitgeber deutlich mehr als den Tariflohn verdienen – bei Persos bis zu 30,00 €* pro Stunde. Der Schlüssel ist Zeitarbeit mit tarifgebundenem, qualitativem Arbeitgeber.
+> **Fazit:** Ein GKP in Berlin kann mit dem richtigen Arbeitgeber deutlich mehr als den Tariflohn verdienen – bei Persos bis zu 30 €* pro Stunde. Der Schlüssel ist Zeitarbeit mit tarifgebundenem, qualitativem Arbeitgeber.
 
 
 ---

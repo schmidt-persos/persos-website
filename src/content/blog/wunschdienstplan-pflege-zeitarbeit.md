@@ -58,7 +58,7 @@ Das klingt übertrieben. Ist es nicht.
 
 Stell dir vor: Du arbeitest vier Tage pro Woche, verdienst dabei mehr als in deiner aktuellen Vollzeitstelle und weißt vier Wochen im Voraus wann du arbeitest. Das ist keine Fantasie – das sind Pflegekräfte bei Persos.
 
-Der Wunschdienstplan alleine wäre schon ein Upgrade. Die [außertarifliche Bezahlung bis zu 30,00 €* pro Stunde](/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp) ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.
+Der Wunschdienstplan alleine wäre schon ein Upgrade. Die [außertarifliche Bezahlung bis zu 30 €* pro Stunde](/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/) ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.
 
 ---
 

@@ -54,14 +54,16 @@ export const VMA_JE_DIENST = 14;
 export const GUTSCHEIN_MONAT = 50;
 
 export const euro = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00a0€";
+/** Höchstwerte ohne „,00": „30 €", krumme Werte genau („20,20 €"). Für Lohn im Schema und im Aufklapper bleibt `euro`. */
+export const euroKurz = (n: number) => (Number.isInteger(n) ? n.toLocaleString("de-DE") + "\u00a0€" : euro(n));
 export const hoechstwertFuer = (slug: string): Hoechstwert | undefined => HOECHSTWERT[slug];
 
 /** Einordnung, wörtlich auf jeder Seite unter dem Höchstwert (Rangordnung Ben: Zahl · Einordnung · Sternchen). */
 export const EINORDNUNG = "rechnerischer Bruttovergleichswert pro Stunde";
 /** Kurz-Fußnote zum Sternchen; der volle Wortlaut der Geschäftsführung steht im Aufklapper der Stellenseiten. */
 export const KURZ_FUSSNOTE = "Rechnerischer Bruttovergleichswert: tatsächlicher Lohn plus Brutto-Gegenwert steuerfreier Leistungen (Modellrechnung, Faktor 2). Kein ausgezahlter Lohn.";
-/** „Bis zu 30,00 €" — das Sternchen setzt die Seite (als Link/Knopf). */
-export const bisZu = (wert: number) => `Bis zu ${euro(wert)}`;
+/** „Bis zu 30 €" — das Sternchen setzt die Seite (als Link/Knopf). */
+export const bisZu = (wert: number) => `Bis zu ${euroKurz(wert)}`;
 /** Höchster Höchstwert aller Stellen (für Startseite, Quiz, Ratgeber). */
 export const HOECHSTER_WERT = Math.max(...Object.values(HOECHSTWERT).map((h) => h.wert));
 /** Höchstwert je Beruf für Übersichtsseiten (Berlin-Reiter, Berufsseiten, Link-Seite) — aus den Stellen abgeleitet. */
@@ -83,5 +85,5 @@ export const ANZEIGENGRUPPE = {
   pflegefachkraftMitZq: HOECHSTWERT["job-als-krankenschwester-und-krankenpfleger"].wert,
   ota: HOECHSTWERT["job-als-ota-op-schwester"].wert,
 };
-/** „bis zu 30,00 €" — klein, für die Mitte eines Satzes. */
-export const bisZuKlein = (wert: number) => `bis zu ${euro(wert)}`;
+/** „bis zu 30 €" — klein, für die Mitte eines Satzes. */
+export const bisZuKlein = (wert: number) => `bis zu ${euroKurz(wert)}`;
