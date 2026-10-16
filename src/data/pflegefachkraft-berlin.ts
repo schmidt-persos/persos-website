@@ -11,20 +11,22 @@
  *
  * WORTLAUT-REGELN (PERSOS_STANDARD.md:315-345), hier eingehalten:
  * - kein "fair", kein "wertschaetzend", keine Gedankenstriche als Satzzeichen
- * - Verguetung als Hero-Pitch "Bis zu ca. 33,05 €°" (Owner 08.10.2026); keine Prozentangabe (GF 14.10.2026).
- *   Owner 08.10.2026: Hero-Pitch "Bis zu ca. 33,05 €" (rechnerischer
- *   Bruttovergleichswert, Sternchen `°`). Den Aufklapper mit dem tatsaechlichen
- *   Lohn (27,75 €) hat Ben am 09.10.2026 abgelehnt: die Zahl steht nicht auf der Seite.
- *   Keiner dieser Werte steht in den strukturierten Daten.
+ * - LOHN (Owner 16.10.2026, „Homepage: Vergütung transparent erklärt“, Beispiel 2 Pflegefachkraft):
+ *   "Bis zu 32,00 €*" = reguläre Bruttoverguetung bis zu 28,50 € + interner Vergleichswert fuer moeglichen
+ *   VMA bis zu 3,50 €. Direkt an JEDER Zahl steht "rechnerischer Bruttovergleichswert" (Blickfang, § 5 UWG),
+ *   die Lohnbausteine mit allen Werten stehen im Aufklapper (LOHNBAUSTEINE). Ersetzt "Bis zu ca. 33,05 €°"
+ *   (Owner 08.10.) und Bens Nein zum Aufklapper (09.10.). Gutschein/OePNV sind NICHT eingerechnet.
+ *   Keiner dieser Werte steht in den strukturierten Daten (scripts/gate-pfk-lohn.mjs, gate-seo.mjs).
  * - Copy-Deck v2: docs/AUFTRAG-2026-10-08-flaggschiff-pflegefachkraft.md, Abschnitt 10.
  * - Du-Form, "Wunschdienstplan" in einem Wort
  *
- * Ein `*` im Text wird von <PfkText> durch den Knopf ersetzt, der das
- * bestehende Modal "Hinweis zur Gesamtverguetung" oeffnet.
+ * Ein `*` im Text wird von <PfkText> durch den Knopf ersetzt, der das Hinweis-Fenster
+ * "Hinweis zum Bruttovergleichswert" (Variante vergleichswert-pfk) oeffnet.
  *
  * Belege der Fakten (Datei:Zeile) stehen am jeweiligen Eintrag.
  */
 import type { OrtIconName, ExtraIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
+import { STERN_TEXT } from './pflegefachkraft-stern';
 
 export const SEITE = {
   pfad: '/pflegekraefte/pflegefachkraft/berlin',
@@ -49,6 +51,80 @@ export const KONTAKT = {
   lage: "Wilmersdorf, direkt am Ku'damm",
 } as const;
 
+/** Betrag deutsch: 32 -> "32,00 €"; ganze Tagespauschalen (14) ohne Nachkommastellen, wie im Owner-Text. */
+const eur = (n: number, ganz = false) =>
+  (ganz && Number.isInteger(n) ? n.toLocaleString('de-DE') : n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' €';
+
+/**
+ * Lohnbausteine (Owner 16.10.2026, Beispiel 2 Pflegefachkraft), Wort fuer Wort; Gedankenstriche als
+ * Satzzeichen durch Kommas ersetzt (PERSOS_STANDARD 6.1).
+ * Tarif: GVP-Entgelttabelle des Tarifverbands, EG 5 = 20,27 €, gueltig 01.09.2026 bis 31.03.2027
+ * (gelesen 16.10.2026, Quelle unten). Die 3,50 € sind ein INTERNER Vergleichswert von Persos, keine
+ * Steuerformel (Owner-Hinweis 16.10.). Vor dem Livegang stimmt die Lohnbuchhaltung die Darstellung ab.
+ */
+export const LOHNBAUSTEINE = {
+  tarif: 20.27,
+  tarifEG: '5',
+  tarifStand: '01.09.2026',
+  tarifQuelle: 'https://personaldienstleister.de/personaldienstleistungen/zeitarbeit/tarif/entgelttabellen/',
+  regulaerBisZu: 28.5,
+  vmaTagBisZu: 14,
+  vmaVergleichBisZu: 3.5,
+} as const;
+
+/** Der rechnerische Bruttovergleichswert: jede "32,00 €" der Seite entsteht hier. */
+export const VERGLEICHSWERT = Math.round((LOHNBAUSTEINE.regulaerBisZu + LOHNBAUSTEINE.vmaVergleichBisZu) * 100) / 100;
+const BIS_ZU = `bis zu ${eur(VERGLEICHSWERT)}*`;
+const EINORDNUNG = 'rechnerischer Bruttovergleichswert pro Stunde';
+
+export { STERN_TEXT };
+
+/** Inhalt des Aufklappers "Mehr zur Vergütung – die Lohnbausteine" (Owner 16.10.2026, Beispiel 2). */
+export const LOHNBAUSTEINE_TEXT = {
+  anker: 'lohnbausteine',
+  knopfZu: 'Mehr zur Vergütung – die Lohnbausteine',
+  knopfOffen: 'Weniger anzeigen',
+  titel: 'So setzt sich der Vergleichswert zusammen',
+  punkte: [
+    {
+      titel: 'Tarifliche Grundvergütung',
+      betrag: `${eur(LOHNBAUSTEINE.tarif)} brutto pro Stunde`,
+      absaetze: [`Grundlage ist die GVP-Entgeltgruppe ${LOHNBAUSTEINE.tarifEG}.`],
+      quelle: { text: `Quelle: GVP-Entgelttabellen (Stand: ${LOHNBAUSTEINE.tarifStand})`, href: LOHNBAUSTEINE.tarifQuelle },
+    },
+    {
+      titel: 'Vergütung nach Qualifikation und Berufserfahrung (außertariflich)',
+      betrag: `Bis zu ${eur(LOHNBAUSTEINE.regulaerBisZu)} brutto pro Stunde`,
+      absaetze: [
+        `Abhängig von Qualifikation, einschlägiger Berufserfahrung und individueller Vergütungsvereinbarung ist eine höhere reguläre Bruttovergütung möglich. Die ${eur(LOHNBAUSTEINE.regulaerBisZu)} stellen die mögliche Gesamtvergütung dar und kommen nicht zusätzlich zum Tariflohn hinzu.`,
+      ],
+    },
+    {
+      titel: 'Verpflegungsmehraufwand (VMA)',
+      betrag: `Bis zu ${eur(LOHNBAUSTEINE.vmaTagBisZu, true)} pro Tag`,
+      absaetze: [
+        /** Owner 16.10.: "ausformulieren, dass bestimmte Bedingungen erfüllt sein müssen", ohne Annahmen.
+         *  Die 8 Stunden sind Gesetzestext (§ 9 Abs. 4a Satz 3 Nr. 3 EStG), keine Persos-Annahme. */
+        'Die Pauschale gibt es nur, wenn bestimmte Bedingungen erfüllt sind, zum Beispiel eine beruflich veranlasste Tätigkeit außerhalb der Wohnung und der ersten Tätigkeitsstätte mit einer Abwesenheit von mehr als 8 Stunden am Tag (§ 9 Abs. 4a EStG).',
+        'Bei Vorliegen der gesetzlichen Voraussetzungen können Verpflegungspauschalen steuerfrei erstattet werden. Ob und in welcher Höhe ein Anspruch besteht, hängt unter anderem von der konkreten beruflichen Auswärtstätigkeit und den gesetzlichen Voraussetzungen ab.',
+        `Für unseren internen Bruttovergleich verwenden wir hierfür einen rechnerischen Vergleichswert von bis zu ${eur(LOHNBAUSTEINE.vmaVergleichBisZu)} pro Stunde. Dieser Wert ist keine zusätzliche reguläre Bruttovergütung und kein garantierter Stundenanspruch.`,
+      ],
+    },
+  ],
+  rechnung: {
+    titel: 'Rechenbeispiel',
+    kopf: ['Vergütungsbestandteil', 'Vergleichswert'],
+    regulaer: { text: 'Mögliche reguläre Bruttovergütung', wert: LOHNBAUSTEINE.regulaerBisZu },
+    vma: { text: 'Interner Vergleichswert für möglichen VMA', wert: LOHNBAUSTEINE.vmaVergleichBisZu },
+    summe: { text: 'Rechnerischer Bruttovergleichswert', wert: VERGLEICHSWERT },
+  },
+  wichtig: `Die tatsächliche Gesamtvergütung kann abweichen. Der Verpflegungsmehraufwand wird nur bei Vorliegen der gesetzlichen Voraussetzungen und abhängig vom jeweiligen Einsatz berücksichtigt. Der rechnerische Vergleichswert von ${eur(VERGLEICHSWERT)}/h ist daher weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`,
+  benefitsTitel: 'Weitere Benefits',
+  benefits:
+    'ÖPNV-Zuschüsse, Fahrtkostenzuschüsse oder Gutscheine können abhängig von der individuellen Vereinbarung und den jeweils geltenden Voraussetzungen zusätzlich gewährt werden. Sie sind in diesem Vergleichswert nicht eingerechnet.',
+  eur,
+} as const;
+
 export const HERO = {
   brotkrumen: [
     { text: 'Start', href: '/' },
@@ -57,12 +133,12 @@ export const HERO = {
   ],
   eyebrow: 'Pflege-Zeitarbeit in Berlin',
   h1: ['Pflegefachmann &', 'Pflegefachfrau:', 'Jobs in Berlin.'],
-  /** Owner-Text 08.10.2026, Wort fuer Wort ("Der sichtbare Pitch, ganz oben").
-   *  `°` = Sternchen mit dem Hinweis zum rechnerischen Bruttovergleichswert. */
+  /** Owner 16.10.2026: Zahl kleiner, direkt dahinter die Einordnung, darunter die Zielgruppe, dann der Knopf.
+   *  `*` = Sternchen mit dem Hinweis zum rechnerischen Bruttovergleichswert. */
   pitch: {
-    zahl: 'Bis zu ca. 33,05 €°',
-    /** Owner 09.10.2026: nur "pro Stunde"; was der Vergleichswert ist, erklaert das Sternchen. */
-    einheit: 'pro Stunde',
+    zahl: `Bis zu ${eur(VERGLEICHSWERT)}*`,
+    einheit: EINORDNUNG,
+    /** Owner 16.10.: ohne Zusatz zur Qualifikation, die Lohnbausteine erklaeren den Rest. */
     zielgruppe: 'Für examinierte Pflegefachkräfte in Berlin',
     argumente: ['Außertarifliche Vergütung', 'steuerfreie Zusatzleistungen', 'attraktive Zuschläge'],
   },
@@ -98,9 +174,9 @@ export const START = {
   h2: 'So arbeitest du bei Persos.',
   /** Wer-ist-Persos-Satz (GEO/AEO): Firma, Art, Ort, Beruf in einem Absatz, frueh auf der Seite. */
   unterzeile:
-    'Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du sagst uns, wann du arbeiten möchtest, wir planen danach, und jede Minute wird bezahlt. Dazu bis zu ca. 33,05 €° pro Stunde.',
+    `Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du sagst uns, wann du arbeiten möchtest, wir planen danach, und jede Minute wird bezahlt. Dazu ${BIS_ZU} pro Stunde als rechnerischer Bruttovergleichswert.`,
   karten: [
-    { icon: 'coins', titel: 'Vergütung', text: 'Bis zu ca. 33,05 €° pro Stunde, mit steuerfreien Zusatzleistungen.' },
+    { icon: 'coins', titel: 'Vergütung', text: `B${BIS_ZU.slice(1)} pro Stunde, rechnerischer Bruttovergleichswert.` },
     { icon: 'calendar', titel: 'Wunschdienstplan', text: 'Du sagst, wann du arbeitest. Kein Einspringen ohne dein Ja.' },
     { icon: 'map-pin', titel: 'Einsatzorte', text: 'Krankenhaus, Pflegeheim, ambulant oder Intensiv, möglichst nah an deinem Zuhause.' },
     /** Disposition rund um die Uhr: Owner bestaetigt 08.10.2026. */
@@ -131,7 +207,8 @@ export const BENTO = {
       id: 'verguetung',
       icon: 'coins',
       titel: 'Außertarifliche Vergütung',
-      text: 'Bis zu ca. 33,05 €° pro Stunde, mit steuerfreien Zuschlägen für Nacht-, Sonn- und Feiertagsdienste.',
+      /** Owner 16.10.: Zuschlaege sind im Vergleichswert NICHT enthalten, deshalb "zusaetzlich" statt "mit". */
+      text: `B${BIS_ZU.slice(1)} pro Stunde als rechnerischer Bruttovergleichswert. Zuschläge für Nacht-, Sonn- und Feiertagsdienste kommen zusätzlich dazu.`,
     },
     {
       id: 'einsatz',
@@ -160,30 +237,26 @@ export const BENTO = {
 
 /**
  * S6 „Dein Einkommen" (Owner 14.10.2026): ruhiger Abschnitt statt der Scroll-Buehne vom 26.09./09.10.
- * Drei Bausteine als schematische Saeule (keine Eurobetraege, keine Anteile), daneben der Hero-Pitch,
- * darunter „Dein Paket" und der Abschluss mit Wortmarke. § 3b EStG ist die Norm fuer steuerfreie
- * Zuschlaege fuer Sonntags-, Feiertags- und Nachtarbeit (Owner-Entscheid O7).
+ * Links die Zahl mit Einordnung und dem SICHTBAREN Sternchentext (Owner 16.10.: „direkt bei der
+ * Gehaltsangabe"), rechts die Saeule mit den drei Bausteinen des Vergleichswerts (ohne Betraege),
+ * darunter der Aufklapper „Mehr zur Vergütung – die Lohnbausteine" mit allen Werten, dann „Dein Paket"
+ * und der Abschluss mit Wortmarke.
  */
 export const VERGUETUNG = {
   eyebrow: 'Dein Einkommen',
-  h2: 'So setzt sich dein Gehalt zusammen.',
-  unterzeile:
-    'Dein Gehalt setzt sich aus drei Bausteinen zusammen. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab.',
-  /**
-   * Ruhiger Abschnitt (Owner 14.10.2026): keine Scroll-Animation mehr, auf jedem Geraet dasselbe Bild.
-   * Keine Prozentangabe (Geschaeftsfuehrung 14.10.2026: „60 % ueber Tariflohn" entfaellt) — die Zahl
-   * ist der Hero-Pitch, mit demselben Sternchen (° = rechnerischer Bruttovergleichswert).
-   */
+  h2: 'So setzt sich deine Vergütung zusammen.',
+  unterzeile: 'Alle Werte stehen in den Lohnbausteinen.',
   karte: {
     klein: 'Vergütung Pflegefachkraft (m/w/d)',
     zahl: HERO.pitch.zahl,
     einheit: HERO.pitch.einheit,
   },
-  /** Von unten nach oben in der Saeule; die Texte sind die Absaetze der frueheren Takte 1–3. */
+  sternText: `*${STERN_TEXT}`,
+  /** Von unten nach oben in der Saeule (Owner-Modell 16.10.); Zuschlaege sind KEIN Baustein, sie kommen zusaetzlich. */
   bausteine: [
-    { kurz: 'Grundlohn', lang: 'Grundlohn nach TV\u00a0GVP', text: 'Du startest auf dem Grundlohn nach TV GVP. Die Höhe hängt von Qualifikation, Einsatzbereich und Berufserfahrung ab.' },
-    { kurz: 'Außertariflich', lang: 'Außertarifliche Bestandteile', text: 'Als examinierte Pflegefachkraft bekommst du außertarifliche Bestandteile zusätzlich zum Tariflohn.' },
-    { kurz: 'Zuschläge', lang: 'Steuerfreie Zuschläge (§ 3b EStG)', text: 'Für Nacht-, Sonn- und Feiertagsdienste gibt es Zuschläge, im gesetzlichen Rahmen steuerfrei nach § 3b EStG.' },
+    { kurz: 'Reguläre Vergütung', lang: 'Reguläre Bruttovergütung', text: 'Tariflohn nach GVP plus außertarifliche Vergütung nach Qualifikation und Berufserfahrung.' },
+    { kurz: 'Vergleichswert VMA', lang: 'Interner Vergleichswert für möglichen Verpflegungsmehraufwand', text: 'Nur bei Vorliegen der gesetzlichen Voraussetzungen.' },
+    { kurz: 'Weitere Leistungen', lang: 'Weitere Leistungen', text: 'ÖPNV-Zuschuss oder Gutscheine möglich, nicht eingerechnet.' },
   ],
   schema: 'Schematische Darstellung',
   /**
@@ -195,7 +268,8 @@ export const VERGUETUNG = {
   extras: [
     { icon: 'minute', titel: 'Jede Minute bezahlt', text: 'Minutengenau nach TV\u00a0GVP. Auch die Übergabe.' },
     { icon: 'urlaub', titel: 'Urlaubs- und Weihnachtsgeld', text: 'Zusätzlich zum Monatsgehalt.' },
-    { icon: 'ticket', titel: 'BVG-Abo bei Vollzeit', text: 'Bus und Bahn in Berlin, bei Vollzeit komplett übernommen.' },
+    /** Owner 16.10.: OePNV-Leistungen „können … gewährt werden“; „komplett übernommen“ widersprach dem. */
+    { icon: 'ticket', titel: 'ÖPNV-Zuschuss möglich', text: 'Abhängig von deiner Vereinbarung.' },
     { icon: 'vorsorge', titel: 'Betriebliche Altersvorsorge', text: 'Vorsorge fürs Alter, direkt über deinen Arbeitgeber.' },
     { icon: 'kita', titel: 'Kita-Zuschuss möglich', text: 'Für Eltern: Zuschuss zu den Betreuungskosten möglich.' },
   ] as { icon: ExtraIconName; titel: string; text: string }[],
@@ -313,9 +387,9 @@ export const FAQ = {
     {
       frage: 'Wie viel verdiene ich als Pflegefachkraft bei Persos?',
       antwort:
-        'Du bekommst bis zu ca. 33,05 €° pro Stunde. Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
+        `B${BIS_ZU.slice(1)} pro Stunde als rechnerischer Bruttovergleichswert. Er setzt sich aus der regulären Bruttovergütung von bis zu ${eur(LOHNBAUSTEINE.regulaerBisZu)} und einem internen Vergleichswert von bis zu ${eur(LOHNBAUSTEINE.vmaVergleichBisZu)} für möglichen Verpflegungsmehraufwand zusammen. Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld kommen zusätzlich dazu. Alle Lohnbausteine stehen im Abschnitt „Dein Einkommen“. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.`,
       schemaAntwort:
-        'Dein Gehalt besteht aus einem Grundlohn nach TV GVP, außertariflichen Bestandteilen und Zuschlägen für Nacht-, Sonn- und Feiertagsarbeit. Die genaue Höhe hängt von Qualifikation, Einsatzbereich und Erfahrung ab. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
+        'Deine reguläre Vergütung besteht aus der tariflichen Grundvergütung nach GVP und einer außertariflichen Vergütung nach Qualifikation und Berufserfahrung. Bei Vorliegen der gesetzlichen Voraussetzungen kommt Verpflegungsmehraufwand hinzu, außerdem Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
     },
     {
       id: 'faq-wunschdienstplan',
@@ -341,7 +415,7 @@ export const FAQ = {
     {
       frage: 'Welche Zuschläge werden bezahlt?',
       antwort:
-        'Für Nacht-, Sonn- und Feiertagsdienste bekommst du Zuschläge zusätzlich zur Grundvergütung. Im gesetzlichen Rahmen sind sie steuerfrei (§ 3b EStG). Dazu kommen Urlaubs- und Weihnachtsgeld.',
+        'Für Nacht-, Sonn- und Feiertagsdienste bekommst du Zuschläge zusätzlich zur Grundvergütung. Im gesetzlichen Rahmen sind sie steuerfrei (§ 3b EStG). Dazu kommen Urlaubs- und Weihnachtsgeld. Beides ist im rechnerischen Bruttovergleichswert nicht enthalten.',
     },
     {
       frage: 'Was ist der Unterschied zwischen Pflegefachfrau/-mann und Gesundheits- und Krankenpfleger/in?',
@@ -368,7 +442,7 @@ export const FAQ = {
     {
       frage: 'Was bedeutet „rechnerischer Bruttovergleichswert“?',
       antwort:
-        'Er zeigt, was deine Vergütung im Vergleich wert ist, wenn man steuerfreie Bestandteile in Brutto umrechnet. Er ist kein ausgezahlter Stundenlohn.',
+        'Er rechnet zur regulären Bruttovergütung einen internen Vergleichswert für möglichen Verpflegungsmehraufwand hinzu. Er ist kein ausgezahlter Bruttostundenlohn und keine Garantie für jede Stunde.',
     },
   ] satisfies FaqEintrag[],
 } as const;
