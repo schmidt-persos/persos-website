@@ -8,8 +8,9 @@
  *    spielen ihre Animation auch dann ab, wenn sie beim Laden schon im Bild stehen.
  * 3. "So einfach geht's": prozessTreiber() unten (Desktop einmaliger Ablauf,
  *    Handy Zustand aus der Scroll-Lage).
- * 4. Sternchen: jeder [data-pfk-stern]-Knopf oeffnet das globale Modal
- *    "Hinweis zur Gesamtverguetung" ueber dasselbe Event wie <PayAsterisk>.
+ * 4. Sternchen: jeder [data-pfk-stern]-Knopf oeffnet das globale Hinweis-Fenster ueber dasselbe
+ *    Event wie <PayAsterisk>; die Variante steht im Knopf (vergleichswert-pfk, Owner 16.10.2026).
+ * 5. #lohnbausteine in der Adresse oeffnet den Aufklapper „Mehr zur Vergütung – die Lohnbausteine".
  *
  * IntersectionObserver statt CSS-Scroll-Zeitachse: laeuft heute in Safari und
  * Firefox (CLAUDE.md "Reichweite vor Eleganz").
@@ -56,9 +57,17 @@ document.addEventListener('click', (ereignis) => {
   if (!ziel) return;
   ereignis.preventDefault();
   ereignis.stopPropagation();
-  const variante = (ziel as HTMLElement).dataset.pfkStern === 'vergleichswert' ? 'vergleichswert' : 'gesamt';
+  const variante = (ziel as HTMLElement).dataset.pfkStern ?? 'gesamt';
   window.dispatchEvent(new CustomEvent('persos:pay-disclaimer', { detail: { variante } }));
 });
+
+const lohnbausteineOeffnen = () => {
+  if (location.hash !== '#lohnbausteine') return;
+  const aufklapper = document.getElementById('lohnbausteine');
+  if (aufklapper instanceof HTMLDetailsElement) aufklapper.open = true;
+};
+lohnbausteineOeffnen();
+window.addEventListener('hashchange', lohnbausteineOeffnen);
 
 /**
  * "So einfach geht's".

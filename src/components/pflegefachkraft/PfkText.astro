@@ -8,9 +8,8 @@
  *
  * PERSOS_STANDARD.md:326: "bis zu 60% ueber Tariflohn*" nur MIT Sternchen.
  *
- * Zwei Zeichen, beide erscheinen als "*":
- *   `*` -> Hinweis "Gesamtverguetung" (60 % ueber Tariflohn)
- *   `°` -> Hinweis "Bruttovergleichswert" (Owner-Pitch 33,05 €, Owner 08.10.2026)
+ * `*` -> Hinweis "Bruttovergleichswert" mit dem Sternchentext dieser Seite (Variante vergleichswert-pfk,
+ *        Owner 16.10.2026). Das fruehere `°` und der 60-%-Hinweis entfallen auf dieser Seite.
  */
 interface Props {
   text: string;
@@ -18,15 +17,15 @@ interface Props {
   hell?: boolean;
 }
 const { text, hell = false } = Astro.props;
-const teile = text.split(/([*°])/);
+const teile = text.split(/(\*)/);
 ---
 {teile.map((teil) =>
-  teil === '*' || teil === '°' ? (
+  teil === '*' ? (
     <button
       type="button"
       class:list={['pfk-stern', { 'pfk-stern--hell': hell }]}
-      data-pfk-stern={teil === '°' ? 'vergleichswert' : 'gesamt'}
-      aria-label={teil === '°' ? 'Hinweis zum rechnerischen Bruttovergleichswert' : 'Hinweis zur Vergütung'}
+      data-pfk-stern="vergleichswert-pfk"
+      aria-label="Hinweis zum rechnerischen Bruttovergleichswert"
     >*</button>
   ) : teil
 )}

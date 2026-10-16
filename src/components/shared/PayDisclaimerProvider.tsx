@@ -1,3 +1,4 @@
+import { STERN_TEXT } from "@/data/pflegefachkraft-stern";
 import { createContext, useContext, useState, useEffect, useCallback, lazy, Suspense, ReactNode } from "react";
 
 // Bewusst lazy: PersosModal zieht framer-motion (~42 KB gz) nach. Der Provider
@@ -7,7 +8,9 @@ const PersosModal = lazy(() => import("@/components/ui/PersosModal"));
 
 /** "gesamt" = bisheriger Hinweis (60 % ueber Tariflohn). "vergleichswert" = Owner-Text zum
  *  rechnerischen Bruttovergleichswert (Seite Pflegefachkraft Berlin, Owner 08.10.2026). */
-export type PayDisclaimerVariante = "gesamt" | "vergleichswert";
+export type PayDisclaimerVariante = "gesamt" | "vergleichswert" | "vergleichswert-pfk";
+const VARIANTEN: PayDisclaimerVariante[] = ["gesamt", "vergleichswert", "vergleichswert-pfk"];
+const alsVariante = (v: unknown): PayDisclaimerVariante => (VARIANTEN.includes(v as PayDisclaimerVariante) ? (v as PayDisclaimerVariante) : "gesamt");
 
 interface PayDisclaimerContextType {
   open: (variante?: PayDisclaimerVariante) => void;
@@ -32,6 +35,8 @@ const VERGLEICHSWERT_TEXT =
 const HINWEISE: Record<PayDisclaimerVariante, { titel: string; text: string }> = {
   gesamt: { titel: "Hinweis zur Gesamtvergütung", text: DISCLAIMER_TEXT },
   vergleichswert: { titel: "Hinweis zum Bruttovergleichswert", text: VERGLEICHSWERT_TEXT },
+  // Nur Seite Pflegefachmann/-frau (Owner 16.10.2026, Beispiel 2): andere Seiten behalten ihren Text.
+  "vergleichswert-pfk": { titel: "Hinweis zum Bruttovergleichswert", text: STERN_TEXT },
 };
 
 export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => {
@@ -51,7 +56,7 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
   useEffect(() => {
     const handler = (e: Event) => {
       const v = (e as CustomEvent<{ variante?: PayDisclaimerVariante }>).detail?.variante;
-      open(v === "vergleichswert" ? "vergleichswert" : "gesamt");
+      open(alsVariante(v));
     };
     window.addEventListener("persos:pay-disclaimer", handler);
     // Sternchen ohne eigene Insel (z. B. im Ratgeber-Text): <button data-pay-stern="vergleichswert">*</button>
@@ -59,7 +64,7 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
       const stern = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-pay-stern]");
       if (!stern) return;
       e.preventDefault();
-      open(stern.dataset.payStern === "vergleichswert" ? "vergleichswert" : "gesamt");
+      open(alsVariante(stern.dataset.payStern));
     };
     document.addEventListener("click", klick);
     return () => {

@@ -1,0 +1,56 @@
+---
+/**
+ * Aufklapper „Mehr zur Vergütung – die Lohnbausteine" (Owner 16.10.2026, Beispiel 2 Pflegefachkraft).
+ *
+ * Erst nach dem Aufklappen stehen die echten Werte: Tarif (fester Betrag nach GVP), außertariflich (bis zu),
+ * VMA (bis zu, nur bei gesetzlichen Voraussetzungen) und das Rechenbeispiel, das genau die Zahl im Hero ergibt.
+ * Natives <details>: ohne JavaScript bedienbar, der Text steht im HTML. #lohnbausteine oeffnet ihn
+ * (pflegefachkraft-seite.ts). Die data-lb-*-Werte liest scripts/gate-pfk-lohn.mjs (Rechnung geht auf).
+ */
+import { LOHNBAUSTEINE_TEXT as T } from '@/data/pflegefachkraft-berlin';
+
+const r = T.rechnung;
+const kurz = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+---
+<details id={T.anker} class="pfk-lb" data-pfk-reveal>
+  <summary class="pfk-lb__knopf">
+    <span class="pfk-lb__zu">{T.knopfZu}</span>
+    <span class="pfk-lb__offen">{T.knopfOffen}</span>
+    <svg class="pfk-lb__pfeil" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </summary>
+
+  <div class="pfk-lb__inhalt">
+    <h3 class="pfk-lb__titel">{T.titel}</h3>
+    <ol class="pfk-lb__punkte">
+      {T.punkte.map((p, i) => (
+        <li class="pfk-lb__punkt">
+          <span class="pfk-lb__nr" aria-hidden="true">{i + 1}</span>
+          <div class="pfk-lb__punkt-text">
+            <p class="pfk-lb__punkt-kopf"><strong>{p.titel}</strong><span class="pfk-lb__betrag">{p.betrag}</span></p>
+            {p.absaetze.map((a) => <p>{a}</p>)}
+            {'quelle' in p && p.quelle && (
+              <p class="pfk-lb__quelle"><a href={p.quelle.href} target="_blank" rel="noopener">{p.quelle.text}</a></p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <h4 class="pfk-lb__untertitel">{r.titel}</h4>
+    <table class="pfk-lb__rechnung">
+      <thead>
+        <tr><th scope="col">{r.kopf[0]}</th><th scope="col">{r.kopf[1]}</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">{r.regulaer.text}</th><td data-lb-regulaer={kurz(r.regulaer.wert)}>{kurz(r.regulaer.wert)}&nbsp;€/h</td></tr>
+        <tr><th scope="row">{r.vma.text}</th><td data-lb-vma={kurz(r.vma.wert)}>+&nbsp;{kurz(r.vma.wert)}&nbsp;€/h</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">{r.summe.text}</th><td data-lb-summe={kurz(r.summe.wert)}>{kurz(r.summe.wert)}&nbsp;€/h*</td></tr>
+      </tfoot>
+    </table>
+
+    <p class="pfk-lb__wichtig"><strong>Wichtig:</strong> {T.wichtig}</p>
+    <p class="pfk-lb__benefits"><strong>{T.benefitsTitel}:</strong> {T.benefits}</p>
+  </div>
+</details>

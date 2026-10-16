@@ -7,8 +7,9 @@
  * Bewegung, die an der Scroll-Position haengt: jedes Geraet sieht dasselbe fertige Bild. Bewegt wird nur das
  * Einblenden beim Erscheinen ([data-pfk-reveal], pflegefachkraft.css; bei reduzierter Bewegung aus, ohne JS sofort da).
  *
- * Aufbau: Kopf · links die Zahl (Hero-Pitch mit °-Sternchen), rechts die Saeule aus drei Bausteinen (von unten nach
- * oben, als <ol>) · „Dein Paket" mit fuenf Extras · Abschluss mit Wortmarke und dem einen Knopf der Seite (#bewerbung).
+ * Aufbau: Kopf · links die Zahl mit Einordnung und sichtbarem Sternchentext, rechts die Saeule aus drei Bausteinen
+ * des Vergleichswerts (von unten nach oben, als <ol>) · Aufklapper „Mehr zur Vergütung – die Lohnbausteine" mit allen
+ * Werten (Owner 16.10.2026) · „Dein Paket" mit fuenf Extras · Abschluss mit Wortmarke und dem einen Knopf (#bewerbung).
  * Keine Prozentangabe (Geschaeftsfuehrung 14.10.2026).
  */
 import { VERGUETUNG, type VerguetungDaten } from '@/data/pflegefachkraft-berlin';
@@ -16,6 +17,7 @@ import PfkIcon from './PfkIcon.astro';
 import PfkText from './PfkText.astro';
 import PfkLabel from './PfkLabel.astro';
 import PfkExtraIcon from './PfkExtraIcon.astro';
+import PfkLohnbausteine from './PfkLohnbausteine.astro';
 import logo from '@/assets/persos-logo.webp';
 
 interface Props { daten?: VerguetungDaten }
@@ -38,9 +40,8 @@ const stufen = V.bausteine.map((b, i) => ({ ...b, nr: i + 1 }));
         <p class="pfk-ver__klein">{k.klein}</p>
         <p class="pfk-ver__gross"><PfkText text={k.zahl} hell /></p>
         <p class="pfk-ver__einheit">{k.einheit}</p>
-        <ul class="pfk-ver__chips" aria-label="Bausteine">
-          {V.bausteine.map((b) => <li>{b.kurz}</li>)}
-        </ul>
+        {/* Owner 16.10.2026: der Sternchentext steht direkt bei der Gehaltsangabe, nicht nur im Fenster. */}
+        <p class="pfk-ver__stern-text">{V.sternText}</p>
       </div>
 
       <figure class="pfk-ver__saeule" aria-labelledby="pfk-ver-schema">
@@ -58,6 +59,8 @@ const stufen = V.bausteine.map((b, i) => ({ ...b, nr: i + 1 }));
         <figcaption id="pfk-ver-schema" class="pfk-ver__schema">{V.schema}</figcaption>
       </figure>
     </div>
+
+    <PfkLohnbausteine />
 
     <div class="pfk-ver__paket">
       <div class="pfk-ver__paket-kopf" data-pfk-reveal>

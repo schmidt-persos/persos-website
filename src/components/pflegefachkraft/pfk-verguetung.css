@@ -94,3 +94,51 @@
 .pfk-xi-haken { stroke: hsl(var(--orange-500)); stroke-width: 2.6; }
 .pfk-xi-stiel { stroke: hsl(142 45% 38%); }
 .pfk-xi-blattflaeche { fill: hsl(142 55% 88%); stroke: hsl(142 45% 38%); }
+
+/* Sichtbarer Sternchentext direkt unter der Zahl (Owner 16.10.2026) */
+.pfk-ver__stern-text { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.22); font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.88); }
+
+/* Aufklapper „Mehr zur Vergütung – die Lohnbausteine" (Owner 16.10.2026) */
+.pfk-lb { margin-top: 20px; border-radius: 20px; background: #fff; border: 1px solid hsl(var(--slate-200)); box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+@media (min-width: 768px) { .pfk-lb { margin-top: 28px; } }
+.pfk-lb__knopf {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding: 14px 20px; cursor: pointer; list-style: none; border-radius: 20px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 16px; color: hsl(var(--slate-900));
+  transition: background-color .15s ease, transform .1s ease;
+}
+.pfk-lb__knopf::-webkit-details-marker { display: none; }
+.pfk-lb__knopf:hover { background: hsl(var(--slate-50)); }
+.pfk-lb__knopf:active { transform: translateY(1px); }
+.pfk-lb__knopf:focus-visible { outline: 2px solid hsl(var(--sky-500)); outline-offset: 2px; }
+.pfk-lb:hover { border-color: hsl(var(--slate-400)); }
+.pfk-lb__offen { display: none; }
+.pfk-lb[open] .pfk-lb__zu { display: none; }
+.pfk-lb[open] .pfk-lb__offen { display: inline; }
+.pfk-lb__pfeil { flex: none; color: hsl(var(--slate-500)); transition: transform .2s ease; }
+.pfk-lb[open] .pfk-lb__pfeil { transform: rotate(180deg); }
+.pfk-lb__inhalt { max-width: 760px; padding: 4px 20px 24px; font-size: 15px; line-height: 1.6; color: hsl(var(--slate-700)); }
+@media (min-width: 768px) { .pfk-lb__inhalt { padding: 4px 32px 32px; } }
+.pfk-lb[open] .pfk-lb__inhalt { animation: pfk-lb-auf .2s ease-out; }
+@keyframes pfk-lb-auf { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pfk-lb[open] .pfk-lb__inhalt { animation: none; } .pfk-lb__pfeil { transition: none; } }
+.pfk-lb__titel { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; color: hsl(var(--slate-900)); }
+.pfk-lb__punkte { margin-top: 16px; display: grid; gap: 18px; }
+.pfk-lb__punkt { display: flex; gap: 14px; align-items: flex-start; }
+.pfk-lb__nr { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-weight: 700; font-size: 13px; color: #fff; background: hsl(var(--slate-700)); }
+.pfk-lb__punkt-text { flex: 1; display: grid; gap: 6px; min-width: 0; }
+.pfk-lb__punkt-kopf { display: grid; gap: 2px; }
+@media (min-width: 768px) { .pfk-lb__punkt-kopf { grid-template-columns: 1fr auto; gap: 16px; align-items: baseline; } }
+.pfk-lb__punkt-kopf strong { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 16px; color: hsl(var(--slate-900)); }
+.pfk-lb__betrag { font-weight: 700; color: hsl(var(--slate-900)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pfk-lb__quelle { font-size: 13px; }
+.pfk-lb__quelle a { color: hsl(var(--sky-700)); text-decoration: underline; text-underline-offset: 2px; }
+.pfk-lb__untertitel { margin-top: 24px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 16px; color: hsl(var(--slate-900)); }
+.pfk-lb__rechnung { margin-top: 10px; width: 100%; border-collapse: collapse; font-size: 14px; }
+.pfk-lb__rechnung th, .pfk-lb__rechnung td { padding: 9px 0; text-align: left; font-weight: 400; border-bottom: 1px solid hsl(var(--slate-200)); vertical-align: top; }
+.pfk-lb__rechnung td { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pfk-lb__rechnung thead th { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: hsl(var(--slate-500)); }
+.pfk-lb__rechnung thead th:last-child { text-align: right; }
+.pfk-lb__rechnung tfoot th, .pfk-lb__rechnung tfoot td { font-weight: 700; color: hsl(var(--slate-900)); border-bottom: 0; border-top: 2px solid hsl(var(--slate-400)); }
+.pfk-lb__wichtig, .pfk-lb__benefits { margin-top: 16px; font-size: 14px; }
+.pfk-lb__wichtig strong, .pfk-lb__benefits strong { color: hsl(var(--slate-900)); }

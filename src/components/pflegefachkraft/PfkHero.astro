@@ -24,6 +24,9 @@
  * RUNDE 3 (Owner 26.09.2026, "mobil geklatscht und ueberladen"): ein Ziel, ein Knopf.
  * Der Zweitknopf "Vergütung ansehen" ist weg. Unter dem Foto steht mobil nur noch die
  * Bewertungszeile; Haekchen und Handschrift bleiben dem Desktop (Mockup-Zeile).
+ *
+ * LOHN (Owner 16.10.2026): Zahl kleiner, direkt darunter die Einordnung „rechnerischer Bruttovergleichswert
+ * pro Stunde" (Blickfang, § 5 UWG), darunter die Zielgruppe, dann der Knopf. Auf Handy und Computer gleich.
  */
 import { HERO } from '@/data/pflegefachkraft-berlin';
 import { reviewStats } from '@/data/reviewStats';
@@ -76,7 +79,9 @@ const [z1, z2, z3] = HERO.h1;
             <span class="block pfk-hero__h1-akzent">{z3}</span>
           </h1>
           <div class="pfk-hero__pitch">
-            <p class="pfk-hero__pitch-zahl"><span class="pfk-hero__pitch-betrag"><PfkText text={HERO.pitch.zahl} hell /></span> <span class="pfk-hero__pitch-einheit">{HERO.pitch.einheit}</span></p>
+            <p class="pfk-hero__pitch-zahl"><span class="pfk-hero__pitch-betrag"><PfkText text={HERO.pitch.zahl} hell /></span></p>
+            <p class="pfk-hero__pitch-einheit">{HERO.pitch.einheit}</p>
+            <p class="pfk-hero__pitch-ziel">{HERO.pitch.zielgruppe}</p>
           </div>
           <div class="pfk-hero__ctas">
             <a href={HERO.ctaPrimaer.href} class="pfk-btn pfk-btn--blau pfk-hero__cta">
@@ -89,7 +94,6 @@ const [z1, z2, z3] = HERO.h1;
 
       <div class="pfk-hero__extra">
         <div class="pfk-hero__pitch-mehr">
-          <p class="pfk-hero__pitch-ziel">{HERO.pitch.zielgruppe}</p>
           <p class="pfk-hero__pitch-argumente">{HERO.pitch.argumente.join(' · ')}</p>
         </div>
         <p class="pfk-hero__bewertung">
