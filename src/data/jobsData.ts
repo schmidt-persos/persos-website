@@ -67,12 +67,8 @@ export type JobData = {
    */
   offen?: boolean;
   // Lohn je Stelle: NICHT hier, sondern in src/data/gehaelter.ts (eine Quelle fuer Seite und Schema).
-  /**
-   * Link auf die ausfuehrliche Berufsseite (Landingpage), unter dem Verguetungsblock.
-   * Nur dort, wo es die Seite gibt; nie auf allen Stellen (sonst Vorlagen-Muster).
-   * Auftrag 2026-10-08 Bereich 7: Hierarchie Pflegekraefte -> Beruf -> Stelle.
-   */
-  landingpage?: { href: string; text: string };
+  // Kein Link von der Stelle zurueck auf die Berufsseite (Owner 16.10.2026): der Ablauf ist
+  // Startseite -> /pflegekraefte -> Stelle. Der fruehere Balken „Mehr zur Arbeit als …" ist entfernt.
 };
 
 export type JobCategory = {
@@ -417,7 +413,6 @@ export const jobsData: JobData[] = [
   // 8. Examinierte Altenpfleger/in
   {
     slug: "job-als-examinierte-altenpfleger-in-ap",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Examinierte/r Altenpfleger/in (m/w/d)",
     seoBerufLang: "Altenpfleger/in (m/w/d)",
     seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "Urlaubs- und Weihnachtsgeld", "fester Ansprechpartner"],
@@ -460,7 +455,6 @@ export const jobsData: JobData[] = [
   // 9. GKP
   {
     slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Examinierte/r Gesundheits- und Krankenpfleger/in (m/w/d)",
     seoBerufLang: "Gesundheits- und Krankenpfleger/in (m/w/d)",
     seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner rund um die Uhr"],
@@ -503,7 +497,6 @@ export const jobsData: JobData[] = [
   // 10. Krankenschwester/-pfleger
   {
     slug: "job-als-krankenschwester-und-krankenpfleger",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Krankenschwester/-pfleger (m/w/d)",
     seoBeruf: "Krankenschwester & Krankenpfleger",
     seoBerufLang: "Krankenschwester & Krankenpfleger (m/w/d)",
@@ -631,7 +624,6 @@ export const jobsData: JobData[] = [
   // 18. FGKP Geriatrie
   {
     slug: "fgkp-geriatrie",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Geriatrie (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Geriatrie",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -675,7 +667,6 @@ export const jobsData: JobData[] = [
   // 19. FGKP Gerontopsychiatrie
   {
     slug: "fgkp-gerontopsychiatrie",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Gerontopsychiatrie (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Gerontopsychiatrie",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -719,7 +710,6 @@ export const jobsData: JobData[] = [
   // 20. FGKP IMC
   {
     slug: "fgkp-imc",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für IMC – Intermediate Care (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in IMC (Intermediate Care)",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -763,7 +753,6 @@ export const jobsData: JobData[] = [
   // 21. FGKP ITS
   {
     slug: "fgkp-its",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Intensivstation (ITS) (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Intensivpflege (ITS)",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -807,7 +796,6 @@ export const jobsData: JobData[] = [
   // 22. FGKP Neurologie & Rehabilitation
   {
     slug: "fgkp-neurologie-rehabilitation",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Neurologie und Rehabilitation (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Neurologie und Rehabilitation",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -851,7 +839,6 @@ export const jobsData: JobData[] = [
   // 23. FGKP Notfallpflege
   {
     slug: "fgkp-notfallpflege",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Notfallpflege / ZNA (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Notfallpflege (ZNA)",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -895,7 +882,6 @@ export const jobsData: JobData[] = [
   // 24. FGKP Onkologie
   {
     slug: "fgkp-onkologie",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Onkologie (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Onkologie",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -939,7 +925,6 @@ export const jobsData: JobData[] = [
   // 25. FGKP OP-Pflege
   {
     slug: "fgkp-op-pflege",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für OP-Pflege (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in OP-Pflege",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -983,7 +968,6 @@ export const jobsData: JobData[] = [
   // 26. FGKP Palliativ- & Hospizpflege
   {
     slug: "fgkp-palliativ-hospiz",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Palliativ- und Hospizpflege (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Palliativ- und Hospizpflege",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -1027,7 +1011,6 @@ export const jobsData: JobData[] = [
   // 27. FGKP Psychiatrie
   {
     slug: "fgkp-psychiatrie",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Psychiatrie (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Psychiatrie",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],
@@ -1071,7 +1054,6 @@ export const jobsData: JobData[] = [
   // 28. FGKP Rehabilitation / Langzeitpflege
   {
     slug: "fgkp-rehabilitation-langzeit",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     jobsTitel: "Fachkrankenpfleger/in Reha und Langzeitpflege (m/w/d)",
     title: "Fachgesundheits- und Krankenpfleger/in für Rehabilitation und Langzeitpflege (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Rehabilitation und Langzeitpflege",
@@ -1116,7 +1098,6 @@ export const jobsData: JobData[] = [
   // 29. FGKP Stroke Unit
   {
     slug: "fgkp-stroke-unit",
-    landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
     title: "Fachgesundheits- und Krankenpfleger/in für Stroke Unit (m/w/d)",
     seoBerufLang: "Fachkrankenpfleger/in Stroke Unit",
     seoVorteile: ["außertarifliche Bezahlung für deine Fachweiterbildung", "Wunschdienstplan", "Urlaubsgeld"],

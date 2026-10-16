@@ -85,9 +85,10 @@ const BERUFSSEITE: Record<string, { href: string; titel: string; text: string }>
   },
 };
 
-const JOBS_BY_KAT: Record<string, { slug: string; title: string; image: any }[]> = {
+const JOBS_BY_KAT: Record<string, { slug: string; title: string; image: any; href?: string }[]> = {
   fachkraefte: [
-    { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", title: "Pflegefachkraft", image: fachkraefteGkpImg },
+    // Owner 16.10.2026: „Pflegefachkraft“ ist eine eigene Seite und fuehrt dorthin, nicht auf die GKP-Stelle.
+    { slug: "pflegefachkraft-berlin", href: "/pflegekraefte/pflegefachkraft/berlin/", title: "Pflegefachkraft", image: fachkraefteGkpImg },
     { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", title: "Gesundheits- & Krankenpfleger/in (GKP)", image: pflegerBlauKlemmbrettImg },
     { slug: "job-als-examinierte-altenpfleger-in-ap", title: "Altenpfleger/in (AP)", image: altenpflegeJobImg },
     { slug: "job-als-krankenschwester-und-krankenpfleger", title: "Krankenschwester/-pfleger (KS/KP)", image: fachkraefteGkpImg },
@@ -243,7 +244,7 @@ const BerufsgruppenTabs = () => {
             {(JOBS_BY_KAT[kat.id] || []).map((job, i) => (
               <a
                 key={`${job.slug}-${i}`}
-                href={`/jobs/${job.slug}/`}
+                href={job.href ?? `/jobs/${job.slug}/`}
                 className="persos-reveal-line group relative rounded-xl overflow-hidden flex items-center gap-4 border border-slate-100 bg-white hover:border-sky-200 hover:shadow-[0_4px_24px_rgba(14,165,233,0.10)] transition-all duration-200 p-3"
               >
                 {/* Job thumbnail */}

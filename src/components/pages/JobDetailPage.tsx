@@ -142,18 +142,6 @@ const JobDetailPage = ({ job }: Props) => {
         </div>
       </section>
 
-      {job.landingpage && (
-        <div className="container mx-auto px-4 pt-8">
-          <a
-            href={job.landingpage.href}
-            className="group flex items-center justify-between gap-4 min-h-[64px] px-5 rounded-xl bg-sky-50 border border-sky-100 hover:bg-sky-100 hover:border-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 transition-colors"
-          >
-            <span className="font-heading font-semibold text-[15px] md:text-[16px] text-slate-800 group-hover:text-sky-700">{job.landingpage.text}</span>
-            <ChevronRight className="w-5 h-5 text-sky-500 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </a>
-        </div>
-      )}
-
       <JobBenefitsShowcase job={job} />
 
       {/* Intro + Aufgaben + Sidebar */}
