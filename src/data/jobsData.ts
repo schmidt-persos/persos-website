@@ -83,7 +83,7 @@ export type JobCategory = {
 
 export const jobCategories: JobCategory[] = [
   { slug: "fachkraefte", name: "Pflegefachkräfte (3-jährig examiniert)", jobs: [
-    { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", shortTitle: "Pflegefachmann/-frau" },
+    { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", shortTitle: "Pflegefachkraft" },
     { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", shortTitle: "Gesundheits- & Krankenpfleger/in (GKP)" },
     { slug: "job-als-examinierte-altenpfleger-in-ap", shortTitle: "Altenpfleger/in (AP)" },
     { slug: "job-als-krankenschwester-und-krankenpfleger", shortTitle: "Krankenschwester/-pfleger (KS/KP)" },
@@ -504,7 +504,7 @@ export const jobsData: JobData[] = [
   {
     slug: "job-als-krankenschwester-und-krankenpfleger",
     landingpage: { href: "/pflegekraefte/pflegefachkraft/berlin/", text: "Mehr zur Arbeit als Pflegefachkraft in Berlin" },
-    title: "Krankenschwester/-pfleger – Pflegefachkraft (m/w/d)",
+    title: "Krankenschwester/-pfleger (m/w/d)",
     seoBeruf: "Krankenschwester & Krankenpfleger",
     seoBerufLang: "Krankenschwester & Krankenpfleger (m/w/d)",
     seoVorteile: ["außertarifliche Bezahlung", "Wunschdienstplan", "fester Ansprechpartner rund um die Uhr"],

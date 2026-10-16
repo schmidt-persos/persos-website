@@ -87,7 +87,7 @@ const BERUFSSEITE: Record<string, { href: string; titel: string; text: string }>
 
 const JOBS_BY_KAT: Record<string, { slug: string; title: string; image: any }[]> = {
   fachkraefte: [
-    { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", title: "Pflegefachmann/-frau", image: fachkraefteGkpImg },
+    { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", title: "Pflegefachkraft", image: fachkraefteGkpImg },
     { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", title: "Gesundheits- & Krankenpfleger/in (GKP)", image: pflegerBlauKlemmbrettImg },
     { slug: "job-als-examinierte-altenpfleger-in-ap", title: "Altenpfleger/in (AP)", image: altenpflegeJobImg },
     { slug: "job-als-krankenschwester-und-krankenpfleger", title: "Krankenschwester/-pfleger (KS/KP)", image: fachkraefteGkpImg },

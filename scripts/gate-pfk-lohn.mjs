@@ -1,4 +1,4 @@
-// Lohnangabe der Seite Pflegefachmann/-frau (/pflegekraefte/pflegefachkraft/berlin/) — rechtssicher darstellen.
+// Lohnangabe der Seite Pflegefachkraft (/pflegekraefte/pflegefachkraft/berlin/) — rechtssicher darstellen.
 //
 // WARUM (Owner 16.10.2026, Konzept ~/dev/persos-ideen/bau/pfk-lohnbausteine/): Die Seite warb mit „Bis zu ca. 33,05 €*
 // pro Stunde“. Die Zahl liess sich nicht aufschluesseln, an der Zahl stand nur „pro Stunde“ (liest sich wie ein
@@ -32,7 +32,7 @@ const fehler = [];
 const punkt = (ok, satz) => { console.log(`  ${ok ? '✓' : '✗'}  ${satz}`); if (!ok) fehler.push(satz); };
 const zahl = (s) => (s == null ? NaN : Number(String(s).replace(/\./g, '').replace(',', '.')));
 
-console.log('Lohnangabe Pflegefachmann/-frau');
+console.log('Lohnangabe Pflegefachkraft');
 
 // (a) Rechnung: regulär + VMA-Vergleichswert = Summe, und die Summe ist die Zahl im Hero.
 const daten = (name) => html.match(new RegExp(`data-lb-${name}="([\\d.,]+)"`))?.[1];

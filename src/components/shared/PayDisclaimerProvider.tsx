@@ -35,7 +35,7 @@ const VERGLEICHSWERT_TEXT =
 const HINWEISE: Record<PayDisclaimerVariante, { titel: string; text: string }> = {
   gesamt: { titel: "Hinweis zur Gesamtvergütung", text: DISCLAIMER_TEXT },
   vergleichswert: { titel: "Hinweis zum Bruttovergleichswert", text: VERGLEICHSWERT_TEXT },
-  // Nur Seite Pflegefachmann/-frau (Owner 16.10.2026, Beispiel 2): andere Seiten behalten ihren Text.
+  // Nur Seite Pflegefachkraft (Owner 16.10.2026, Beispiel 2): andere Seiten behalten ihren Text.
   "vergleichswert-pfk": { titel: "Hinweis zum Bruttovergleichswert", text: STERN_TEXT },
 };
 

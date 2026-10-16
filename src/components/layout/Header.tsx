@@ -71,7 +71,7 @@ const Header = () => {
     // Category slug → which job slugs belong to it (static mapping, no jobsData import)
     const categoryJobMap: Record<string, string[]> = {
       // Reihenfolge = Spalten von oben nach unten (Desktop spaltenweise, Handy als Liste):
-      // links Pflegefachmann/-frau ueber GKP, rechts KS/KP ueber AP (Owner 14.10.2026).
+      // links Pflegefachkraft ueber GKP, rechts KS/KP ueber AP (Owner 14.10.2026).
       fachkraefte: ["pflegefachkraft-berlin","job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp","job-als-krankenschwester-und-krankenpfleger","job-als-examinierte-altenpfleger-in-ap"],
       "fachkraefte-wb": ["job-als-ota-op-schwester"],
       fgkp: ["fgkp-geriatrie","fgkp-gerontopsychiatrie","fgkp-imc","fgkp-its","fgkp-neurologie-rehabilitation","fgkp-notfallpflege","fgkp-onkologie","fgkp-op-pflege","fgkp-palliativ-hospiz","fgkp-psychiatrie","fgkp-rehabilitation-langzeit","fgkp-stroke-unit"],

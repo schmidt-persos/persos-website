@@ -26,7 +26,7 @@ const SCHRITTE = [
   // Alte Adressen, noindex in der Sitemap. Stand ein halbes Jahr unbemerkt
   // live, weil keiner der Pruefer SEO sah. Apex 308 nur mit --live.
   { name: 'SEO (Adressen, Sitemap)', cmd: 'node', args: ['scripts/gate-seo.mjs'] },
-  // Seite Pflegefachmann/-frau: Lohnangabe rechtssicher (Owner 16.10.2026) — Rechnung geht auf,
+  // Seite Pflegefachkraft: Lohnangabe rechtssicher (Owner 16.10.2026) — Rechnung geht auf,
   // Einordnung an jeder Zahl, Lohnbausteine im Aufklapper, Zuschlaege nie als Teil der Zahl.
   { name: 'Lohnangabe Pflegefachkraft', cmd: 'node', args: ['scripts/gate-pfk-lohn.mjs'] },
   { name: 'Formular-Inventur',cmd: 'node', args: ['scripts/scan-formulare.mjs'] },

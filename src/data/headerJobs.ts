@@ -2,7 +2,7 @@
 // Much smaller than full jobsData.ts - only slug + shortTitle needed
 export const headerJobSlugs: { slug: string; shortTitle: string; href?: string }[] = [
   // Eigene Funnel-Seite statt Stellenseite (Owner 14.10.2026: erster Eintrag bei Pflegefachkraeften).
-  { slug: "pflegefachkraft-berlin", shortTitle: "Pflegefachmann/-frau", href: "/pflegekraefte/pflegefachkraft/berlin/" },
+  { slug: "pflegefachkraft-berlin", shortTitle: "Pflegefachkraft", href: "/pflegekraefte/pflegefachkraft/berlin/" },
   { slug: "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp", shortTitle: "Gesundheits- & Krankenpfleger/in (GKP)" },
   { slug: "job-als-examinierte-altenpfleger-in-ap", shortTitle: "Altenpfleger/in (AP)" },
   { slug: "job-als-krankenschwester-und-krankenpfleger", shortTitle: "Krankenschwester/-pfleger (KS/KP)" },
