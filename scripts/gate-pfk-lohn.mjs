@@ -39,8 +39,10 @@ const daten = (name) => html.match(new RegExp(`data-lb-${name}="([\\d.,]+)"`))?.
 const regulaer = zahl(daten('regulaer'));
 const vma = zahl(daten('vma'));
 const summe = zahl(daten('summe'));
-const heroRoh = ohneSkripte.match(/class="pfk-hero__pitch-betrag"[^>]*>([\s\S]*?)<\/span>\s*<\/p>/)?.[1] ?? '';
-const hero = zahl(heroRoh.replace(/<[^>]+>/g, ' ').match(/(\d{1,2},\d{2})\s*€/)?.[1]);
+// Runde 2 (16.10.): der Lohn-Satz im Hero traegt seinen Betrag als data-lb-hero; geprueft wird auch, dass er sichtbar dasteht.
+const heroP = ohneSkripte.match(/<p[^>]*data-lb-hero="([\d.,]+)"[^>]*>([\s\S]*?)<\/p>/);
+const heroSichtbar = (heroP?.[2] ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ');
+const hero = heroP && heroSichtbar.includes(`${heroP[1]} €`) ? zahl(heroP[1]) : NaN;
 punkt(Number.isFinite(regulaer) && Number.isFinite(vma) && Math.round((regulaer + vma) * 100) === Math.round(summe * 100),
   `Rechenbeispiel geht auf: ${daten('regulaer') ?? '—'} + ${daten('vma') ?? '—'} = ${daten('summe') ?? '—'}`);
 punkt(Number.isFinite(hero) && Math.round(hero * 100) === Math.round(summe * 100),

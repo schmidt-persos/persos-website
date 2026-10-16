@@ -628,7 +628,12 @@ function flaggschiff(html, { sitemapPfade, seiten }) {
   const abH1 = sichtbarerText(ohneSkripte.slice(ohneSkripte.search(/<h1\b/))).split(' ').filter(Boolean);
   const entitaet = abH1.join(' ').indexOf('Persos Personal ist');
   const wortPos = entitaet < 0 ? -1 : abH1.join(' ').slice(0, entitaet).split(' ').length;
-  punkt(48, entitaet >= 0 && wortPos <= 160, `Wer-ist-Persos-Satz früh (Wort ${wortPos < 0 ? 'fehlt' : wortPos} ab H1, Grenze 160)`);
+  // Owner 16.10.2026: Reihenfolge Hero · Hier kannst du arbeiten · Vergütung · So arbeitest du · Vorteile.
+  // Der Satz steht in „So arbeitest du“ und damit hinter der Vergütung; früher galt „Wort ≤ 160 ab H1“.
+  // Jetzt: Er steht vor dem Abschnitt „Vorteile“ (aria-labelledby="pfk-bento-h2").
+  const satzStelle = ohneSkripte.indexOf('Persos Personal ist');
+  const vorteileStelle = ohneSkripte.indexOf('aria-labelledby="pfk-bento-h2"');
+  punkt(48, satzStelle >= 0 && vorteileStelle > satzStelle, `Wer-ist-Persos-Satz vor den Vorteilen (Wort ${wortPos < 0 ? 'fehlt' : wortPos} ab H1)`);
   const lebenslauf = (text.match(/ohne Lebenslauf/gi) ?? []).length;
   punkt(17, lebenslauf <= 3, `„Ohne Lebenslauf“ höchstens 3× (${lebenslauf})`);
   // Die Formular-Auswahl „Leasing (Zeitarbeit)“ zaehlt nicht: sie benennt nichts, sie fragt etwas ab.
@@ -637,7 +642,9 @@ function flaggschiff(html, { sitemapPfade, seiten }) {
   const floskeln = FLOSKELN.filter((f) => text.includes(f));
   punkt(16, !floskeln.length, `keine Floskeln (${floskeln.join(' · ') || '0'})`);
   // Owner 16.10.2026 (ersetzt „Bis zu ca. 33,05 €“ vom 08.10.): Zahl mit Einordnung direkt dahinter.
-  punkt(18, /Bis zu 32,00 € ?\* ?rechnerischer Bruttovergleichswert pro Stunde/.test(text), 'Owner-Pitch „Bis zu 32,00 €*“ + „rechnerischer Bruttovergleichswert pro Stunde“ sichtbar');
+  // Runde 2 (16.10.): ein Satz unter dem Titel, die Einordnung direkt an der Zahl.
+  const heroText = sichtbarerText(ohneSkripte.match(/<section class="pfk-hero"[\s\S]*?<\/section>/)?.[0] ?? '');
+  punkt(18, /Bis zu 32,00 € ?\* ?pro Stunde als rechnerischer Bruttovergleichswert/.test(heroText), 'Lohn-Satz im Hero „Bis zu 32,00 €* pro Stunde als rechnerischer Bruttovergleichswert“');
 
   // Owner 16.10.2026 (ersetzt Bens Nein vom 09.10.): die Lohnbausteine stehen im Aufklapper, der alte
   // tatsaechliche Lohn 27,75 € nicht mehr. Die Werte selbst prueft scripts/gate-pfk-lohn.mjs.
