@@ -642,9 +642,9 @@ function flaggschiff(html, { sitemapPfade, seiten }) {
   const floskeln = FLOSKELN.filter((f) => text.includes(f));
   punkt(16, !floskeln.length, `keine Floskeln (${floskeln.join(' · ') || '0'})`);
   // Owner 16.10.2026 (ersetzt „Bis zu ca. 33,05 €“ vom 08.10.): Zahl mit Einordnung direkt dahinter.
-  // Runde 2 (16.10.): ein Satz unter dem Titel, die Einordnung direkt an der Zahl.
+  // Runde 2/3 (16.10.): ein Satz unter dem Titel, die Einordnung direkt an der Zahl, in Klammern (Owner-Wahl).
   const heroText = sichtbarerText(ohneSkripte.match(/<section class="pfk-hero"[\s\S]*?<\/section>/)?.[0] ?? '');
-  punkt(18, /Bis zu 32,00 € ?\* ?pro Stunde als rechnerischer Bruttovergleichswert/.test(heroText), 'Lohn-Satz im Hero „Bis zu 32,00 €* pro Stunde als rechnerischer Bruttovergleichswert“');
+  punkt(18, /Bis zu 32,00 € ?\* ?pro Stunde \(rechnerischer Bruttovergleichswert\)/.test(heroText), 'Lohn-Satz im Hero „Bis zu 32,00 €* pro Stunde (rechnerischer Bruttovergleichswert)“');
 
   // Owner 16.10.2026 (ersetzt Bens Nein vom 09.10.): die Lohnbausteine stehen im Aufklapper, der alte
   // tatsaechliche Lohn 27,75 € nicht mehr. Die Werte selbst prueft scripts/gate-pfk-lohn.mjs.

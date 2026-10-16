@@ -139,7 +139,7 @@ export const HERO = {
   pitch: {
     betrag: `Bis zu ${eur(VERGLEICHSWERT)}*`,
     wert: VERGLEICHSWERT,
-    satz: 'pro Stunde als rechnerischer Bruttovergleichswert, für examinierte Pflegefachkräfte.',
+    satz: 'pro Stunde (rechnerischer Bruttovergleichswert) für examinierte Pflegefachkräfte.',
     argumente: ['Außertarifliche Vergütung', 'steuerfreie Zusatzleistungen', 'attraktive Zuschläge'],
   },
   ctaPrimaer: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
