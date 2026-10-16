@@ -30,8 +30,8 @@ import { STERN_TEXT } from './pflegefachkraft-stern';
 
 export const SEITE = {
   pfad: '/pflegekraefte/pflegefachkraft/berlin',
-  /** 52 Zeichen, Grenze 60 (src/lib/seo.ts TITLE_MAX). */
-  title: 'Pflegefachmann & Pflegefachfrau Jobs Berlin | PERSOS',
+  /** 36 Zeichen, Grenze 60 (src/lib/seo.ts TITLE_MAX). Owner 16.10.2026: „Pflegefachkraft“ statt „Pflegefachmann & Pflegefachfrau“. */
+  title: 'Pflegefachkraft Jobs Berlin | PERSOS',
   /** 144 Zeichen, Grenze 155 (src/lib/seo.ts DESCRIPTION_MAX). Ohne Sternchen, weil im Suchergebnis keine Fussnote steht. */
   description:
     'Pflegefachfrau oder Pflegefachmann in Berlin: außertariflich bezahlt, Wunschdienstplan, kein Einspringen ohne dein Ja. Bewirb dich in 2 Minuten.',
@@ -132,7 +132,8 @@ export const HERO = {
     { text: 'Pflegefachkraft in Berlin' },
   ],
   eyebrow: 'Pflege-Zeitarbeit in Berlin',
-  h1: ['Pflegefachmann &', 'Pflegefachfrau:', 'Jobs in Berlin.'],
+  /** Owner 16.10.2026: „Pflegefachkraft“ statt „Pflegefachmann & Pflegefachfrau“. Letzte Zeile in Akzentfarbe. */
+  h1: ['Pflegefachkraft:', 'Jobs in Berlin.'],
   /** Owner 16.10.2026 (Runde 2, Hierarchie): unter dem Titel EIN Satz in einer Groesse, nur der Betrag fett.
    *  Die Einordnung steht direkt an der Zahl (Blickfang, § 5 UWG); "in Berlin" steht schon im Titel.
    *  `*` = Sternchen mit dem Hinweis zum rechnerischen Bruttovergleichswert. */

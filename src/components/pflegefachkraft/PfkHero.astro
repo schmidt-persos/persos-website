@@ -36,7 +36,9 @@ import PfkText from './PfkText.astro';
 import PfkBild from './PfkBild.astro';
 import quer from '@/assets/pflegefachkraft/pfk-hero-quer.webp';
 import hoch from '@/assets/pflegefachkraft/pfk-hero-hoch.webp';
-const [z1, z2, z3] = HERO.h1;
+// Alle Zeilen ausser der letzten normal, die letzte in Akzentfarbe (jede Zeilenzahl moeglich).
+const h1Zeilen = HERO.h1.slice(0, -1);
+const h1Akzent = HERO.h1[HERO.h1.length - 1];
 ---
 <section class="pfk-hero" aria-labelledby="pfk-h1">
   <div class="pfk-hero__rahmen">
@@ -75,9 +77,8 @@ const [z1, z2, z3] = HERO.h1;
             <span class="pfk-hero__eyebrow-text">{HERO.eyebrow}</span>
           </div>
           <h1 id="pfk-h1" class="pfk-hero__h1">
-            <span class="block">{z1}</span>
-            <span class="block">{z2}</span>
-            <span class="block pfk-hero__h1-akzent">{z3}</span>
+            {h1Zeilen.map((z) => <span class="block">{z}</span>)}
+            <span class="block pfk-hero__h1-akzent">{h1Akzent}</span>
           </h1>
           <div class="pfk-hero__pitch">
             <p class="pfk-hero__lohn" data-lb-hero={HERO.pitch.wert.toLocaleString('de-DE', { minimumFractionDigits: 2 })}><strong class="pfk-hero__lohn-betrag"><PfkText text={HERO.pitch.betrag} /></strong> {HERO.pitch.satz}</p>
