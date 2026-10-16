@@ -599,7 +599,8 @@ const ZUSATZKNOEPFE = ['Wunschbezirk angeben', 'Jetzt bewerben'];
 const NUR_IM_KOPF = 'Jetzt bewerben';
 // Vergleichs- und Lohnwerte duerfen nie in die strukturierten Daten dieser Seite
 // (Google JobPosting: „not an estimate“; Owner 08.10.: Vergleichswert nur sichtbar).
-const NIE_IM_SCHEMA = [/%/, /33,05/, /36,66/, /27,75/, /Tariflohn/];
+// 16.10.2026: Lohnbausteine des Owner-Modells (32,00 = 28,50 + 3,50; Tarif 20,27) dazu.
+const NIE_IM_SCHEMA = [/%/, /33,05/, /36,66/, /27,75/, /Tariflohn/, /32,00/, /28,50/, /20,27/, /3,50/];
 
 function flaggschiff(html, { sitemapPfade, seiten }) {
   console.log(`\n11) Flaggschiff ${FLAGGSCHIFF}`);
@@ -635,12 +636,14 @@ function flaggschiff(html, { sitemapPfade, seiten }) {
   punkt(20, /Zeitarbeit|Arbeitnehmerüberlassung/.test(ohneFormularWahl), 'Zeitarbeit offen benannt (Formular-Auswahl zählt nicht)');
   const floskeln = FLOSKELN.filter((f) => text.includes(f));
   punkt(16, !floskeln.length, `keine Floskeln (${floskeln.join(' · ') || '0'})`);
-  punkt(18, text.includes('Bis zu ca. 33,05 €'), 'Owner-Pitch „Bis zu ca. 33,05 €“ sichtbar');
+  // Owner 16.10.2026 (ersetzt „Bis zu ca. 33,05 €“ vom 08.10.): Zahl mit Einordnung direkt dahinter.
+  punkt(18, /Bis zu 32,00 € ?\* ?rechnerischer Bruttovergleichswert pro Stunde/.test(text), 'Owner-Pitch „Bis zu 32,00 €*“ + „rechnerischer Bruttovergleichswert pro Stunde“ sichtbar');
 
-  // Ben 09.10.2026 (Punkt 2): kein Aufklapper, der tatsaechliche Lohn steht nicht auf dieser Seite.
-  const lohnGesamt = (text.match(/27,75/g) ?? []).length;
-  const aufklapper = /id="verguetung-details"|Mehr zur Vergütung/.test(html);
-  punkt(56, lohnGesamt === 0 && !aufklapper, `kein Aufklapper, 27,75 € nicht auf der Seite (Ben 09.10.; gefunden ${lohnGesamt}×${aufklapper ? ', Aufklapper da' : ''})`);
+  // Owner 16.10.2026 (ersetzt Bens Nein vom 09.10.): die Lohnbausteine stehen im Aufklapper, der alte
+  // tatsaechliche Lohn 27,75 € nicht mehr. Die Werte selbst prueft scripts/gate-pfk-lohn.mjs.
+  const lohnAlt = (text.match(/27,75/g) ?? []).length;
+  const aufklapper = /<details[^>]*id="lohnbausteine"/.test(html);
+  punkt(56, lohnAlt === 0 && aufklapper, `Aufklapper „Lohnbausteine“ da, 27,75 € nicht auf der Seite (gefunden ${lohnAlt}×${aufklapper ? '' : ', Aufklapper fehlt'})`);
   // Ben 09.10.2026 (Punkt 7): § 4 PflBG wird genannt.
   punkt(50, /§\s*4 Pflegeberufegesetz/.test(text), '§ 4 Pflegeberufegesetz genannt (Ben 09.10.)');
 
