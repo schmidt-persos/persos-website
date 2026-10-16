@@ -1,0 +1,23 @@
+---
+/**
+ * Grosser Abschluss mit Wortmarke: „Dein nächster Schritt · Bewirb dich jetzt." (Runde 5, Ben 09.10.2026).
+ * Owner 16.10.2026: stand am Ende des Verguetungsabschnitts; seit die Verguetung an zweiter Stelle steht,
+ * schliesst er die Vorteile ab (PfkBento). Daten weiter in VERGUETUNG.finale / VERGUETUNG.cta.
+ */
+import { VERGUETUNG } from '@/data/pflegefachkraft-berlin';
+import PfkIcon from './PfkIcon.astro';
+import logo from '@/assets/persos-logo.webp';
+
+const f = VERGUETUNG.finale;
+const cta = VERGUETUNG.cta;
+---
+<div class="pfk-ver__finale" data-pfk-reveal>
+  <img src={logo.src} width="300" height="125" alt={f.logoAlt} class="pfk-ver__logo" loading="lazy" decoding="async" />
+  <p class="pfk-ver__finale-kicker">{f.kicker}</p>
+  <h3 class="pfk-ver__finale-gross">{f.gross}</h3>
+  <p class="pfk-ver__finale-text">{f.text}</p>
+  <a href={cta.href} class="pfk-btn pfk-btn--blau pfk-ver__knopf">{cta.text}<PfkIcon name="arrow" size={18} /></a>
+  <ul class="pfk-ver__mikro">
+    {f.mikro.map((m) => <li><PfkIcon name="check" size={14} />{m}</li>)}
+  </ul>
+</div>

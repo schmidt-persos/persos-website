@@ -25,8 +25,9 @@
  * Der Zweitknopf "Vergütung ansehen" ist weg. Unter dem Foto steht mobil nur noch die
  * Bewertungszeile; Haekchen und Handschrift bleiben dem Desktop (Mockup-Zeile).
  *
- * LOHN (Owner 16.10.2026): Zahl kleiner, direkt darunter die Einordnung „rechnerischer Bruttovergleichswert
- * pro Stunde" (Blickfang, § 5 UWG), darunter die Zielgruppe, dann der Knopf. Auf Handy und Computer gleich.
+ * HIERARCHIE (Owner 16.10.2026, Runde 2): der Titel ist das einzige grosse Element. Darunter EIN Satz in einer
+ * Groesse, nur der Betrag fett, die Einordnung direkt an der Zahl (Blickfang, § 5 UWG), dann der Knopf.
+ * Die Haekchen-Reihe ist entfallen.
  */
 import { HERO } from '@/data/pflegefachkraft-berlin';
 import { reviewStats } from '@/data/reviewStats';
@@ -79,9 +80,7 @@ const [z1, z2, z3] = HERO.h1;
             <span class="block pfk-hero__h1-akzent">{z3}</span>
           </h1>
           <div class="pfk-hero__pitch">
-            <p class="pfk-hero__pitch-zahl"><span class="pfk-hero__pitch-betrag"><PfkText text={HERO.pitch.zahl} hell /></span></p>
-            <p class="pfk-hero__pitch-einheit">{HERO.pitch.einheit}</p>
-            <p class="pfk-hero__pitch-ziel">{HERO.pitch.zielgruppe}</p>
+            <p class="pfk-hero__lohn" data-lb-hero={HERO.pitch.wert.toLocaleString('de-DE', { minimumFractionDigits: 2 })}><strong class="pfk-hero__lohn-betrag"><PfkText text={HERO.pitch.betrag} /></strong> {HERO.pitch.satz}</p>
           </div>
           <div class="pfk-hero__ctas">
             <a href={HERO.ctaPrimaer.href} class="pfk-btn pfk-btn--blau pfk-hero__cta">
@@ -101,11 +100,6 @@ const [z1, z2, z3] = HERO.h1;
           <strong>{reviewStats.ratingLabel} von 5</strong>
           <span>· {reviewStats.count} Google-Bewertungen</span>
         </p>
-        <ul class="pfk-hero__haken">
-          {HERO.haekchen.map((h) => (
-            <li><span class="pfk-haken"><PfkIcon name="check" size={12} /></span>{h}</li>
-          ))}
-        </ul>
       </div>
     </div>
   </div>

@@ -21,6 +21,7 @@
 import { BENTO } from '@/data/pflegefachkraft-berlin';
 import PfkIcon from './PfkIcon.astro';
 import PfkText from './PfkText.astro';
+import PfkAbschluss from './PfkAbschluss.astro';
 import PfkLabel from './PfkLabel.astro';
 import PfkDienstplan from './PfkDienstplan.astro';
 
@@ -90,10 +91,8 @@ const d = BENTO.dienstplan;
         </article>
       </div>
 
-      <div class="pfk-cta-zeile" data-pfk-reveal>
-        <a href={BENTO.cta.href} class="pfk-btn pfk-btn--blau">{BENTO.cta.text}<PfkIcon name="arrow" size={16} /></a>
-        <p>{BENTO.cta.zusatz}</p>
-      </div>
+      {/* Owner 16.10.2026: die Vorteile enden mit dem grossen Abschluss statt mit einem eigenen kleinen Knopf. */}
+      <PfkAbschluss />
     </div>
   </div>
 </section>

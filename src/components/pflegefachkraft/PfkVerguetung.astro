@@ -18,12 +18,10 @@ import PfkText from './PfkText.astro';
 import PfkLabel from './PfkLabel.astro';
 import PfkExtraIcon from './PfkExtraIcon.astro';
 import PfkLohnbausteine from './PfkLohnbausteine.astro';
-import logo from '@/assets/persos-logo.webp';
 
 interface Props { daten?: VerguetungDaten }
 const { daten: V = VERGUETUNG } = Astro.props;
 const k = V.karte;
-const f = V.finale;
 // Oben steht der letzte Baustein (Zuschlaege), unten das Fundament — die Liste bleibt in Lesereihenfolge 1 → 3.
 const stufen = V.bausteine.map((b, i) => ({ ...b, nr: i + 1 }));
 ---
@@ -78,15 +76,5 @@ const stufen = V.bausteine.map((b, i) => ({ ...b, nr: i + 1 }));
       </ul>
     </div>
 
-    <div class="pfk-ver__finale" data-pfk-reveal>
-      <img src={logo.src} width="300" height="125" alt={f.logoAlt} class="pfk-ver__logo" loading="lazy" decoding="async" />
-      <p class="pfk-ver__finale-kicker">{f.kicker}</p>
-      <h3 class="pfk-ver__finale-gross">{f.gross}</h3>
-      <p class="pfk-ver__finale-text">{f.text}</p>
-      <a href={V.cta.href} class="pfk-btn pfk-btn--blau pfk-ver__knopf">{V.cta.text}<PfkIcon name="arrow" size={18} /></a>
-      <ul class="pfk-ver__mikro">
-        {f.mikro.map((m) => <li><PfkIcon name="check" size={14} />{m}</li>)}
-      </ul>
-    </div>
   </div>
 </section>

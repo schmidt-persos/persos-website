@@ -609,15 +609,18 @@
   .pfk-hero__pitch-mehr { text-align: center; margin-bottom: 10px; }
 }
 @media (min-width: 768px) { .pfk-hero__pitch-zahl { font-size: 40px; } .pfk-hero__pitch-einheit { font-size: 18px; } }
-/* Owner 16.10.2026: Zahl kleiner, Einordnung und Zielgruppe je eine eigene Zeile darunter. */
-.pfk-hero__pitch-zahl { font-size: 26px; }
-.pfk-hero__pitch-einheit { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; white-space: normal; }
-.pfk-hero__pitch > .pfk-hero__pitch-ziel { margin-top: 2px; font-size: 14px; line-height: 1.4; }
-@media (min-width: 768px) {
-  .pfk-hero__pitch-zahl { font-size: 32px; }
-  .pfk-hero__pitch-einheit { font-size: 15px; }
-  .pfk-hero__pitch > .pfk-hero__pitch-ziel { font-size: 15px; }
+/* Owner 16.10.2026, Runde 2 (Hierarchie): unter dem Titel EIN Satz in einer Groesse, nur der Betrag fett.
+   Ersetzt Zahl 32 px + Einordnung + Zielgruppe in drei Groessen. */
+.pfk-hero__pitch { margin-top: 18px; }
+.pfk-hero__lohn {
+  max-width: 34ch; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 500;
+  font-size: 15px; line-height: 1.5; letter-spacing: 0; color: hsl(var(--slate-700));
 }
+.pfk-hero__lohn-betrag { font-weight: 700; color: hsl(var(--slate-900)); white-space: nowrap; }
+.pfk-hero__lohn .pfk-stern { color: hsl(var(--slate-500)); }
+.pfk-hero__pitch + .pfk-hero__ctas { margin-top: 22px; }
+@media (min-width: 768px) { .pfk-hero__pitch { margin-top: 20px; } .pfk-hero__lohn { font-size: 18px; max-width: 40ch; } .pfk-hero__pitch + .pfk-hero__ctas { margin-top: 28px; } }
+
 @media (min-width: 1024px) {
   .pfk-hero__pitch-zahl { color: hsl(var(--slate-900)); }
   .pfk-hero__pitch-zahl .pfk-stern--hell { color: hsl(var(--slate-500)); }
