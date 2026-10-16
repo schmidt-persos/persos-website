@@ -133,13 +133,13 @@ export const HERO = {
   ],
   eyebrow: 'Pflege-Zeitarbeit in Berlin',
   h1: ['Pflegefachmann &', 'Pflegefachfrau:', 'Jobs in Berlin.'],
-  /** Owner 16.10.2026: Zahl kleiner, direkt dahinter die Einordnung, darunter die Zielgruppe, dann der Knopf.
+  /** Owner 16.10.2026 (Runde 2, Hierarchie): unter dem Titel EIN Satz in einer Groesse, nur der Betrag fett.
+   *  Die Einordnung steht direkt an der Zahl (Blickfang, § 5 UWG); "in Berlin" steht schon im Titel.
    *  `*` = Sternchen mit dem Hinweis zum rechnerischen Bruttovergleichswert. */
   pitch: {
-    zahl: `Bis zu ${eur(VERGLEICHSWERT)}*`,
-    einheit: EINORDNUNG,
-    /** Owner 16.10.: ohne Zusatz zur Qualifikation, die Lohnbausteine erklaeren den Rest. */
-    zielgruppe: 'Für examinierte Pflegefachkräfte in Berlin',
+    betrag: `Bis zu ${eur(VERGLEICHSWERT)}*`,
+    wert: VERGLEICHSWERT,
+    satz: 'pro Stunde als rechnerischer Bruttovergleichswert, für examinierte Pflegefachkräfte.',
     argumente: ['Außertarifliche Vergütung', 'steuerfreie Zusatzleistungen', 'attraktive Zuschläge'],
   },
   ctaPrimaer: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
@@ -151,7 +151,8 @@ export const HERO = {
   /** Copy-Deck K1: der staerkste Wechselgrund oben. "Ohne Lebenslauf/Anschreiben" steht
    *  schon in der Mikrozeile. Beleg Einspringen: FAQ "Kein Einspringen ohne deine
    *  ausdrueckliche Zustimmung"; Minute: BENTO.navy. */
-  haekchen: ['Kein Einspringen ohne dein Ja', 'Jede Minute bezahlt', 'Antwort in 24 Stunden'],
+  /* Haekchen-Reihe (Einspringen · Minute · 24 h): Owner 16.10.2026 entfernt ("komplett ueberladen");
+     die Aussagen stehen in "So arbeitest du bei Persos" und bei den Vorteilen. */
   /* Handschrift "Pflege bewegt. Wir auch." + Zusatz: Owner 09.10.2026 entfernt ("sieht nicht gut aus"). */
   chip: 'Dienste nach deinem Wunschplan',
   bildAlt: 'Lächelnde Pflegefachkraft in blauer Dienstkleidung mit Stethoskop im Stationsflur',
@@ -170,7 +171,8 @@ export const NETZWERK = {
 } as const;
 
 export const START = {
-  eyebrow: 'Das Wichtigste zuerst',
+  /** Owner 16.10.2026: Abschnitt steht jetzt hinter der Verguetung, "Das Wichtigste zuerst" passt nicht mehr. */
+  eyebrow: 'Dein Arbeitsalltag',
   h2: 'So arbeitest du bei Persos.',
   /** Wer-ist-Persos-Satz (GEO/AEO): Firma, Art, Ort, Beruf in einem Absatz, frueh auf der Seite. */
   unterzeile:
@@ -232,7 +234,7 @@ export const BENTO = {
     titel: 'Jede Minute wird bezahlt.',
     text: 'Ab der ersten Minute nach TV GVP, auch die Übergabe.',
   },
-  cta: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung', zusatz: 'Dauert 2 Minuten.' },
+  /* Eigener Knopf entfaellt (Owner 16.10.2026): der grosse Abschluss (VERGUETUNG.finale) steht jetzt am Ende der Vorteile. */
 } as const;
 
 /**
@@ -248,8 +250,8 @@ export const VERGUETUNG = {
   unterzeile: 'Alle Werte stehen in den Lohnbausteinen.',
   karte: {
     klein: 'Vergütung Pflegefachkraft (m/w/d)',
-    zahl: HERO.pitch.zahl,
-    einheit: HERO.pitch.einheit,
+    zahl: HERO.pitch.betrag,
+    einheit: EINORDNUNG,
   },
   sternText: `*${STERN_TEXT}`,
   /** Von unten nach oben in der Saeule (Owner-Modell 16.10.); Zuschlaege sind KEIN Baustein, sie kommen zusaetzlich. */
@@ -273,7 +275,7 @@ export const VERGUETUNG = {
     { icon: 'vorsorge', titel: 'Betriebliche Altersvorsorge', text: 'Vorsorge fürs Alter, direkt über deinen Arbeitgeber.' },
     { icon: 'kita', titel: 'Kita-Zuschuss möglich', text: 'Für Eltern: Zuschuss zu den Betreuungskosten möglich.' },
   ] as { icon: ExtraIconName; titel: string; text: string }[],
-  /** Abschluss mit Wortmarke (Runde 5, Ben 09.10.2026 abgesegnet). */
+  /** Abschluss mit Wortmarke (Runde 5, Ben 09.10.2026 abgesegnet). Steht seit 16.10.2026 am Ende der Vorteile (PfkAbschluss). */
   finale: {
     logoAlt: 'Persos Personal',
     kicker: 'Dein nächster Schritt',
