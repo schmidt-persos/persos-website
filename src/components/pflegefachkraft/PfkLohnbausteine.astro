@@ -46,7 +46,7 @@ const kurz = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2
         <tr><th scope="row">{r.vma.text}</th><td data-lb-vma={kurz(r.vma.wert)}>+&nbsp;{kurz(r.vma.wert)}&nbsp;€/h</td></tr>
       </tbody>
       <tfoot>
-        <tr><th scope="row">{r.summe.text}</th><td data-lb-summe={kurz(r.summe.wert)}>{kurz(r.summe.wert)}&nbsp;€/h*</td></tr>
+        <tr><th scope="row">{r.summe.text}</th><td data-lb-summe={kurz(r.summe.wert)}>{kurz(r.summe.wert)}&nbsp;€/h<button type="button" class="pfk-stern" data-pfk-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert">*</button></td></tr>
       </tfoot>
     </table>
 
