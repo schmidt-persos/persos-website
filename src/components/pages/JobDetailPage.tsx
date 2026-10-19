@@ -15,7 +15,7 @@ import GradientButton from "@/components/ui/GradientButton";
 import SkillBar from "@/components/jobs/SkillBar";
 import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
-import VerguetungAufklapper from "@/components/jobs/VerguetungAufklapper";
+import LohnbausteineAufklapper from "@/components/shared/LohnbausteineAufklapper";
 import { hoechstwertFuer, euroKurz } from "@/data/gehaelter";
 import StellenFaq from "@/components/jobs/StellenFaq";
 import StickyCardStack from "@/components/ui/StickyCardStack";
@@ -226,7 +226,7 @@ const JobDetailPage = ({ job }: Props) => {
               <div className="persos-gradient-border-inner p-5 md:p-6">
                 <p className="text-[12px] md:text-[13px] text-slate-500 leading-relaxed">
                   <span className="font-heading font-semibold text-slate-600">* Transparenz ist uns wichtig:</span>{" "}
-                  Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. Sie umfasst neben dem Grundgehalt auch steuerfreie Zuschläge (z.B. Verpflegungsmehraufwand gemäß § 9 Abs. 4a EStG), TV GVP-konformes Urlaubs- und Weihnachtsgeld sowie Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen.
+                  Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. {hoechst && `${hoechst.stern ? "Der Höchstwert pro Stunde ist ein rechnerischer Bruttovergleichswert. Wie er sich zusammensetzt" : "Wie sich der Stundenlohn zusammensetzt"}, steht unter „Mehr zur Vergütung – die Lohnbausteine“. `}Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld sind {hoechst ? "darin" : "im Stundenlohn"} nicht enthalten und können zusätzlich hinzukommen. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen.
                 </p>
               </div>
             </div>
@@ -243,7 +243,14 @@ const JobDetailPage = ({ job }: Props) => {
         </section>
       </div>
 
-      <VerguetungAufklapper slug={job.slug} />
+      {/* Goldene Regel (Owner 19.10.2026): der Hoechstwert aus dem Hero mit seiner Zusammensetzung. */}
+      {hoechst && (
+        <section className="py-10 md:py-14">
+          <div className="container mx-auto px-4">
+            <LohnbausteineAufklapper gruppen={[hoechst.gruppe]} id="lohnbausteine" />
+          </div>
+        </section>
+      )}
 
       <StellenFaq job={job} />
 
