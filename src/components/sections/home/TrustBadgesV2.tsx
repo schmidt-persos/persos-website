@@ -1,8 +1,9 @@
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { PayAsterisk } from '@/components/shared/PayDisclaimerProvider';
-import LohnbausteineAufklapper from '@/components/shared/LohnbausteineAufklapper';
+import VerguetungAbschnitt from '@/components/shared/VerguetungAbschnitt';
 import { HOECHSTE_GRUPPE } from '@/data/gehaelter';
+import { LOHN } from '@/data/lohnbausteine';
 import ResponsiveImg, { ImageVariantsProvider, type ImageVariantMap } from '@/components/shared/ImageVariants';
 import { imgSrc } from '@/lib/imageHelper';
 import { BENEFITS, BENEFITS_KOPF, type BenefitEintrag } from '@/data/trust';
@@ -81,7 +82,7 @@ const Karte = ({ eintrag }: { eintrag: BenefitEintrag }) => {
         {eintrag.sternchen && (
           <span className="mt-1 block text-[13px] text-slate-500">
             {/* Owner 19.10.2026: die Zahl ist ein Vergleichswert, kein Gesamtgehalt — Sternchen auf den passenden Hinweis. */}
-            rechnerischer Bruttovergleichswert<PayAsterisk variante="vergleichswert" />
+            rechnerischer Bruttovergleichswert<PayAsterisk variante="vergleichswert-pfk" />
           </span>
         )}
         <p className="mt-3 text-[14px] leading-relaxed text-slate-500">{eintrag.text}</p>
@@ -147,9 +148,15 @@ const TrustBadgesV2 = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
         ))}
       </div>
 
-      {/* Kleiner Vermerk (Owner 19.10.2026): Zusammensetzung des Hoechstwerts der Karte, zugeklappt eine Zeile. */}
-      <div className="mt-6">
-        <LohnbausteineAufklapper gruppen={[HOECHSTE_GRUPPE]} />
+      {/* Zusammensetzung der 35 € direkt unter der Karte (Owner 19.10.2026: Startseiten-Reihenfolge vom 14.10. bleibt). */}
+      <div className="mt-8 max-w-4xl">
+        <VerguetungAbschnitt
+          id="verguetung"
+          groesse="kompakt"
+          gruppen={[HOECHSTE_GRUPPE]}
+          ueberschrift="So setzt sich der Höchstwert zusammen."
+          karteKlein={`Höchster Wert: ${LOHN[HOECHSTE_GRUPPE].bezeichnung}`}
+        />
       </div>
 
       <div className="mt-10 flex justify-center">

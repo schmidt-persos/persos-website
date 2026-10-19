@@ -25,8 +25,10 @@ const HeroSection = ({ heroSlides }: HeroSectionProps) => (
               <span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">
                 {bisZuKlein(HOECHSTER_WERT)}/Std.
               </span>
-              <PayAsterisk variante="vergleichswert" className="align-super text-[0.45em] leading-none text-white/85 hover:text-white cursor-pointer" />
+              <PayAsterisk variante="vergleichswert-pfk" className="align-super text-[0.45em] leading-none text-white/85 hover:text-white cursor-pointer" />
             </h1>
+            {/* Einordnung direkt an der Zahl (Owner 16.10. Seite Pflegefachkraft, seit 19.10.2026 jede Seite mit Hoechstsatz). */}
+            <p className="-mt-3 mb-5 font-heading font-medium text-[16px] md:text-[20px] text-white/85">(rechnerischer Bruttovergleichswert)</p>
           </AnimatedSection>
 
           <AnimatedSection delay={120}>
