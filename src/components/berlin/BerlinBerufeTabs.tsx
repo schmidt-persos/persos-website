@@ -1,4 +1,5 @@
-import { bisZu, bisZuKlein, WERT } from "@/data/gehaelter";
+import { bisZu, WERT, GRUPPE } from "@/data/gehaelter";
+import LohnbausteineAufklapper from "@/components/shared/LohnbausteineAufklapper";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
@@ -171,10 +172,12 @@ const BerlinBerufeTabs = () => {
         </AnimatedSection>
 
       </div>
+      {/* Goldene Regel (Owner 19.10.2026): jeder Hoechstwert der Reiter mit seiner Zusammensetzung. */}
       <div className="container mx-auto px-4 mt-6">
-        <p className="text-[13px] text-slate-600">
-          Höchstwerte je Beruf: GKP {bisZuKlein(WERT.gkp)}<PayAsterisk variante="vergleichswert" /> · Altenpflege {bisZuKlein(WERT.ap)}<PayAsterisk variante="vergleichswert" /> · Fachweiterbildung {bisZuKlein(WERT.fwb)}<PayAsterisk variante="vergleichswert" /> · OTA {bisZuKlein(WERT.ota)}<PayAsterisk variante="vergleichswert" /> · Rettungssanitäter {bisZuKlein(WERT.rettung)}<PayAsterisk variante="vergleichswert" /> · Pflegehilfe {bisZuKlein(WERT.hilfe)}<PayAsterisk variante="vergleichswert" /> pro Stunde.
-        </p>
+        <LohnbausteineAufklapper
+          gruppen={[...new Set([GRUPPE.gkp, GRUPPE.ap, GRUPPE.fwb, GRUPPE.ota, GRUPPE.rettung, GRUPPE.hilfe])]}
+          namen={{ [GRUPPE.gkp]: "GKP", [GRUPPE.ap]: "Altenpflege", [GRUPPE.fwb]: "Fachweiterbildung", [GRUPPE.ota]: "OTA", [GRUPPE.rettung]: "Rettungsdienst und Pflegehilfe" }}
+        />
       </div>
     </section>
   );
