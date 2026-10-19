@@ -82,7 +82,7 @@ function Rechnung({ gruppe, z }: { gruppe: Lohngruppe; z: Lohnzeile }) {
   );
 }
 
-function Bausteine({ gruppe, z, nrStart }: { gruppe: Lohngruppe; z: Lohnzeile; nrStart: number }) {
+function Bausteine({ z, nrStart }: { z: Lohnzeile; nrStart: number }) {
   return (
     <>
       <ol className="mt-4 grid gap-[18px]" start={nrStart}>
@@ -104,8 +104,6 @@ function Bausteine({ gruppe, z, nrStart }: { gruppe: Lohngruppe; z: Lohnzeile; n
           </Punkt>
         )}
       </ol>
-      <h4 className="mt-5 font-heading text-[16px] font-bold text-slate-900">Rechenbeispiel</h4>
-      <Rechnung gruppe={gruppe} z={z} />
     </>
   );
 }
@@ -173,7 +171,7 @@ export default function LohnbausteineAufklapper({
                 </p>
               </>
             )}
-            <Bausteine gruppe={g} z={z} nrStart={1} />
+            <Bausteine z={z} nrStart={1} />
           </section>
         ))}
 
@@ -183,6 +181,15 @@ export default function LohnbausteineAufklapper({
           </h4>
         )}
         {mitVma && <NettoVorteilPunkt nr={3} z={mitVma} />}
+
+        {/* Erst alle Bausteine erklaert (1–3), dann die Rechnung, die mit ihnen rechnet — wie auf der Seite Pflegefachkraft. */}
+        <h4 className="mt-6 font-heading text-[16px] font-bold text-slate-900">{einzeln ? "Rechenbeispiel" : "Rechenbeispiele"}</h4>
+        {liste.map(([g, z]) => (
+          <div key={g} className={einzeln ? "" : "mt-4"}>
+            {!einzeln && <p className="text-[14px] font-semibold text-slate-900">{namen?.[g] ?? z.bezeichnung}</p>}
+            <Rechnung gruppe={g} z={z} />
+          </div>
+        ))}
 
         <p className="mt-4 text-[14px]">
           <strong className="text-slate-900">Wichtig:</strong>{" "}
