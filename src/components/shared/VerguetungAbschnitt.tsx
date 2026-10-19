@@ -1,4 +1,5 @@
-import { LOHN, SAEULE, einordnung, sternText, sternVariante, type Lohngruppe } from "@/data/lohnbausteine";
+import { LOHN, SAEULE, sternAbsaetze, sternVariante, type Lohngruppe } from "@/data/lohnbausteine";
+import { Einordnung, zahlStern } from "@/components/shared/LohnZeile";
 import { euroKurz } from "@/data/gehaelter";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import LohnbausteineAufklapper from "@/components/shared/LohnbausteineAufklapper";
@@ -32,6 +33,7 @@ export default function VerguetungAbschnitt({ gruppen, karteKlein, groesse, name
   const z = LOHN[gruppen[0]];
   if (!z) return null;
   const v = sternVariante(z);
+  const vZahl = zahlStern(z);
   const helfer = z.qualifikationArt === "zulage";
   const h2 = ueberschrift ?? (helfer && !z.stern ? "So setzt sich dein Stundenlohn zusammen." : "So setzt sich deine Vergütung zusammen.");
   const gross = groesse === "gross";
@@ -50,11 +52,19 @@ export default function VerguetungAbschnitt({ gruppen, karteKlein, groesse, name
           <p className="va__klein">{karteKlein}</p>
           <p className="va__gross">
             Bis zu {euroKurz(z.hoechstwert)}
-            {v && <PayAsterisk variante={v} className="va__stern" />}
+            {vZahl && <PayAsterisk variante={vZahl} className="va__stern" />}
           </p>
-          <p className="va__einheit">{einordnung(z)}</p>
-          {/* Owner 16.10.2026: der Sternchentext steht direkt bei der Gehaltsangabe, nicht nur im Fenster. */}
-          <p className="va__stern-text">{v ? "*" : ""}{sternText(z)}</p>
+          <p className="va__einheit"><Einordnung z={z} sternClassName="va__stern" /></p>
+          {/* Owner 16.10.2026: der Sternchentext steht direkt bei der Gehaltsangabe, nicht nur im Fenster.
+              Text 19.10.2026: Fachkraefte mit Ueberschrift „Wie berechnet sich …?“ und kursivem Beispiel. */}
+          <div className="va__stern-text">
+            {sternAbsaetze(z).map((a, i) => (
+              <p key={i} className={a.art === "titel" ? "va__stern-titel" : undefined}>
+                {i === 0 && v ? "*" : ""}
+                {a.art === "beispiel" ? <em>{a.text}</em> : a.text}
+              </p>
+            ))}
+          </div>
           {hinweis && <p className="va__hinweis">{hinweis}</p>}
         </div>
 

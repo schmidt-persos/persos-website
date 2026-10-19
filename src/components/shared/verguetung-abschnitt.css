@@ -51,6 +51,8 @@
 .va__einheit { margin-top: 6px; font-size: 18px; font-weight: 500; color: rgba(255,255,255,.92); }
 .va--kompakt .va__einheit { font-size: 16px; }
 .va__stern-text { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.22); font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.88); }
+.va__stern-text p + p { margin-top: 8px; }
+.va__stern-titel { font-weight: 700; color: #fff; }
 .va__hinweis { margin-top: 10px; font-size: 12px; line-height: 1.55; color: rgba(255,255,255,.78); }
 
 /* Säule: drei Stufen, das Fundament unten (DOM 1 → 3, Anzeige von unten nach oben), wie .pfk-ver__saeule */

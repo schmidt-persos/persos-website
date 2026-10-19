@@ -1,4 +1,4 @@
-import { STERN_TEXT } from "@/data/pflegefachkraft-stern";
+import { STERN_TITEL, STERN_ABSAETZE } from "@/data/pflegefachkraft-stern";
 import { LOHN, helferText } from "@/data/lohnbausteine";
 import { createContext, useContext, useState, useEffect, useCallback, lazy, Suspense, type ReactNode } from "react";
 
@@ -33,13 +33,14 @@ const DISCLAIMER_TEXT =
 const VERGLEICHSWERT_TEXT =
   "Der rechnerische Bruttovergleichswert berücksichtigt neben der regulären Bruttovergütung zusätzliche steuerfreie bzw. steuerbegünstigte Vergütungsbestandteile und dient der besseren Vergleichbarkeit der Gesamtvergütung. Er stellt keinen tatsächlich ausgezahlten Bruttostundenlohn dar. In dem ausgewiesenen Vergleichswert sind Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie das Urlaubs- und Weihnachtsgeld gemäß GVP noch nicht berücksichtigt. Diese zusätzlichen Vergütungsbestandteile können, abhängig von Einsatz, Arbeitszeit und individuellen Voraussetzungen, zusätzlich hinzukommen.";
 
-const HINWEISE: Record<PayDisclaimerVariante, { titel: string; text: string }> = {
-  gesamt: { titel: "Hinweis zur Gesamtvergütung", text: DISCLAIMER_TEXT },
-  vergleichswert: { titel: "Hinweis zum Bruttovergleichswert", text: VERGLEICHSWERT_TEXT },
-  // Owner-Text 16.10.2026 (Beispiel 2). Seit 19.10.2026 fuer jede Fachkraft-Zahl mit VMA (Owner: „Dein Text vom 16.10.“).
-  "vergleichswert-pfk": { titel: "Hinweis zum Bruttovergleichswert", text: STERN_TEXT },
-  // Helfer 20,20 € = echter Lohn aus Tarif + Zulage, ohne VMA (Owner 19.10.2026: „Echter Lohn, Text stimmt“).
-  "lohn-helfer": { titel: "Hinweis zur Vergütung", text: helferText(LOHN.aph) },
+type Absatz = { art: "text" | "beispiel"; text: string };
+const HINWEISE: Record<PayDisclaimerVariante, { titel: string; absaetze: Absatz[] }> = {
+  gesamt: { titel: "Hinweis zur Gesamtvergütung", absaetze: [{ art: "text", text: DISCLAIMER_TEXT }] },
+  vergleichswert: { titel: "Hinweis zum Bruttovergleichswert", absaetze: [{ art: "text", text: VERGLEICHSWERT_TEXT }] },
+  // Text 19.10.2026 (Formulierungsvorschlag Benjamin Haass): fuer jede Fachkraft-Zahl, Sternchen am Begriff „Bruttovergleichswert“.
+  "vergleichswert-pfk": { titel: STERN_TITEL, absaetze: STERN_ABSAETZE },
+  // Helfer 20,20 € = echter Lohn aus Tarif + Zulage, kein Netto-Vorteil (Owner 19.10.2026: „Echter Lohn, Text stimmt“).
+  "lohn-helfer": { titel: "Hinweis zur Vergütung", absaetze: [{ art: "text", text: helferText(LOHN.aph) }] },
 };
 
 export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => {
@@ -89,9 +90,11 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
             accentColor="brand"
             size="md"
           >
-            <p className="text-[15px] text-slate-600 leading-relaxed">
-              {HINWEISE[variante].text}
-            </p>
+            {HINWEISE[variante].absaetze.map((a, i) => (
+              <p key={i} className={`text-[15px] text-slate-600 leading-relaxed${i ? " mt-3" : ""}${a.art === "beispiel" ? " italic" : ""}`}>
+                {a.text}
+              </p>
+            ))}
           </PersosModal>
         </Suspense>
       )}
@@ -119,8 +122,8 @@ export const PayAsterisk = ({ variante, className }: { variante?: PayDisclaimerV
 };
 
 /** Text mit „*“ aus Daten (Quiz-Profile, FAQ): jedes „*“ wird ein Sternchen mit Hinweis-Fenster.
- *  Direkt nach einem Euro-Betrag oeffnet es `variante` (Standard: Owner-Text 16.10.), sonst den Hinweis zur Gesamtverguetung
- *  (Owner 19.10.2026: kein Sternchen ohne Fenster). */
+ *  Direkt nach „Bruttovergleichswert“ oeffnet es den Fachkraft-Hinweis (Text 19.10.2026: Sternchen am Begriff), direkt nach
+ *  einem Euro-Betrag `variante`, sonst den Hinweis zur Gesamtverguetung (Owner 19.10.2026: kein Sternchen ohne Fenster). */
 export const MitSternen = ({ text, variante = "vergleichswert-pfk" }: { text: string; variante?: PayDisclaimerVariante }) => {
   const teile = text.split("*");
   return (
@@ -128,7 +131,7 @@ export const MitSternen = ({ text, variante = "vergleichswert-pfk" }: { text: st
       {teile.map((t, i) => (
         <span key={i}>
           {t}
-          {i < teile.length - 1 && <PayAsterisk variante={/€\s*$/.test(t) ? variante : "gesamt"} />}
+          {i < teile.length - 1 && <PayAsterisk variante={/Bruttovergleichswert$/.test(t) ? "vergleichswert-pfk" : /€\s*$/.test(t) ? variante : "gesamt"} />}
         </span>
       ))}
     </>
