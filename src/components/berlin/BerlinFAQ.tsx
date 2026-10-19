@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Plus, Minus } from "lucide-react";
 import { PayAsterisk, MitSternen } from "@/components/shared/PayDisclaimerProvider";
 import AnimatedSection from "@/components/ui/AnimatedSection";

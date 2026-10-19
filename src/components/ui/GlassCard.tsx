@@ -1,4 +1,4 @@
-import React, { ReactNode, forwardRef } from "react";
+import React, { type ReactNode, forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {

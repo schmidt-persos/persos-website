@@ -1,5 +1,5 @@
 import { STERN_TEXT } from "@/data/pflegefachkraft-stern";
-import { createContext, useContext, useState, useEffect, useCallback, lazy, Suspense, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, lazy, Suspense, type ReactNode } from "react";
 
 // Bewusst lazy: PersosModal zieht framer-motion (~42 KB gz) nach. Der Provider
 // läuft per client:load auf JEDER Seite, das Modal sieht beim Laden aber niemand.

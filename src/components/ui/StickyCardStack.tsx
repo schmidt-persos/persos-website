@@ -1,4 +1,4 @@
-import React, { Children, ReactNode } from "react";
+import React, { Children, type ReactNode } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 
