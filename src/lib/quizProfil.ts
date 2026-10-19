@@ -1,4 +1,5 @@
-import { bisZu, WERT } from "@/data/gehaelter";
+import { bisZu, WERT, GRUPPE } from "@/data/gehaelter";
+import type { Lohngruppe } from "@/data/lohnbausteine";
 // Welches Profil zeigt die Danke-Seite nach dem Pflegekraft-Quiz?
 //
 // WARUM ES DIESE DATEI GIBT: Diese Zuordnung stand ZWEIMAL im Projekt — einmal
@@ -27,6 +28,8 @@ export type Profil = {
   jobHref: string;
   jobLabel: string;
   isFachkraft: boolean;
+  /** Nennt das Profil einen Hoechstwert, zeigt das Ergebnis dessen Lohnbausteine (Owner 19.10.2026). */
+  lohngruppe?: Lohngruppe;
 };
 
 export function getProfil(answers: AnswerMap): Profil {
@@ -133,7 +136,7 @@ export function getProfil(answers: AnswerMap): Profil {
 ${bisZu(WERT.gkp)}*`,
       subline: "Wunschdienstplan. Kein Einspringen. Nachtdienste steuerfrei.",
       vorteile: [`Außertariflich – ${bisZu(WERT.gkp)}* pro Stunde`, "Wunschdienstplan: du entscheidest", "Kein ungeplantes Einspringen", "Nachtdienste brutto = netto (§ 3 EStG)"],
-      jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/", jobLabel: "GKP-Jobs ansehen", isFachkraft: true,
+      jobHref: "/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/", jobLabel: "GKP-Jobs ansehen", isFachkraft: true, lohngruppe: GRUPPE.gkp,
     },
     ap: {
       label: "Altenpfleger/in",
@@ -141,7 +144,7 @@ ${bisZu(WERT.gkp)}*`,
       headline: "Außertariflich.\nAltenpflege ohne Dauerstress.*",
       subline: "Dein Plan, deine Einrichtung, deine Bedingungen. Ab Tag 1.",
       vorteile: [`Außertariflich – ${bisZu(WERT.ap)}* pro Stunde`, "Pflegeheime & ambulant: deine Wahl", "Wunschdienstplan – du entscheidest", "Kein ungeplantes Einspringen"],
-      jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap/", jobLabel: "AP-Jobs ansehen", isFachkraft: true,
+      jobHref: "/jobs/job-als-examinierte-altenpfleger-in-ap/", jobLabel: "AP-Jobs ansehen", isFachkraft: true, lohngruppe: GRUPPE.ap,
     },
     ota: {
       label: "OTA",
