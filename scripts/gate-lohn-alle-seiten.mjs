@@ -80,6 +80,11 @@ if (!existsSync(DIST)) {
 }
 
 const seiten = seitenAusDist().filter((s) => !s.route.startsWith('/vorschau/'));
+// Ohne Seiten (leeres dist/ nach rotem Build) ist nichts gemessen — nie „sauber“ melden.
+if (!seiten.length) {
+  console.log(`KONNTE NICHT LAUFEN: keine Seiten in ${DIST} — Build pruefen.`);
+  process.exit(1);
+}
 const fehler = [];
 const befund = (route, satz) => fehler.push(`${route}  ${satz}`);
 
@@ -148,7 +153,7 @@ for (const { route, datei } of seiten) {
     const c = cent(zahl(m[1]));
     const danach = text.slice(m.index, m.index + 100);
     if (FACHKRAFT.has(c) && !/rechnerische[rn]? Bruttovergleichswert/i.test(danach)) befund(route, `„${m[0]}“ ohne „rechnerischer Bruttovergleichswert“ an der Zahl`);
-    if (HELFER.has(c) && (!/brutto pro Stunde/.test(danach) || /Vergleichswert/i.test(danach.slice(0, 70)))) befund(route, `„${m[0]}“: Helfer-Lohn braucht „brutto pro Stunde“, kein „Vergleichswert“`);
+    if (HELFER.has(c) && (!/brutto pro St(?:unde|d\.)/.test(danach) || /Vergleichswert/i.test(danach.slice(0, 70)))) befund(route, `„${m[0]}“: Helfer-Lohn braucht „brutto pro Stunde“, kein „Vergleichswert“`);
   }
 
   // (6) Der passende Sternchentext steht sichtbar auf der Seite (Owner 16.10.: „direkt bei der Gehaltsangabe“).
