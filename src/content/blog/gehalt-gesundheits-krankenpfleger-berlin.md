@@ -7,6 +7,7 @@ category: "Gehalt & Karriere"
 readingTime: "7 Min."
 heroImage: "../../assets/jobs/krankenpfleger.webp"
 keywords: ["GKP Gehalt Berlin", "Krankenpfleger Gehalt", "Pflege Zeitarbeit Gehalt", "außertarifliche Bezahlung Pflege"]
+lohngruppen: ["gkp"]
 ---
 
 ## Was verdient ein GKP in Berlin wirklich?
@@ -24,7 +25,7 @@ Das Thema Gehalt ist in der Pflege lange ein Tabu gewesen. Wir brechen damit –
 
 | | Festanstellung | Zeitarbeit (Persos) |
 |---|---|---|
-| Grundgehalt | ~3.100 € | bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde |
+| Vergütung | ~3.100 € Grundgehalt | bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde |
 | Nachtschicht | +30% | +30% steuerfrei |
 | Sonntagszuschlag | +35% | +35% steuerfrei |
 | Feiertagszuschlag | +100% | +100% steuerfrei |
@@ -58,7 +59,7 @@ Ruf uns an: **030 208 47 50 40**. Wir machen dir innerhalb von 24 Stunden ein ko
 
 ---
 
-> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
+> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung<button type="button" data-pay-stern="gesamt" aria-label="Hinweis zur Vergütung" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>.
 > [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit/)
 
 <!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->

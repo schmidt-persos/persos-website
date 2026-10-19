@@ -20,6 +20,8 @@ const blog = defineCollection({
     category: z.string(),
     readingTime: z.string().optional(),
     keywords: z.array(z.string()).optional(),
+    /** Nennt der Artikel einen Persos-Hoechstwert, steht darunter dessen Zusammensetzung (Owner 19.10.2026). */
+    lohngruppen: z.array(z.enum(['ph', 'aph', 'pfm', 'gkp', 'ap', 'ks', 'mfa', 'ota'])).optional(),
   }),
 });
 

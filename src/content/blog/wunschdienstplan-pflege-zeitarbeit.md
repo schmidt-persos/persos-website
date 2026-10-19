@@ -7,6 +7,7 @@ category: "Arbeitsalltag"
 readingTime: "5 Min."
 heroImage: "../../assets/jobs/pflegekraefte-outdoor.webp"
 keywords: ["Wunschdienstplan Pflege", "Dienstplan Pflege selbst bestimmen", "Zeitarbeit Pflege Flexibilität", "Pflege Schichten selbst wählen"]
+lohngruppen: ["gkp"]
 ---
 
 Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze. Das ist keine Marketingphrase. Das ist wie Persos arbeitet. Was das konkret bedeutet, was es nicht bedeutet und für wen es funktioniert – hier die ehrliche Antwort.
@@ -104,7 +105,7 @@ Ruf Lara an: **030 208 475 040**. Klingt gut, oder?
 
 ---
 
-> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
+> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung<button type="button" data-pay-stern="gesamt" aria-label="Hinweis zur Vergütung" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>.
 > [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit/)
 
 <!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->
