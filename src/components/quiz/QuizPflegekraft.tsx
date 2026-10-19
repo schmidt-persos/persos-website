@@ -260,6 +260,14 @@ function LeadForm({ answers, onSubmit, loading }: {
         </div>
       </div>
 
+      {/* Goldene Regel (Owner 19.10.2026): der Hoechstwert der Profil-Vorschau mit seiner Zusammensetzung.
+          Hier sieht ihn jeder — nach dem Absenden geht es direkt zur Danke-Seite. */}
+      {profil.lohngruppe && (
+        <div className="mb-5">
+          <LohnbausteineAufklapper gruppen={[profil.lohngruppe]} />
+        </div>
+      )}
+
       <p className="text-white/60 text-[13px] font-body mb-5 leading-relaxed">
         Fast geschafft. Team Persos stellt jetzt dein persönliches Angebot zusammen –
         mit passendem Job, Einstiegsbedingungen und deinem Wunschdienstplan.{" "}
