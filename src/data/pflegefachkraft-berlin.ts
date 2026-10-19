@@ -27,6 +27,7 @@
  */
 import type { OrtIconName, ExtraIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
 import { STERN_TEXT } from './pflegefachkraft-stern';
+import { LOHN, TARIF_QUELLE } from './lohnbausteine';
 
 export const SEITE = {
   pfad: '/pflegekraefte/pflegefachkraft/berlin',
@@ -59,17 +60,17 @@ const eur = (n: number, ganz = false) =>
  * Lohnbausteine (Owner 16.10.2026, Beispiel 2 Pflegefachkraft), Wort fuer Wort; Gedankenstriche als
  * Satzzeichen durch Kommas ersetzt (PERSOS_STANDARD 6.1).
  * Tarif: GVP-Entgelttabelle des Tarifverbands, EG 5 = 20,27 €, gueltig 01.09.2026 bis 31.03.2027
- * (gelesen 16.10.2026, Quelle unten). Die 3,50 € sind ein INTERNER Vergleichswert von Persos, keine
+ * (gelesen 16.10.2026, Quelle unten). Werte seit 19.10.2026 aus src/data/lohnbausteine.ts (Sheet-Zeile KS/KP). Die 3,50 € sind ein INTERNER Vergleichswert von Persos, keine
  * Steuerformel (Owner-Hinweis 16.10.). Vor dem Livegang stimmt die Lohnbuchhaltung die Darstellung ab.
  */
 export const LOHNBAUSTEINE = {
-  tarif: 20.27,
-  tarifEG: '5',
-  tarifStand: '01.09.2026',
-  tarifQuelle: 'https://personaldienstleister.de/personaldienstleistungen/zeitarbeit/tarif/entgelttabellen/',
-  regulaerBisZu: 28.5,
-  vmaTagBisZu: 14,
-  vmaVergleichBisZu: 3.5,
+  tarif: LOHN.ks.tarif,
+  tarifEG: LOHN.ks.tarifEG,
+  tarifStand: TARIF_QUELLE.stand,
+  tarifQuelle: TARIF_QUELLE.href,
+  regulaerBisZu: LOHN.ks.qualifikation,
+  vmaTagBisZu: LOHN.ks.vma!.tagBisZu,
+  vmaVergleichBisZu: LOHN.ks.vma!.vergleichBisZu,
 } as const;
 
 /** Der rechnerische Bruttovergleichswert: jede "32,00 €" der Seite entsteht hier. */

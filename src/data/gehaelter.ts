@@ -3,8 +3,12 @@
 // Phase 1 zeigt je Stelle EINEN festen Hoechstwert mit Sternchen (rechnerischer Bruttovergleichswert), keine
 // Spannen und keinen eigenen Aufschlag. Die tatsaechlichen Bestandteile stehen erst im Aufklapper.
 // Der Hoechstwert gehoert NIE in strukturierte Daten (SEO S-026); dort nur der tatsaechliche Lohn (S-022).
+// Die Zusammensetzung jedes Hoechstwerts steht in src/data/lohnbausteine.ts (Owner-Sheet 18.10.2026).
+import { LOHN, summe, type Lohngruppe } from "./lohnbausteine";
 
 export interface Hoechstwert {
+  /** Zeile im Lohnbausteine-Sheet (src/data/lohnbausteine.ts); fgkp-* = KS-Zeile, die einzige mit 32 € */
+  gruppe: Lohngruppe;
   /** Kuerzel im Sheet, z. B. "FK / GKP" */
   kurz: string;
   /** Hoechstwert pro Stunde laut Sheet (Spalte „mit") */
@@ -15,45 +19,47 @@ export interface Hoechstwert {
 }
 
 export const HOECHSTWERT: Record<string, Hoechstwert> = {
-  "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp": { kurz: "FK / GKP", wert: 30, stern: true },
-  "job-als-krankenschwester-und-krankenpfleger": { kurz: "FK / KS", wert: 32, stern: true },
-  "job-als-examinierte-altenpfleger-in-ap": { kurz: "FK / AP", wert: 28, stern: true },
-  "fgkp-geriatrie": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-gerontopsychiatrie": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-imc": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-its": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-neurologie-rehabilitation": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-notfallpflege": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-onkologie": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-op-pflege": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-palliativ-hospiz": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-psychiatrie": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-rehabilitation-langzeit": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "fgkp-stroke-unit": { kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
-  "job-als-ota-op-schwester": { kurz: "FK / OTA", wert: 35, stern: true },
-  "job-als-pflegehelfer-in-ph": { kurz: "PH · PH / PH 200", wert: 17.8, stern: false },
+  "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp": { gruppe: "gkp", kurz: "FK / GKP", wert: 30, stern: true },
+  "job-als-krankenschwester-und-krankenpfleger": { gruppe: "ks", kurz: "FK / KS", wert: 32, stern: true },
+  "job-als-examinierte-altenpfleger-in-ap": { gruppe: "ap", kurz: "FK / AP", wert: 28, stern: true },
+  "fgkp-geriatrie": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-gerontopsychiatrie": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-imc": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-its": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-neurologie-rehabilitation": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-notfallpflege": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-onkologie": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-op-pflege": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-palliativ-hospiz": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-psychiatrie": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-rehabilitation-langzeit": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "fgkp-stroke-unit": { gruppe: "ks", kurz: "FK mit Zusatzqual.", wert: 32, stern: true, zusatz: "mit Zusatzqualifikation" },
+  "job-als-ota-op-schwester": { gruppe: "ota", kurz: "FK / OTA", wert: 35, stern: true },
+  "job-als-pflegehelfer-in-ph": { gruppe: "ph", kurz: "PH · PH / PH 200", wert: 17.8, stern: false },
   // Owner 14.10.2026: Sitzwache wie Pflegehelfer, Stationsassistenz wie APH/KPH (Pflegehelfer-Verguetung).
-  "job-als-einzelbetreuer-in-sitzwache": { kurz: "PH", wert: 17.8, stern: false },
-  "job-als-stationsassistent-in-stat": { kurz: "PH", wert: 20.2, stern: true },
-  "job-als-alten-und-krankenpflegehelfer-in-aph-kph": { kurz: "PH / APH · PH / KPH", wert: 20.2, stern: true },
-  "job-als-pflegefachassistent-in": { kurz: "PH / PfA", wert: 20.2, stern: true },
-  "job-als-rettungssanitaeter-in": { kurz: "PH / RS", wert: 20.2, stern: true },
-  "medizinische-fachangestellte-mfa": { kurz: "FK / MFA", wert: 30, stern: true },
-  "job-als-sozialassistent-in": { kurz: "PH / SozAssi", wert: 20.2, stern: true },
+  "job-als-einzelbetreuer-in-sitzwache": { gruppe: "ph", kurz: "PH", wert: 17.8, stern: false },
+  "job-als-stationsassistent-in-stat": { gruppe: "aph", kurz: "PH", wert: 20.2, stern: true },
+  "job-als-alten-und-krankenpflegehelfer-in-aph-kph": { gruppe: "aph", kurz: "PH / APH · PH / KPH", wert: 20.2, stern: true },
+  "job-als-pflegefachassistent-in": { gruppe: "aph", kurz: "PH / PfA", wert: 20.2, stern: true },
+  "job-als-rettungssanitaeter-in": { gruppe: "aph", kurz: "PH / RS", wert: 20.2, stern: true },
+  "medizinische-fachangestellte-mfa": { gruppe: "mfa", kurz: "FK / MFA", wert: 30, stern: true },
+  "job-als-sozialassistent-in": { gruppe: "aph", kurz: "PH / SozAssi", wert: 20.2, stern: true },
 };
 
-/** Tatsaechlicher Bruttostundenlohn, nur wo belegt (Projektleitung 02.10.2026). Rest folgt mit der Detailansicht. */
+/** Tatsaechlicher Bruttostundenlohn, nur fuer die strukturierten Daten (Projektleitung 02.10.2026).
+ *  Steht NICHT im sichtbaren Aufklapper: GKP 27,75 € widerspricht dem Sheet (regulaer bis zu 26,50 €) —
+ *  die Geschaeftsfuehrung klaert das (Owner 19.10.2026). */
 export const TATSAECHLICH: Record<string, number> = {
   "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp": 27.75,
   "job-als-krankenschwester-und-krankenpfleger": 27.75,
 };
 
-/** Tariflicher und aussertariflicher Bruttostundenlohn je Stelle — folgt mit der Detailansicht der Geschaeftsfuehrung. */
-export const BESTANDTEILE: Record<string, { tarif: number; aussertariflich: number }> = {};
-
-// Lohnbausteine laut Sheet („Lohnbausteine – Detailansicht (fuer die Homepage)") und Team-Text 14.10.2026.
-export const VMA_JE_DIENST = 14;
-export const GUTSCHEIN_MONAT = 50;
+// Jeder Hoechstwert muss genau die Summe seiner Lohnbausteine sein — sonst bricht der Build.
+for (const [slug, h] of Object.entries(HOECHSTWERT)) {
+  if (summe(LOHN[h.gruppe]) !== h.wert || LOHN[h.gruppe].stern !== h.stern) {
+    throw new Error(`gehaelter.ts: ${slug} wirbt mit ${h.wert} €, die Bausteine (${h.gruppe}) ergeben ${summe(LOHN[h.gruppe])} €`);
+  }
+}
 
 export const euro = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00a0€";
 /** Höchstwerte ohne „,00": „30 €", krumme Werte genau („20,20 €"). Für Lohn im Schema und im Aufklapper bleibt `euro`. */
@@ -66,6 +72,8 @@ export const EINORDNUNG = "rechnerischer Bruttovergleichswert pro Stunde";
 export const bisZu = (wert: number) => `Bis zu ${euroKurz(wert)}`;
 /** Höchster Höchstwert aller Stellen (für Startseite, Quiz, Ratgeber). */
 export const HOECHSTER_WERT = Math.max(...Object.values(HOECHSTWERT).map((h) => h.wert));
+/** Gruppe, deren Bausteine den hoechsten Hoechstwert ergeben (Startseite, Anzeigen). */
+export const HOECHSTE_GRUPPE: Lohngruppe = Object.values(HOECHSTWERT).find((h) => h.wert === HOECHSTER_WERT)!.gruppe;
 /** Höchstwert je Beruf für Übersichtsseiten (Berlin-Reiter, Berufsseiten, Link-Seite) — aus den Stellen abgeleitet. */
 export const WERT = {
   gkp: HOECHSTWERT["job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp"].wert,
@@ -76,6 +84,16 @@ export const WERT = {
   rettung: HOECHSTWERT["job-als-rettungssanitaeter-in"].wert,
   hilfe: HOECHSTWERT["job-als-alten-und-krankenpflegehelfer-in-aph-kph"].wert,
 };
+/** Dieselben Berufe wie WERT, als Lohnbausteine-Gruppe — fuer die Aufklapper auf Uebersichtsseiten. */
+export const GRUPPE = {
+  gkp: HOECHSTWERT["job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp"].gruppe,
+  ks: HOECHSTWERT["job-als-krankenschwester-und-krankenpfleger"].gruppe,
+  ap: HOECHSTWERT["job-als-examinierte-altenpfleger-in-ap"].gruppe,
+  fwb: HOECHSTWERT["fgkp-its"].gruppe,
+  ota: HOECHSTWERT["job-als-ota-op-schwester"].gruppe,
+  rettung: HOECHSTWERT["job-als-rettungssanitaeter-in"].gruppe,
+  hilfe: HOECHSTWERT["job-als-alten-und-krankenpflegehelfer-in-aph-kph"].gruppe,
+} satisfies Record<keyof typeof WERT, Lohngruppe>;
 
 /** Höchstwerte der Google-Ads-Gruppen (Nachricht der Geschäftsführung 13.10./14.10.2026, Sheet FK-Zeilen):
  *  Pflegefachkraft ohne Zusatzqualifikation bis zu 30 €* (FK / KS ohne), mit Zusatzqualifikation bis zu 32 €* (FK / KS mit), OTA bis zu 35 €*.
