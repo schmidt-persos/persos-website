@@ -14,7 +14,7 @@ import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
 import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
-import { LOHN, einordnung } from "@/data/lohnbausteine";
+import { LOHN, einordnungMitStern } from "@/data/lohnbausteine";
 import { ProgressDots, QuizShell, type AnswerMap } from "./QuizShared";
 
 interface Option { value: string; label: string; icon: string; sub?: string; }
@@ -361,7 +361,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
           </span>
         </h2>
         {profil.lohngruppen && /€/.test(profil.headline) && (
-          <p className="text-white/70 text-[13px] font-heading mb-1.5">{einordnung(LOHN[profil.lohngruppen[0]])}</p>
+          <p className="text-white/70 text-[13px] font-heading mb-1.5"><MitSternen text={einordnungMitStern(LOHN[profil.lohngruppen[0]])} /></p>
         )}
         <p className="text-white/60 text-[14px] font-body">{profil.subline}</p>
       </div>

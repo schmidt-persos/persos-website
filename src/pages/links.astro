@@ -19,7 +19,7 @@ const jobs = [
     emoji: "🩺",
     // Owner 19.10.2026 „Titel = Stelle“: „Pflegefachkraft“ reicht laut Sheet bis 32 € (KS), die Karte fuehrt zur GKP-Stelle (30 €).
     title: "Gesundheits- & Krankenpfleger/in",
-    sub: `${bisZu(WERT.gkp)}* pro Std.`,
+    sub: `${bisZu(WERT.gkp)} pro Std.`,
     gruppe: GRUPPE.gkp,
     href: `${BASE}/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/`,
     accent: "#38bdf8",
@@ -27,7 +27,7 @@ const jobs = [
   {
     emoji: "👴",
     title: "Altenpfleger/in",
-    sub: `${bisZu(WERT.ap)}* pro Std.`,
+    sub: `${bisZu(WERT.ap)} pro Std.`,
     gruppe: GRUPPE.ap,
     href: `${BASE}/jobs/job-als-examinierte-altenpfleger-in-ap/`,
     accent: "#a78bfa",
@@ -576,8 +576,8 @@ const ctaLinks = [
                     <>{job.sub.split("*")[0]}<button type="button" class="job-stern" data-pay-stern={sternVariante(LOHN[job.gruppe])} aria-label={sternVariante(LOHN[job.gruppe]) === 'lohn-helfer' ? 'Hinweis zur Vergütung' : 'Hinweis zum rechnerischen Bruttovergleichswert'}>*</button>{job.sub.split("*")[1].replace(/ Std\.$/, " ")}{job.sub.endsWith(" Std.") && <abbr title="Stunde">Std.</abbr>}</>
                   ) : job.sub}
                 </p>
-                {/* Einordnung direkt an der Zahl (Owner 16.10./19.10.2026) */}
-                {'gruppe' in job && job.gruppe && LOHN[job.gruppe].qualifikationArt === 'gesamt' && <p class="job-einordnung">(rechnerischer Bruttovergleichswert)</p>}
+                {/* Einordnung direkt an der Zahl (Owner 16.10./19.10.2026); Sternchen am Begriff (Text 19.10.2026), ueber dem Kartenlink */}
+                {'gruppe' in job && job.gruppe && LOHN[job.gruppe].qualifikationArt === 'gesamt' && <p class="job-einordnung">(rechnerischer Bruttovergleichswert<button type="button" class="job-stern" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert">*</button>)</p>}
               </div>
               <span class="job-arrow" aria-hidden="true">›</span>
             </div>

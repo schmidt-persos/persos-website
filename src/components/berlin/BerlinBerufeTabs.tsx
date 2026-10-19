@@ -1,9 +1,10 @@
 import { bisZu, WERT, GRUPPE } from "@/data/gehaelter";
-import { LOHN, einordnung, sternVariante, type Lohngruppe } from "@/data/lohnbausteine";
+import { LOHN, type Lohngruppe } from "@/data/lohnbausteine";
 import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PayAsterisk, MitSternen } from "@/components/shared/PayDisclaimerProvider";
+import { Einordnung, zahlStern } from "@/components/shared/LohnZeile";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 
@@ -134,9 +135,9 @@ const BerlinBerufeTabs = () => {
                     <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-slate-400 mb-1">
                       Deine Vorteile in Berlin
                     </div>
-                    <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}{sternVariante(LOHN[b.gruppen[0]]) && <PayAsterisk variante={sternVariante(LOHN[b.gruppen[0]])!} className="align-super text-[0.4em] leading-none font-medium text-slate-500 hover:text-slate-700 cursor-pointer" />}</div>
-                    {/* Einordnung direkt an der Zahl (Owner 16.10./19.10.2026) */}
-                    <div className="text-[13px] font-body text-slate-600">{einordnung(LOHN[b.gruppen[0]])}</div>
+                    <div className="font-heading font-extrabold text-[40px] text-slate-900 leading-none">{b.gehalt}{zahlStern(LOHN[b.gruppen[0]]) && <PayAsterisk variante={zahlStern(LOHN[b.gruppen[0]])!} className="align-super text-[0.4em] leading-none font-medium text-slate-500 hover:text-slate-700 cursor-pointer" />}</div>
+                    {/* Einordnung direkt an der Zahl (Owner 16.10./19.10.2026); Fachkraefte: Sternchen am Begriff (Text 19.10.2026) */}
+                    <div className="text-[13px] font-body text-slate-600"><Einordnung z={LOHN[b.gruppen[0]]} /></div>
                   </div>
 
                   <div className="space-y-2">

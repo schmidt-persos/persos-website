@@ -30,7 +30,7 @@ import GradientButton from "@/components/ui/GradientButton";
 import GradientText from "@/components/ui/GradientText";
 import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
 import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
-import { LOHN, einordnung } from "@/data/lohnbausteine";
+import { LOHN, einordnungMitStern } from "@/data/lohnbausteine";
 import {
   getProfil,
   PAIN_ANTWORTEN,
@@ -236,7 +236,7 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
           <Headline text={profil.headline} />
           {/* Einordnung direkt an der Zahl der Ueberschrift (Owner 16.10./19.10.2026) */}
           {profil.lohngruppen && /€/.test(profil.headline) && (
-            <p className="mt-2 font-heading font-medium text-[16px] md:text-[18px] text-slate-600">{einordnung(LOHN[profil.lohngruppen[0]])}</p>
+            <p className="mt-2 font-heading font-medium text-[16px] md:text-[18px] text-slate-600"><MitSternen text={einordnungMitStern(LOHN[profil.lohngruppen[0]])} /></p>
           )}
         </div>
         <p className="mt-3 text-[16px] text-slate-500 max-w-[520px] mx-auto leading-relaxed">
