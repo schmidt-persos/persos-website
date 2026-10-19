@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
+import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
 
 import { ArrowRight } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
@@ -33,7 +34,7 @@ const detailBenefits = [
 {
   emoji: "💰",
   title: "Überdurchschnittliche Bezahlung",
-  desc: "Deutlich über Tarif - inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste."
+  desc: "Deutlich über Tarif* - inklusive steuerfreier Zuschläge für Nacht-, Sonn- und Feiertagsdienste."
 },
 {
   emoji: "📅",
@@ -71,7 +72,7 @@ const DetailBenefits = ({ onOpenModal }: {onOpenModal: () => void;}) =>
                   {b.title}
                 </h3>
                 <p className="text-[13px] md:text-[14px] text-slate-500 leading-relaxed mt-0.5">
-                  {b.desc}
+                  <MitSternen text={b.desc} />
                 </p>
               </div>
             </div>
