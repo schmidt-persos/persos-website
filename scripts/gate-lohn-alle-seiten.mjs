@@ -38,6 +38,12 @@ const SHEET = {
 /** Hoechstwerte mit Sternchen laut Sheet (alle ausser Pflegehelfer 17,80 €) — fuer diese muss die Zusammensetzung auf der Seite stehen. */
 const MIT_STERN = new Set(Object.entries(SHEET).filter(([k]) => k !== 'ph').map(([, z]) => cent(z.summe)));
 const VERBOTEN = ['3,59 €', '1,79 €', '36,66', '33,05'];
+/** Fachkraft-Hoechstwerte (Vergleichswert mit VMA) und Helfer-Hoechstwerte (echter Lohn) laut Sheet. */
+const FACHKRAFT = new Set(Object.values(SHEET).filter((z) => z.art === 'gesamt').map((z) => cent(z.summe)));
+const HELFER = new Set(Object.values(SHEET).filter((z) => z.art === 'zulage').map((z) => cent(z.summe)));
+/** Anfang der Sternchentexte: Owner 16.10.2026 (Fachkraefte) und Owner 19.10.2026 (Helfer, echter Lohn). */
+const STERN_FACHKRAFT = 'Rechnerischer Bruttovergleichswert. Die Berechnung berücksichtigt neben der regulären Bruttovergütung';
+const STERN_HELFER = '16,08 € Tarif (GVP-Entgeltgruppe 2b) plus bis zu 4,12 € Zulage';
 
 function cent(n) { return Math.round(n * 100); }
 const zahl = (s) => (s == null ? NaN : Number(String(s).replace(/\./g, '').replace(',', '.')));
@@ -133,6 +139,49 @@ for (const { route, datei } of seiten) {
 
   // (4) Alte, falsche Zahlen.
   for (const v of VERBOTEN) if (text.includes(v)) befund(route, `veraltete Zahl „${v}“`);
+
+  // Runde 2 (Owner 19.10.2026): Hierarchie der Seite Pflegefachkraft auf jeder Seite mit Hoechstsatz —
+  // Zahl · Einordnung · Sternchen, Sternchentext sichtbar, Abschnitt „So setzt sich deine Verguetung zusammen“ oben.
+  // (5) Einordnung direkt an der Zahl: Fachkraft-Werte „rechnerischer Bruttovergleichswert“; Helfer-Werte sind echter Lohn
+  // (16,08 + 4,12 bzw. 15,67 + 2,13, ohne VMA) → „brutto pro Stunde“ und nie „Vergleichswert“.
+  for (const m of text.matchAll(/bis zu (\d{1,2}(?:,\d{2})?) ?€/gi)) {
+    const c = cent(zahl(m[1]));
+    const danach = text.slice(m.index, m.index + 100);
+    if (FACHKRAFT.has(c) && !/rechnerische[rn]? Bruttovergleichswert/i.test(danach)) befund(route, `„${m[0]}“ ohne „rechnerischer Bruttovergleichswert“ an der Zahl`);
+    if (HELFER.has(c) && (!/brutto pro Stunde/.test(danach) || /Vergleichswert/i.test(danach.slice(0, 70)))) befund(route, `„${m[0]}“: Helfer-Lohn braucht „brutto pro Stunde“, kein „Vergleichswert“`);
+  }
+
+  // (6) Der passende Sternchentext steht sichtbar auf der Seite (Owner 16.10.: „direkt bei der Gehaltsangabe“).
+  const werteAufSeite = new Set([...text.matchAll(/bis zu (\d{1,2}(?:,\d{2})?) ?€/gi)].map((m) => cent(zahl(m[1]))));
+  if ([...werteAufSeite].some((c) => FACHKRAFT.has(c)) && !text.includes(STERN_FACHKRAFT)) befund(route, 'Sternchentext (Owner 16.10.) nicht sichtbar');
+  if (werteAufSeite.has(2020) && !text.includes(STERN_HELFER)) befund(route, 'Sternchentext Helfer („16,08 € Tarif …“) nicht sichtbar');
+
+  // (7) Das Sternchen an einer Zahl oeffnet den passenden Hinweis.
+  if (/data-pay-stern="vergleichswert"/.test(html)) befund(route, 'alter Hinweis „vergleichswert“ (GF-OTA-Fussnote) noch verlinkt');
+  for (const m of html.matchAll(/data-pay-stern="([a-z-]+)"/g)) {
+    const tagAnfang = html.lastIndexOf('<', m.index);
+    const vorher = sichtbar(html.slice(Math.max(0, tagAnfang - 600), tagAnfang)).slice(-40);
+    const z = vorher.match(/(\d{1,2}(?:,\d{2})?) ?€(?:\/h|\/Std\.)? ?$/);
+    if (!z) continue;
+    const c = cent(zahl(z[1]));
+    if (FACHKRAFT.has(c) && m[1] !== 'vergleichswert-pfk') befund(route, `Sternchen an ${z[0].trim()} öffnet „${m[1]}“ statt „vergleichswert-pfk“`);
+    if (HELFER.has(c) && m[1] !== 'lohn-helfer') befund(route, `Sternchen an ${z[0].trim()} öffnet „${m[1]}“ statt „lohn-helfer“`);
+  }
+
+  // (8) Lage des Abschnitts: Stellen direkt nach dem Hero, Startseite direkt unter der 35-€-Karte, Blog vor dem Text.
+  if (hoechst.size || werteAufSeite.has(1780)) {
+    const v = html.indexOf('id="verguetung"');
+    const aufklapper = html.indexOf('data-lb-summe');
+    if (v < 0) befund(route, 'kein Abschnitt id="verguetung"');
+    else {
+      if (aufklapper < v) befund(route, 'Lohnbausteine stehen nicht im Abschnitt #verguetung');
+      const vor = (marke) => { const i = html.indexOf(marke); return i < 0 || v < i; };
+      const nach = (marke) => { const i = html.indexOf(marke); return i >= 0 && v > i; };
+      if (route.startsWith('/jobs/') && !vor('Deine Vorteile bei Persos')) befund(route, '#verguetung steht nicht direkt nach dem Hero');
+      if (route === '/' && !(nach('Top-Bezahlung') && vor('Alle Leistungen für Pflegekräfte'))) befund(route, '#verguetung steht nicht unter der 35-€-Karte');
+      if (route.startsWith('/blog/') && !vor('class="blog-prose"')) befund(route, '#verguetung steht nicht vor dem Artikeltext');
+    }
+  }
 }
 
 const proSeite = new Map();
