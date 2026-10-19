@@ -1,6 +1,8 @@
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { PayAsterisk } from '@/components/shared/PayDisclaimerProvider';
+import LohnbausteineAufklapper from '@/components/shared/LohnbausteineAufklapper';
+import { HOECHSTE_GRUPPE } from '@/data/gehaelter';
 import ResponsiveImg, { ImageVariantsProvider, type ImageVariantMap } from '@/components/shared/ImageVariants';
 import { imgSrc } from '@/lib/imageHelper';
 import { BENEFITS, BENEFITS_KOPF, type BenefitEintrag } from '@/data/trust';
@@ -78,7 +80,8 @@ const Karte = ({ eintrag }: { eintrag: BenefitEintrag }) => {
         </p>
         {eintrag.sternchen && (
           <span className="mt-1 block text-[13px] text-slate-500">
-            Gesamtvergütung<PayAsterisk />
+            {/* Owner 19.10.2026: die Zahl ist ein Vergleichswert, kein Gesamtgehalt — Sternchen auf den passenden Hinweis. */}
+            rechnerischer Bruttovergleichswert<PayAsterisk variante="vergleichswert" />
           </span>
         )}
         <p className="mt-3 text-[14px] leading-relaxed text-slate-500">{eintrag.text}</p>
@@ -142,6 +145,11 @@ const TrustBadgesV2 = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
             <Karte eintrag={eintrag} />
           </AnimatedSection>
         ))}
+      </div>
+
+      {/* Kleiner Vermerk (Owner 19.10.2026): Zusammensetzung des Hoechstwerts der Karte, zugeklappt eine Zeile. */}
+      <div className="mt-6">
+        <LohnbausteineAufklapper gruppen={[HOECHSTE_GRUPPE]} />
       </div>
 
       <div className="mt-10 flex justify-center">

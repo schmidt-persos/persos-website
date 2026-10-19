@@ -1,5 +1,6 @@
 import { ArrowRight, UserCheck, Building2, CheckCircle2 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import GradientText from "@/components/ui/GradientText";
 import GradientButton from "@/components/ui/GradientButton";
@@ -41,9 +42,9 @@ const ClinicsTeaser = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
                 </div>
                 <div className="w-full h-px bg-slate-100 mb-4" />
                 <ul className="space-y-3 mb-6">
-                  {["Sehr hohe außertarifliche Vergütung","Einen sicheren, langfristigen Arbeitsplatz","Maximal flexible Arbeitszeiten","Höhere Lebensqualität durch mehr Freiheit"].map((item) => (
+                  {["Sehr hohe außertarifliche Vergütung*","Einen sicheren, langfristigen Arbeitsplatz","Maximal flexible Arbeitszeiten","Höhere Lebensqualität durch mehr Freiheit"].map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-[15px] text-slate-700">
-                      <CheckCircle2 className="w-[18px] h-[18px] text-sky-500 shrink-0 mt-0.5" />{item}
+                      <CheckCircle2 className="w-[18px] h-[18px] text-sky-500 shrink-0 mt-0.5" /><span><MitSternen text={item} /></span>
                     </li>
                   ))}
                 </ul>
