@@ -24,7 +24,8 @@ const LIVE = process.argv.includes('--live');
 const BASIS = 'https://www.persos-personal.de';
 
 // Sheet-Zeilen. art "zulage": Tarif + Qualifikation; art "gesamt": Qualifikation ist die regulaere Gesamtverguetung,
-// dazu der interne VMA-Vergleichswert.
+// dazu der zusaetzliche Netto-Vorteil als rechnerischer Bruttovergleichswert: bis zu 14 € pro Arbeitstag ÷ 8 Stunden
+// = 1,75 € netto × Faktor 2 = 3,50 € (Sheet „14 EUR × 0,25 = 3,50 EUR/h (1,75 EUR/h)“, Text 19.10.2026).
 const SHEET = {
   ph: { tarif: 15.67, eg: '2a', qualifikation: 2.13, art: 'zulage', vma: 0, summe: 17.8 },
   aph: { tarif: 16.08, eg: '2b', qualifikation: 4.12, art: 'zulage', vma: 0, summe: 20.2 },
@@ -35,14 +36,50 @@ const SHEET = {
   mfa: { tarif: 20.27, eg: '5', qualifikation: 26.5, art: 'gesamt', vma: 3.5, summe: 30 },
   ota: { tarif: 20.27, eg: '5', qualifikation: 31.5, art: 'gesamt', vma: 3.5, summe: 35 },
 };
+const NETTO = { tag: 14, stunden: 8, faktor: 2 };
+
+/** Soll-Liste (Konzept 19.10.2026): welche Seite welche Rechnung zeigen muss — keine fehlt, keine kommt dazu. */
+const SOLL = {
+  '/': ['ota'],
+  '/berlin/pflege-zeitarbeit/': ['gkp', 'ap', 'ks', 'ota', 'aph', 'ph'],
+  '/links/': ['gkp', 'ap', 'aph'],
+  '/pflegekraefte/pflegefachkraft/berlin/': ['ks'],
+  '/blog/gehalt-gesundheits-krankenpfleger-berlin/': ['gkp'],
+  '/blog/gkp-gehalt-berlin-2025/': ['gkp'],
+  '/blog/wunschdienstplan-pflege-zeitarbeit/': ['gkp'],
+  '/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/': ['gkp'],
+  '/jobs/job-als-krankenschwester-und-krankenpfleger/': ['ks'],
+  '/jobs/job-als-examinierte-altenpfleger-in-ap/': ['ap'],
+  '/jobs/job-als-ota-op-schwester/': ['ota'],
+  '/jobs/medizinische-fachangestellte-mfa/': ['mfa'],
+  '/jobs/job-als-alten-und-krankenpflegehelfer-in-aph-kph/': ['aph'],
+  '/jobs/job-als-pflegefachassistent-in/': ['aph'],
+  '/jobs/job-als-rettungssanitaeter-in/': ['aph'],
+  '/jobs/job-als-sozialassistent-in/': ['aph'],
+  '/jobs/job-als-stationsassistent-in-stat/': ['aph'],
+  '/jobs/job-als-pflegehelfer-in-ph/': ['ph'],
+  '/jobs/job-als-einzelbetreuer-in-sitzwache/': ['ph'],
+  ...Object.fromEntries(['geriatrie', 'gerontopsychiatrie', 'imc', 'its', 'neurologie-rehabilitation', 'notfallpflege', 'onkologie', 'op-pflege',
+    'palliativ-hospiz', 'psychiatrie', 'rehabilitation-langzeit', 'stroke-unit'].map((n) => [`/jobs/fgkp-${n}/`, ['ks']])),
+};
+
+/** Preissperre (Owner 19.10.2026: „Wir ändern nicht wieder Preise im Titel“): beworbene Hoechstwerte je Seite und jede
+ *  Ueberschrift/jeder Titel mit Preis, Stand 19.10.2026 (= live, gemessen gegen persos-personal.de; Berlin zeigt im
+ *  Zweig zusaetzlich die 17,80 € der Pflegehilfe). Aendert sich hier etwas, entscheidet der Owner — nie nebenbei. */
+const PREIS_UEBERSCHRIFTEN = { '/': 'Pflege-Jobs in Berlin – bis zu 35 € /Std.' };
+const PREISE = Object.fromEntries(Object.entries(SOLL).map(([r, g]) => [r, [...new Set(g.map((x) => ({ ph: 1780, aph: 2020, pfm: 2700, gkp: 3000, ap: 2800, ks: 3200, mfa: 3000, ota: 3500 })[x]))].sort((a, b) => a - b)]));
+
 /** Hoechstwerte mit Sternchen laut Sheet (alle ausser Pflegehelfer 17,80 €) — fuer diese muss die Zusammensetzung auf der Seite stehen. */
 const MIT_STERN = new Set(Object.entries(SHEET).filter(([k]) => k !== 'ph').map(([, z]) => cent(z.summe)));
 const VERBOTEN = ['3,59 €', '1,79 €', '36,66', '33,05'];
 /** Fachkraft-Hoechstwerte (Vergleichswert mit VMA) und Helfer-Hoechstwerte (echter Lohn) laut Sheet. */
 const FACHKRAFT = new Set(Object.values(SHEET).filter((z) => z.art === 'gesamt').map((z) => cent(z.summe)));
 const HELFER = new Set(Object.values(SHEET).filter((z) => z.art === 'zulage').map((z) => cent(z.summe)));
-/** Anfang der Sternchentexte: Owner 16.10.2026 (Fachkraefte) und Owner 19.10.2026 (Helfer, echter Lohn). */
-const STERN_FACHKRAFT = 'Rechnerischer Bruttovergleichswert. Die Berechnung berücksichtigt neben der regulären Bruttovergütung';
+/** Sternchentexte: Fachkraefte Text 19.10.2026 (Ueberschrift + Beispiel), Helfer Owner 19.10.2026 (echter Lohn). */
+const STERN_FACHKRAFT = 'Wie berechnet sich der rechnerische Bruttovergleichswert?';
+const STERN_BEISPIEL = 'Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht';
+/** Text 19.10.2026: diese Woerter stehen auf keiner Seite. */
+const ALTE_WOERTER = /Verpflegung\w*|\bVMA\b|Mehraufwand/g;
 const STERN_HELFER = '16,08 € Tarif (GVP-Entgeltgruppe 2b) plus bis zu 4,12 € Zulage';
 
 function cent(n) { return Math.round(n * 100); }
@@ -123,16 +160,24 @@ for (const { route, datei } of seiten) {
     const wert = (name) => zahl(tag.match(new RegExp(`data-lb-${name}="([\\d.,]+)"`))?.[1]);
     const g = SHEET[m[1]];
     if (!g) { befund(route, `unbekannte Gruppe „${m[1]}“`); continue; }
-    const tarif = wert('tarif'), q = wert('qualifikation'), vma = wert('vma'), summe = wert('summe');
-    const gerechnet = g.art === 'zulage' ? tarif + q : q + (Number.isFinite(vma) ? vma : 0);
+    const tarif = wert('tarif'), q = wert('qualifikation'), summe = wert('summe');
+    const vergleich = g.art === 'gesamt' ? wert('vergleich') : 0;
+    const gerechnet = g.art === 'zulage' ? tarif + q : q + vergleich;
     if (cent(tarif) !== cent(g.tarif)) befund(route, `${m[1]}: Tarif ${tarif} ≠ Sheet ${g.tarif}`);
     if (cent(q) !== cent(g.qualifikation)) befund(route, `${m[1]}: Qualifikation ${q} ≠ Sheet ${g.qualifikation}`);
-    if (cent(Number.isFinite(vma) ? vma : 0) !== cent(g.vma)) befund(route, `${m[1]}: VMA ${vma} ≠ Sheet ${g.vma}`);
+    if (g.art === 'gesamt') {
+      // (12) Netto-Vorteil Schritt fuer Schritt: aussertariflich = Qualifikation − Tarif, 14 ÷ 8 = 1,75 netto, × 2 = 3,50.
+      const ausser = wert('ausser'), tag = wert('tag'), netto = wert('netto'), faktor = wert('faktor');
+      if (cent(ausser) !== cent(g.qualifikation - g.tarif)) befund(route, `${m[1]}: außertariflich ${ausser} ≠ ${(g.qualifikation - g.tarif).toFixed(2)}`);
+      if (tag !== NETTO.tag || cent(netto) !== cent(NETTO.tag / NETTO.stunden) || faktor !== NETTO.faktor) befund(route, `${m[1]}: Netto-Vorteil ${tag} ÷ 8 = ${netto} × ${faktor} statt 14 ÷ 8 = 1,75 × 2`);
+      if (cent(vergleich) !== cent(g.vma) || cent(netto * faktor) !== cent(vergleich)) befund(route, `${m[1]}: Vergleichswert ${vergleich} ≠ 1,75 × 2 = 3,50`);
+    }
     if (cent(summe) !== cent(g.summe)) befund(route, `${m[1]}: Summe ${summe} ≠ Sheet ${g.summe}`);
     if (cent(gerechnet) !== cent(summe)) befund(route, `${m[1]}: Rechnung geht nicht auf (${gerechnet.toFixed(2)} ≠ ${summe})`);
     const tabText = sichtbar(m[2]);
     const fmt = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const zeigen = [g.art === 'zulage' ? g.tarif : null, g.qualifikation, g.vma || null, g.summe].filter((n) => n != null);
+    const zeigen = g.art === 'zulage' ? [g.tarif, g.qualifikation, g.summe]
+      : [g.tarif, g.qualifikation - g.tarif, g.qualifikation, NETTO.tag, NETTO.tag / NETTO.stunden, g.vma, g.summe];
     const fehlt = zeigen.filter((n) => !tabText.includes(fmt(n)));
     if (fehlt.length) befund(route, `${m[1]}: sichtbar fehlt ${fehlt.map(fmt).join(' · ')} in der Rechnung`);
   }
@@ -158,7 +203,7 @@ for (const { route, datei } of seiten) {
 
   // (6) Der passende Sternchentext steht sichtbar auf der Seite (Owner 16.10.: „direkt bei der Gehaltsangabe“).
   const werteAufSeite = new Set([...text.matchAll(/bis zu (\d{1,2}(?:,\d{2})?) ?€/gi)].map((m) => cent(zahl(m[1]))));
-  if ([...werteAufSeite].some((c) => FACHKRAFT.has(c)) && !text.includes(STERN_FACHKRAFT)) befund(route, 'Sternchentext (Owner 16.10.) nicht sichtbar');
+  if ([...werteAufSeite].some((c) => FACHKRAFT.has(c)) && !(text.includes(STERN_FACHKRAFT) && text.includes(STERN_BEISPIEL))) befund(route, 'Sternchentext „Wie berechnet sich …?“ mit Beispiel 1,75 € nicht sichtbar');
   if (werteAufSeite.has(2020) && !text.includes(STERN_HELFER)) befund(route, 'Sternchentext Helfer („16,08 € Tarif …“) nicht sichtbar');
 
   // (7) Das Sternchen an einer Zahl oeffnet den passenden Hinweis.
@@ -169,9 +214,34 @@ for (const { route, datei } of seiten) {
     const z = vorher.match(/(\d{1,2}(?:,\d{2})?) ?€(?:\/h|\/Std\.)? ?$/);
     if (!z) continue;
     const c = cent(zahl(z[1]));
-    if (FACHKRAFT.has(c) && m[1] !== 'vergleichswert-pfk') befund(route, `Sternchen an ${z[0].trim()} öffnet „${m[1]}“ statt „vergleichswert-pfk“`);
+    if (FACHKRAFT.has(c)) befund(route, `Sternchen an der Zahl ${z[0].trim()} statt am Begriff „Bruttovergleichswert“`);
     if (HELFER.has(c) && m[1] !== 'lohn-helfer') befund(route, `Sternchen an ${z[0].trim()} öffnet „${m[1]}“ statt „lohn-helfer“`);
   }
+
+  // (10) Text 19.10.2026: „Verpflegungspauschale“, „VMA“, „Verpflegungsmehraufwand“ stehen auf keiner Seite.
+  const alt = text.match(ALTE_WOERTER);
+  if (alt) befund(route, `${alt.length}× alte Wörter sichtbar („${alt[0]}“)`);
+
+  // (11) Text 19.10.2026: jedes Fachkraft-Sternchen steht am Begriff „Bruttovergleichswert“, nicht an der Zahl.
+  for (const m of html.matchAll(/data-(?:pay|pfk)-stern="vergleichswert-pfk"/g)) {
+    const tagAnfang = html.lastIndexOf('<', m.index);
+    const vorher = sichtbar(html.slice(Math.max(0, tagAnfang - 600), tagAnfang)).trimEnd();
+    if (!/Bruttovergleichswert$/.test(vorher)) befund(route, `Fachkraft-Sternchen nicht am Begriff („…${vorher.slice(-30)}*“)`);
+  }
+
+  // (9) Soll-Liste: genau die Rechnungen dieser Seite, keine fehlt, keine kommt dazu.
+  const gruppen = [...new Set([...html.matchAll(/data-lb-gruppe="([a-z]+)"/g)].map((m) => m[1]))].sort();
+  const soll = [...(SOLL[route] ?? [])].sort();
+  if (gruppen.join() !== soll.join()) befund(route, `Rechnungen ${gruppen.join(', ') || '–'} ≠ Soll ${soll.join(', ') || '–'}`);
+
+  // (13) Preissperre: beworbene Hoechstwerte und Ueberschriften mit Preis wie am 19.10.2026.
+  const preise = [...new Set([...text.matchAll(/bis zu (\d{1,2}(?:,\d{2})?) ?€/gi)].map((m) => cent(zahl(m[1]))).filter((c) => MIT_STERN.has(c) || c === 1780))].sort((a, b) => a - b);
+  const sollPreise = PREISE[route] ?? [];
+  if (preise.join() !== sollPreise.join()) befund(route, `Preissperre: Höchstwerte ${preise.map((c) => c / 100).join(' · ') || '–'} ≠ Stand 19.10. ${sollPreise.map((c) => c / 100).join(' · ') || '–'}`);
+  const ueberschriften = [(html.match(/<title>([\s\S]*?)<\/title>/) ?? [])[1], (html.match(/<h1[\s\S]*?<\/h1>/) ?? [])[0]]
+    .map((x) => sichtbar(x ?? '').replace(/\*/g, '').replace(/\s+/g, ' ').trim()).filter((x) => /€/.test(x));
+  for (const u of ueberschriften) if (u !== PREIS_UEBERSCHRIFTEN[route]) befund(route, `Preissperre: Überschrift „${u}“ ≠ Stand 19.10. „${PREIS_UEBERSCHRIFTEN[route] ?? '(ohne Preis)'}“`);
+  if (PREIS_UEBERSCHRIFTEN[route] && !ueberschriften.length) befund(route, 'Preissperre: Überschrift mit Preis fehlt');
 
   // (8) Lage des Abschnitts: Stellen direkt nach dem Hero, Startseite direkt unter der 35-€-Karte, Blog vor dem Text.
   if (hoechst.size || werteAufSeite.has(1780)) {
@@ -199,5 +269,5 @@ if (fehler.length) {
   console.log(`\nGEFALLEN: ${fehler.length} Befund(e) auf ${proSeite.size} Seite(n).`);
   process.exit(2);
 }
-console.log('  ✓  jede Seite: Hoechstwert mit Zusammensetzung, Rechnung = Sheet, Sternchen mit Fenster');
+console.log('  ✓  jede Seite: Hoechstwert mit Zusammensetzung, Rechnung = Sheet (mit Netto-Vorteil), Soll-Liste, Sternchen am Begriff, keine alten Woerter, Preise wie am 19.10.');
 console.log('\nsauber');
