@@ -115,4 +115,21 @@ export const PayAsterisk = ({ variante, className }: { variante?: PayDisclaimerV
   );
 };
 
+/** Text mit „*“ aus Daten (Quiz-Profile, FAQ): jedes „*“ wird ein Sternchen mit Hinweis-Fenster.
+ *  Direkt nach einem Euro-Betrag oeffnet es den Hinweis zum Bruttovergleichswert, sonst den zur Gesamtverguetung
+ *  (Owner 19.10.2026: kein Sternchen ohne Fenster). */
+export const MitSternen = ({ text }: { text: string }) => {
+  const teile = text.split("*");
+  return (
+    <>
+      {teile.map((t, i) => (
+        <span key={i}>
+          {t}
+          {i < teile.length - 1 && <PayAsterisk variante={/€\s*$/.test(t) ? "vergleichswert" : "gesamt"} />}
+        </span>
+      ))}
+    </>
+  );
+};
+
 export default PayDisclaimerProvider;
