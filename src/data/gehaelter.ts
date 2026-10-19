@@ -73,8 +73,8 @@ export const euro = (n: number) => n.toLocaleString("de-DE", { minimumFractionDi
 export const euroKurz = (n: number) => (Number.isInteger(n) ? n.toLocaleString("de-DE") + "\u00a0€" : euro(n));
 export const hoechstwertFuer = (slug: string): Hoechstwert | undefined => HOECHSTWERT[slug];
 
-/** Einordnung, wörtlich auf jeder Seite unter dem Höchstwert (Rangordnung Ben: Zahl · Einordnung · Sternchen). */
-export const EINORDNUNG = "rechnerischer Bruttovergleichswert pro Stunde";
+/** Einordnung an der Zahl: `einordnung()` in lohnbausteine.ts (Fachkraefte „pro Stunde (rechnerischer
+ *  Bruttovergleichswert)“, Helfer „brutto pro Stunde“; Owner 16.10. und 19.10.2026). */
 /** „Bis zu 30 €" — das Sternchen setzt die Seite (immer PayAsterisk: Klick öffnet das Hinweis-Fenster, nie Sprung zu einer Fußnote). */
 export const bisZu = (wert: number) => `Bis zu ${euroKurz(wert)}`;
 /** Höchster Höchstwert aller Stellen (für Startseite, Quiz, Ratgeber). */

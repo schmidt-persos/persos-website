@@ -1,4 +1,5 @@
 import { STERN_TEXT } from "@/data/pflegefachkraft-stern";
+import { LOHN, helferText } from "@/data/lohnbausteine";
 import { createContext, useContext, useState, useEffect, useCallback, lazy, Suspense, type ReactNode } from "react";
 
 // Bewusst lazy: PersosModal zieht framer-motion (~42 KB gz) nach. Der Provider
@@ -8,8 +9,8 @@ const PersosModal = lazy(() => import("@/components/ui/PersosModal"));
 
 /** "gesamt" = bisheriger Hinweis (60 % ueber Tariflohn). "vergleichswert" = Owner-Text zum
  *  rechnerischen Bruttovergleichswert (Seite Pflegefachkraft Berlin, Owner 08.10.2026). */
-export type PayDisclaimerVariante = "gesamt" | "vergleichswert" | "vergleichswert-pfk";
-const VARIANTEN: PayDisclaimerVariante[] = ["gesamt", "vergleichswert", "vergleichswert-pfk"];
+export type PayDisclaimerVariante = "gesamt" | "vergleichswert" | "vergleichswert-pfk" | "lohn-helfer";
+const VARIANTEN: PayDisclaimerVariante[] = ["gesamt", "vergleichswert", "vergleichswert-pfk", "lohn-helfer"];
 const alsVariante = (v: unknown): PayDisclaimerVariante => (VARIANTEN.includes(v as PayDisclaimerVariante) ? (v as PayDisclaimerVariante) : "gesamt");
 
 interface PayDisclaimerContextType {
@@ -35,8 +36,10 @@ const VERGLEICHSWERT_TEXT =
 const HINWEISE: Record<PayDisclaimerVariante, { titel: string; text: string }> = {
   gesamt: { titel: "Hinweis zur Gesamtvergütung", text: DISCLAIMER_TEXT },
   vergleichswert: { titel: "Hinweis zum Bruttovergleichswert", text: VERGLEICHSWERT_TEXT },
-  // Nur Seite Pflegefachkraft (Owner 16.10.2026, Beispiel 2): andere Seiten behalten ihren Text.
+  // Owner-Text 16.10.2026 (Beispiel 2). Seit 19.10.2026 fuer jede Fachkraft-Zahl mit VMA (Owner: „Dein Text vom 16.10.“).
   "vergleichswert-pfk": { titel: "Hinweis zum Bruttovergleichswert", text: STERN_TEXT },
+  // Helfer 20,20 € = echter Lohn aus Tarif + Zulage, ohne VMA (Owner 19.10.2026: „Echter Lohn, Text stimmt“).
+  "lohn-helfer": { titel: "Hinweis zur Vergütung", text: helferText(LOHN.aph) },
 };
 
 export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => {
@@ -106,7 +109,7 @@ export const PayAsterisk = ({ variante, className }: { variante?: PayDisclaimerV
     <button
       data-pay-stern={variante ?? "gesamt"}
       className={className ?? "inline text-[11px] font-medium text-slate-500 hover:text-slate-700 cursor-pointer align-super leading-none"}
-      aria-label={variante === "vergleichswert" ? "Hinweis zum rechnerischen Bruttovergleichswert" : "Hinweis zur Vergütung"}
+      aria-label={variante === "vergleichswert" || variante === "vergleichswert-pfk" ? "Hinweis zum rechnerischen Bruttovergleichswert" : "Hinweis zur Vergütung"}
       type="button"
       style={{ background: "none", border: "none", padding: 0, margin: 0, position: "relative", zIndex: 10 }}
     >
@@ -116,16 +119,16 @@ export const PayAsterisk = ({ variante, className }: { variante?: PayDisclaimerV
 };
 
 /** Text mit „*“ aus Daten (Quiz-Profile, FAQ): jedes „*“ wird ein Sternchen mit Hinweis-Fenster.
- *  Direkt nach einem Euro-Betrag oeffnet es den Hinweis zum Bruttovergleichswert, sonst den zur Gesamtverguetung
+ *  Direkt nach einem Euro-Betrag oeffnet es `variante` (Standard: Owner-Text 16.10.), sonst den Hinweis zur Gesamtverguetung
  *  (Owner 19.10.2026: kein Sternchen ohne Fenster). */
-export const MitSternen = ({ text }: { text: string }) => {
+export const MitSternen = ({ text, variante = "vergleichswert-pfk" }: { text: string; variante?: PayDisclaimerVariante }) => {
   const teile = text.split("*");
   return (
     <>
       {teile.map((t, i) => (
         <span key={i}>
           {t}
-          {i < teile.length - 1 && <PayAsterisk variante={/€\s*$/.test(t) ? "vergleichswert" : "gesamt"} />}
+          {i < teile.length - 1 && <PayAsterisk variante={/€\s*$/.test(t) ? variante : "gesamt"} />}
         </span>
       ))}
     </>

@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { LOHN, TARIF_QUELLE, summe, eur2, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
+import { LOHN, TARIF_QUELLE, summe, eur2, einordnung, sternVariante, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 
 // Goldene Regel (Owner 19.10.2026): Wo ein Hoechstwert mit Sternchen steht, steht auf derselben Seite seine
@@ -65,7 +65,7 @@ function Rechnung({ gruppe, z }: { gruppe: Lohngruppe; z: Lohnzeile }) {
             {helfer ? "Mögliche Bruttovergütung pro Stunde" : "Rechnerischer Bruttovergleichswert"}
           </th>
           <td className="whitespace-nowrap border-t-2 border-slate-400 py-2 pl-3 text-right font-bold tabular-nums text-slate-900">
-            {eur2(s)}&nbsp;€/h{z.stern && <PayAsterisk variante="vergleichswert" />}
+            {eur2(s)}&nbsp;€/h{sternVariante(z) && <PayAsterisk variante={sternVariante(z)!} />}
           </td>
         </tr>
       </tfoot>
@@ -136,20 +136,17 @@ export default function LohnbausteineAufklapper({
   const mitVma = liste.find(([, z]) => z.vma)?.[1];
   const alleHelfer = liste.every(([, z]) => istHelfer(z));
   const alleMitVma = liste.every(([, z]) => z.vma);
-  const zeile = einzeln
-    ? `Bis zu ${eurKurz(erste.hoechstwert)} pro Stunde: so setzt sich der Wert zusammen`
-    : "Höchstwerte je Beruf: so setzen sie sich zusammen";
   const titel = einzeln && alleHelfer ? "So setzt sich der Stundenlohn zusammen" : einzeln ? "So setzt sich der Vergleichswert zusammen" : "So setzen sich die Werte zusammen";
 
   return (
-    <details id={id} className="group mx-auto max-w-3xl rounded-[20px] border border-slate-200 bg-white text-left shadow-[0_1px_2px_rgba(15,23,42,.05)] hover:border-slate-400">
+    <details id={id} className="group rounded-[20px] border border-slate-200 bg-white text-left shadow-[0_1px_2px_rgba(15,23,42,.05)] hover:border-slate-400">
       <summary className="flex min-h-[56px] cursor-pointer list-none flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[20px] px-5 py-3.5 font-heading text-slate-900 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 [&::-webkit-details-marker]:hidden">
-        <span className="text-[15px] font-semibold md:text-[16px]">{zeile}</span>
-        <span className="inline-flex items-center gap-1.5 text-[14px] font-bold text-slate-700">
+        {/* Wie auf der Seite Pflegefachkraft: der Knopf nennt keine Zahl, die Zahl steht mit Einordnung in der Karte darueber. */}
+        <span className="text-[16px] font-bold">
           <span className="group-open:hidden">Mehr zur Vergütung – die Lohnbausteine</span>
           <span className="hidden group-open:inline">Weniger anzeigen</span>
-          <ChevronDown aria-hidden="true" className="h-5 w-5 flex-none text-slate-500 transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
         </span>
+        <ChevronDown aria-hidden="true" className="h-5 w-5 flex-none text-slate-500 transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
 
       <div className="max-w-[760px] px-5 pb-6 pt-1 text-[15px] leading-relaxed text-slate-700 md:px-8 md:pb-8">
@@ -158,9 +155,13 @@ export default function LohnbausteineAufklapper({
         {liste.map(([g, z]) => (
           <section key={g} className={einzeln ? "" : "mt-6 border-t border-slate-200 pt-5 first-of-type:border-t-0 first-of-type:pt-0"}>
             {!einzeln && (
-              <h4 className="mt-4 font-heading text-[17px] font-bold text-slate-900">
-                {namen?.[g] ?? z.bezeichnung}: bis zu {eurKurz(z.hoechstwert)}
-              </h4>
+              <>
+                <h4 className="mt-4 font-heading text-[17px] font-bold text-slate-900">{namen?.[g] ?? z.bezeichnung}</h4>
+                <p className="mt-1 text-[15px]">
+                  Bis zu <strong className="text-slate-900">{eurKurz(z.hoechstwert)}</strong>
+                  {sternVariante(z) && <PayAsterisk variante={sternVariante(z)!} />} {einordnung(z)}
+                </p>
+              </>
             )}
             <Bausteine gruppe={g} z={z} nrStart={1} />
           </section>
