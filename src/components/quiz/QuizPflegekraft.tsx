@@ -13,7 +13,8 @@ import { trackEvent } from "@/lib/analytics";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
 import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
-import LohnbausteineAufklapper from "@/components/shared/LohnbausteineAufklapper";
+import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
+import { LOHN, einordnung } from "@/data/lohnbausteine";
 import { ProgressDots, QuizShell, type AnswerMap } from "./QuizShared";
 
 interface Option { value: string; label: string; icon: string; sub?: string; }
@@ -262,9 +263,9 @@ function LeadForm({ answers, onSubmit, loading }: {
 
       {/* Goldene Regel (Owner 19.10.2026): der Hoechstwert der Profil-Vorschau mit seiner Zusammensetzung.
           Hier sieht ihn jeder — nach dem Absenden geht es direkt zur Danke-Seite. */}
-      {profil.lohngruppe && (
+      {profil.lohngruppen && (
         <div className="mb-5">
-          <LohnbausteineAufklapper gruppen={[profil.lohngruppe]} />
+          <VerguetungAbschnitt dunkel groesse="kompakt" gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
         </div>
       )}
 
@@ -359,6 +360,9 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
             <MitSternen text={headlineLines[1] ?? ""} />
           </span>
         </h2>
+        {profil.lohngruppen && /€/.test(profil.headline) && (
+          <p className="text-white/70 text-[13px] font-heading mb-1.5">{einordnung(LOHN[profil.lohngruppen[0]])}</p>
+        )}
         <p className="text-white/60 text-[14px] font-body">{profil.subline}</p>
       </div>
 
@@ -397,9 +401,9 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       </div>
 
       {/* Goldene Regel (Owner 19.10.2026): nennt das Ergebnis einen Hoechstwert, steht seine Zusammensetzung dabei. */}
-      {profil.lohngruppe && (
+      {profil.lohngruppen && (
         <div className="mb-3">
-          <LohnbausteineAufklapper gruppen={[profil.lohngruppe]} />
+          <VerguetungAbschnitt dunkel groesse="kompakt" gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
         </div>
       )}
 

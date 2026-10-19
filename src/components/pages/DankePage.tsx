@@ -29,7 +29,8 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import GradientButton from "@/components/ui/GradientButton";
 import GradientText from "@/components/ui/GradientText";
 import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
-import LohnbausteineAufklapper from "@/components/shared/LohnbausteineAufklapper";
+import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
+import { LOHN, einordnung } from "@/data/lohnbausteine";
 import {
   getProfil,
   PAIN_ANTWORTEN,
@@ -233,6 +234,10 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
         </span>
         <div className="mt-3">
           <Headline text={profil.headline} />
+          {/* Einordnung direkt an der Zahl der Ueberschrift (Owner 16.10./19.10.2026) */}
+          {profil.lohngruppen && /€/.test(profil.headline) && (
+            <p className="mt-2 font-heading font-medium text-[16px] md:text-[18px] text-slate-600">{einordnung(LOHN[profil.lohngruppen[0]])}</p>
+          )}
         </div>
         <p className="mt-3 text-[16px] text-slate-500 max-w-[520px] mx-auto leading-relaxed">
           {profil.subline}
@@ -257,9 +262,9 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
       </AnimatedSection>
 
       {/* Goldene Regel (Owner 19.10.2026): nennt das Ergebnis einen Hoechstwert, steht seine Zusammensetzung dabei. */}
-      {profil.lohngruppe && (
+      {profil.lohngruppen && (
         <AnimatedSection className="mt-6" delay={150}>
-          <LohnbausteineAufklapper gruppen={[profil.lohngruppe]} />
+          <VerguetungAbschnitt groesse="kompakt" gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
         </AnimatedSection>
       )}
 
