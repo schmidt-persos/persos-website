@@ -120,7 +120,8 @@ const breadcrumbSchema = {
       <div class="grid lg:grid-cols-[1fr_300px] gap-10 items-start">
 
         <!-- Article Content -->
-        <article id="article-content">
+        {/* min-w-0: sonst macht eine breite Tabelle die Grid-Spalte am Handy breiter als den Bildschirm (19.10.2026 gemessen: 478 px bei 390 px). */}
+        <article id="article-content" class="min-w-0">
           {/* Zusammensetzung des Persos-Hoechstwerts vor dem Artikeltext (Owner 19.10.2026: gleiche Anordnung wie die Seite Pflegefachkraft). */}
           {post.data.lohngruppen && (
             <div class="mb-10">
@@ -289,6 +290,10 @@ const breadcrumbSchema = {
 }
 .blog-prose thead tr {
   background: var(--gradient-brand);
+}
+/* Handy: breite Tabellen scrollen in sich, statt die Seite breiter als den Bildschirm zu machen. */
+@media (max-width: 767px) {
+  .blog-prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
 .blog-prose thead th {
   color: white;
