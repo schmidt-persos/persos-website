@@ -46,12 +46,19 @@ export const HOECHSTWERT: Record<string, Hoechstwert> = {
   "job-als-sozialassistent-in": { gruppe: "aph", kurz: "PH / SozAssi", wert: 20.2, stern: true },
 };
 
-/** Tatsaechlicher Bruttostundenlohn, nur fuer die strukturierten Daten (Projektleitung 02.10.2026).
- *  Steht NICHT im sichtbaren Aufklapper: GKP 27,75 € widerspricht dem Sheet (regulaer bis zu 26,50 €) —
- *  die Geschaeftsfuehrung klaert das (Owner 19.10.2026). */
-export const TATSAECHLICH: Record<string, number> = {
-  "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp": 27.75,
-  "job-als-krankenschwester-und-krankenpfleger": 27.75,
+/** Stellen, deren Google-Stellendaten (JobPosting baseSalary) einen Lohn tragen. Bis 19.10.2026 stand hier
+ *  27,75 € (Projektleitung 02.10.2026); das Owner-Sheet vom 18.10.2026 ist neuer und ersetzt den Wert.
+ *  Ins Schema geht nur der tatsaechliche Bruttostundenlohn (S-022): von Tarif bis regulaer „bis zu“ der
+ *  Sheet-Zeile — beide Betraege stehen sichtbar im Aufklapper. Der Hoechstwert mit Sternchen nie (S-026). */
+const SCHEMA_LOHN_STELLEN = [
+  "job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp",
+  "job-als-krankenschwester-und-krankenpfleger",
+];
+export const schemaLohn = (slug: string): { min: number; max: number } | undefined => {
+  const h = HOECHSTWERT[slug];
+  if (!h || !SCHEMA_LOHN_STELLEN.includes(slug)) return undefined;
+  const z = LOHN[h.gruppe];
+  return { min: z.tarif, max: z.qualifikationArt === "zulage" ? summe(z) : z.qualifikation };
 };
 
 // Jeder Hoechstwert muss genau die Summe seiner Lohnbausteine sein — sonst bricht der Build.

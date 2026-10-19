@@ -5,7 +5,7 @@ import { jobsData } from '../../data/jobsData';
 import { jobSeoTitle, jobSeoDescriptionFuer } from '@/lib/seo';
 import { stellenFaq } from '@/data/stellenFaq';
 import type { JobData } from '../../data/jobsData';
-import { TATSAECHLICH } from '@/data/gehaelter';
+import { schemaLohn } from '@/data/gehaelter';
 
 export function getStaticPaths() {
   return jobsData.map((job) => ({
@@ -32,7 +32,7 @@ const escape = (t: string) =>
   t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Nur der tatsaechliche Bruttostundenlohn darf ins Schema (S-022); der Hoechstwert mit Sternchen nie (S-026).
-const tatsaechlich = TATSAECHLICH[job.slug];
+const lohn = schemaLohn(job.slug);
 
 // Seitentitel auch als Vorschau-Titel (WhatsApp/Instagram kuerzen nach ~65 Zeichen; vorher bis 102).
 const seoTitel = jobSeoTitle(job.title, job.seoBeruf);
@@ -77,15 +77,16 @@ const jobSchema = {
   "datePosted": datePosted,
   // validThrough nur, wenn die Stelle wirklich befristet ausgeschrieben ist.
   ...(job.validThrough ? { "validThrough": job.validThrough } : {}),
-  // Nur mit tatsaechlichem Bruttostundenlohn aus src/data/gehaelter.ts (TATSAECHLICH, Einzelwert). Bis 02.10.2026 stand hier fuer alle 33 Stellen dieselbe Schaetzspanne
+  // Nur mit tatsaechlichem Bruttostundenlohn aus src/data/gehaelter.ts (schemaLohn: Tarif bis regulaer „bis zu“, Owner-Sheet 18.10.2026). Bis 02.10.2026 stand hier fuer alle 33 Stellen dieselbe Schaetzspanne
   // 2.800–6.200 €/Monat — Google verlangt „the actual base salary … (not an estimate)" und dass der
   // Betrag sichtbar auf der Seite steht (Pruefer gate-seo Punkt 5). Ohne Eintrag: Feld weglassen.
-  ...(tatsaechlich ? { "baseSalary": {
+  ...(lohn ? { "baseSalary": {
     "@type": "MonetaryAmount",
     "currency": "EUR",
     "value": {
       "@type": "QuantitativeValue",
-      "value": tatsaechlich,
+      "minValue": lohn.min,
+      "maxValue": lohn.max,
       "unitText": "HOUR"
     }
   } } : {}),
