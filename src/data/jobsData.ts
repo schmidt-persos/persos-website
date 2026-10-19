@@ -630,7 +630,7 @@ export const jobsData: JobData[] = [
     shortTitle: "FGKP Geriatrie",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
-    heroTagline: "Erfahrung in der Altenpflege • Fachweiterbildung Geriatrie • Top-Gehalt in Berlin",
+    heroTagline: "Erfahrung in der Altenpflege • Fachweiterbildung Geriatrie • Top-Gehalt* in Berlin",
     heroStats: "Geriatrie-Fachkräfte bei Persos besonders gefragt • Wunschdienstplan",
     introText: "Du hast die Fachweiterbildung Geriatrie abgeschlossen und weißt, dass ältere Menschen mehr brauchen als Grundpflege – sie brauchen Expertise. Bei Persos wirst du als Fachspezialist eingesetzt, fair bezahlt und gezielt in Berlins besten geriatrischen Einrichtungen vermittelt.",
     highlights: [
@@ -673,7 +673,7 @@ export const jobsData: JobData[] = [
     shortTitle: "FGKP Gerontopsychiatrie",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
-    heroTagline: "Psychiatrie trifft Geriatrie • Hochspezialisierte Pflege • Top Bezahlung Berlin",
+    heroTagline: "Psychiatrie trifft Geriatrie • Hochspezialisierte Pflege • Top Bezahlung* Berlin",
     heroStats: "Seltene Fachkompetenz – hohe Nachfrage • Wunschdienstplan",
     introText: "Gerontopsychiatrie ist eine der anspruchsvollsten Spezialisierungen in der Pflege. Du verstehst sowohl psychiatrische als auch geriatrische Krankheitsbilder, kannst Menschen mit Demenz, Depression oder Psychose im Alter kompetent begleiten – und weißt, dass diese Arbeit mehr Wertschätzung verdient.",
     highlights: [
@@ -716,7 +716,7 @@ export const jobsData: JobData[] = [
     shortTitle: "FGKP IMC",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
-    heroTagline: "Zwischen Normalstation und Intensiv • Hochkompetente Überwachungspflege • Top-Gehalt",
+    heroTagline: "Zwischen Normalstation und Intensiv • Hochkompetente Überwachungspflege • Top-Gehalt*",
     heroStats: "IMC-Fachkräfte in Berlin stark gesucht • Wunschdienstplan",
     introText: "Die Intermediate Care ist der anspruchsvolle Bereich zwischen Normalstation und Intensivstation. Du überwachst instabile Patienten, erkennst Verschlechterungen sofort und handelst entschieden. Deine Weiterbildung hat Gewicht – und bei Persos auch auf deinem Gehaltszettel.",
     highlights: [
@@ -759,7 +759,7 @@ export const jobsData: JobData[] = [
     shortTitle: "FGKP ITS",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
-    heroTagline: "Leben retten auf höchstem Niveau • ITS-Expertise • Premium-Gehalt Berlin",
+    heroTagline: "Leben retten auf höchstem Niveau • ITS-Expertise • Premium-Gehalt* Berlin",
     heroStats: "ITS-Fachkräfte dringend gesucht • Top-Berliner Kliniken",
     introText: "Intensivpflege ist die Königsdisziplin der Pflege. Du pflegst beatmete, polytraumatisierte und kritisch kranke Patienten auf Spezialistenniveau. Deine Weiterbildung Anästhesie und Intensivpflege hat dich geprägt – und bei Persos öffnet sie dir die Türen zu Berlins besten Intensivstationen.",
     highlights: [
@@ -888,7 +888,7 @@ export const jobsData: JobData[] = [
     shortTitle: "FGKP Onkologie",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
-    heroTagline: "Onkologische Fachpflege • Menschen in der schwersten Zeit begleiten • Top Bezahlung",
+    heroTagline: "Onkologische Fachpflege • Menschen in der schwersten Zeit begleiten • Top Bezahlung*",
     heroStats: "Onkologie-Fachkräfte Berlin stark gesucht • Wunschdienstplan",
     introText: "Onkologische Pflege ist mehr als medizinische Versorgung – du begleitest Menschen durch die vielleicht schwerste Zeit ihres Lebens. Mit deiner Fachweiterbildung Onkologie kennst du Zytostatika, Nebenwirkungsmanagement und Palliativpflege. Dein Wissen rettet nicht nur Leben – es gibt Würde.",
     highlights: [
@@ -931,7 +931,7 @@ export const jobsData: JobData[] = [
     shortTitle: "FGKP OP-Pflege",
     category: "Fachkräfte mit Weiterbildung",
     categorySlug: "fgkp",
-    heroTagline: "Präzision im OP • Instrumentieren & Circulieren • Top-Gehalt Berlin",
+    heroTagline: "Präzision im OP • Instrumentieren & Circulieren • Top-Gehalt* Berlin",
     heroStats: "OP-Pflegefachkräfte Berlin dringend gesucht • Top-OPs",
     introText: "OP-Pflege ist Präzisionsarbeit. Als Instrumentier- oder Circulations-Pflegekraft bist du integraler Teil jedes Eingriffs – deine Vorbereitung, dein Überblick und deine Fachkompetenz machen erfolgreiche Operationen erst möglich. Bei Persos wirst du für diese anspruchsvolle Arbeit entsprechend bezahlt.",
     highlights: [
