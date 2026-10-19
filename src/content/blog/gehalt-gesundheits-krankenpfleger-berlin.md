@@ -25,7 +25,7 @@ Das Thema Gehalt ist in der Pflege lange ein Tabu gewesen. Wir brechen damit –
 
 | | Festanstellung | Zeitarbeit (Persos) |
 |---|---|---|
-| Vergütung | ~3.100 € Grundgehalt | bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde |
+| Vergütung | ~3.100 € Grundgehalt | bis zu 30 €<button type="button" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde (rechnerischer Bruttovergleichswert) |
 | Nachtschicht | +30% | +30% steuerfrei |
 | Sonntagszuschlag | +35% | +35% steuerfrei |
 | Feiertagszuschlag | +100% | +100% steuerfrei |
@@ -33,7 +33,7 @@ Das Thema Gehalt ist in der Pflege lange ein Tabu gewesen. Wir brechen damit –
 | Weihnachtsgeld | Ja | Ja (TV GVP) |
 | Urlaubsgeld | Ja | Ja (TV GVP) |
 
-**Bei Persos: bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde (rechnerischer Bruttovergleichswert), dazu Zuschläge.**
+**Bei Persos: bis zu 30 €<button type="button" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde (rechnerischer Bruttovergleichswert), dazu Zuschläge.**
 
 ## Warum verdient man in der Zeitarbeit mehr?
 
@@ -54,7 +54,7 @@ Wenn du mehr als 2.900 € brutto im Monat verdienst UND keine Nacht-/Wochenendd
 
 Ruf uns an: **030 208 47 50 40**. Wir machen dir innerhalb von 24 Stunden ein konkretes Gehaltsangebot auf Basis deiner Qualifikation und deines Wunschdienstplans.
 
-> **Fazit:** Ein GKP in Berlin kann mit dem richtigen Arbeitgeber deutlich mehr als den Tariflohn verdienen – bei Persos bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde. Der Schlüssel ist Zeitarbeit mit tarifgebundenem, qualitativem Arbeitgeber.
+> **Fazit:** Ein GKP in Berlin kann mit dem richtigen Arbeitgeber deutlich mehr als den Tariflohn verdienen – bei Persos bis zu 30 €<button type="button" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde (rechnerischer Bruttovergleichswert). Der Schlüssel ist Zeitarbeit mit tarifgebundenem, qualitativem Arbeitgeber.
 
 
 ---

@@ -7,7 +7,8 @@ import BlogTableOfContents from '../../components/blog/BlogTableOfContents.tsx';
 import BlogSidebarCTA from '../../components/blog/BlogSidebarCTA.tsx';
 import BlogCard from '../../components/blog/BlogCard.tsx';
 import BjoernSection from '../../components/shared/BjoernSection.tsx';
-import LohnbausteineAufklapper from '../../components/shared/LohnbausteineAufklapper.tsx';
+import VerguetungAbschnitt from '../../components/shared/VerguetungAbschnitt.tsx';
+import { LOHN } from '@/data/lohnbausteine';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -120,14 +121,15 @@ const breadcrumbSchema = {
 
         <!-- Article Content -->
         <article id="article-content">
+          {/* Zusammensetzung des Persos-Hoechstwerts vor dem Artikeltext (Owner 19.10.2026: gleiche Anordnung wie die Seite Pflegefachkraft). */}
+          {post.data.lohngruppen && (
+            <div class="mb-10">
+              <VerguetungAbschnitt id="verguetung" groesse="kompakt" gruppen={post.data.lohngruppen} karteKlein={`Vergütung bei Persos: ${LOHN[post.data.lohngruppen[0]].bezeichnung}`} />
+            </div>
+          )}
           <div class="blog-prose">
             <Content />
           </div>
-          {post.data.lohngruppen && (
-            <div class="mt-10">
-              <LohnbausteineAufklapper gruppen={post.data.lohngruppen} />
-            </div>
-          )}
         </article>
 
         <!-- Sticky Sidebar -->
