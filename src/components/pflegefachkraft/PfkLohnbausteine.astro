@@ -3,13 +3,16 @@
  * Aufklapper „Mehr zur Vergütung – die Lohnbausteine" (Owner 16.10.2026, Beispiel 2 Pflegefachkraft).
  *
  * Erst nach dem Aufklappen stehen die echten Werte: Tarif (fester Betrag nach GVP), außertariflich (bis zu),
- * VMA (bis zu, nur bei gesetzlichen Voraussetzungen) und das Rechenbeispiel, das genau die Zahl im Hero ergibt.
+ * zusätzlicher Netto-Vorteil (bis zu, nur bei gesetzlichen Voraussetzungen) und das Rechenbeispiel, das genau die Zahl
+ * im Hero ergibt. Text 19.10.2026: Rechnung Schritt fuer Schritt (brutto · netto · nur gerechnet), dieselben Zeilen wie
+ * auf allen anderen Seiten (rechenweg in lohnbausteine.ts), Sternchen am Begriff.
  * Natives <details>: ohne JavaScript bedienbar, der Text steht im HTML. #lohnbausteine oeffnet ihn
- * (pflegefachkraft-seite.ts). Die data-lb-*-Werte liest scripts/gate-pfk-lohn.mjs (Rechnung geht auf).
+ * (pflegefachkraft-seite.ts). Die data-lb-*-Werte lesen scripts/gate-pfk-lohn.mjs und gate-lohn-alle-seiten.mjs.
  */
-import { LOHNBAUSTEINE_TEXT as T } from '@/data/pflegefachkraft-berlin';
+import { LOHNBAUSTEINE_TEXT as T, VERGLEICHSWERT } from '@/data/pflegefachkraft-berlin';
+import { LOHN, rechenweg, rechnungDaten, ART_TEXT } from '@/data/lohnbausteine';
 
-const r = T.rechnung;
+const z = LOHN.ks;
 const kurz = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 ---
 <details id={T.anker} class="pfk-lb" data-pfk-reveal>
@@ -36,17 +39,27 @@ const kurz = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2
       ))}
     </ol>
 
-    <h4 class="pfk-lb__untertitel">{r.titel}</h4>
-    <table class="pfk-lb__rechnung">
+    <h4 class="pfk-lb__untertitel">{T.rechnungTitel}</h4>
+    <table class="pfk-lb__rechnung" {...rechnungDaten('ks', z)}>
       <thead>
-        <tr><th scope="col">{r.kopf[0]}</th><th scope="col">{r.kopf[1]}</th></tr>
+        <tr><th scope="col">Bestandteil · ausgezahlt als</th><th scope="col">€ pro Stunde</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">{r.regulaer.text}</th><td data-lb-regulaer={kurz(r.regulaer.wert)}>{kurz(r.regulaer.wert)}&nbsp;€/h</td></tr>
-        <tr><th scope="row">{r.vma.text}</th><td data-lb-vma={kurz(r.vma.wert)}>+&nbsp;{kurz(r.vma.wert)}&nbsp;€/h</td></tr>
+        {rechenweg(z).map((r) => (
+          <>
+            {r.block && <tr class="pfk-lb__block"><th colspan="2" scope="colgroup">{r.block}</th></tr>}
+            <tr class:list={[{ 'pfk-lb__zwischen': r.zwischensumme }]}>
+              <th scope="row">{r.text} <span class={`pfk-lb__art pfk-lb__art--${r.art}`}>{ART_TEXT[r.art]}</span></th>
+              <td>{kurz(r.wert)}&nbsp;€</td>
+            </tr>
+          </>
+        ))}
       </tbody>
       <tfoot>
-        <tr><th scope="row">{r.summe.text}</th><td data-lb-summe={kurz(r.summe.wert)}>{kurz(r.summe.wert)}&nbsp;€/h<button type="button" class="pfk-stern" data-pfk-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert">*</button></td></tr>
+        <tr>
+          <th scope="row">= rechnerischer Bruttovergleichswert<button type="button" class="pfk-stern" data-pfk-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert">*</button><span class="pfk-lb__formel">{kurz(z.qualifikation)} € + {kurz(z.vma!.vergleichBisZu)} €</span></th>
+          <td>{kurz(VERGLEICHSWERT)}&nbsp;€</td>
+        </tr>
       </tfoot>
     </table>
 

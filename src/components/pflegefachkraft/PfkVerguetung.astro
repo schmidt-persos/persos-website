@@ -37,9 +37,14 @@ const stufen = V.bausteine.map((b, i) => ({ ...b, nr: i + 1 }));
       <div class="pfk-ver__zahl" data-pfk-reveal>
         <p class="pfk-ver__klein">{k.klein}</p>
         <p class="pfk-ver__gross"><PfkText text={k.zahl} hell /></p>
-        <p class="pfk-ver__einheit">{k.einheit}</p>
-        {/* Owner 16.10.2026: der Sternchentext steht direkt bei der Gehaltsangabe, nicht nur im Fenster. */}
-        <p class="pfk-ver__stern-text">{V.sternText}</p>
+        <p class="pfk-ver__einheit"><PfkText text={k.einheit} hell /></p>
+        {/* Owner 16.10.2026: der Sternchentext steht direkt bei der Gehaltsangabe, nicht nur im Fenster.
+            Text 19.10.2026: Ueberschrift „Wie berechnet sich …?“, Text, kursives Beispiel. */}
+        <div class="pfk-ver__stern-text">
+          {V.sternAbsaetze.map((a, i) => (
+            <p class:list={[{ 'pfk-ver__stern-titel': a.art === 'titel' }]}>{i === 0 ? '*' : ''}{a.art === 'beispiel' ? <em>{a.text}</em> : a.text}</p>
+          ))}
+        </div>
       </div>
 
       <figure class="pfk-ver__saeule" aria-labelledby="pfk-ver-schema">

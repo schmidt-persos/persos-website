@@ -12,8 +12,10 @@
  * WORTLAUT-REGELN (PERSOS_STANDARD.md:315-345), hier eingehalten:
  * - kein "fair", kein "wertschaetzend", keine Gedankenstriche als Satzzeichen
  * - LOHN (Owner 16.10.2026, „Homepage: Vergütung transparent erklärt“, Beispiel 2 Pflegefachkraft):
- *   "Bis zu 32,00 €*" = reguläre Bruttoverguetung bis zu 28,50 € + interner Vergleichswert fuer moeglichen
- *   VMA bis zu 3,50 €. Direkt an JEDER Zahl steht "rechnerischer Bruttovergleichswert" (Blickfang, § 5 UWG),
+ *   "Bis zu 32,00 €" = reguläre Bruttoverguetung bis zu 28,50 € + zusaetzlicher Netto-Vorteil als rechnerischer
+ *   Bruttovergleichswert bis zu 3,50 € (14 € ÷ 8 Std. = 1,75 € netto × 2; Text 19.10.2026, Woerter VMA/
+ *   Verpflegungsmehraufwand nie sichtbar). Direkt an JEDER Zahl steht "rechnerischer Bruttovergleichswert*" — das
+ *   Sternchen am Begriff, nicht an der Zahl (Text 19.10.2026; Blickfang, § 5 UWG),
  *   die Lohnbausteine mit allen Werten stehen im Aufklapper (LOHNBAUSTEINE). Ersetzt "Bis zu ca. 33,05 €°"
  *   (Owner 08.10.) und Bens Nein zum Aufklapper (09.10.). Gutschein/OePNV sind NICHT eingerechnet.
  *   Keiner dieser Werte steht in den strukturierten Daten (scripts/gate-pfk-lohn.mjs, gate-seo.mjs).
@@ -26,8 +28,8 @@
  * Belege der Fakten (Datei:Zeile) stehen am jeweiligen Eintrag.
  */
 import type { OrtIconName, ExtraIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
-import { STERN_TEXT } from './pflegefachkraft-stern';
-import { LOHN, TARIF_QUELLE } from './lohnbausteine';
+import { FREIGABE, STERN_TITEL, STERN_TEXT, STERN_BEISPIEL, STERN_SCHLUSS, ZUSCHLAEGE_NICHT_ENTHALTEN } from './pflegefachkraft-stern';
+import { LOHN, TARIF_QUELLE, sternAbsaetze, nettoProStunde, EINORDNUNG_FACHKRAFT_STERN, NETTO_STUNDEN_PRO_TAG, UMRECHNUNGSFAKTOR } from './lohnbausteine';
 
 export const SEITE = {
   pfad: '/pflegekraefte/pflegefachkraft/berlin',
@@ -75,10 +77,9 @@ export const LOHNBAUSTEINE = {
 
 /** Der rechnerische Bruttovergleichswert: jede "32,00 €" der Seite entsteht hier. */
 export const VERGLEICHSWERT = Math.round((LOHNBAUSTEINE.regulaerBisZu + LOHNBAUSTEINE.vmaVergleichBisZu) * 100) / 100;
-const BIS_ZU = `bis zu ${eur(VERGLEICHSWERT)}*`;
-const EINORDNUNG = 'rechnerischer Bruttovergleichswert pro Stunde';
-
-export { STERN_TEXT };
+const BIS_ZU = `bis zu ${eur(VERGLEICHSWERT)}`;
+/** Einordnung in der Karte (Reihenfolge wie 16.10.), Sternchen am Begriff (Text 19.10.2026). */
+const EINORDNUNG = 'rechnerischer Bruttovergleichswert* pro Stunde';
 
 /** Inhalt des Aufklappers "Mehr zur Vergütung – die Lohnbausteine" (Owner 16.10.2026, Beispiel 2). */
 export const LOHNBAUSTEINE_TEXT = {
@@ -101,25 +102,20 @@ export const LOHNBAUSTEINE_TEXT = {
       ],
     },
     {
-      titel: 'Verpflegungsmehraufwand (VMA)',
-      betrag: `Bis zu ${eur(LOHNBAUSTEINE.vmaTagBisZu, true)} pro Tag`,
+      /** Text 19.10.2026: „zusätzlicher Netto-Vorteil“ statt Verpflegungsmehraufwand/VMA/Pauschale.
+       *  Owner 16.10.: Bedingungen ausformulieren, ohne Annahmen; die 8 Stunden sind Gesetzestext (§ 9 Abs. 4a Satz 3 Nr. 3 EStG). */
+      titel: 'Zusätzlicher Netto-Vorteil',
+      betrag: `Bis zu ${eur(nettoProStunde(LOHN.ks))} netto pro Stunde`,
       absaetze: [
-        /** Owner 16.10.: "ausformulieren, dass bestimmte Bedingungen erfüllt sein müssen", ohne Annahmen.
-         *  Die 8 Stunden sind Gesetzestext (§ 9 Abs. 4a Satz 3 Nr. 3 EStG), keine Persos-Annahme. */
-        'Die Pauschale gibt es nur, wenn bestimmte Bedingungen erfüllt sind, zum Beispiel eine beruflich veranlasste Tätigkeit außerhalb der Wohnung und der ersten Tätigkeitsstätte mit einer Abwesenheit von mehr als 8 Stunden am Tag (§ 9 Abs. 4a EStG).',
-        'Bei Vorliegen der gesetzlichen Voraussetzungen können Verpflegungspauschalen steuerfrei erstattet werden. Ob und in welcher Höhe ein Anspruch besteht, hängt unter anderem von der konkreten beruflichen Auswärtstätigkeit und den gesetzlichen Voraussetzungen ab.',
-        `Für unseren internen Bruttovergleich verwenden wir hierfür einen rechnerischen Vergleichswert von bis zu ${eur(LOHNBAUSTEINE.vmaVergleichBisZu)} pro Stunde. Dieser Wert ist keine zusätzliche reguläre Bruttovergütung und kein garantierter Stundenanspruch.`,
+        `Den Netto-Vorteil gibt es nur, wenn bestimmte Bedingungen erfüllt sind, zum Beispiel eine beruflich veranlasste Tätigkeit außerhalb der Wohnung und der ersten Tätigkeitsstätte mit einer Abwesenheit von mehr als 8 Stunden am Tag${FREIGABE.PARAGRAF ? ' (§ 9 Abs. 4a EStG)' : ''}.`,
+        `Er beträgt bis zu ${eur(LOHNBAUSTEINE.vmaTagBisZu)} netto pro Arbeitstag, bei einem ${NETTO_STUNDEN_PRO_TAG}-Stunden-Dienst also bis zu ${eur(nettoProStunde(LOHN.ks))} netto pro Stunde. Ob und in welcher Höhe er entsteht, hängt vom konkreten Einsatz ab.`,
+        `Um ihn mit regulärem Bruttolohn vergleichbar zu machen, rechnen wir ihn mit dem Faktor ${UMRECHNUNGSFAKTOR} in einen rechnerischen Bruttovergleichswert von bis zu ${eur(LOHNBAUSTEINE.vmaVergleichBisZu)} pro Stunde um. Dieser Wert ist keine zusätzliche reguläre Bruttovergütung und kein garantierter Stundenanspruch.`,
       ],
     },
   ],
-  rechnung: {
-    titel: 'Rechenbeispiel',
-    kopf: ['Vergütungsbestandteil', 'Vergleichswert'],
-    regulaer: { text: 'Mögliche reguläre Bruttovergütung', wert: LOHNBAUSTEINE.regulaerBisZu },
-    vma: { text: 'Interner Vergleichswert für möglichen VMA', wert: LOHNBAUSTEINE.vmaVergleichBisZu },
-    summe: { text: 'Rechnerischer Bruttovergleichswert', wert: VERGLEICHSWERT },
-  },
-  wichtig: `Die tatsächliche Gesamtvergütung kann abweichen. Der Verpflegungsmehraufwand wird nur bei Vorliegen der gesetzlichen Voraussetzungen und abhängig vom jeweiligen Einsatz berücksichtigt. Der rechnerische Vergleichswert von ${eur(VERGLEICHSWERT)}/h ist daher weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`,
+  /** Rechnung Schritt fuer Schritt: rechenweg(LOHN.ks) aus lohnbausteine.ts (eine Quelle mit allen anderen Seiten). */
+  rechnungTitel: 'Rechenbeispiel',
+  wichtig: `Die tatsächliche Gesamtvergütung kann abweichen. Der Netto-Vorteil entsteht nur bei Vorliegen der gesetzlichen Voraussetzungen und abhängig vom jeweiligen Einsatz. Der rechnerische Bruttovergleichswert von ${eur(VERGLEICHSWERT)}/h ist daher weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`,
   benefitsTitel: 'Weitere Benefits',
   benefits:
     'ÖPNV-Zuschüsse, Fahrtkostenzuschüsse oder Gutscheine können abhängig von der individuellen Vereinbarung und den jeweils geltenden Voraussetzungen zusätzlich gewährt werden. Sie sind in diesem Vergleichswert nicht eingerechnet.',
@@ -139,10 +135,12 @@ export const HERO = {
    *  Die Einordnung steht direkt an der Zahl (Blickfang, § 5 UWG); "in Berlin" steht schon im Titel.
    *  `*` = Sternchen mit dem Hinweis zum rechnerischen Bruttovergleichswert. */
   pitch: {
-    betrag: `Bis zu ${eur(VERGLEICHSWERT)}*`,
+    /** Text 19.10.2026: kein Sternchen an der Zahl; es steht im Satz am Begriff „Bruttovergleichswert“. */
+    betrag: `Bis zu ${eur(VERGLEICHSWERT)}`,
     wert: VERGLEICHSWERT,
-    satz: 'pro Stunde (rechnerischer Bruttovergleichswert) für examinierte Pflegefachkräfte.',
-    argumente: ['Außertarifliche Vergütung', 'steuerfreie Zusatzleistungen', 'attraktive Zuschläge'],
+    satz: `${EINORDNUNG_FACHKRAFT_STERN} für examinierte Pflegefachkräfte.`,
+    /** Text 19.10.2026: „zusätzlicher Netto-Vorteil“ statt „steuerfreie Zusatzleistungen“ (gleicher Baustein, ein Wort). */
+    argumente: ['Außertarifliche Vergütung', 'zusätzlicher Netto-Vorteil', 'attraktive Zuschläge'],
   },
   ctaPrimaer: { text: 'Jetzt als Pflegefachkraft bewerben', href: '#bewerbung' },
   /** Wortgleich mit dem Seitenstil unter dem Hero-CTA. */
@@ -178,9 +176,9 @@ export const START = {
   h2: 'So arbeitest du bei Persos.',
   /** Wer-ist-Persos-Satz (GEO/AEO): Firma, Art, Ort, Beruf in einem Absatz, frueh auf der Seite. */
   unterzeile:
-    `Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du sagst uns, wann du arbeiten möchtest, wir planen danach, und jede Minute wird bezahlt. Dazu ${BIS_ZU} pro Stunde als rechnerischer Bruttovergleichswert.`,
+    `Persos Personal ist ein Personaldienstleister für Pflege in Berlin. Als Pflegefachfrau, Pflegefachmann oder examinierte/r Gesundheits- und Krankenpfleger/in bist du bei uns angestellt und arbeitest in Krankenhäusern, Pflegeheimen und ambulanten Diensten. Du sagst uns, wann du arbeiten möchtest, wir planen danach, und jede Minute wird bezahlt. Dazu ${BIS_ZU} pro Stunde als rechnerischer Bruttovergleichswert*.`,
   karten: [
-    { icon: 'coins', titel: 'Vergütung', text: `B${BIS_ZU.slice(1)} pro Stunde, rechnerischer Bruttovergleichswert.` },
+    { icon: 'coins', titel: 'Vergütung', text: `B${BIS_ZU.slice(1)} pro Stunde, rechnerischer Bruttovergleichswert*.` },
     { icon: 'calendar', titel: 'Wunschdienstplan', text: 'Du sagst, wann du arbeitest. Kein Einspringen ohne dein Ja.' },
     { icon: 'map-pin', titel: 'Einsatzorte', text: 'Krankenhaus, Pflegeheim, ambulant oder Intensiv, möglichst nah an deinem Zuhause.' },
     /** Disposition rund um die Uhr: Owner bestaetigt 08.10.2026. */
@@ -212,7 +210,7 @@ export const BENTO = {
       icon: 'coins',
       titel: 'Außertarifliche Vergütung',
       /** Owner 16.10.: Zuschlaege sind im Vergleichswert NICHT enthalten, deshalb "zusaetzlich" statt "mit". */
-      text: `B${BIS_ZU.slice(1)} pro Stunde als rechnerischer Bruttovergleichswert. Zuschläge für Nacht-, Sonn- und Feiertagsdienste kommen zusätzlich dazu.`,
+      text: `B${BIS_ZU.slice(1)} pro Stunde als rechnerischer Bruttovergleichswert*. Zuschläge für Nacht-, Sonn- und Feiertagsdienste kommen zusätzlich dazu.`,
     },
     {
       id: 'einsatz',
@@ -255,11 +253,12 @@ export const VERGUETUNG = {
     zahl: HERO.pitch.betrag,
     einheit: EINORDNUNG,
   },
-  sternText: `*${STERN_TEXT}`,
+  /** Text 19.10.2026: Ueberschrift „Wie berechnet sich …?“, Text, kursives Beispiel (sichtbar unter der Zahl). */
+  sternAbsaetze: sternAbsaetze(LOHN.ks),
   /** Von unten nach oben in der Saeule (Owner-Modell 16.10.); Zuschlaege sind KEIN Baustein, sie kommen zusaetzlich. */
   bausteine: [
     { kurz: 'Reguläre Vergütung', lang: 'Reguläre Bruttovergütung', text: 'Tariflohn nach GVP plus außertarifliche Vergütung nach Qualifikation und Berufserfahrung.' },
-    { kurz: 'Vergleichswert VMA', lang: 'Interner Vergleichswert für möglichen Verpflegungsmehraufwand', text: 'Nur bei Vorliegen der gesetzlichen Voraussetzungen.' },
+    { kurz: 'Netto-Vorteil', lang: 'Zusätzlicher Netto-Vorteil', text: 'Als rechnerischer Bruttovergleichswert eingerechnet. Nur bei Vorliegen der gesetzlichen Voraussetzungen.' },
     { kurz: 'Weitere Leistungen', lang: 'Weitere Leistungen', text: 'ÖPNV-Zuschuss oder Gutscheine möglich, nicht eingerechnet.' },
   ],
   schema: 'Schematische Darstellung',
@@ -390,10 +389,11 @@ export const FAQ = {
   eintraege: [
     {
       frage: 'Wie viel verdiene ich als Pflegefachkraft bei Persos?',
+      /** Text 19.10.2026 (Formulierungsvorschlag Benjamin Haass), wörtlich; Beträge aus dem Sheet. */
       antwort:
-        `B${BIS_ZU.slice(1)} pro Stunde als rechnerischer Bruttovergleichswert. Er setzt sich aus der regulären Bruttovergütung von bis zu ${eur(LOHNBAUSTEINE.regulaerBisZu)} und einem internen Vergleichswert von bis zu ${eur(LOHNBAUSTEINE.vmaVergleichBisZu)} für möglichen Verpflegungsmehraufwand zusammen. Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld kommen zusätzlich dazu. Alle Lohnbausteine stehen im Abschnitt „Dein Einkommen“. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.`,
+        `B${BIS_ZU.slice(1)} rechnerischer Bruttovergleichswert* pro Stunde. Dieser setzt sich aus einer regulären Bruttovergütung von bis zu ${eur(LOHNBAUSTEINE.regulaerBisZu)} und einem zusätzlichen Netto-Vorteil zusammen, dessen rechnerischer Bruttovergleichswert bis zu ${eur(LOHNBAUSTEINE.vmaVergleichBisZu)} pro Stunde beträgt. Nacht-, Sonntags- und Feiertagszuschläge sowie Urlaubs- und Weihnachtsgeld kommen zusätzlich hinzu. Alle Vergütungsbestandteile werden im Abschnitt „Dein Einkommen“ erläutert. Vor der Unterschrift erhältst du eine individuelle Gehaltssimulation.`,
       schemaAntwort:
-        'Deine reguläre Vergütung besteht aus der tariflichen Grundvergütung nach GVP und einer außertariflichen Vergütung nach Qualifikation und Berufserfahrung. Bei Vorliegen der gesetzlichen Voraussetzungen kommt Verpflegungsmehraufwand hinzu, außerdem Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld. Vor der Unterschrift bekommst du eine klare Gehaltssimulation.',
+        'Deine reguläre Vergütung besteht aus der tariflichen Grundvergütung nach GVP und einer außertariflichen Vergütung nach Qualifikation und Berufserfahrung. Bei Vorliegen der gesetzlichen Voraussetzungen kann ein zusätzlicher Netto-Vorteil hinzukommen, außerdem Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld. Vor der Unterschrift erhältst du eine individuelle Gehaltssimulation.',
     },
     {
       id: 'faq-wunschdienstplan',
@@ -444,9 +444,10 @@ export const FAQ = {
         'In Berliner Krankenhäusern, Pflegeheimen, ambulanten Diensten und in der Intensivpflege. Wohnortnahe Einsätze haben Vorrang. Wenn du ein festes Team möchtest, sind auch Dauereinsätze über mehrere Monate möglich.',
     },
     {
-      frage: 'Was bedeutet „rechnerischer Bruttovergleichswert“?',
-      antwort:
-        'Er rechnet zur regulären Bruttovergütung einen internen Vergleichswert für möglichen Verpflegungsmehraufwand hinzu. Er ist kein ausgezahlter Bruttostundenlohn und keine Garantie für jede Stunde.',
+      /** Text 19.10.2026: ersetzt „Was bedeutet …?“, Antwort = Sternchentext. */
+      frage: STERN_TITEL,
+      antwort: [STERN_TEXT, STERN_BEISPIEL, STERN_SCHLUSS, ...(FREIGABE.ZUSCHLAEGE_SATZ ? [ZUSCHLAEGE_NICHT_ENTHALTEN] : [])].join(' '),
+      schemaAntwort: [STERN_TEXT, STERN_SCHLUSS].join(' '),
     },
   ] satisfies FaqEintrag[],
 } as const;
