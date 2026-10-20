@@ -80,7 +80,8 @@ const STERN_FACHKRAFT = 'Wie berechnet sich der rechnerische Bruttovergleichswer
 const STERN_BEISPIEL = 'Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht';
 /** Text 19.10.2026: diese Woerter stehen auf keiner Seite. */
 const ALTE_WOERTER = /Verpflegung\w*|\bVMA\b|Mehraufwand/g;
-const STERN_HELFER = '16,08 € Tarif (GVP-Entgeltgruppe 2b) plus bis zu 4,12 € Zulage';
+/** Satz der GF-Vorlage 16.10.2026; steht je Aufklapper genau einmal (Owner 20.10.2026: nichts doppelt). */
+const ZUSCHLAEGE = 'Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld gemäß den geltenden tariflichen Regelungen sind nicht enthalten';
 
 function cent(n) { return Math.round(n * 100); }
 const zahl = (s) => (s == null ? NaN : Number(String(s).replace(/\./g, '').replace(',', '.')));
@@ -190,8 +191,7 @@ for (const { route, datei } of seiten) {
   // (4) Alte, falsche Zahlen.
   for (const v of VERBOTEN) if (text.includes(v)) befund(route, `veraltete Zahl „${v}“`);
 
-  // Runde 2 (Owner 19.10.2026): Hierarchie der Seite Pflegefachkraft auf jeder Seite mit Hoechstsatz —
-  // Zahl · Einordnung · Sternchen, Sternchentext sichtbar, Abschnitt „So setzt sich deine Verguetung zusammen“ oben.
+  // Runde 2 (Owner 19.10.2026): auf jeder Seite mit Hoechstsatz Zahl · Einordnung · Sternchen, Verguetung oben (8).
   // (5) Einordnung direkt an der Zahl: Fachkraft-Werte „rechnerischer Bruttovergleichswert“; Helfer-Werte sind echter Lohn
   // (16,08 + 4,12 bzw. 15,67 + 2,13, ohne VMA) → „brutto pro Stunde“ und nie „Vergleichswert“.
   for (const m of text.matchAll(/bis zu (\d{1,2}(?:,\d{2})?) ?€/gi)) {
@@ -201,10 +201,35 @@ for (const { route, datei } of seiten) {
     if (HELFER.has(c) && (!/brutto pro St(?:unde|d\.)/.test(danach) || /Vergleichswert/i.test(danach.slice(0, 70)))) befund(route, `„${m[0]}“: Helfer-Lohn braucht „brutto pro Stunde“, kein „Vergleichswert“`);
   }
 
-  // (6) Der passende Sternchentext steht sichtbar auf der Seite (Owner 16.10.: „direkt bei der Gehaltsangabe“).
+  // Owner 20.10.2026 (Vorgabe GF 14.10.): Summe oben, darunter EIN Knopf „Mehr zur Vergütung – die Lohnbausteine“, erst nach
+  // dem Klick Erklaerung + Zusammensetzung — nichts davon offen daneben (die alte Fassung mit Karte, Saeule und offenem
+  // Sternchentext liegt in der Sicherung lohn-runde3-block). Lohn-Aufklapper = <details> mit einer Rechnung (data-lb-summe).
   const werteAufSeite = new Set([...text.matchAll(/bis zu (\d{1,2}(?:,\d{2})?) ?€/gi)].map((m) => cent(zahl(m[1]))));
-  if ([...werteAufSeite].some((c) => FACHKRAFT.has(c)) && !(text.includes(STERN_FACHKRAFT) && text.includes(STERN_BEISPIEL))) befund(route, 'Sternchentext „Wie berechnet sich …?“ mit Beispiel 1,75 € nicht sichtbar');
-  if (werteAufSeite.has(2020) && !text.includes(STERN_HELFER)) befund(route, 'Sternchentext Helfer („16,08 € Tarif …“) nicht sichtbar');
+  const lohnAufklapper = [...html.matchAll(/<details\b[\s\S]*?<\/details>/g)].map((m) => m[0]).filter((d) => d.includes('data-lb-summe'));
+  const draussen = sichtbar(html.replace(/<details\b[\s\S]*?<\/details>/g, ' '));
+
+  // (6) Der Fachkraft-Sternchentext (Text 19.10.2026, Titel + Beispiel) steht im Lohn-Aufklapper und nie offen ausserhalb.
+  if ([...werteAufSeite].some((c) => FACHKRAFT.has(c)) && !lohnAufklapper.some((d) => { const t = sichtbar(d); return t.includes(STERN_FACHKRAFT) && t.includes(STERN_BEISPIEL); }))
+    befund(route, 'Sternchentext „Wie berechnet sich …?“ mit Beispiel 1,75 € fehlt im Aufklapper');
+  if (draussen.includes(STERN_FACHKRAFT) || draussen.includes(STERN_BEISPIEL)) befund(route, 'Sternchentext steht offen außerhalb des Aufklappers (doppelt)');
+
+  // (14) Kein offener Block: keine Karte mit Sternchentext, keine Saeule ① ② ③; der Zuschlaege-Satz je Aufklapper genau einmal;
+  // /links ein Knopf fuer alle Karten.
+  const block = html.match(/class="[^"]*\b(va__karte|va__saeule|va__stern-text|pfk-ver__saeule|pfk-ver__stern-text)\b/);
+  if (block) befund(route, `offener Block „${block[1]}“ neben dem Aufklapper`);
+  for (const d of lohnAufklapper) {
+    const n = sichtbar(d).split(ZUSCHLAEGE).length - 1;
+    if (n !== 1) befund(route, `Zuschläge-Satz ${n}× in einem Aufklapper (soll 1×)`);
+  }
+  if (route === '/links/' && lohnAufklapper.length !== 1) befund(route, `${lohnAufklapper.length} Lohn-Aufklapper (soll einer für alle Karten)`);
+
+  // (15) Fuer Google lesbar: Text im ausgelieferten HTML, Frage und Zusammensetzung als echte Ueberschriften, Sprungadresse.
+  for (const d of lohnAufklapper) {
+    const h3 = [...d.matchAll(/<h3\b[\s\S]*?<\/h3>/g)].map((m) => sichtbar(m[0]));
+    if (sichtbar(d).includes(STERN_FACHKRAFT) && !h3.some((h) => h.includes(STERN_FACHKRAFT))) befund(route, '„Wie berechnet sich …?“ im Aufklapper ist keine Überschrift (h3)');
+    if (!h3.some((h) => /So setz(t|en) sich/.test(h))) befund(route, '„So setzt sich … zusammen“ im Aufklapper ist keine Überschrift (h3)');
+  }
+  if (lohnAufklapper.length && (html.match(/<details[^>]*id="lohnbausteine"/g) ?? []).length !== 1) befund(route, 'Sprungadresse #lohnbausteine fehlt oder doppelt');
 
   // (7) Das Sternchen an einer Zahl oeffnet den passenden Hinweis.
   if (/data-pay-stern="vergleichswert"/.test(html)) befund(route, 'alter Hinweis „vergleichswert“ (GF-OTA-Fussnote) noch verlinkt');

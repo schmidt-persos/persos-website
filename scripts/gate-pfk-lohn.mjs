@@ -75,9 +75,13 @@ punkt(!!aufklapper && !fehlend.length, `Owner-Werte im Aufklapper (fehlend: ${fe
 punkt(/Entgeltgruppe 5/.test(aufText) && /personaldienstleister\.de/.test(aufklapper), 'Tarif mit Entgeltgruppe und Quelle');
 punkt(/Mehr zur Vergütung/.test(aufText), 'Knopf „Mehr zur Vergütung – die Lohnbausteine“');
 
-// (e) Sternchentext (Text 19.10.) steht sichtbar im Gehaltsabschnitt, die alten Woerter nirgends.
-punkt(/Wie berechnet sich der rechnerische Bruttovergleichswert\?/.test(text) && /Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht/.test(text),
-  'Sternchentext „Wie berechnet sich …?“ mit Beispiel sichtbar');
+// (e) Owner 20.10.2026: Summe oben, ein Knopf, erst dann Erklaerung + Zusammensetzung. Der Sternchentext (Text 19.10.)
+// steht im Aufklapper, nie offen daneben (Karte mit Sternchentext und Saeule: Sicherung lohn-runde3-block); alte Woerter nirgends.
+punkt(/Wie berechnet sich der rechnerische Bruttovergleichswert\?/.test(aufText) && /Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht/.test(aufText),
+  'Sternchentext „Wie berechnet sich …?“ mit Beispiel im Aufklapper');
+const draussen = ohneSkripte.replace(/<details[\s\S]*?<\/details>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ');
+punkt(!/Wie berechnet sich der rechnerische Bruttovergleichswert\?|Ein zusätzlicher Netto-Vorteil von 1,75 €/.test(draussen) && !/pfk-ver__(saeule|stern-text)/.test(html),
+  'kein offener Block: Sternchentext und Säule nicht außerhalb des Aufklappers');
 const alt = text.match(/Verpflegung\w*|\bVMA\b|Mehraufwand/g) ?? [];
 punkt(!alt.length, `keine alten Wörter (Verpflegung…/VMA/Mehraufwand: ${alt.length}×)`);
 
