@@ -5,59 +5,19 @@
  * Farben aus den Tokens in global.css; Schrift wie .pfk-h2.
  */
 
-.pfk-ver__raster { display: grid; gap: 20px; }
-@media (min-width: 900px) { .pfk-ver__raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: stretch; } }
-
-/* Zahl: dunkle Flaeche mit weisser Schrift (Kontrast > 7:1) */
-.pfk-ver__zahl {
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 28px 24px; border-radius: 28px; color: #fff;
-  background: radial-gradient(120% 90% at 0% 0%, hsl(var(--sky-500)) 0%, hsl(var(--blue-600)) 55%, hsl(222 60% 24%) 100%);
-  box-shadow: 0 24px 48px -28px hsl(var(--blue-600) / .7);
+/* Owner 20.10.2026: schmale Zahl-Zeile, darunter im selben Kasten der Knopf „Mehr zur Vergütung – die Lohnbausteine".
+   Erst nach dem Klick Erklaerung + Zusammensetzung. Fruehere Karte + Saeule: Sicherung lohn-runde3-block. */
+.pfk-ver__kasten {
+  max-width: 880px; overflow: hidden; border-radius: 20px; background: #fff;
+  border: 1px solid hsl(var(--slate-200)); box-shadow: 0 1px 2px rgba(15,23,42,.05);
 }
-@media (min-width: 768px) { .pfk-ver__zahl { padding: 40px 36px; } }
-.pfk-ver__klein { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.85); }
-.pfk-ver__gross {
-  margin-top: 14px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800;
-  font-size: 32px; line-height: 1.05; letter-spacing: -0.03em; color: #fff;
-  white-space: nowrap; /* „€" nie allein in der naechsten Zeile (Handy 390 px gemessen) */
-}
-@media (min-width: 420px) { .pfk-ver__gross { font-size: 38px; } }
-@media (min-width: 768px) { .pfk-ver__gross { font-size: 52px; } }
-.pfk-ver__einheit { margin-top: 6px; font-size: 18px; font-weight: 500; color: rgba(255,255,255,.92); }
-.pfk-ver__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.pfk-ver__chips li {
-  padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff;
-  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28);
-}
-
-/* Saeule: drei Stufen, das Fundament unten. DOM-Reihenfolge 1 → 3 (Lesereihenfolge), Anzeige von unten nach oben. */
-.pfk-ver__saeule {
-  margin: 0; padding: 20px; border-radius: 28px;
-  background: linear-gradient(180deg, hsl(213 70% 96%) 0%, hsl(213 70% 98%) 100%);
-  border: 1px solid hsl(213 65% 92%);
-  display: flex; flex-direction: column; justify-content: flex-end;
-}
-@media (min-width: 768px) { .pfk-ver__saeule { padding: 28px; } }
-.pfk-ver__stufen { display: flex; flex-direction: column-reverse; gap: 10px; }
-.pfk-ver__stufe {
-  display: flex; gap: 14px; align-items: flex-start;
-  padding: 16px 18px; border-radius: 18px; background: #fff;
-  border: 1px solid hsl(var(--slate-200));
-  box-shadow: 0 1px 2px rgba(15,23,42,.04);
-}
-.pfk-ver__stufe--2 { border-color: hsl(var(--sky-200)); }
-.pfk-ver__stufe--3 { border-color: hsl(var(--orange-400)); background: linear-gradient(180deg, #fff 0%, hsl(var(--orange-50)) 100%); }
-.pfk-ver__nr {
-  flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px;
-  font-weight: 700; font-size: 14px; color: #fff; background: hsl(var(--sky-500));
-}
-.pfk-ver__stufe--1 .pfk-ver__nr { background: hsl(var(--slate-700)); }
-.pfk-ver__stufe--3 .pfk-ver__nr { background: hsl(var(--orange-500)); }
-.pfk-ver__stufe-text { display: grid; gap: 4px; }
-.pfk-ver__stufe-text strong { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 16px; color: hsl(var(--slate-900)); }
-.pfk-ver__stufe-text span { font-size: 14px; line-height: 1.55; color: hsl(var(--slate-700)); }
-.pfk-ver__schema { margin-top: 12px; font-size: 12px; color: hsl(var(--slate-500)); text-align: right; }
+.pfk-ver__zahl { padding: 18px 20px 16px; }
+@media (min-width: 768px) { .pfk-ver__zahl { padding: 22px 32px 18px; } }
+.pfk-ver__klein { font-size: 13px; font-weight: 600; color: hsl(var(--slate-500)); }
+.pfk-ver__zeile { margin-top: 4px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; color: hsl(var(--slate-900)); }
+@media (min-width: 768px) { .pfk-ver__zeile { font-size: 20px; } }
+.pfk-ver__betrag { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: hsl(var(--blue-600)); white-space: nowrap; }
+@media (min-width: 768px) { .pfk-ver__betrag { font-size: 24px; } }
 
 /* Dein Paket */
 .pfk-ver__paket { margin-top: 48px; }
@@ -95,11 +55,6 @@
 .pfk-xi-stiel { stroke: hsl(142 45% 38%); }
 .pfk-xi-blattflaeche { fill: hsl(142 55% 88%); stroke: hsl(142 45% 38%); }
 
-/* Sichtbarer Sternchentext direkt unter der Zahl (Owner 16.10.2026) */
-.pfk-ver__stern-text { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.22); font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.88); }
-.pfk-ver__stern-text p + p { margin-top: 8px; }
-.pfk-ver__stern-titel { font-weight: 700; color: #fff; }
-
 /* Aufklapper „Mehr zur Vergütung – die Lohnbausteine" (Owner 16.10.2026) */
 .pfk-lb { margin-top: 20px; border-radius: 20px; background: #fff; border: 1px solid hsl(var(--slate-200)); box-shadow: 0 1px 2px rgba(15,23,42,.05); }
 @media (min-width: 768px) { .pfk-lb { margin-top: 28px; } }
@@ -114,6 +69,17 @@
 .pfk-lb__knopf:active { transform: translateY(1px); }
 .pfk-lb__knopf:focus-visible { outline: 2px solid hsl(var(--sky-500)); outline-offset: 2px; }
 .pfk-lb:hover { border-color: hsl(var(--slate-400)); }
+.pfk-lb--angehaengt { margin-top: 0; border: 0; border-top: 1px solid hsl(var(--slate-200)); border-radius: 0; box-shadow: none; }
+@media (min-width: 768px) { .pfk-lb--angehaengt { margin-top: 0; } }
+.pfk-lb--angehaengt .pfk-lb__knopf { border-radius: 0; padding-left: 20px; padding-right: 20px; }
+@media (min-width: 768px) { .pfk-lb--angehaengt .pfk-lb__knopf { padding-left: 32px; padding-right: 32px; } }
+.pfk-lb--angehaengt .pfk-lb__knopf:focus-visible { outline-offset: -2px; }
+/* Erklaerung (Sternchentext Text 19.10.) als erster Teil des offenen Bereichs */
+.pfk-lb__erklaerung { padding: 16px; border-radius: 16px; background: hsl(var(--slate-50)); font-size: 14px; line-height: 1.6; }
+@media (min-width: 768px) { .pfk-lb__erklaerung { padding: 16px 20px; } }
+.pfk-lb__erklaerung p { margin-top: 8px; }
+.pfk-lb__erklaerung-titel { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; font-size: 16px; color: hsl(var(--slate-900)); }
+.pfk-lb__erklaerung + .pfk-lb__titel { margin-top: 24px; }
 .pfk-lb__offen { display: none; }
 .pfk-lb[open] .pfk-lb__zu { display: none; }
 .pfk-lb[open] .pfk-lb__offen { display: inline; }

@@ -253,15 +253,9 @@ export const VERGUETUNG = {
     zahl: HERO.pitch.betrag,
     einheit: EINORDNUNG,
   },
-  /** Text 19.10.2026: Ueberschrift „Wie berechnet sich …?“, Text, kursives Beispiel (sichtbar unter der Zahl). */
+  /** Text 19.10.2026: Ueberschrift „Wie berechnet sich …?“, Text, kursives Beispiel — im Aufklapper (erst nach dem Klick,
+   *  Owner 20.10.2026). Die fruehere Saeule (bausteine, schema) ist gesichert: Markierung lohn-runde3-block. */
   sternAbsaetze: sternAbsaetze(LOHN.ks),
-  /** Von unten nach oben in der Saeule (Owner-Modell 16.10.); Zuschlaege sind KEIN Baustein, sie kommen zusaetzlich. */
-  bausteine: [
-    { kurz: 'Reguläre Vergütung', lang: 'Reguläre Bruttovergütung', text: 'Tariflohn nach GVP plus außertarifliche Vergütung nach Qualifikation und Berufserfahrung.' },
-    { kurz: 'Netto-Vorteil', lang: 'Zusätzlicher Netto-Vorteil', text: 'Als rechnerischer Bruttovergleichswert eingerechnet. Nur bei Vorliegen der gesetzlichen Voraussetzungen.' },
-    { kurz: 'Weitere Leistungen', lang: 'Weitere Leistungen', text: 'ÖPNV-Zuschuss oder Gutscheine möglich, nicht eingerechnet.' },
-  ],
-  schema: 'Schematische Darstellung',
   /**
    * „Dein Paket" (Runde 4): jedes Extra eine Karte. Keine Betraege. Belege: jobsData.ts
    * expandableBenefits (GKP), BVG-Abo, BENTO.navy + PERSOS_STANDARD.md:335 (jede Minute, TV GVP).

@@ -9,13 +9,23 @@
  * Natives <details>: ohne JavaScript bedienbar, der Text steht im HTML. #lohnbausteine oeffnet ihn
  * (pflegefachkraft-seite.ts). Die data-lb-*-Werte lesen scripts/gate-pfk-lohn.mjs und gate-lohn-alle-seiten.mjs.
  */
-import { LOHNBAUSTEINE_TEXT as T, VERGLEICHSWERT } from '@/data/pflegefachkraft-berlin';
+import { LOHNBAUSTEINE_TEXT as T, VERGLEICHSWERT, VERGUETUNG } from '@/data/pflegefachkraft-berlin';
 import { LOHN, rechenweg, rechnungDaten, ART_TEXT } from '@/data/lohnbausteine';
+import { ZUSCHLAEGE_NICHT_ENTHALTEN } from '@/data/pflegefachkraft-stern';
 
+interface Props {
+  /** Im Kasten unter der Zahl-Zeile (PfkVerguetung, Owner 20.10.2026): ohne eigenen Rahmen. */
+  angehaengt?: boolean;
+}
+const { angehaengt = false } = Astro.props;
 const z = LOHN.ks;
 const kurz = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Owner 20.10.2026: erst nach dem Klick die Erklaerung (Sternchentext Text 19.10., dieselbe Quelle wie das Hinweis-Fenster),
+// dann die Zusammensetzung. Der Zuschlaege-Satz steht im offenen Teil genau einmal.
+const [erklaerungTitel, ...erklaerung] = VERGUETUNG.sternAbsaetze;
+const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE_NICHT_ENTHALTEN);
 ---
-<details id={T.anker} class="pfk-lb" data-pfk-reveal>
+<details id={T.anker} class:list={['pfk-lb', { 'pfk-lb--angehaengt': angehaengt }]} data-pfk-reveal={angehaengt ? undefined : ''}>
   <summary class="pfk-lb__knopf">
     <span class="pfk-lb__zu">{T.knopfZu}</span>
     <span class="pfk-lb__offen">{T.knopfOffen}</span>
@@ -23,6 +33,10 @@ const kurz = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2
   </summary>
 
   <div class="pfk-lb__inhalt">
+    <div class="pfk-lb__erklaerung">
+      <h3 class="pfk-lb__erklaerung-titel"><span aria-hidden="true">*</span>{erklaerungTitel.text}</h3>
+      {erklaerung.map((a) => <p>{a.art === 'beispiel' ? <em>{a.text}</em> : a.text}</p>)}
+    </div>
     <h3 class="pfk-lb__titel">{T.titel}</h3>
     <ol class="pfk-lb__punkte">
       {T.punkte.map((p, i) => (
@@ -63,7 +77,7 @@ const kurz = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2
       </tfoot>
     </table>
 
-    <p class="pfk-lb__wichtig"><strong>Wichtig:</strong> {T.wichtig}</p>
+    <p class="pfk-lb__wichtig"><strong>Wichtig:</strong> {T.wichtig}{!zuschlaegeErklaert && ` ${ZUSCHLAEGE_NICHT_ENTHALTEN}`}</p>
     <p class="pfk-lb__benefits"><strong>{T.benefitsTitel}:</strong> {T.benefits}</p>
   </div>
 </details>
