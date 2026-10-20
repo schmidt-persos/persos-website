@@ -4,7 +4,7 @@
 // Danke-Seite rendert React erst im Browser; ohne diesen Pruefer waeren sie die einzigen Lohn-Bildschirme ohne Messung.
 // Geprueft wird am fertigen Bildschirm: Profil Krankenpflege (30 € und Pflegefachmann/-frau 27 €) und Altenpflege (28 €)
 // — Rechnung = Sheet, Sternchen am Begriff „Bruttovergleichswert“, keine Woerter VMA/Verpflegungsmehraufwand,
-// Sternchentext „Wie berechnet sich …?“ sichtbar.
+// Sternchentext „Wie berechnet sich …?“ im Aufklapper, nie offen daneben (Owner 20.10.2026).
 //
 //   node scripts/gate-lohn-quiz.mjs [--dist <ordner>] [--chrome <pfad>]
 // Exit: 0 sauber · 1 konnte nicht laufen · 2 gefallen (Vorflug-Konvention).
@@ -89,7 +89,11 @@ const MESSEN = `(() => {
     const r = document.createRange(); r.setStart(document.body, 0); r.setEndBefore(b);
     return r.toString().replace(/\\s+/g, ' ').trimEnd().slice(-40);
   });
-  return { alt, tabellen, sterne, sternText: /Wie berechnet sich der rechnerische Bruttovergleichswert\\?/.test(text) && /Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht/.test(text) };
+  // Owner 20.10.2026: der Sternchentext steht im Lohn-Aufklapper (erst nach dem Klick), nie offen daneben.
+  const aufText = [...document.querySelectorAll('details')].filter((d) => d.querySelector('[data-lb-summe]')).map((d) => d.textContent).join(' ').replace(/\\s+/g, ' ');
+  const ohneAufklapper = document.body.cloneNode(true); ohneAufklapper.querySelectorAll('details, script, style, noscript, template').forEach((e) => e.remove());
+  const STERN = /Wie berechnet sich der rechnerische Bruttovergleichswert\\?/, BEISPIEL = /Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht/;
+  return { alt, tabellen, sterne, sternText: STERN.test(aufText) && BEISPIEL.test(aufText), sternOffen: STERN.test(ohneAufklapper.textContent) || BEISPIEL.test(ohneAufklapper.textContent) };
 })()`;
 
 const fehler = [];
@@ -123,7 +127,8 @@ for (const fall of FAELLE) {
   const falsch = m.sterne.filter((v) => !/Bruttovergleichswert$/.test(v));
   if (!m.sterne.length) befund('kein Fachkraft-Sternchen');
   if (falsch.length) befund(`${falsch.length} Sternchen nicht am Begriff („…${falsch[0]}*“)`);
-  if (!m.sternText) befund('Sternchentext „Wie berechnet sich …?“ mit Beispiel nicht sichtbar');
+  if (!m.sternText) befund('Sternchentext „Wie berechnet sich …?“ mit Beispiel fehlt im Aufklapper');
+  if (m.sternOffen) befund('Sternchentext steht offen außerhalb des Aufklappers (doppelt)');
   console.log(`  ${fehler.some((f) => f.startsWith(fall.name)) ? '✗' : '✓'}  ${fall.name}: Rechnungen ${gruppen.join(' + ')}, ${m.sterne.length} Sternchen am Begriff`);
 }
 ws.close();
