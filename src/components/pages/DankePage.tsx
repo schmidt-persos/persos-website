@@ -264,7 +264,7 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
       {/* Goldene Regel (Owner 19.10.2026): nennt das Ergebnis einen Hoechstwert, steht seine Zusammensetzung dabei. */}
       {profil.lohngruppen && (
         <AnimatedSection className="mt-6" delay={150}>
-          <VerguetungAbschnitt groesse="kompakt" gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
+          <VerguetungAbschnitt gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
         </AnimatedSection>
       )}
 

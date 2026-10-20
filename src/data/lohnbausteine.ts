@@ -108,8 +108,8 @@ export const sternVariante = (z: Lohnzeile): LohnSternVariante | null => (!z.ste
 /** Erklaerung eines Helfer-Werts aus seinen Bausteinen (Owner 19.10.2026), z. B. „16,08 € Tarif (GVP-Entgeltgruppe 2b) plus …“. */
 export const helferText = (z: Lohnzeile) =>
   `${eur2(z.tarif)} € Tarif (GVP-Entgeltgruppe ${z.tarifEG}) plus bis zu ${eur2(z.qualifikation)} € Zulage nach Qualifikation und Berufserfahrung. ${ZUSCHLAEGE_NICHT_ENTHALTEN}`;
-/** Sichtbarer Sternchentext unter der Zahl: Fachkraefte Text 19.10.2026 (Ueberschrift, Text, kursives Beispiel),
- *  Helfer aus den Bausteinen (Owner 19.10.2026). */
+/** Sternchentext: Fachkraefte Text 19.10.2026 (Ueberschrift, Text, kursives Beispiel), Helfer aus den Bausteinen
+ *  (Owner 19.10.2026). Steht im Aufklapper (erst nach dem Klick, Owner 20.10.2026) und im Hinweis-Fenster am Sternchen. */
 export const sternAbsaetze = (z: Lohnzeile): Array<{ art: 'titel' | 'text' | 'beispiel'; text: string }> =>
   z.vma ? [{ art: 'titel', text: STERN_TITEL }, ...STERN_ABSAETZE] : [{ art: 'text', text: helferText(z) }];
 
@@ -141,21 +141,6 @@ export const rechnungDaten = (gruppe: Lohngruppe, z: Lohnzeile) => ({
 });
 /** Beschriftung der Ausgezahlt-Spalte. */
 export const ART_TEXT: Record<Rechenschritt['art'], string> = { brutto: 'brutto', netto: 'netto', rechenwert: 'nur gerechnet' };
-
-/** Saeule „So setzt sich deine Verguetung zusammen“: drei Bausteine ohne Betraege, Lesereihenfolge 1 → 3.
- *  Fachkraefte wortgleich mit der Seite Pflegefachkraft (pflegefachkraft-berlin.ts VERGUETUNG.bausteine). */
-export const SAEULE: Record<Lohnzeile['qualifikationArt'], Array<{ titel: string; text: string }>> = {
-  gesamt: [
-    { titel: 'Reguläre Bruttovergütung', text: 'Tariflohn nach GVP plus außertarifliche Vergütung nach Qualifikation und Berufserfahrung.' },
-    { titel: 'Zusätzlicher Netto-Vorteil', text: 'Als rechnerischer Bruttovergleichswert eingerechnet. Nur bei Vorliegen der gesetzlichen Voraussetzungen.' },
-    { titel: 'Weitere Leistungen', text: 'ÖPNV-Zuschuss oder Gutscheine möglich, nicht eingerechnet.' },
-  ],
-  zulage: [
-    { titel: 'Tarifliche Grundvergütung', text: 'Tariflohn nach GVP.' },
-    { titel: 'Zulage nach Qualifikation und Berufserfahrung', text: 'Kommt zum Tariflohn hinzu.' },
-    { titel: 'Weitere Leistungen', text: 'ÖPNV-Zuschuss möglich, nicht eingerechnet.' },
-  ],
-};
 
 /**
  * Gespeicherte Vorlage „echter Lohn, Sternchen mit eigenem Text“ (Owner 19.10.2026) fuer die Fachkraefte: fuer die

@@ -122,10 +122,11 @@ const breadcrumbSchema = {
         <!-- Article Content -->
         {/* min-w-0: sonst macht eine breite Tabelle die Grid-Spalte am Handy breiter als den Bildschirm (19.10.2026 gemessen: 478 px bei 390 px). */}
         <article id="article-content" class="min-w-0">
-          {/* Zusammensetzung des Persos-Hoechstwerts vor dem Artikeltext (Owner 19.10.2026: gleiche Anordnung wie die Seite Pflegefachkraft). */}
+          {/* Zusammensetzung des Persos-Hoechstwerts vor dem Artikeltext (Owner 19.10.2026). Hier steht keine Zahl darueber:
+              schmale Zahl-Zeile, darunter der Knopf (Owner 20.10.2026). */}
           {post.data.lohngruppen && (
             <div class="mb-10">
-              <VerguetungAbschnitt id="verguetung" groesse="kompakt" gruppen={post.data.lohngruppen} karteKlein={`Vergütung bei Persos: ${LOHN[post.data.lohngruppen[0]].bezeichnung}`} />
+              <VerguetungAbschnitt id="verguetung" variante="zahl" gruppen={post.data.lohngruppen} karteKlein={`Vergütung bei Persos: ${LOHN[post.data.lohngruppen[0]].bezeichnung}`} />
             </div>
           )}
           <div class="blog-prose">

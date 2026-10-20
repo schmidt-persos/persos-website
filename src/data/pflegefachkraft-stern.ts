@@ -6,13 +6,13 @@
  * wird hier und nur hier umgestellt.
  * - SATZSTELLUNG A: 'klammer' = „Bis zu 32,00 € pro Stunde (rechnerischer Bruttovergleichswert*)“ (Satz wie 16.10.),
  *   'benjamin' = „Bis zu 32,00 € rechnerischer Bruttovergleichswert* pro Stunde“.
- * - ZUSCHLAEGE_SATZ B: der Satz zu den Zuschlaegen bleibt unter der Zahl (Benjamins Text erwaehnt sie nicht).
+ * - ZUSCHLAEGE_SATZ B: der Satz zu den Zuschlaegen bleibt im Sternchentext (Benjamins Text erwaehnt sie nicht).
  * - PARAGRAF C: „(§ 9 Abs. 4a EStG)“ bleibt an den Bedingungen im Aufklapper.
  */
 export const FREIGABE = { SATZSTELLUNG: 'klammer' as 'klammer' | 'benjamin', ZUSCHLAEGE_SATZ: true, PARAGRAF: true };
 
 /** Sternchentext der Fachkraefte (Text 19.10.2026, Formulierungsvorschlag Benjamin Haass), Wort fuer Wort.
- *  Sichtbar unter der Zahl und im Hinweis-Fenster. Die Woerter VMA/Verpflegungsmehraufwand stehen nirgends. */
+ *  Im Aufklapper (erst nach dem Klick, Owner 20.10.2026) und im Hinweis-Fenster. Die Woerter VMA/Verpflegungsmehraufwand stehen nirgends. */
 export const STERN_TITEL = 'Wie berechnet sich der rechnerische Bruttovergleichswert?';
 export const STERN_TEXT =
   'Neben der regulären Bruttovergütung können zusätzliche Netto-Vorteile entstehen. Um diese mit regulärem Bruttolohn vergleichbar zu machen, wird ihr Wert anhand einer beispielhaften Brutto-Netto-Modellrechnung in einen rechnerischen Bruttovergleichswert umgerechnet.';

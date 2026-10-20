@@ -265,7 +265,7 @@ function LeadForm({ answers, onSubmit, loading }: {
           Hier sieht ihn jeder — nach dem Absenden geht es direkt zur Danke-Seite. */}
       {profil.lohngruppen && (
         <div className="mb-5">
-          <VerguetungAbschnitt dunkel groesse="kompakt" gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
+          <VerguetungAbschnitt gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
         </div>
       )}
 
@@ -403,7 +403,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       {/* Goldene Regel (Owner 19.10.2026): nennt das Ergebnis einen Hoechstwert, steht seine Zusammensetzung dabei. */}
       {profil.lohngruppen && (
         <div className="mb-3">
-          <VerguetungAbschnitt dunkel groesse="kompakt" gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
+          <VerguetungAbschnitt gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
         </div>
       )}
 

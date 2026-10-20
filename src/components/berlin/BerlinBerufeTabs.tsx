@@ -191,7 +191,7 @@ const BerlinBerufeTabs = () => {
             <div key={x.id} hidden={i !== active}>
               <VerguetungAbschnitt
                 id={i === 0 ? "verguetung" : undefined}
-                groesse="kompakt"
+                zahlImAufklapper
                 gruppen={x.gruppen}
                 karteKlein={`Vergütung ${x.full}`}
                 namen={{ aph: "Mit Ausbildung (Alten-/Krankenpflegehilfe, Pflegefachassistenz)", ph: "Pflegehelfer/in" }}

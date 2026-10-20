@@ -144,13 +144,13 @@ const JobDetailPage = ({ job }: Props) => {
         </div>
       </section>
 
-      {/* Verguetung an zweiter Stelle, direkt nach dem Hero (Owner 19.10.2026, ersetzt GF 14.10. „weiter unten“). */}
+      {/* Verguetung an zweiter Stelle, direkt nach dem Hero (Owner 19.10.2026, ersetzt GF 14.10. „weiter unten“).
+          Owner 20.10.2026: die Zahl steht im Hero, hier nur der Knopf — Erklaerung und Zusammensetzung erst nach dem Klick. */}
       {hoechst && (
-        <div className="py-14 md:py-20">
+        <div className="py-8 md:py-10">
           <div className="container mx-auto px-4">
             <VerguetungAbschnitt
               id="verguetung"
-              groesse="gross"
               gruppen={[hoechst.gruppe]}
               karteKlein={`Vergütung ${titelOhneMwd}${hatMwd ? " (m/w/d)" : ""}`}
               hinweis="Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen."

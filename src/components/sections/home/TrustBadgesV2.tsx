@@ -148,13 +148,12 @@ const TrustBadgesV2 = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
         ))}
       </div>
 
-      {/* Zusammensetzung der 35 € direkt unter der Karte (Owner 19.10.2026: Startseiten-Reihenfolge vom 14.10. bleibt). */}
-      <div className="mt-8 max-w-4xl">
+      {/* Zusammensetzung der 35 € direkt unter der Karte (Owner 19.10.2026: Startseiten-Reihenfolge vom 14.10. bleibt);
+          Owner 20.10.2026: nur der Knopf, die Zahl steht in der Karte darueber. */}
+      <div className="mt-8">
         <VerguetungAbschnitt
           id="verguetung"
-          groesse="kompakt"
           gruppen={[HOECHSTE_GRUPPE]}
-          ueberschrift="So setzt sich der Höchstwert zusammen."
           karteKlein={`Höchster Wert: ${LOHN[HOECHSTE_GRUPPE].bezeichnung}`}
         />
       </div>

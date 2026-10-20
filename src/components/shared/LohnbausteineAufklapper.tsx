@@ -1,15 +1,19 @@
 import { ChevronDown } from "lucide-react";
-import { LOHN, TARIF_QUELLE, summe, eur2, sternVariante, rechenweg, rechnungDaten, nettoProStunde, ART_TEXT, NETTO_STUNDEN_PRO_TAG, UMRECHNUNGSFAKTOR, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
+import { LOHN, TARIF_QUELLE, summe, eur2, sternVariante, sternAbsaetze, rechenweg, rechnungDaten, nettoProStunde, ART_TEXT, NETTO_STUNDEN_PRO_TAG, UMRECHNUNGSFAKTOR, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
 import { FREIGABE, ZUSCHLAEGE_NICHT_ENTHALTEN } from "@/data/pflegefachkraft-stern";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import { Einordnung, zahlStern } from "@/components/shared/LohnZeile";
+import "./verguetung-abschnitt.css";
 
 // Goldene Regel (Owner 19.10.2026): Wo ein Hoechstwert mit Sternchen steht, steht auf derselben Seite seine
 // Zusammensetzung. Dieser Aufklapper ist die eine Darstellung dafuer (Stellen, Startseite, Berlin, /links, Quiz, Blog).
+// Owner 20.10.2026 (Vorgabe GF 14.10.): erst nach dem Klick die Erklaerung (Sternchentext Text 19.10., Wort fuer Wort
+// aus derselben Quelle wie das Hinweis-Fenster), dann die Zusammensetzung; der Zuschlaege-Satz steht darin genau einmal.
 // Wortlaut der Fachkraft-Gruppen = Text 16.10.2026 („Homepage: Verguetung transparent erklaert“, Beispiel 2), seit
 // 19.10.2026 mit „zusaetzlicher Netto-Vorteil“ statt der alten Woerter und der Rechnung Schritt fuer Schritt (Text 19.10.,
-// Punkt 3: brutto ausgezahlt · netto ausgezahlt · nur gerechnet). Die Betraege kommen aus dem Sheet. Natives <details>: ohne JavaScript bedienbar, der Text steht im HTML.
-// Die data-lb-*-Werte an der Rechnung liest scripts/gate-lohn-alle-seiten.mjs.
+// Punkt 3: brutto ausgezahlt · netto ausgezahlt · nur gerechnet). Die Betraege kommen aus dem Sheet.
+// Natives <details>: ohne JavaScript bedienbar, der Text steht im HTML (Google indexiert ihn, Chrome/Firefox klappen ihn bei
+// einem Sprung auf eine Textstelle selbst auf). Die data-lb-*-Werte an der Rechnung liest scripts/gate-lohn-alle-seiten.mjs.
 
 const eur = (n: number) => `${eur2(n)} €`;
 const eurTag = (n: number) => `${Number.isInteger(n) ? n.toLocaleString("de-DE") : eur2(n)} €`;
@@ -125,16 +129,29 @@ function NettoVorteilPunkt({ nr, z }: { nr: number; z: Lohnzeile }) {
 
 /**
  * Lohnbausteine einer oder mehrerer Berufsgruppen.
- * @param gruppen Sheet-Zeilen (src/data/lohnbausteine.ts), Reihenfolge = Anzeige
- * @param namen   Anzeigename je Gruppe auf Uebersichtsseiten, z. B. { ks: "Fachweiterbildung" }
+ * @param gruppen    Sheet-Zeilen (src/data/lohnbausteine.ts), Reihenfolge = Anzeige
+ * @param namen      Anzeigename je Gruppe auf Uebersichtsseiten, z. B. { ks: "Fachweiterbildung" }
+ * @param bezug      kleine Zeile ueber dem offenen Teil: wofuer der Wert gilt (z. B. „Höchster Wert: OTA, ATA (Funktionsdienst)“)
+ * @param hinweis    Satz am Ende des offenen Teils (Stellen: Beschaeftigungsverhaeltnis)
+ * @param angehaengt im Kasten unter einer Zahl-Zeile (VerguetungAbschnitt „zahl“): ohne eigenen Rahmen
+ * @param zahlZeile  Hoechstwert mit Einordnung unter der Bezugszeile (Berlin-Reiter: die Zahl steht nur beim aktiven Reiter
+ *                   darueber; so steht jeder Wert einmal im HTML)
  */
 export default function LohnbausteineAufklapper({
   gruppen,
   namen,
+  bezug,
+  hinweis,
+  angehaengt,
+  zahlZeile,
   id,
 }: {
   gruppen: Lohngruppe[];
   namen?: Partial<Record<Lohngruppe, string>>;
+  bezug?: string;
+  hinweis?: string;
+  angehaengt?: boolean;
+  zahlZeile?: boolean;
   id?: string;
 }) {
   const liste = gruppen.filter((g) => LOHN[g]).map((g) => [g, LOHN[g]] as const);
@@ -145,11 +162,19 @@ export default function LohnbausteineAufklapper({
   const alleHelfer = liste.every(([, z]) => istHelfer(z));
   const alleMitVma = liste.every(([, z]) => z.vma);
   const titel = einzeln && alleHelfer ? "So setzt sich der Stundenlohn zusammen" : einzeln ? "So setzt sich der Vergleichswert zusammen" : "So setzen sich die Werte zusammen";
+  // Erklaerung = Sternchentext der Fachkraefte (Text 19.10.2026). Helfer-Werte bekommen keinen eigenen Kasten: „16,08 € Tarif
+  // plus bis zu 4,12 € Zulage“ steht wortgleich als Punkt 1 + 2 darunter (das Sternchen-Fenster an 20,20 €* zeigt ihn weiter).
+  const [erklaerungTitel, ...erklaerung] = mitVma ? sternAbsaetze(mitVma) : [];
+  const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE);
 
   return (
-    <details id={id} className="group rounded-[20px] border border-slate-200 bg-white text-left shadow-[0_1px_2px_rgba(15,23,42,.05)] hover:border-slate-400">
-      <summary className="flex min-h-[56px] cursor-pointer list-none flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[20px] px-5 py-3.5 font-heading text-slate-900 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 [&::-webkit-details-marker]:hidden">
-        {/* Wie auf der Seite Pflegefachkraft: der Knopf nennt keine Zahl, die Zahl steht mit Einordnung in der Karte darueber. */}
+    <>
+    <details
+      id={id}
+      className={`lb-auf group bg-white text-left ${angehaengt ? "border-t border-slate-200" : "max-w-[880px] rounded-[20px] border border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,.05)] hover:border-slate-400"}`}
+    >
+      <summary className={`flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-x-4 px-5 py-3.5 font-heading text-slate-900 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500 md:px-8 [&::-webkit-details-marker]:hidden ${angehaengt ? "" : "rounded-[20px]"}`}>
+        {/* Wortlaut der GF-Vorlage 16.10.2026 („Link/Button: Mehr zur Vergütung – die Lohnbausteine“); die Zahl steht darueber. */}
         <span className="text-[16px] font-bold">
           <span className="group-open:hidden">Mehr zur Vergütung – die Lohnbausteine</span>
           <span className="hidden group-open:inline">Weniger anzeigen</span>
@@ -157,8 +182,25 @@ export default function LohnbausteineAufklapper({
         <ChevronDown aria-hidden="true" className="h-5 w-5 flex-none text-slate-500 transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
 
-      <div className="max-w-[760px] px-5 pb-6 pt-1 text-[15px] leading-relaxed text-slate-700 md:px-8 md:pb-8">
-        <h3 className="font-heading text-[20px] font-extrabold tracking-[-0.01em] text-slate-900">{titel}</h3>
+      <div className="lb-inhalt px-5 pb-6 pt-1 text-[15px] leading-relaxed text-slate-700 md:px-8 md:pb-8">
+        {bezug && <p className="text-[13px] font-semibold text-slate-500">{bezug}</p>}
+        {zahlZeile && einzeln && (
+          <p className="mt-1 font-heading text-[16px] text-slate-900">
+            Bis zu <strong>{eurKurz(erste.hoechstwert)}</strong>
+            {zahlStern(erste) && <PayAsterisk variante={zahlStern(erste)!} />} <Einordnung z={erste} />
+          </p>
+        )}
+
+        {erklaerungTitel && (
+          <div className={`rounded-2xl bg-slate-50 px-4 py-4 text-[14px] leading-relaxed md:px-5 ${bezug ? "mt-3" : ""}`}>
+            <h3 className="font-heading text-[16px] font-bold text-slate-900"><span aria-hidden="true">*</span>{erklaerungTitel.text}</h3>
+            {erklaerung.map((a) => (
+              <p key={a.text} className="mt-2">{a.art === "beispiel" ? <em>{a.text}</em> : a.text}</p>
+            ))}
+          </div>
+        )}
+
+        <h3 className={`font-heading text-[20px] font-extrabold tracking-[-0.01em] text-slate-900 ${erklaerungTitel || bezug ? "mt-6" : ""}`}>{titel}</h3>
 
         {liste.map(([g, z]) => (
           <section key={g} className={einzeln ? "" : "mt-6 border-t border-slate-200 pt-5 first-of-type:border-t-0 first-of-type:pt-0"}>
@@ -195,8 +237,8 @@ export default function LohnbausteineAufklapper({
           <strong className="text-slate-900">Wichtig:</strong>{" "}
           {mitVma
             ? `Die tatsächliche Gesamtvergütung kann abweichen. Der Netto-Vorteil entsteht nur bei Vorliegen der gesetzlichen Voraussetzungen und abhängig vom jeweiligen Einsatz. ${einzeln ? `Der rechnerische Bruttovergleichswert von ${eur2(erste.hoechstwert)} €/h ist` : "Die rechnerischen Bruttovergleichswerte sind"} daher weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`
-            : `Die tatsächliche Vergütung kann abweichen. ${einzeln ? `Der Wert von ${eur2(erste.hoechstwert)} €/h ist` : "Die Werte sind"} weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`}{" "}
-          {ZUSCHLAEGE}
+            : `Die tatsächliche Vergütung kann abweichen. ${einzeln ? `Der Wert von ${eur2(erste.hoechstwert)} €/h ist` : "Die Werte sind"} weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`}
+          {!zuschlaegeErklaert && ` ${ZUSCHLAEGE}`}
         </p>
         {mitVma && (
           <p className="mt-4 text-[14px]">
@@ -210,8 +252,19 @@ export default function LohnbausteineAufklapper({
             Ein ÖPNV-Zuschuss ist abhängig von der individuellen Vereinbarung möglich. Er ist in diesem Wert nicht eingerechnet.
           </p>
         )}
+        {hinweis && <p className="mt-4 text-[13px] text-slate-500">{hinweis}</p>}
       </div>
     </details>
+    {/* #lohnbausteine in der Adresse oeffnet den Aufklapper (Sprung aus Anzeige, Suche oder Link), wie auf der Seite
+        Pflegefachkraft. Inline, damit es auch vor dem Laden der Insel greift. */}
+    {id && (
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){function o(){if(location.hash!=="#${id}")return;var d=document.getElementById("${id}");if(d&&!d.open){d.open=true;d.scrollIntoView({block:"start"});}}o();addEventListener("hashchange",o);})();`,
+        }}
+      />
+    )}
+    </>
   );
 }
 
