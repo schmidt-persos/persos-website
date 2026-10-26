@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { LOHN, TARIF_QUELLE, summe, eur2, sternVariante, sternAbsaetze, rechenweg, rechnungDaten, nettoProStunde, ART_TEXT, NETTO_STUNDEN_PRO_TAG, UMRECHNUNGSFAKTOR, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
-import { FREIGABE, ZUSCHLAEGE_NICHT_ENTHALTEN } from "@/data/pflegefachkraft-stern";
+import { FREIGABE, ZUSCHLAEGE_NICHT_ENTHALTEN, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from "@/data/pflegefachkraft-stern";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import { Einordnung, zahlStern } from "@/components/shared/LohnZeile";
 import "./verguetung-abschnitt.css";
@@ -16,7 +16,6 @@ import "./verguetung-abschnitt.css";
 // einem Sprung auf eine Textstelle selbst auf). Die data-lb-*-Werte an der Rechnung liest scripts/gate-lohn-alle-seiten.mjs.
 
 const eur = (n: number) => `${eur2(n)} €`;
-const eurTag = (n: number) => `${Number.isInteger(n) ? n.toLocaleString("de-DE") : eur2(n)} €`;
 const ZUSCHLAEGE = ZUSCHLAEGE_NICHT_ENTHALTEN;
 const ART_FARBE = { brutto: "bg-sky-100 text-sky-800", netto: "bg-emerald-100 text-emerald-800", rechenwert: "bg-amber-100 text-amber-900" } as const;
 
@@ -240,11 +239,12 @@ export default function LohnbausteineAufklapper({
             : `Die tatsächliche Vergütung kann abweichen. ${einzeln ? `Der Wert von ${eur2(erste.hoechstwert)} €/h ist` : "Die Werte sind"} weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`}
           {!zuschlaegeErklaert && ` ${ZUSCHLAEGE}`}
         </p>
+        {/* Owner 26.10.2026: „Und es kommt noch mehr dazu:“ ersetzt „Weitere Benefits“ der Fachkraefte (ohne 50-€-Betrag). */}
         {mitVma && (
-          <p className="mt-4 text-[14px]">
-            <strong className="text-slate-900">Weitere Benefits{alleHelfer ? "" : liste.some(([, z]) => istHelfer(z)) ? " (Fachkräfte)" : ""}:</strong>{" "}
-            ÖPNV-Zuschüsse, Fahrtkostenzuschüsse oder Gutscheine bis zu {eurTag(typeof mitVma.oepnv === "object" ? mitVma.oepnv.euroMonat : 0)} im Monat können abhängig von der individuellen Vereinbarung und den jeweils geltenden Voraussetzungen zusätzlich gewährt werden. Sie sind in diesem Vergleichswert nicht eingerechnet.
-          </p>
+          <>
+            <h4 className="mt-6 font-heading text-[16px] font-bold text-slate-900">{MEHR_TITEL}</h4>
+            <p className="mt-2 text-[14px]">{MEHR_TEXT}</p>
+          </>
         )}
         {liste.some(([, z]) => istHelfer(z)) && (
           <p className="mt-4 text-[14px]">
@@ -252,6 +252,11 @@ export default function LohnbausteineAufklapper({
             Ein ÖPNV-Zuschuss ist abhängig von der individuellen Vereinbarung möglich. Er ist in diesem Wert nicht eingerechnet.
           </p>
         )}
+        {/* Owner 26.10.2026: Abschluss jedes Aufklappers. */}
+        <div className="mt-6 border-t border-slate-200 pt-5">
+          <h4 className="font-heading text-[16px] font-bold text-slate-900">{EINKOMMEN_TITEL}</h4>
+          <p className="mt-2 text-[14px]">{EINKOMMEN_TEXT}</p>
+        </div>
         {hinweis && <p className="mt-4 text-[13px] text-slate-500">{hinweis}</p>}
       </div>
     </details>

@@ -28,7 +28,7 @@
  * Belege der Fakten (Datei:Zeile) stehen am jeweiligen Eintrag.
  */
 import type { OrtIconName, ExtraIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
-import { FREIGABE, STERN_TITEL, STERN_TEXT, STERN_BEISPIEL, STERN_SCHLUSS, ZUSCHLAEGE_NICHT_ENTHALTEN } from './pflegefachkraft-stern';
+import { FREIGABE, STERN_TITEL, STERN_TEXT, STERN_SCHLUSS, STERN_ABSAETZE, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from './pflegefachkraft-stern';
 import { LOHN, TARIF_QUELLE, sternAbsaetze, nettoProStunde, EINORDNUNG_FACHKRAFT_STERN, NETTO_STUNDEN_PRO_TAG, UMRECHNUNGSFAKTOR } from './lohnbausteine';
 
 export const SEITE = {
@@ -116,9 +116,11 @@ export const LOHNBAUSTEINE_TEXT = {
   /** Rechnung Schritt fuer Schritt: rechenweg(LOHN.ks) aus lohnbausteine.ts (eine Quelle mit allen anderen Seiten). */
   rechnungTitel: 'Rechenbeispiel',
   wichtig: `Die tatsächliche Gesamtvergütung kann abweichen. Der Netto-Vorteil entsteht nur bei Vorliegen der gesetzlichen Voraussetzungen und abhängig vom jeweiligen Einsatz. Der rechnerische Bruttovergleichswert von ${eur(VERGLEICHSWERT)}/h ist daher weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`,
-  benefitsTitel: 'Weitere Benefits',
-  benefits:
-    'ÖPNV-Zuschüsse, Fahrtkostenzuschüsse oder Gutscheine können abhängig von der individuellen Vereinbarung und den jeweils geltenden Voraussetzungen zusätzlich gewährt werden. Sie sind in diesem Vergleichswert nicht eingerechnet.',
+  /** Owner 26.10.2026: „Und es kommt noch mehr dazu:“ ersetzt „Weitere Benefits“, „Dein Einkommen …:“ schliesst ab. */
+  benefitsTitel: MEHR_TITEL,
+  benefits: MEHR_TEXT,
+  einkommenTitel: EINKOMMEN_TITEL,
+  einkommen: EINKOMMEN_TEXT,
   eur,
 } as const;
 
@@ -438,9 +440,9 @@ export const FAQ = {
         'In Berliner Krankenhäusern, Pflegeheimen, ambulanten Diensten und in der Intensivpflege. Wohnortnahe Einsätze haben Vorrang. Wenn du ein festes Team möchtest, sind auch Dauereinsätze über mehrere Monate möglich.',
     },
     {
-      /** Text 19.10.2026: ersetzt „Was bedeutet …?“, Antwort = Sternchentext. */
+      /** Text 19.10.2026: ersetzt „Was bedeutet …?“, Antwort = Sternchentext (Fassung 26.10.2026, ohne die zwei Zusatz-Abschnitte). */
       frage: STERN_TITEL,
-      antwort: [STERN_TEXT, STERN_BEISPIEL, STERN_SCHLUSS, ...(FREIGABE.ZUSCHLAEGE_SATZ ? [ZUSCHLAEGE_NICHT_ENTHALTEN] : [])].join(' '),
+      antwort: STERN_ABSAETZE.map((a) => a.text).join(' '),
       schemaAntwort: [STERN_TEXT, STERN_SCHLUSS].join(' '),
     },
   ] satisfies FaqEintrag[],

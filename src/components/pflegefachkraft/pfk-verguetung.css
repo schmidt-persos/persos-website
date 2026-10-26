@@ -117,3 +117,5 @@
 .pfk-lb__formel { display: block; font-size: 12px; font-weight: 400; color: hsl(var(--slate-500)); }
 .pfk-lb__wichtig, .pfk-lb__benefits { margin-top: 16px; font-size: 14px; }
 .pfk-lb__wichtig strong, .pfk-lb__benefits strong { color: hsl(var(--slate-900)); }
+.pfk-lb__benefits { margin-top: 8px; }
+.pfk-lb__einkommen { margin-top: 24px; border-top: 1px solid hsl(var(--slate-200)); }

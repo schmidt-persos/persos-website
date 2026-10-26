@@ -78,6 +78,12 @@ const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE_NICHT_EN
     </table>
 
     <p class="pfk-lb__wichtig"><strong>Wichtig:</strong> {T.wichtig}{!zuschlaegeErklaert && ` ${ZUSCHLAEGE_NICHT_ENTHALTEN}`}</p>
-    <p class="pfk-lb__benefits"><strong>{T.benefitsTitel}:</strong> {T.benefits}</p>
+    {/* Owner 26.10.2026: „Und es kommt noch mehr dazu:“ ersetzt „Weitere Benefits“, „Dein Einkommen …:“ schliesst ab. */}
+    <h4 class="pfk-lb__untertitel">{T.benefitsTitel}</h4>
+    <p class="pfk-lb__benefits">{T.benefits}</p>
+    <div class="pfk-lb__einkommen">
+      <h4 class="pfk-lb__untertitel">{T.einkommenTitel}</h4>
+      <p class="pfk-lb__benefits">{T.einkommen}</p>
+    </div>
   </div>
 </details>
