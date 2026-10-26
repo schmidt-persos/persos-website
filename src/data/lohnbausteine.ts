@@ -14,6 +14,8 @@
 //   rechnerischer Bruttovergleichswert: bis zu 14 € pro Arbeitstag ÷ 8 Stunden = 1,75 € netto × Faktor 2
 //   (Sheet-Spalte „14 EUR × 0,25 = 3,50 EUR/h (1,75 EUR/h)“, Text 19.10.2026). Sichtbar heisst das nur noch
 //   „zusaetzlicher Netto-Vorteil“ (Text 19.10.2026); die Feldnamen `vma` bleiben intern.
+//   Owner 26.10.2026 (4-Augen): die Herkunft der 1,75 € und die Regel dahinter stehen nirgends auf der Seite, auch nicht
+//   im Quelltext oder in den JS-Dateien. Deshalb liegt hier nur der Stundenwert; die Herleitung steht nur in diesem Kommentar.
 // Hoechstwert = Sheet-Spalte „mit Zusatzqual.“ (Fachkraefte, Funktionsdienst) bzw. „mit Erfahrung“ (Pflegehelfer).
 // Phase 1 zeigt nur den Hoechstwert, keine Spannen (Owner 14.10.2026).
 
@@ -32,12 +34,12 @@ export interface Lohnzeile {
   qualifikation: number;
   qualifikationArt: 'zulage' | 'gesamt';
   oepnv: 'moeglich' | { euroMonat: number; stundenMonat: number };
-  /** Sheet „bis zu 14 EUR × 0,25 = 3,50 EUR/h (1,75 EUR/h)“: Netto-Vorteil pro Tag und sein rechnerischer Bruttovergleichswert pro Stunde */
-  vma?: { tagBisZu: number; vergleichBisZu: number };
+  /** Netto-Vorteil pro Stunde (netto) und sein rechnerischer Bruttovergleichswert pro Stunde (Sheet „… = 3,50 EUR/h (1,75 EUR/h)“) */
+  vma?: { nettoProStunde: number; vergleichBisZu: number };
 }
 
 const OEPNV_FK = { euroMonat: 50, stundenMonat: 151.67 } as const;
-const VMA = { tagBisZu: 14, vergleichBisZu: 3.5 } as const;
+const VMA = { nettoProStunde: 1.75, vergleichBisZu: 3.5 } as const;
 
 export const LOHN: Record<Lohngruppe, Lohnzeile> = {
   ph: { bezeichnung: 'Pflegehelfer (PH), Pflegehelfer mit Pflegebasiskurs (PH200)', hoechstwert: 17.8, stern: false, tarif: 15.67, tarifEG: '2a', qualifikation: 2.13, qualifikationArt: 'zulage', oepnv: 'moeglich' },
@@ -57,9 +59,8 @@ export const TARIF_QUELLE = {
 
 import { FREIGABE, STERN_TITEL, STERN_ABSAETZE, STERN_BEISPIEL, ZUSCHLAEGE_NICHT_ENTHALTEN } from './pflegefachkraft-stern';
 
-/** Netto-Vorteil (Text 19.10.2026): bis zu 14 € pro Arbeitstag ÷ 8 Stunden = 1,75 € netto pro Stunde, × Faktor 2
- *  (Modellannahme Musterperson) = 3,50 € rechnerischer Bruttovergleichswert. */
-export const NETTO_STUNDEN_PRO_TAG = 8;
+/** Netto-Vorteil (Text 19.10.2026): 1,75 € netto pro Stunde × Faktor 2 (Modellannahme Musterperson) = 3,50 €
+ *  rechnerischer Bruttovergleichswert. */
 export const UMRECHNUNGSFAKTOR = 2;
 
 const runden = (n: number) => Math.round(n * 100) / 100;
@@ -70,12 +71,12 @@ export const summe = (z: Lohnzeile) =>
 /** Aussertariflicher Anteil der Fachkraefte = regulaere Bruttoverguetung („Qualifikation bis zu“) − Tarif. */
 export const ausser = (z: Lohnzeile) => runden(z.qualifikation - z.tarif);
 /** Netto-Vorteil pro Stunde (netto ausgezahlt). */
-export const nettoProStunde = (z: Lohnzeile) => (z.vma ? runden(z.vma.tagBisZu / NETTO_STUNDEN_PRO_TAG) : 0);
+export const nettoProStunde = (z: Lohnzeile) => z.vma?.nettoProStunde ?? 0;
 
 for (const [g, z] of Object.entries(LOHN)) {
   if (summe(z) !== z.hoechstwert) throw new Error(`lohnbausteine.ts: ${g} ergibt ${summe(z)} statt ${z.hoechstwert} — Sheet pruefen`);
   if (z.vma && runden(nettoProStunde(z) * UMRECHNUNGSFAKTOR) !== z.vma.vergleichBisZu)
-    throw new Error(`lohnbausteine.ts: ${g} Netto-Vorteil ${z.vma.tagBisZu} ÷ ${NETTO_STUNDEN_PRO_TAG} × ${UMRECHNUNGSFAKTOR} ≠ ${z.vma.vergleichBisZu}`);
+    throw new Error(`lohnbausteine.ts: ${g} Netto-Vorteil ${z.vma.nettoProStunde} × ${UMRECHNUNGSFAKTOR} ≠ ${z.vma.vergleichBisZu}`);
   if (z.vma && runden(z.tarif + ausser(z)) !== z.qualifikation) throw new Error(`lohnbausteine.ts: ${g} Tarif + außertariflich ≠ ${z.qualifikation}`);
 }
 
@@ -83,7 +84,7 @@ export const eur2 = (n: number) => n.toLocaleString('de-DE', { minimumFractionDi
 
 // Das Beispiel im Sternchentext nennt dieselben Betraege wie die Rechnung.
 if (!STERN_BEISPIEL.includes(`${eur2(nettoProStunde(LOHN.ks))} €`) || !STERN_BEISPIEL.includes(`${eur2(LOHN.ks.vma!.vergleichBisZu)} €`))
-  throw new Error('pflegefachkraft-stern.ts: Beispiel passt nicht zu 14 € ÷ 8 × 2');
+  throw new Error('pflegefachkraft-stern.ts: Beispiel passt nicht zu 1,75 € × 2');
 
 /** Einordnung direkt an der Zahl (Owner 16.10.2026, Wortlaut Commit 44ee3ce). Helfer-Werte sind echter Lohn
  *  (Tarif + Zulage, kein Netto-Vorteil) — Owner 19.10.2026: „Echter Lohn, Text stimmt“.
@@ -126,7 +127,8 @@ export const rechenweg = (z: Lohnzeile): Rechenschritt[] =>
         { block: 'Reguläre Bruttovergütung', text: `Tariflohn (GVP-Entgeltgruppe ${z.tarifEG})`, art: 'brutto', wert: z.tarif },
         { text: '+ außertarifliche Vergütung nach Qualifikation und Berufserfahrung', art: 'brutto', wert: ausser(z) },
         { text: '= reguläre Bruttovergütung', art: 'brutto', wert: z.qualifikation, zwischensumme: true },
-        { block: 'Zusätzlicher Netto-Vorteil', text: `bis zu ${eur2(z.vma!.tagBisZu)} € pro Arbeitstag ÷ ${NETTO_STUNDEN_PRO_TAG} Stunden`, art: 'netto', wert: nettoProStunde(z) },
+        // Owner 26.10.2026 (Foto 2): die Beschriftung mit der Herleitung ist gestrichen.
+        { block: 'Zusätzlicher Netto-Vorteil', text: 'Netto-Vorteil pro Stunde (bis zu)', art: 'netto', wert: nettoProStunde(z) },
         { text: `× Umrechnungsfaktor ${UMRECHNUNGSFAKTOR}`, art: 'rechenwert', wert: z.vma!.vergleichBisZu },
       ];
 /** Daten fuer scripts/gate-lohn-alle-seiten.mjs an der Rechnungstabelle. */
@@ -135,7 +137,7 @@ export const rechnungDaten = (gruppe: Lohngruppe, z: Lohnzeile) => ({
   'data-lb-tarif': eur2(z.tarif),
   'data-lb-qualifikation': eur2(z.qualifikation),
   ...(z.vma
-    ? { 'data-lb-ausser': eur2(ausser(z)), 'data-lb-tag': eur2(z.vma.tagBisZu), 'data-lb-netto': eur2(nettoProStunde(z)), 'data-lb-faktor': String(UMRECHNUNGSFAKTOR), 'data-lb-vergleich': eur2(z.vma.vergleichBisZu) }
+    ? { 'data-lb-ausser': eur2(ausser(z)), 'data-lb-netto': eur2(nettoProStunde(z)), 'data-lb-faktor': String(UMRECHNUNGSFAKTOR), 'data-lb-vergleich': eur2(z.vma.vergleichBisZu) }
     : {}),
   'data-lb-summe': eur2(summe(z)),
 });
@@ -155,7 +157,7 @@ export const VORLAGE_ECHTER_LOHN: Record<Lohngruppe, { zeile: string; sternText:
     }
     return [g, {
       zeile: `Bis zu ${eur2(z.qualifikation)} € brutto pro Stunde*`,
-      sternText: `Regulärer Bruttostundenlohn mit Zusatzqualifikation (Tarif ${eur2(z.tarif)} €, GVP-Entgeltgruppe ${z.tarifEG}, plus außertarifliche Vergütung nach Qualifikation). Zusätzlich bei gesetzlichen Voraussetzungen ein Netto-Vorteil von bis zu ${z.vma?.tagBisZu} € pro Arbeitstag. Zuschläge für Nacht-, Sonn- und Feiertagsarbeit kommen hinzu.`,
+      sternText: `Regulärer Bruttostundenlohn mit Zusatzqualifikation (Tarif ${eur2(z.tarif)} €, GVP-Entgeltgruppe ${z.tarifEG}, plus außertarifliche Vergütung nach Qualifikation). Zusätzlich bei gesetzlichen Voraussetzungen ein Netto-Vorteil von bis zu ${eur2(nettoProStunde(z))} € netto pro Stunde. Zuschläge für Nacht-, Sonn- und Feiertagsarbeit kommen hinzu.`,
     }];
   }),
 ) as Record<Lohngruppe, { zeile: string; sternText: string }>;

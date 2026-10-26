@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
-import { LOHN, TARIF_QUELLE, summe, eur2, sternVariante, sternAbsaetze, rechenweg, rechnungDaten, nettoProStunde, ART_TEXT, NETTO_STUNDEN_PRO_TAG, UMRECHNUNGSFAKTOR, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
-import { FREIGABE, ZUSCHLAEGE_NICHT_ENTHALTEN, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from "@/data/pflegefachkraft-stern";
+import { LOHN, TARIF_QUELLE, summe, eur2, sternVariante, sternAbsaetze, rechenweg, rechnungDaten, nettoProStunde, ART_TEXT, UMRECHNUNGSFAKTOR, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
+import { ZUSCHLAEGE_NICHT_ENTHALTEN, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from "@/data/pflegefachkraft-stern";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import { Einordnung, zahlStern } from "@/components/shared/LohnZeile";
 import "./verguetung-abschnitt.css";
@@ -21,14 +21,17 @@ const ART_FARBE = { brutto: "bg-sky-100 text-sky-800", netto: "bg-emerald-100 te
 
 const istHelfer = (z: Lohnzeile) => z.qualifikationArt === "zulage";
 
-function Punkt({ nr, titel, betrag, children }: { nr: number; titel: string; betrag: string; children: React.ReactNode }) {
+function Punkt({ nr, titel, betrag, zusatz, children }: { nr: number; titel: string; betrag: string; zusatz?: string; children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-3.5">
       <span aria-hidden="true" className="grid h-7 w-7 flex-none place-items-center rounded-[9px] bg-slate-700 text-[13px] font-bold text-white">{nr}</span>
       <div className="grid min-w-0 flex-1 gap-1.5">
         <p className="grid gap-0.5 md:grid-cols-[1fr_auto] md:items-baseline md:gap-4">
           <strong className="font-heading text-[16px] text-slate-900">{titel}</strong>
-          <span className="whitespace-nowrap font-bold tabular-nums text-slate-900">{betrag}</span>
+          <span className="font-bold tabular-nums text-slate-900 md:text-right">
+            <span className="whitespace-nowrap">{betrag}</span>
+            {zusatz && <span className="block text-[13px] font-normal text-slate-600">{zusatz}</span>}
+          </span>
         </p>
         {children}
       </div>
@@ -102,7 +105,8 @@ function Bausteine({ z, nrStart }: { z: Lohnzeile; nrStart: number }) {
             <p>Abhängig von Qualifikation, einschlägiger Berufserfahrung und individueller Vergütungsvereinbarung kommt eine Zulage von bis zu {eur(z.qualifikation)} pro Stunde zum Tariflohn hinzu.</p>
           </Punkt>
         ) : (
-          <Punkt nr={nrStart + 1} titel="Vergütung nach Qualifikation und Berufserfahrung (außertariflich)" betrag={`Bis zu ${eur(z.qualifikation)} brutto pro Stunde`}>
+          // Owner 26.10.2026 (4-Augen): „(außertariflich)“ direkt neben 28,50 € las sich wie der Aufschlag; der Betrag ist Tarif + Aufschlag.
+          <Punkt nr={nrStart + 1} titel="Vergütung nach Qualifikation und Berufserfahrung" betrag={`Bis zu ${eur(z.qualifikation)} brutto pro Stunde`} zusatz="(Tariflohn + außertariflicher Lohn)">
             <p>Abhängig von Qualifikation, einschlägiger Berufserfahrung und individueller Vergütungsvereinbarung ist eine höhere reguläre Bruttovergütung möglich. Die {eur(z.qualifikation)} stellen die mögliche Gesamtvergütung dar und kommen nicht zusätzlich zum Tariflohn hinzu.</p>
           </Punkt>
         )}
@@ -115,11 +119,10 @@ function NettoVorteilPunkt({ nr, z }: { nr: number; z: Lohnzeile }) {
   const v = z.vma!;
   return (
     <ol className="mt-5 grid gap-[18px]" start={nr}>
-      {/* Owner 16.10.: Bedingungen ausformulieren, ohne Annahmen. Die 8 Stunden sind Gesetzestext (§ 9 Abs. 4a Satz 3 Nr. 3 EStG).
-          Text 19.10.2026: die Woerter Verpflegungsmehraufwand/VMA/Pauschale stehen nicht auf der Seite. */}
+      {/* Owner 26.10.2026 (4-Augen): weder die Regel hinter dem Netto-Vorteil noch die Herkunft der 1,75 € stehen auf der Seite
+          (Mitbewerber); sichtbar bleibt 1,75 € × 2. Die Saetze sind die vorhandenen, gekuerzt. */}
       <Punkt nr={nr} titel="Zusätzlicher Netto-Vorteil" betrag={`Bis zu ${eur(nettoProStunde(z))} netto pro Stunde`}>
-        <p>Den Netto-Vorteil gibt es nur, wenn bestimmte Bedingungen erfüllt sind, zum Beispiel eine beruflich veranlasste Tätigkeit außerhalb der Wohnung und der ersten Tätigkeitsstätte mit einer Abwesenheit von mehr als 8 Stunden am Tag{FREIGABE.PARAGRAF ? " (§ 9 Abs. 4a EStG)" : ""}.</p>
-        <p>Er beträgt bis zu {eur(v.tagBisZu)} netto pro Arbeitstag, bei einem {NETTO_STUNDEN_PRO_TAG}-Stunden-Dienst also bis zu {eur(nettoProStunde(z))} netto pro Stunde. Ob und in welcher Höhe er entsteht, hängt vom konkreten Einsatz ab.</p>
+        <p>Den Netto-Vorteil gibt es nur, wenn bestimmte Bedingungen erfüllt sind. Ob und in welcher Höhe er entsteht, hängt vom konkreten Einsatz ab.</p>
         <p>Um ihn mit regulärem Bruttolohn vergleichbar zu machen, rechnen wir ihn mit dem Faktor {UMRECHNUNGSFAKTOR} in einen rechnerischen Bruttovergleichswert von bis zu {eur(v.vergleichBisZu)} pro Stunde um. Dieser Wert ist keine zusätzliche reguläre Bruttovergütung und kein garantierter Stundenanspruch.</p>
       </Punkt>
     </ol>

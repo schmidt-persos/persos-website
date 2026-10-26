@@ -28,8 +28,8 @@
  * Belege der Fakten (Datei:Zeile) stehen am jeweiligen Eintrag.
  */
 import type { OrtIconName, ExtraIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
-import { FREIGABE, STERN_TITEL, STERN_TEXT, STERN_SCHLUSS, STERN_ABSAETZE, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from './pflegefachkraft-stern';
-import { LOHN, TARIF_QUELLE, sternAbsaetze, nettoProStunde, EINORDNUNG_FACHKRAFT_STERN, NETTO_STUNDEN_PRO_TAG, UMRECHNUNGSFAKTOR } from './lohnbausteine';
+import { STERN_TITEL, STERN_TEXT, STERN_SCHLUSS, STERN_ABSAETZE, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from './pflegefachkraft-stern';
+import { LOHN, TARIF_QUELLE, sternAbsaetze, nettoProStunde, EINORDNUNG_FACHKRAFT_STERN, UMRECHNUNGSFAKTOR } from './lohnbausteine';
 
 export const SEITE = {
   pfad: '/pflegekraefte/pflegefachkraft/berlin',
@@ -71,7 +71,6 @@ export const LOHNBAUSTEINE = {
   tarifStand: TARIF_QUELLE.stand,
   tarifQuelle: TARIF_QUELLE.href,
   regulaerBisZu: LOHN.ks.qualifikation,
-  vmaTagBisZu: LOHN.ks.vma!.tagBisZu,
   vmaVergleichBisZu: LOHN.ks.vma!.vergleichBisZu,
 } as const;
 
@@ -95,20 +94,22 @@ export const LOHNBAUSTEINE_TEXT = {
       quelle: { text: `Quelle: GVP-Entgelttabellen (Stand: ${LOHNBAUSTEINE.tarifStand})`, href: LOHNBAUSTEINE.tarifQuelle },
     },
     {
-      titel: 'Vergütung nach Qualifikation und Berufserfahrung (außertariflich)',
+      /** Owner 26.10.2026 (4-Augen): „(außertariflich)“ neben 28,50 € las sich wie der Aufschlag; der Betrag ist Tarif + Aufschlag. */
+      titel: 'Vergütung nach Qualifikation und Berufserfahrung',
       betrag: `Bis zu ${eur(LOHNBAUSTEINE.regulaerBisZu)} brutto pro Stunde`,
+      betragZusatz: '(Tariflohn + außertariflicher Lohn)',
       absaetze: [
         `Abhängig von Qualifikation, einschlägiger Berufserfahrung und individueller Vergütungsvereinbarung ist eine höhere reguläre Bruttovergütung möglich. Die ${eur(LOHNBAUSTEINE.regulaerBisZu)} stellen die mögliche Gesamtvergütung dar und kommen nicht zusätzlich zum Tariflohn hinzu.`,
       ],
     },
     {
       /** Text 19.10.2026: „zusätzlicher Netto-Vorteil“ statt Verpflegungsmehraufwand/VMA/Pauschale.
-       *  Owner 16.10.: Bedingungen ausformulieren, ohne Annahmen; die 8 Stunden sind Gesetzestext (§ 9 Abs. 4a Satz 3 Nr. 3 EStG). */
+       *  Owner 26.10.2026 (4-Augen): weder die Regel dahinter noch die Herkunft der 1,75 € stehen auf der Seite (Mitbewerber);
+       *  die Saetze sind die vorhandenen, gekuerzt. */
       titel: 'Zusätzlicher Netto-Vorteil',
       betrag: `Bis zu ${eur(nettoProStunde(LOHN.ks))} netto pro Stunde`,
       absaetze: [
-        `Den Netto-Vorteil gibt es nur, wenn bestimmte Bedingungen erfüllt sind, zum Beispiel eine beruflich veranlasste Tätigkeit außerhalb der Wohnung und der ersten Tätigkeitsstätte mit einer Abwesenheit von mehr als 8 Stunden am Tag${FREIGABE.PARAGRAF ? ' (§ 9 Abs. 4a EStG)' : ''}.`,
-        `Er beträgt bis zu ${eur(LOHNBAUSTEINE.vmaTagBisZu)} netto pro Arbeitstag, bei einem ${NETTO_STUNDEN_PRO_TAG}-Stunden-Dienst also bis zu ${eur(nettoProStunde(LOHN.ks))} netto pro Stunde. Ob und in welcher Höhe er entsteht, hängt vom konkreten Einsatz ab.`,
+        'Den Netto-Vorteil gibt es nur, wenn bestimmte Bedingungen erfüllt sind. Ob und in welcher Höhe er entsteht, hängt vom konkreten Einsatz ab.',
         `Um ihn mit regulärem Bruttolohn vergleichbar zu machen, rechnen wir ihn mit dem Faktor ${UMRECHNUNGSFAKTOR} in einen rechnerischen Bruttovergleichswert von bis zu ${eur(LOHNBAUSTEINE.vmaVergleichBisZu)} pro Stunde um. Dieser Wert ist keine zusätzliche reguläre Bruttovergütung und kein garantierter Stundenanspruch.`,
       ],
     },
@@ -269,7 +270,8 @@ export const VERGUETUNG = {
     { icon: 'urlaub', titel: 'Urlaubs- und Weihnachtsgeld', text: 'Zusätzlich zum Monatsgehalt.' },
     /** Owner 16.10.: OePNV-Leistungen „können … gewährt werden“; „komplett übernommen“ widersprach dem. */
     { icon: 'ticket', titel: 'ÖPNV-Zuschuss möglich', text: 'Abhängig von deiner Vereinbarung.' },
-    { icon: 'vorsorge', titel: 'Betriebliche Altersvorsorge', text: 'Vorsorge fürs Alter, direkt über deinen Arbeitgeber.' },
+    /** Owner 26.10.2026: mit „möglich im Rahmen einer Entgeltumwandlung“ (wie BenefitsShowcase). */
+    { icon: 'vorsorge', titel: 'Betriebliche Altersvorsorge', text: 'Vorsorge fürs Alter, direkt über deinen Arbeitgeber. Möglich im Rahmen einer Entgeltumwandlung.' },
     { icon: 'kita', titel: 'Kita-Zuschuss möglich', text: 'Für Eltern: Zuschuss zu den Betreuungskosten möglich.' },
   ] as { icon: ExtraIconName; titel: string; text: string }[],
   /** Abschluss mit Wortmarke (Runde 5, Ben 09.10.2026 abgesegnet). Steht seit 16.10.2026 am Ende der Vorteile (PfkAbschluss). */

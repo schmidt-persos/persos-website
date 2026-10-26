@@ -43,7 +43,7 @@ const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE_NICHT_EN
         <li class="pfk-lb__punkt">
           <span class="pfk-lb__nr" aria-hidden="true">{i + 1}</span>
           <div class="pfk-lb__punkt-text">
-            <p class="pfk-lb__punkt-kopf"><strong>{p.titel}</strong><span class="pfk-lb__betrag">{p.betrag}</span></p>
+            <p class="pfk-lb__punkt-kopf"><strong>{p.titel}</strong><span class="pfk-lb__betrag">{p.betrag}{'betragZusatz' in p && p.betragZusatz && <span class="pfk-lb__betrag-zusatz">{p.betragZusatz}</span>}</span></p>
             {p.absaetze.map((a) => <p>{a}</p>)}
             {'quelle' in p && p.quelle && (
               <p class="pfk-lb__quelle"><a href={p.quelle.href} target="_blank" rel="noopener">{p.quelle.text}</a></p>

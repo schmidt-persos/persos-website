@@ -6,10 +6,10 @@
  * wird hier und nur hier umgestellt.
  * - SATZSTELLUNG A: 'klammer' = „Bis zu 32,00 € pro Stunde (rechnerischer Bruttovergleichswert*)“ (Satz wie 16.10.),
  *   'benjamin' = „Bis zu 32,00 € rechnerischer Bruttovergleichswert* pro Stunde“.
- * - PARAGRAF C: „(§ 9 Abs. 4a EStG)“ bleibt an den Bedingungen im Aufklapper.
  * Punkt B (Zuschlaege-Satz) ist mit dem Text 26.10.2026 entschieden: der Satz steht im Sternchentext.
+ * Punkt C (Paragraf) ist am 26.10.2026 entschieden: die Regel steht nicht auf der Seite (Owner, 4-Augen-Check).
  */
-export const FREIGABE = { SATZSTELLUNG: 'klammer' as 'klammer' | 'benjamin', PARAGRAF: true };
+export const FREIGABE = { SATZSTELLUNG: 'klammer' as 'klammer' | 'benjamin' };
 
 /** Sternchentext der Fachkraefte, Wort fuer Wort: Text 19.10.2026 (Formulierungsvorschlag Benjamin Haass), ergaenzt um den
  *  Text 26.10.2026 (Schluss, Zuschlaege-Satz, „Und es kommt noch mehr dazu:“, „Dein Einkommen …:“). Abweichungen nur die
@@ -18,7 +18,7 @@ export const FREIGABE = { SATZSTELLUNG: 'klammer' as 'klammer' | 'benjamin', PAR
 export const STERN_TITEL = 'Wie berechnet sich der rechnerische Bruttovergleichswert?';
 export const STERN_TEXT =
   'Neben der regulären Bruttovergütung können zusätzliche Netto-Vorteile entstehen. Um diese mit regulärem Bruttolohn vergleichbar zu machen, wird ihr Wert anhand einer beispielhaften Brutto-Netto-Modellrechnung in einen rechnerischen Bruttovergleichswert umgerechnet.';
-/** Kursiv. Die Betraege prueft lohnbausteine.ts beim Build gegen 14 € ÷ 8 × 2. */
+/** Kursiv. Die Betraege prueft lohnbausteine.ts beim Build gegen 1,75 € × 2. */
 export const STERN_BEISPIEL =
   'Beispiel: Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht bei einem angenommenen Umrechnungsfaktor von 2 einem rechnerischen Bruttovergleichswert von 3,50 € pro Stunde. Der Faktor beruht auf einer vereinfachten Modellannahme für eine Musterperson (Steuerklasse I, kinderlos, gesetzlich sozialversichert; Berechnungsstand 2026).';
 export const STERN_SCHLUSS =
