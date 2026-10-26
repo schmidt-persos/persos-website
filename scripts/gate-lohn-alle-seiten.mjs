@@ -36,7 +36,13 @@ const SHEET = {
   mfa: { tarif: 20.27, eg: '5', qualifikation: 26.5, art: 'gesamt', vma: 3.5, summe: 30 },
   ota: { tarif: 20.27, eg: '5', qualifikation: 31.5, art: 'gesamt', vma: 3.5, summe: 35 },
 };
-const NETTO = { tag: 14, stunden: 8, faktor: 2 };
+/** Owner 26.10.2026 (4-Augen): sichtbar nur 1,75 € netto pro Stunde × 2; die Herkunft (pro Arbeitstag ÷ Stunden) und die Regel
+ *  dahinter stehen nirgends, auch nicht im Quelltext oder in den JS-Dateien. */
+const NETTO = { stunde: 1.75, faktor: 2 };
+const VERRAET = [/pro Arbeitstag/, /Abs\. 4a/, /Abwesenheit von mehr als/, /außerhalb der Wohnung/, /\d-Stunden-Dienst/, /÷ ?\d+ Stunden/, /data-lb-tag/];
+/** Owner 26.10.2026: Punkt ② der Fachkraefte sagt, woraus der Betrag besteht. */
+const PUNKT2_ZUSATZ = '(Tariflohn + außertariflicher Lohn)';
+const PUNKT2_ALT = 'Vergütung nach Qualifikation und Berufserfahrung (außertariflich)';
 
 /** Soll-Liste (Konzept 19.10.2026): welche Seite welche Rechnung zeigen muss — keine fehlt, keine kommt dazu. */
 const SOLL = {
@@ -171,10 +177,10 @@ for (const { route, datei } of seiten) {
     if (cent(tarif) !== cent(g.tarif)) befund(route, `${m[1]}: Tarif ${tarif} ≠ Sheet ${g.tarif}`);
     if (cent(q) !== cent(g.qualifikation)) befund(route, `${m[1]}: Qualifikation ${q} ≠ Sheet ${g.qualifikation}`);
     if (g.art === 'gesamt') {
-      // (12) Netto-Vorteil Schritt fuer Schritt: aussertariflich = Qualifikation − Tarif, 14 ÷ 8 = 1,75 netto, × 2 = 3,50.
-      const ausser = wert('ausser'), tag = wert('tag'), netto = wert('netto'), faktor = wert('faktor');
+      // (12) Netto-Vorteil Schritt fuer Schritt: aussertariflich = Qualifikation − Tarif, 1,75 netto × 2 = 3,50.
+      const ausser = wert('ausser'), netto = wert('netto'), faktor = wert('faktor');
       if (cent(ausser) !== cent(g.qualifikation - g.tarif)) befund(route, `${m[1]}: außertariflich ${ausser} ≠ ${(g.qualifikation - g.tarif).toFixed(2)}`);
-      if (tag !== NETTO.tag || cent(netto) !== cent(NETTO.tag / NETTO.stunden) || faktor !== NETTO.faktor) befund(route, `${m[1]}: Netto-Vorteil ${tag} ÷ 8 = ${netto} × ${faktor} statt 14 ÷ 8 = 1,75 × 2`);
+      if (cent(netto) !== cent(NETTO.stunde) || faktor !== NETTO.faktor) befund(route, `${m[1]}: Netto-Vorteil ${netto} × ${faktor} statt 1,75 × 2`);
       if (cent(vergleich) !== cent(g.vma) || cent(netto * faktor) !== cent(vergleich)) befund(route, `${m[1]}: Vergleichswert ${vergleich} ≠ 1,75 × 2 = 3,50`);
     }
     if (cent(summe) !== cent(g.summe)) befund(route, `${m[1]}: Summe ${summe} ≠ Sheet ${g.summe}`);
@@ -182,7 +188,7 @@ for (const { route, datei } of seiten) {
     const tabText = sichtbar(m[2]);
     const fmt = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const zeigen = g.art === 'zulage' ? [g.tarif, g.qualifikation, g.summe]
-      : [g.tarif, g.qualifikation - g.tarif, g.qualifikation, NETTO.tag, NETTO.tag / NETTO.stunden, g.vma, g.summe];
+      : [g.tarif, g.qualifikation - g.tarif, g.qualifikation, NETTO.stunde, g.vma, g.summe];
     const fehlt = zeigen.filter((n) => !tabText.includes(fmt(n)));
     if (fehlt.length) befund(route, `${m[1]}: sichtbar fehlt ${fehlt.map(fmt).join(' · ')} in der Rechnung`);
   }
@@ -265,6 +271,19 @@ for (const { route, datei } of seiten) {
     if (HELFER.has(c) && m[1] !== 'lohn-helfer') befund(route, `Sternchen an ${z[0].trim()} öffnet „${m[1]}“ statt „lohn-helfer“`);
   }
 
+  // (19) Owner 26.10.2026: keine Herleitung der 1,75 € und keine Regel dahinter — weder sichtbar noch im Quelltext.
+  for (const muster of VERRAET) if (muster.test(html)) befund(route, `Herleitung des Netto-Vorteils im Seitenquelltext (${muster})`);
+  // (20) Fachkraft-Punkt ②: „(Tariflohn + außertariflicher Lohn)“ am Betrag, nie „(außertariflich)“ direkt neben 28,50 €.
+  for (const d of lohnAufklapper.filter((x) => x.includes('data-lb-vergleich'))) {
+    const t = sichtbar(d);
+    if (!t.includes(PUNKT2_ZUSATZ)) befund(route, `Punkt ② ohne „${PUNKT2_ZUSATZ}“`);
+    if (t.includes(PUNKT2_ALT)) befund(route, `Punkt ② noch mit „(außertariflich)“ in der Überschrift`);
+  }
+  // (21) Owner 26.10.2026: Betriebliche Altersvorsorge nie ohne „Entgeltumwandlung“.
+  for (const m of text.matchAll(/Altersvorsorge/g)) {
+    if (!/Entgeltumwandlung/.test(text.slice(m.index, m.index + 140))) befund(route, '„Altersvorsorge“ ohne „… im Rahmen einer Entgeltumwandlung“');
+  }
+
   // (10) Text 19.10.2026: „Verpflegungspauschale“, „VMA“, „Verpflegungsmehraufwand“ stehen auf keiner Seite.
   const alt = text.match(ALTE_WOERTER);
   if (alt) befund(route, `${alt.length}× alte Wörter sichtbar („${alt[0]}“)`);
@@ -303,6 +322,15 @@ for (const { route, datei } of seiten) {
       if (route === '/' && !(nach('Top-Bezahlung') && vor('Alle Leistungen für Pflegekräfte'))) befund(route, '#verguetung steht nicht unter der 35-€-Karte');
       if (route.startsWith('/blog/') && !vor('class="blog-prose"')) befund(route, '#verguetung steht nicht vor dem Artikeltext');
     }
+  }
+}
+
+// (19) auch in den ausgelieferten JS-Dateien (Inseln tragen ihre Texte mit).
+if (!LIVE) {
+  const astro = join(DIST, '_astro');
+  for (const name of existsSync(astro) ? readdirSync(astro).filter((n) => n.endsWith('.js')) : []) {
+    const js = readFileSync(join(astro, name), 'utf8');
+    for (const muster of VERRAET) if (muster.test(js)) befund(`/_astro/${name}`, `Herleitung des Netto-Vorteils in der JS-Datei (${muster})`);
   }
 }
 

@@ -35,14 +35,16 @@ const zahl = (s) => (s == null ? NaN : Number(String(s).replace(/\./g, '').repla
 
 console.log('Lohnangabe Pflegefachkraft');
 
-// (a) Rechnung: Tarif + aussertariflich = regulär; 14 ÷ 8 = 1,75 netto × 2 = Vergleichswert; regulär + Vergleichswert = Summe = Hero.
+// (a) Rechnung: Tarif + aussertariflich = regulär; 1,75 netto × 2 = Vergleichswert; regulär + Vergleichswert = Summe = Hero.
+// Owner 26.10.2026: die Herkunft der 1,75 € (pro Arbeitstag ÷ Stunden) steht nicht auf der Seite.
 const daten = (name) => html.match(new RegExp(`data-lb-${name}="([\\d.,]+)"`))?.[1];
 const regulaer = zahl(daten('qualifikation'));
 const vma = zahl(daten('vergleich'));
 const summe = zahl(daten('summe'));
 const c = (n) => Math.round(n * 100);
-punkt(c(zahl(daten('tarif')) + zahl(daten('ausser'))) === c(regulaer) && c(zahl(daten('tag')) / 8) === c(zahl(daten('netto'))) && c(zahl(daten('netto')) * zahl(daten('faktor'))) === c(vma),
-  `Netto-Vorteil Schritt für Schritt: ${daten('tarif') ?? '—'} + ${daten('ausser') ?? '—'} = ${daten('qualifikation') ?? '—'} · ${daten('tag') ?? '—'} ÷ 8 = ${daten('netto') ?? '—'} × ${daten('faktor') ?? '—'} = ${daten('vergleich') ?? '—'}`);
+punkt(c(zahl(daten('tarif')) + zahl(daten('ausser'))) === c(regulaer) && c(zahl(daten('netto'))) === 175 && c(zahl(daten('netto')) * zahl(daten('faktor'))) === c(vma),
+  `Netto-Vorteil Schritt für Schritt: ${daten('tarif') ?? '—'} + ${daten('ausser') ?? '—'} = ${daten('qualifikation') ?? '—'} · ${daten('netto') ?? '—'} × ${daten('faktor') ?? '—'} = ${daten('vergleich') ?? '—'}`);
+punkt(!/pro Arbeitstag|Abs\. 4a|Abwesenheit von mehr als|außerhalb der Wohnung|÷ ?\d+ Stunden|data-lb-tag/.test(html), 'keine Herleitung der 1,75 € im Seitenquelltext');
 // Runde 2 (16.10.): der Lohn-Satz im Hero traegt seinen Betrag als data-lb-hero; geprueft wird auch, dass er sichtbar dasteht.
 const heroP = ohneSkripte.match(/<p[^>]*data-lb-hero="([\d.,]+)"[^>]*>([\s\S]*?)<\/p>/);
 const heroSichtbar = (heroP?.[2] ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ');
@@ -69,7 +71,7 @@ punkt(stellen.length >= 4 && !ohneEinordnung.length,
 const aufklapper = ohneSkripte.match(/<details[^>]*id="lohnbausteine"[\s\S]*?<\/details>/)?.[0] ?? '';
 const aufText = aufklapper.replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ');
 punkt(!!aufklapper, 'Aufklapper #lohnbausteine vorhanden');
-const werte = ['20,27', '8,23', '28,50', '14,00', '1,75', '3,50', '32,00'];
+const werte = ['20,27', '8,23', '28,50', '1,75', '3,50', '32,00'];
 const fehlend = werte.filter((w) => !aufText.includes(w));
 punkt(!!aufklapper && !fehlend.length, `Owner-Werte im Aufklapper (fehlend: ${fehlend.join(' · ') || '0'})`);
 punkt(/Entgeltgruppe 5/.test(aufText) && /personaldienstleister\.de/.test(aufklapper), 'Tarif mit Entgeltgruppe und Quelle');
