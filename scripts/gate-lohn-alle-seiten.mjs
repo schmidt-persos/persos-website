@@ -80,8 +80,12 @@ const STERN_FACHKRAFT = 'Wie berechnet sich der rechnerische Bruttovergleichswer
 const STERN_BEISPIEL = 'Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht';
 /** Text 19.10.2026: diese Woerter stehen auf keiner Seite. */
 const ALTE_WOERTER = /Verpflegung\w*|\bVMA\b|Mehraufwand/g;
-/** Satz der GF-Vorlage 16.10.2026; steht je Aufklapper genau einmal (Owner 20.10.2026: nichts doppelt). */
-const ZUSCHLAEGE = 'Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld gemäß den geltenden tariflichen Regelungen sind nicht enthalten';
+/** Zuschlaege-Satz (Text 26.10.2026); steht je Aufklapper genau einmal (Owner 20.10.2026: nichts doppelt). */
+const ZUSCHLAEGE = 'Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld sind im dargestellten Vergleichswert nicht enthalten';
+/** Text 26.10.2026: Ergaenzung im Schluss des Sternchentexts und die zwei neuen Abschnitte im Aufklapper. */
+const STERN_SCHLUSS_NEU = 'stellt keine Garantie für einen bestimmten individuellen Netto-Vorteil dar';
+const MEHR_TITEL = 'Und es kommt noch mehr dazu:';
+const EINKOMMEN_TITEL = 'Dein Einkommen, transparent und individuell:';
 
 function cent(n) { return Math.round(n * 100); }
 const zahl = (s) => (s == null ? NaN : Number(String(s).replace(/\./g, '').replace(',', '.')));
@@ -230,6 +234,24 @@ for (const { route, datei } of seiten) {
     if (!h3.some((h) => /So setz(t|en) sich/.test(h))) befund(route, '„So setzt sich … zusammen“ im Aufklapper ist keine Überschrift (h3)');
   }
   if (lohnAufklapper.length && (html.match(/<details[^>]*id="lohnbausteine"/g) ?? []).length !== 1) befund(route, 'Sprungadresse #lohnbausteine fehlt oder doppelt');
+
+  // Text 26.10.2026 (Owner: oben erklaeren, unten ergaenzen; 1:1 aus dem Owner-Text).
+  for (const d of lohnAufklapper) {
+    const t = sichtbar(d);
+    const h4 = [...d.matchAll(/<h4\b[\s\S]*?<\/h4>/g)].map((m) => sichtbar(m[0]).trim());
+    const ueberschriften = [...d.matchAll(/<h[34]\b[\s\S]*?<\/h[34]>/g)].map((m) => sichtbar(m[0]).trim());
+    const fachkraft = d.includes('data-lb-vergleich');
+    // (16) Der neue Schluss steht im Sternchentext.
+    if (t.includes(STERN_FACHKRAFT) && !t.includes(STERN_SCHLUSS_NEU)) befund(route, 'Sternchentext ohne „… stellt keine Garantie für einen bestimmten individuellen Netto-Vorteil dar“ (Text 26.10.)');
+    // (17) „Und es kommt noch mehr dazu:“ ersetzt „Weitere Benefits“ (Fachkraefte), ohne 50-€-Betrag.
+    if (fachkraft && h4.filter((h) => h === MEHR_TITEL).length !== 1) befund(route, `„${MEHR_TITEL}“ ${h4.filter((h) => h === MEHR_TITEL).length}× als Überschrift (soll 1×)`);
+    if (fachkraft && /Weitere Benefits(?: \(Fachkräfte\))? ?:/.test(t)) befund(route, '„Weitere Benefits“ der Fachkräfte steht noch (ersetzt durch „Und es kommt noch mehr dazu:“)');
+    if (/bis zu 50 € im Monat/.test(t)) befund(route, '„bis zu 50 € im Monat“ steht noch (Owner 26.10.: nur der neue Text)');
+    // (18) „Dein Einkommen, transparent und individuell:“ genau einmal, als letzte Ueberschrift.
+    const n = h4.filter((h) => h === EINKOMMEN_TITEL).length;
+    if (n !== 1) befund(route, `„${EINKOMMEN_TITEL}“ ${n}× als Überschrift (soll 1×)`);
+    else if (ueberschriften.at(-1) !== EINKOMMEN_TITEL) befund(route, `„${EINKOMMEN_TITEL}“ ist nicht die letzte Überschrift im Aufklapper`);
+  }
 
   // (7) Das Sternchen an einer Zahl oeffnet den passenden Hinweis.
   if (/data-pay-stern="vergleichswert"/.test(html)) befund(route, 'alter Hinweis „vergleichswert“ (GF-OTA-Fussnote) noch verlinkt');
