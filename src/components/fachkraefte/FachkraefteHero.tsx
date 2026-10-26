@@ -118,7 +118,7 @@ const FachkraefteHero = ({ onOpenModal, headline, subheadline, badge, hoechstwer
                   {/* Ruhige Unterzeile wie auf den Stellenseiten (Owner 14.10.): nur der Betrag fett. */}
                   <p className="font-heading font-medium text-[18px] md:text-[22px] leading-snug text-white/85">
                     Bis zu <strong className="font-bold text-white">{euroKurz(hoechstwert)}</strong> pro Stunde
-                    <PayAsterisk variante="vergleichswert" className="ml-0.5 align-super text-[0.6em] leading-none text-white/85 hover:text-white cursor-pointer" />
+                    <PayAsterisk variante="vergleichswert-pfk" className="ml-0.5 align-super text-[0.6em] leading-none text-white/85 hover:text-white cursor-pointer" />
                   </p>
                 </>
               )}

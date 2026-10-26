@@ -1,4 +1,4 @@
-import { STERN_TITEL, STERN_ABSAETZE } from "@/data/pflegefachkraft-stern";
+import { STERN_TITEL, STERN_ABSAETZE, STERN_ERGAENZUNG, EINKOMMEN_ABSAETZE } from "@/data/pflegefachkraft-stern";
 import { LOHN, helferText } from "@/data/lohnbausteine";
 import { createContext, useContext, useState, useEffect, useCallback, lazy, Suspense, type ReactNode } from "react";
 
@@ -7,11 +7,12 @@ import { createContext, useContext, useState, useEffect, useCallback, lazy, Susp
 // Statisch importiert lag die komplette Animationsbibliothek im kritischen Pfad.
 const PersosModal = lazy(() => import("@/components/ui/PersosModal"));
 
-/** "gesamt" = bisheriger Hinweis (60 % ueber Tariflohn). "vergleichswert" = Owner-Text zum
- *  rechnerischen Bruttovergleichswert (Seite Pflegefachkraft Berlin, Owner 08.10.2026). */
-export type PayDisclaimerVariante = "gesamt" | "vergleichswert" | "vergleichswert-pfk" | "lohn-helfer";
-const VARIANTEN: PayDisclaimerVariante[] = ["gesamt", "vergleichswert", "vergleichswert-pfk", "lohn-helfer"];
-const alsVariante = (v: unknown): PayDisclaimerVariante => (VARIANTEN.includes(v as PayDisclaimerVariante) ? (v as PayDisclaimerVariante) : "gesamt");
+/** "gesamt" = bisheriger Hinweis (60 % ueber Tariflohn). Den alten Text „vergleichswert“ (08.10.2026) gibt es seit dem
+ *  26.10.2026 nicht mehr (Owner: ein Text ueberall); ein altes data-pay-stern="vergleichswert" oeffnet den Fachkraft-Hinweis. */
+export type PayDisclaimerVariante = "gesamt" | "vergleichswert-pfk" | "lohn-helfer";
+const VARIANTEN: PayDisclaimerVariante[] = ["gesamt", "vergleichswert-pfk", "lohn-helfer"];
+const alsVariante = (v: unknown): PayDisclaimerVariante =>
+  v === "vergleichswert" ? "vergleichswert-pfk" : VARIANTEN.includes(v as PayDisclaimerVariante) ? (v as PayDisclaimerVariante) : "gesamt";
 
 interface PayDisclaimerContextType {
   open: (variante?: PayDisclaimerVariante) => void;
@@ -28,19 +29,14 @@ export const usePayDisclaimer = () => {
 const DISCLAIMER_TEXT =
   "Berechnet im Rahmen unseres Gesamtvergütungsmodells. Dieses setzt sich aus einem Grundlohn, außertariflichen Vergütungsbestandteilen sowie zusätzlichen steuerfreien Bausteinen zusammen. Hinzu kommen – je nach Einsatz und persönlicher Situation – Zuschüsse zum ÖPNV, GVP-konformes Urlaubs- und Weihnachtsgeld sowie Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die Angaben beziehen sich auf eine Tätigkeit im regulären, sozialversicherungspflichtigen Beschäftigungsverhältnis. Die Höhe der Gesamtvergütung richtet sich insbesondere nach Qualifikation, Einsatzbereich und einschlägiger Berufserfahrung, sodass sich je nach individuellem Profil unterschiedliche Einstiegsniveaus ergeben können.";
 
-// Owner-Text (OTA-Fussnote, allgemeiner Teil), Wort fuer Wort. Gedankenstriche des
-// Originals durch Kommas ersetzt (PERSOS_STANDARD 6.1).
-const VERGLEICHSWERT_TEXT =
-  "Der rechnerische Bruttovergleichswert berücksichtigt neben der regulären Bruttovergütung zusätzliche steuerfreie bzw. steuerbegünstigte Vergütungsbestandteile und dient der besseren Vergleichbarkeit der Gesamtvergütung. Er stellt keinen tatsächlich ausgezahlten Bruttostundenlohn dar. In dem ausgewiesenen Vergleichswert sind Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie das Urlaubs- und Weihnachtsgeld gemäß GVP noch nicht berücksichtigt. Diese zusätzlichen Vergütungsbestandteile können, abhängig von Einsatz, Arbeitszeit und individuellen Voraussetzungen, zusätzlich hinzukommen.";
-
-type Absatz = { art: "text" | "beispiel"; text: string };
+type Absatz = { art: "text" | "beispiel" | "ueberschrift"; text: string };
 const HINWEISE: Record<PayDisclaimerVariante, { titel: string; absaetze: Absatz[] }> = {
   gesamt: { titel: "Hinweis zur Gesamtvergütung", absaetze: [{ art: "text", text: DISCLAIMER_TEXT }] },
-  vergleichswert: { titel: "Hinweis zum Bruttovergleichswert", absaetze: [{ art: "text", text: VERGLEICHSWERT_TEXT }] },
-  // Text 19.10.2026 (Formulierungsvorschlag Benjamin Haass): fuer jede Fachkraft-Zahl, Sternchen am Begriff „Bruttovergleichswert“.
-  "vergleichswert-pfk": { titel: STERN_TITEL, absaetze: STERN_ABSAETZE },
+  // Text 19.10.2026 (Formulierungsvorschlag Benjamin Haass), Fassung 26.10.2026 mit beiden Zusatz-Abschnitten: fuer jede
+  // Fachkraft-Zahl, Sternchen am Begriff „Bruttovergleichswert“.
+  "vergleichswert-pfk": { titel: STERN_TITEL, absaetze: [...STERN_ABSAETZE, ...STERN_ERGAENZUNG] },
   // Helfer 20,20 € = echter Lohn aus Tarif + Zulage, kein Netto-Vorteil (Owner 19.10.2026: „Echter Lohn, Text stimmt“).
-  "lohn-helfer": { titel: "Hinweis zur Vergütung", absaetze: [{ art: "text", text: helferText(LOHN.aph) }] },
+  "lohn-helfer": { titel: "Hinweis zur Vergütung", absaetze: [{ art: "text", text: helferText(LOHN.aph) }, ...EINKOMMEN_ABSAETZE] },
 };
 
 export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => {
@@ -63,7 +59,7 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
       open(alsVariante(v));
     };
     window.addEventListener("persos:pay-disclaimer", handler);
-    // Sternchen ohne eigene Insel (z. B. im Ratgeber-Text): <button data-pay-stern="vergleichswert">*</button>
+    // Sternchen ohne eigene Insel (z. B. im Ratgeber-Text): <button data-pay-stern="vergleichswert-pfk">*</button>
     const klick = (e: MouseEvent) => {
       const stern = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-pay-stern]");
       if (!stern) return;
@@ -90,11 +86,15 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
             accentColor="brand"
             size="md"
           >
-            {HINWEISE[variante].absaetze.map((a, i) => (
-              <p key={i} className={`text-[15px] text-slate-600 leading-relaxed${i ? " mt-3" : ""}${a.art === "beispiel" ? " italic" : ""}`}>
-                {a.text}
-              </p>
-            ))}
+            {HINWEISE[variante].absaetze.map((a, i) =>
+              a.art === "ueberschrift" ? (
+                <p key={i} className="mt-5 text-[15px] font-semibold text-slate-900 leading-snug">{a.text}</p>
+              ) : (
+                <p key={i} className={`text-[15px] text-slate-600 leading-relaxed${i ? " mt-3" : ""}${a.art === "beispiel" ? " italic" : ""}`}>
+                  {a.text}
+                </p>
+              ),
+            )}
           </PersosModal>
         </Suspense>
       )}
@@ -112,7 +112,7 @@ export const PayAsterisk = ({ variante, className }: { variante?: PayDisclaimerV
     <button
       data-pay-stern={variante ?? "gesamt"}
       className={className ?? "inline text-[11px] font-medium text-slate-500 hover:text-slate-700 cursor-pointer align-super leading-none"}
-      aria-label={variante === "vergleichswert" || variante === "vergleichswert-pfk" ? "Hinweis zum rechnerischen Bruttovergleichswert" : "Hinweis zur Vergütung"}
+      aria-label={variante === "vergleichswert-pfk" ? "Hinweis zum rechnerischen Bruttovergleichswert" : "Hinweis zur Vergütung"}
       type="button"
       style={{ background: "none", border: "none", padding: 0, margin: 0, position: "relative", zIndex: 10 }}
     >

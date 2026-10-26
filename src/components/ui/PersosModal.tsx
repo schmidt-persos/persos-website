@@ -98,12 +98,12 @@ const PersosModal = ({
           >
             {/* Accent Line */}
             <div
-              className="h-1 w-full"
+              className="h-1 w-full shrink-0"
               style={{ background: accentGradients[accentColor] }}
             />
 
             {/* Header */}
-            <div className="flex items-start justify-between pt-7 px-8 pb-5">
+            <div className="flex shrink-0 items-start justify-between pt-7 px-8 pb-5">
               <div>
                 <h2
                   id={titleId}
@@ -138,7 +138,7 @@ const PersosModal = ({
             </div>
 
             {/* Body */}
-            <div className="px-8 pb-8 overflow-y-auto max-h-[75vh]">
+            <div className="min-h-0 px-8 pb-8 overflow-y-auto max-h-[75vh]">
               {children}
             </div>
           </motion.div>
