@@ -17,7 +17,9 @@ import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
 import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
 import LohnZeile from "@/components/shared/LohnZeile";
+import InfoVergleichswert from "@/components/shared/InfoVergleichswert";
 import { hoechstwertFuer } from "@/data/gehaelter";
+import { LOHN } from "@/data/lohnbausteine";
 import StellenFaq from "@/components/jobs/StellenFaq";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import JobBenefitsShowcase from "@/components/jobs/JobBenefitsShowcase";
@@ -140,6 +142,8 @@ const JobDetailPage = ({ job }: Props) => {
                 sternClassName="ml-0.5 align-super text-[0.6em] leading-none text-white/85 hover:text-white cursor-pointer"
               />
             )}
+            {/* Owner 28.10.2026: unter „(rechnerischer Bruttovergleichswert*)“ der Sprung zur Verguetung (nur Fachkraefte). */}
+            {hoechst && LOHN[hoechst.gruppe]?.qualifikationArt === "gesamt" && <InfoVergleichswert className="mt-1" />}
           </AnimatedSection>
         </div>
       </section>

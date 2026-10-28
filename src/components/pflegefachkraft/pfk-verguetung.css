@@ -120,3 +120,6 @@
 .pfk-lb__wichtig strong, .pfk-lb__benefits strong { color: hsl(var(--slate-900)); }
 .pfk-lb__benefits { margin-top: 8px; }
 .pfk-lb__einkommen { margin-top: 24px; border-top: 1px solid hsl(var(--slate-200)); }
+
+/* Owner 28.10.2026: Sprung aus „Info zum Bruttovergleichswert“ landet unter der Kopfleiste. */
+.pfk-lb { scroll-margin-top: 96px; }

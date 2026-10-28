@@ -1,4 +1,5 @@
-import { bisZuKlein, HOECHSTER_WERT } from "@/data/gehaelter";
+import { bisZuKlein, STARTSEITE_WERT } from "@/data/gehaelter";
+import InfoVergleichswert from "@/components/shared/InfoVergleichswert";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowRight, Star } from "lucide-react";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
@@ -23,12 +24,14 @@ const HeroSection = ({ heroSlides }: HeroSectionProps) => (
             <h1 className="font-heading font-extrabold text-[28px] md:text-[46px] lg:text-[60px] leading-[1.15] tracking-[-0.03em] text-white mb-5">
               Pflege-Jobs in Berlin –<br />
               <span className="bg-gradient-to-r from-sky-300 to-sky-100 bg-clip-text text-transparent">
-                {bisZuKlein(HOECHSTER_WERT)}/Std.
+                {bisZuKlein(STARTSEITE_WERT)}/Std.
               </span>
             </h1>
             {/* Einordnung direkt an der Zahl (Owner 16.10. Seite Pflegefachkraft, seit 19.10.2026 jede Seite mit Hoechstsatz).
                 Text 19.10.2026: das Sternchen steht am Begriff, nicht an der Zahl in der Ueberschrift. */}
             <p className="-mt-3 mb-5 font-heading font-medium text-[16px] md:text-[20px] text-white/85">(rechnerischer Bruttovergleichswert<PayAsterisk variante="vergleichswert-pfk" className="align-super text-[0.6em] leading-none text-white/85 hover:text-white cursor-pointer" />)</p>
+            {/* Owner 28.10.2026: Sprung zur Verguetung, klappt „Mehr zur Vergütung“ auf. */}
+            <InfoVergleichswert className="-mt-4 mb-4" />
           </AnimatedSection>
 
           <AnimatedSection delay={120}>

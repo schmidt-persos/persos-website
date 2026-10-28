@@ -2,7 +2,7 @@ import AnimatedSection from '@/components/ui/AnimatedSection';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { PayAsterisk } from '@/components/shared/PayDisclaimerProvider';
 import VerguetungAbschnitt from '@/components/shared/VerguetungAbschnitt';
-import { HOECHSTE_GRUPPE } from '@/data/gehaelter';
+import { STARTSEITE_GRUPPE } from '@/data/gehaelter';
 import { LOHN } from '@/data/lohnbausteine';
 import ResponsiveImg, { ImageVariantsProvider, type ImageVariantMap } from '@/components/shared/ImageVariants';
 import { imgSrc } from '@/lib/imageHelper';
@@ -148,13 +148,13 @@ const TrustBadgesV2 = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
         ))}
       </div>
 
-      {/* Zusammensetzung der 35 € direkt unter der Karte (Owner 19.10.2026: Startseiten-Reihenfolge vom 14.10. bleibt);
+      {/* Zusammensetzung der 32 € (Owner 28.10.2026: Krankenschwester/-pfleger) direkt unter der Karte (Owner 19.10.2026: Startseiten-Reihenfolge vom 14.10. bleibt);
           Owner 20.10.2026: nur der Knopf, die Zahl steht in der Karte darueber. */}
       <div className="mt-8">
         <VerguetungAbschnitt
           id="verguetung"
-          gruppen={[HOECHSTE_GRUPPE]}
-          karteKlein={`Höchster Wert: ${LOHN[HOECHSTE_GRUPPE].bezeichnung}`}
+          gruppen={[STARTSEITE_GRUPPE]}
+          karteKlein={`Vergütung ${LOHN[STARTSEITE_GRUPPE].bezeichnung}`}
         />
       </div>
 

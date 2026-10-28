@@ -46,7 +46,8 @@ const PUNKT2_ALT = 'Vergütung nach Qualifikation und Berufserfahrung (außertar
 
 /** Soll-Liste (Konzept 19.10.2026): welche Seite welche Rechnung zeigen muss — keine fehlt, keine kommt dazu. */
 const SOLL = {
-  '/': ['ota'],
+  // Owner 28.10.2026: die Startseite rechnet mit Krankenschwester/-pfleger (32 €), nicht mit dem hoechsten Wert (OTA 35 €).
+  '/': ['ks'],
   '/berlin/pflege-zeitarbeit/': ['gkp', 'ap', 'ks', 'ota', 'aph', 'ph'],
   '/links/': ['gkp', 'ap', 'aph'],
   '/pflegekraefte/pflegefachkraft/berlin/': ['ks'],
@@ -72,7 +73,7 @@ const SOLL = {
 /** Preissperre (Owner 19.10.2026: „Wir ändern nicht wieder Preise im Titel“): beworbene Hoechstwerte je Seite und jede
  *  Ueberschrift/jeder Titel mit Preis, Stand 19.10.2026 (= live, gemessen gegen persos-personal.de; Berlin zeigt im
  *  Zweig zusaetzlich die 17,80 € der Pflegehilfe). Aendert sich hier etwas, entscheidet der Owner — nie nebenbei. */
-const PREIS_UEBERSCHRIFTEN = { '/': 'Pflege-Jobs in Berlin – bis zu 35 € /Std.' };
+const PREIS_UEBERSCHRIFTEN = { '/': 'Pflege-Jobs in Berlin – bis zu 32 € /Std.' };
 const PREISE = Object.fromEntries(Object.entries(SOLL).map(([r, g]) => [r, [...new Set(g.map((x) => ({ ph: 1780, aph: 2020, pfm: 2700, gkp: 3000, ap: 2800, ks: 3200, mfa: 3000, ota: 3500 })[x]))].sort((a, b) => a - b)]));
 
 /** Hoechstwerte mit Sternchen laut Sheet (alle ausser Pflegehelfer 17,80 €) — fuer diese muss die Zusammensetzung auf der Seite stehen. */
@@ -296,6 +297,14 @@ for (const { route, datei } of seiten) {
   if (/Vorsorge fürs Alter/.test(text)) befund(route, '„Vorsorge fürs Alter …“ steht noch (Owner 28.10.: nur Klammer mit Entgeltumwandlung)');
   for (const m of text.matchAll(/Altersvorsorge/g)) {
     if (!/Entgeltumwandlung/.test(text.slice(m.index, m.index + 140))) befund(route, '„Altersvorsorge“ ohne „… im Rahmen einer Entgeltumwandlung“');
+  }
+
+  // (22) Owner 28.10.2026: unter der Fachkraft-Lohnzeile im Kopf genau ein Link „Info zum Bruttovergleichswert“ auf #lohnbausteine
+  // (Startseite, Fachkraft-Stellen, Seite Pflegefachkraft).
+  const einzel = SOLL[route]?.length === 1 ? SHEET[SOLL[route][0]] : null;
+  if (route === '/' || route === '/pflegekraefte/pflegefachkraft/berlin/' || (route.startsWith('/jobs/') && einzel?.art === 'gesamt')) {
+    const info = [...html.matchAll(/<a\b[^>]*href="#lohnbausteine"[^>]*>[\s\S]*?<\/a>/g)].filter((m) => sichtbar(m[0]).includes('Info zum Bruttovergleichswert'));
+    if (info.length !== 1) befund(route, `Link „Info zum Bruttovergleichswert“ ${info.length}× (soll 1× unter der Lohnzeile)`);
   }
 
   // (10) Text 19.10.2026: „Verpflegungspauschale“, „VMA“, „Verpflegungsmehraufwand“ stehen auf keiner Seite.

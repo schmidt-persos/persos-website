@@ -181,7 +181,7 @@ export default function LohnbausteineAufklapper({
     <>
     <details
       id={id}
-      className={`lb-auf group bg-white text-left ${angehaengt ? "border-t border-slate-200" : "max-w-[880px] rounded-[20px] border border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,.05)] hover:border-slate-400"}`}
+      className={`lb-auf group scroll-mt-24 bg-white text-left ${angehaengt ? "border-t border-slate-200" : "max-w-[880px] rounded-[20px] border border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,.05)] hover:border-slate-400"}`}
     >
       <summary className={`flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-x-4 px-5 py-3.5 font-heading text-slate-900 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500 md:px-8 [&::-webkit-details-marker]:hidden ${angehaengt ? "" : "rounded-[20px]"}`}>
         {/* Wortlaut der GF-Vorlage 16.10.2026 („Link/Button: Mehr zur Vergütung – die Lohnbausteine“); die Zahl steht darueber. */}
@@ -276,7 +276,7 @@ export default function LohnbausteineAufklapper({
     {id && (
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){function o(){if(location.hash!=="#${id}")return;var d=document.getElementById("${id}");if(d&&!d.open){d.open=true;d.scrollIntoView({block:"start"});}}o();addEventListener("hashchange",o);})();`,
+          __html: `(function(){function o(){if(location.hash!=="#${id}")return;var d=document.getElementById("${id}");if(d&&!d.open){d.open=true;d.scrollIntoView({block:"start"});}}o();addEventListener("hashchange",o);document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href="#${id}"]');if(!a)return;var d=document.getElementById("${id}");if(!d)return;e.preventDefault();d.open=true;if(location.hash!=="#${id}")history.pushState(null,"","#${id}");d.scrollIntoView({block:"start"});});})();`,
         }}
       />
     )}

@@ -81,6 +81,10 @@ export const bisZu = (wert: number) => `Bis zu ${euroKurz(wert)}`;
 export const HOECHSTER_WERT = Math.max(...Object.values(HOECHSTWERT).map((h) => h.wert));
 /** Gruppe, deren Bausteine den hoechsten Hoechstwert ergeben (Startseite, Anzeigen). */
 export const HOECHSTE_GRUPPE: Lohngruppe = Object.values(HOECHSTWERT).find((h) => h.wert === HOECHSTER_WERT)!.gruppe;
+/** Owner 28.10.2026: die Startseite rechnet mit Krankenschwester/Krankenpfleger (28,50 € + 3,50 € = 32 €), nicht mit dem
+ *  hoechsten Wert (OTA 35 €). Hero, Karte „Top-Bezahlung“ und Aufklapper lesen diesen Wert. */
+export const STARTSEITE_GRUPPE: Lohngruppe = HOECHSTWERT["job-als-krankenschwester-und-krankenpfleger"].gruppe;
+export const STARTSEITE_WERT = HOECHSTWERT["job-als-krankenschwester-und-krankenpfleger"].wert;
 /** Höchstwert je Beruf für Übersichtsseiten (Berlin-Reiter, Berufsseiten, Link-Seite) — aus den Stellen abgeleitet. */
 export const WERT = {
   gkp: HOECHSTWERT["job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp"].wert,

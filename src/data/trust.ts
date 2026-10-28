@@ -1,4 +1,4 @@
-import { euroKurz, HOECHSTER_WERT } from './gehaelter';
+import { euroKurz, STARTSEITE_WERT } from './gehaelter';
 
 /**
  * Die eine Quelle fuer die beiden Vertrauens-Sektionen der Startseite:
@@ -114,7 +114,7 @@ export const BENEFITS: readonly BenefitEintrag[] = [
   {
     id: 'verguetung',
     vorsatz: 'bis zu',
-    highlight: `${euroKurz(HOECHSTER_WERT)} pro Stunde`,
+    highlight: `${euroKurz(STARTSEITE_WERT)} pro Stunde`,
     sternchen: true,
     titel: 'Top-Bezahlung',
     text: 'Du erhältst eine Vergütung deutlich über dem Marktdurchschnitt – für deine wertvolle Arbeit.',
