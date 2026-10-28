@@ -10,8 +10,7 @@
  * (pflegefachkraft-seite.ts). Die data-lb-*-Werte lesen scripts/gate-pfk-lohn.mjs und gate-lohn-alle-seiten.mjs.
  */
 import { LOHNBAUSTEINE_TEXT as T, VERGLEICHSWERT, VERGUETUNG } from '@/data/pflegefachkraft-berlin';
-import { LOHN, rechenweg, rechnungDaten, ART_TEXT } from '@/data/lohnbausteine';
-import { ZUSCHLAEGE_NICHT_ENTHALTEN } from '@/data/pflegefachkraft-stern';
+import { LOHN, rechenweg, rechnungDaten, ART_TEXT, RECHNUNG_UNTERTITEL, GESAMT_TITEL, gesamtFormel } from '@/data/lohnbausteine';
 
 interface Props {
   /** Im Kasten unter der Zahl-Zeile (PfkVerguetung, Owner 20.10.2026): ohne eigenen Rahmen. */
@@ -23,7 +22,7 @@ const kurz = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 2
 // Owner 20.10.2026: erst nach dem Klick die Erklaerung (Sternchentext Text 19.10., dieselbe Quelle wie das Hinweis-Fenster),
 // dann die Zusammensetzung. Der Zuschlaege-Satz steht im offenen Teil genau einmal.
 const [erklaerungTitel, ...erklaerung] = VERGUETUNG.sternAbsaetze;
-const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE_NICHT_ENTHALTEN);
+
 ---
 <details id={T.anker} class:list={['pfk-lb', { 'pfk-lb--angehaengt': angehaengt }]} data-pfk-reveal={angehaengt ? undefined : ''}>
   <summary class="pfk-lb__knopf">
@@ -35,7 +34,12 @@ const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE_NICHT_EN
   <div class="pfk-lb__inhalt">
     <div class="pfk-lb__erklaerung">
       <h3 class="pfk-lb__erklaerung-titel"><span aria-hidden="true">*</span>{erklaerungTitel.text}</h3>
-      {erklaerung.map((a) => <p>{a.art === 'beispiel' ? <em>{a.text}</em> : a.text}</p>)}
+      {/* Owner 28.10.2026: „Zusätzliche Leistungen – on top!“ als fette Zeile, „Wichtig:“ fett davor. */}
+      {erklaerung.map((a) =>
+        a.art === 'beispiel' ? <p><em>{a.text}</em></p>
+        : a.art === 'ueberschrift' ? <p><strong>{a.text}</strong></p>
+        : a.art === 'wichtig' ? <p><strong>Wichtig:</strong> {a.text}</p>
+        : <p>{a.text}</p>)}
     </div>
     <h3 class="pfk-lb__titel">{T.titel}</h3>
     <ol class="pfk-lb__punkte">
@@ -54,6 +58,7 @@ const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE_NICHT_EN
     </ol>
 
     <h4 class="pfk-lb__untertitel">{T.rechnungTitel}</h4>
+    <p class="pfk-lb__formel">{RECHNUNG_UNTERTITEL}</p>
     <table class="pfk-lb__rechnung" {...rechnungDaten('ks', z)}>
       <thead>
         <tr><th scope="col">Bestandteil · ausgezahlt als</th><th scope="col">€ pro Stunde</th></tr>
@@ -63,21 +68,21 @@ const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE_NICHT_EN
           <>
             {r.block && <tr class="pfk-lb__block"><th colspan="2" scope="colgroup">{r.block}</th></tr>}
             <tr class:list={[{ 'pfk-lb__zwischen': r.zwischensumme }]}>
-              <th scope="row">{r.text} <span class={`pfk-lb__art pfk-lb__art--${r.art}`}>{ART_TEXT[r.art]}</span></th>
-              <td>{kurz(r.wert)}&nbsp;€</td>
+              <th scope="row">{r.text} {r.art && <span class={`pfk-lb__art pfk-lb__art--${r.art}`}>{ART_TEXT[r.art]}</span>}{r.unterzeile && <span class="pfk-lb__formel">{r.unterzeile}</span>}</th>
+              <td>{r.wertText ?? `${kurz(r.wert)}\u00a0€`}</td>
             </tr>
           </>
         ))}
       </tbody>
       <tfoot>
         <tr>
-          <th scope="row">= rechnerischer Bruttovergleichswert<button type="button" class="pfk-stern" data-pfk-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert">*</button><span class="pfk-lb__formel">{kurz(z.qualifikation)} € + {kurz(z.vma!.vergleichBisZu)} €</span></th>
-          <td>{kurz(VERGLEICHSWERT)}&nbsp;€</td>
+          <th scope="row">{GESAMT_TITEL}<span class="pfk-lb__formel">{gesamtFormel(z)}</span></th>
+          <td>{kurz(VERGLEICHSWERT)}&nbsp;€ / Std.</td>
         </tr>
       </tfoot>
     </table>
 
-    <p class="pfk-lb__wichtig"><strong>Wichtig:</strong> {T.wichtig}{!zuschlaegeErklaert && ` ${ZUSCHLAEGE_NICHT_ENTHALTEN}`}</p>
+    <p class="pfk-lb__wichtig"><strong>Wichtig:</strong> {T.wichtig}</p>
     {/* Owner 26.10.2026: „Und es kommt noch mehr dazu:“ ersetzt „Weitere Benefits“, „Dein Einkommen …:“ schliesst ab. */}
     <h4 class="pfk-lb__untertitel">{T.benefitsTitel}</h4>
     <p class="pfk-lb__benefits">{T.benefits}</p>

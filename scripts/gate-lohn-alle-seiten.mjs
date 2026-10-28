@@ -86,8 +86,10 @@ const STERN_FACHKRAFT = 'Wie berechnet sich der rechnerische Bruttovergleichswer
 const STERN_BEISPIEL = 'Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht';
 /** Text 19.10.2026: diese Woerter stehen auf keiner Seite. */
 const ALTE_WOERTER = /Verpflegung\w*|\bVMA\b|Mehraufwand/g;
-/** Zuschlaege-Satz (Text 26.10.2026); steht je Aufklapper genau einmal (Owner 20.10.2026: nichts doppelt). */
-const ZUSCHLAEGE = 'Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld sind im dargestellten Vergleichswert nicht enthalten';
+/** Zuschlaege-Text (Owner 28.10.2026, „Zusätzliche Leistungen – on top!“); steht je Aufklapper genau einmal (Owner 20.10.2026: nichts doppelt). */
+const ZUSCHLAEGE = 'Nacht-, Sonn- und Feiertagszuschläge werden bei entsprechenden Einsätzen zusätzlich nach den geltenden Regelungen vergütet';
+/** Owner 28.10.2026 (Foto 4): Inhalt der Fachkraft-Rechnung. */
+const RECHNUNG_SOLL = ['Tatsächlicher Bruttolohn pro Stunde', 'Möglicher Netto-Vorteil', 'Abhängig von den gesetzlichen Voraussetzungen', 'Vereinfachte rechnerische Vergleichsgröße', 'Rechnerischer Bruttovergleichswert des Netto-Vorteils', 'Keine zusätzliche Bruttoauszahlung', 'Rechnerischer Gesamtvergleichswert', 'reguläre Bruttovergütung + 3,50 € rechnerischer Bruttovergleichswert des Netto-Vorteils'];
 /** Text 26.10.2026: Ergaenzung im Schluss des Sternchentexts und die zwei neuen Abschnitte im Aufklapper. */
 const STERN_SCHLUSS_NEU = 'stellt keine Garantie für einen bestimmten individuellen Netto-Vorteil dar';
 const MEHR_TITEL = 'Und es kommt noch mehr dazu:';
@@ -190,6 +192,12 @@ for (const { route, datei } of seiten) {
     const zeigen = g.art === 'zulage' ? [g.tarif, g.qualifikation, g.summe]
       : [g.tarif, g.qualifikation - g.tarif, g.qualifikation, NETTO.stunde, g.vma, g.summe];
     const fehlt = zeigen.filter((n) => !tabText.includes(fmt(n)));
+    // Owner 28.10.2026 (Foto 4): Inhalt der Fachkraft-Rechnung wortgleich.
+    if (g.art === 'gesamt') {
+      const rund = sichtbar(m[0]);
+      const fehltText = RECHNUNG_SOLL.filter((t) => !rund.toLowerCase().includes(t.toLowerCase()));
+      if (fehltText.length) befund(route, `${m[1]}: Rechnung ohne „${fehltText.join('“, „')}“ (Foto 4)`);
+    }
     // Owner 28.10.2026: die Zeile mit 1,75 € heisst nur „bis zu“.
     if (g.art === 'gesamt' && !/ZUSÄTZLICHER NETTO-VORTEIL|Zusätzlicher Netto-Vorteil/.test(tabText)) befund(route, `${m[1]}: Bereichskopf „Zusätzlicher Netto-Vorteil“ fehlt`);
     if (g.art === 'gesamt' && /Netto-Vorteil pro Stunde/.test(tabText)) befund(route, `${m[1]}: Rechnungszeile heißt noch „Netto-Vorteil pro Stunde (bis zu)“ statt „bis zu“`);
@@ -280,6 +288,7 @@ for (const { route, datei } of seiten) {
   for (const d of lohnAufklapper.filter((x) => x.includes('data-lb-vergleich'))) {
     const t = sichtbar(d);
     if (!t.includes(PUNKT2_ZUSATZ)) befund(route, `Punkt ② ohne „${PUNKT2_ZUSATZ}“`);
+    if (!t.includes('Vergütung pro Stunde')) befund(route, 'Rechenbeispiel ohne „Vergütung pro Stunde“ (Foto 2)');
     if (t.includes(PUNKT2_ALT)) befund(route, `Punkt ② noch mit „(außertariflich)“ in der Überschrift`);
   }
   // (21) Owner 26.10.2026: Betriebliche Altersvorsorge nie ohne „Entgeltumwandlung“; Owner 28.10.2026: nur

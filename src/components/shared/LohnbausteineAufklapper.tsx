@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
-import { LOHN, TARIF_QUELLE, summe, eur2, sternVariante, sternAbsaetze, rechenweg, rechnungDaten, nettoProStunde, ART_TEXT, UMRECHNUNGSFAKTOR, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
-import { ZUSCHLAEGE_NICHT_ENTHALTEN, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from "@/data/pflegefachkraft-stern";
+import { LOHN, TARIF_QUELLE, summe, eur2, sternAbsaetze, rechenweg, rechnungDaten, nettoProStunde, ART_TEXT, UMRECHNUNGSFAKTOR, RECHNUNG_UNTERTITEL, GESAMT_TITEL, gesamtFormel, type Lohngruppe, type Lohnzeile } from "@/data/lohnbausteine";
+import { ZUSCHLAEGE_ABSAETZE, ZUSCHLAEGE_TEXT, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from "@/data/pflegefachkraft-stern";
 import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
 import { Einordnung, zahlStern } from "@/components/shared/LohnZeile";
 import "./verguetung-abschnitt.css";
@@ -16,7 +16,14 @@ import "./verguetung-abschnitt.css";
 // einem Sprung auf eine Textstelle selbst auf). Die data-lb-*-Werte an der Rechnung liest scripts/gate-lohn-alle-seiten.mjs.
 
 const eur = (n: number) => `${eur2(n)} €`;
-const ZUSCHLAEGE = ZUSCHLAEGE_NICHT_ENTHALTEN;
+
+/** Absatz des Sternchentexts bzw. des Zuschlaege-Texts (Owner 28.10.2026: „Zusätzliche Leistungen – on top!“ + „Wichtig:“). */
+function Absatz({ a, className = "mt-2" }: { a: { art: string; text: string }; className?: string }) {
+  if (a.art === "beispiel") return <p className={className}><em>{a.text}</em></p>;
+  if (a.art === "ueberschrift") return <p className={`${className} font-semibold text-slate-900`}>{a.text}</p>;
+  if (a.art === "wichtig") return <p className={className}><strong className="text-slate-900">Wichtig:</strong> {a.text}</p>;
+  return <p className={className}>{a.text}</p>;
+}
 const ART_FARBE = { brutto: "bg-sky-100 text-sky-800", netto: "bg-emerald-100 text-emerald-800", rechenwert: "bg-amber-100 text-amber-900" } as const;
 
 const istHelfer = (z: Lohnzeile) => z.qualifikationArt === "zulage";
@@ -42,7 +49,6 @@ function Punkt({ nr, titel, betrag, zusatz, children }: { nr: number; titel: str
 function Rechnung({ gruppe, z }: { gruppe: Lohngruppe; z: Lohnzeile }) {
   const s = summe(z);
   const helfer = istHelfer(z);
-  const v = sternVariante(z);
   return (
     <table className="mt-2.5 w-full border-collapse text-[14px]" {...rechnungDaten(gruppe, z)}>
       <thead>
@@ -61,9 +67,10 @@ function Rechnung({ gruppe, z }: { gruppe: Lohngruppe; z: Lohnzeile }) {
           <tr key={r.text}>
             <th scope="row" className={`border-b border-slate-200 py-2 pr-2 text-left align-top ${r.zwischensumme ? "font-semibold text-slate-900" : "font-normal"}`}>
               {r.text}{" "}
-              <span className={`ml-1 inline-block whitespace-nowrap rounded-full px-2 py-px text-[11px] font-semibold ${ART_FARBE[r.art]}`}>{ART_TEXT[r.art]}</span>
+              {r.art && <span className={`ml-1 inline-block whitespace-nowrap rounded-full px-2 py-px text-[11px] font-semibold ${ART_FARBE[r.art]}`}>{ART_TEXT[r.art]}</span>}
+              {r.unterzeile && <span className="block text-[12px] font-normal text-slate-500">{r.unterzeile}</span>}
             </th>
-            <td className={`whitespace-nowrap border-b border-slate-200 py-2 pl-3 text-right align-top tabular-nums ${r.zwischensumme ? "font-semibold text-slate-900" : ""}`}>{eur2(r.wert)}&nbsp;€</td>
+            <td className={`whitespace-nowrap border-b border-slate-200 py-2 pl-3 text-right align-top tabular-nums ${r.zwischensumme ? "font-semibold text-slate-900" : ""}`}>{r.wertText ?? `${eur2(r.wert)}\u00a0€`}</td>
           </tr>,
         ])}
       </tbody>
@@ -74,13 +81,14 @@ function Rechnung({ gruppe, z }: { gruppe: Lohngruppe; z: Lohnzeile }) {
               <>= mögliche Bruttovergütung pro Stunde</>
             ) : (
               <>
-                = rechnerischer Bruttovergleichswert{v && <PayAsterisk variante={v} />}
-                <span className="block text-[12px] font-normal text-slate-500">{eur2(z.qualifikation)} € + {eur2(z.vma!.vergleichBisZu)} €</span>
+                {/* Owner 28.10.2026 (Foto 4): Schlusszeile wortgleich. */}
+                {GESAMT_TITEL}
+                <span className="block text-[12px] font-normal text-slate-500">{gesamtFormel(z)}</span>
               </>
             )}
           </th>
           <td className="whitespace-nowrap border-t-2 border-slate-400 py-2 pl-3 text-right align-top font-bold tabular-nums text-slate-900">
-            {eur2(s)}&nbsp;€{helfer && zahlStern(z) && <PayAsterisk variante={zahlStern(z)!} />}
+            {eur2(s)}&nbsp;€{helfer ? zahlStern(z) && <PayAsterisk variante={zahlStern(z)!} /> : " / Std."}
           </td>
         </tr>
       </tfoot>
@@ -167,7 +175,7 @@ export default function LohnbausteineAufklapper({
   // Erklaerung = Sternchentext der Fachkraefte (Text 19.10.2026). Helfer-Werte bekommen keinen eigenen Kasten: „16,08 € Tarif
   // plus bis zu 4,12 € Zulage“ steht wortgleich als Punkt 1 + 2 darunter (das Sternchen-Fenster an 20,20 €* zeigt ihn weiter).
   const [erklaerungTitel, ...erklaerung] = mitVma ? sternAbsaetze(mitVma) : [];
-  const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE);
+  const zuschlaegeErklaert = erklaerung.some((a) => a.text === ZUSCHLAEGE_TEXT);
 
   return (
     <>
@@ -196,9 +204,7 @@ export default function LohnbausteineAufklapper({
         {erklaerungTitel && (
           <div className={`rounded-2xl bg-slate-50 px-4 py-4 text-[14px] leading-relaxed md:px-5 ${bezug ? "mt-3" : ""}`}>
             <h3 className="font-heading text-[16px] font-bold text-slate-900"><span aria-hidden="true">*</span>{erklaerungTitel.text}</h3>
-            {erklaerung.map((a) => (
-              <p key={a.text} className="mt-2">{a.art === "beispiel" ? <em>{a.text}</em> : a.text}</p>
-            ))}
+            {erklaerung.map((a) => <Absatz key={a.text} a={a} />)}
           </div>
         )}
 
@@ -228,6 +234,7 @@ export default function LohnbausteineAufklapper({
 
         {/* Erst alle Bausteine erklaert (1–3), dann die Rechnung, die mit ihnen rechnet — wie auf der Seite Pflegefachkraft. */}
         <h4 className="mt-6 font-heading text-[16px] font-bold text-slate-900">{einzeln ? "Rechenbeispiel" : "Rechenbeispiele"}</h4>
+        {mitVma && <p className="text-[13px] text-slate-500">{RECHNUNG_UNTERTITEL}</p>}
         {liste.map(([g, z]) => (
           <div key={g} className={einzeln ? "" : "mt-4"}>
             {!einzeln && <p className="text-[14px] font-semibold text-slate-900">{namen?.[g] ?? z.bezeichnung}</p>}
@@ -240,8 +247,9 @@ export default function LohnbausteineAufklapper({
           {mitVma
             ? `Die tatsächliche Gesamtvergütung kann abweichen. Der Netto-Vorteil entsteht nur bei Vorliegen der gesetzlichen Voraussetzungen und abhängig vom jeweiligen Einsatz. ${einzeln ? `Der rechnerische Bruttovergleichswert von ${eur2(erste.hoechstwert)} €/h ist` : "Die rechnerischen Bruttovergleichswerte sind"} daher weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`
             : `Die tatsächliche Vergütung kann abweichen. ${einzeln ? `Der Wert von ${eur2(erste.hoechstwert)} €/h ist` : "Die Werte sind"} weder ein garantierter Bruttostundenlohn noch eine Garantie, dass dieser Betrag bei jeder geleisteten Stunde erreicht wird.`}
-          {!zuschlaegeErklaert && ` ${ZUSCHLAEGE}`}
         </p>
+        {/* Helfer (kein grauer Kasten): der Zuschlaege-Text steht hier, genau einmal (Owner 28.10.2026). */}
+        {!zuschlaegeErklaert && ZUSCHLAEGE_ABSAETZE.map((a) => <Absatz key={a.text} a={a} className="mt-2 text-[14px]" />)}
         {/* Owner 26.10.2026: „Und es kommt noch mehr dazu:“ ersetzt „Weitere Benefits“ der Fachkraefte (ohne 50-€-Betrag). */}
         {mitVma && (
           <>

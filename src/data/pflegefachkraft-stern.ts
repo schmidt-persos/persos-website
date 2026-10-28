@@ -23,9 +23,21 @@ export const STERN_BEISPIEL =
   'Beispiel: Ein zusätzlicher Netto-Vorteil von 1,75 € pro Stunde entspricht bei einem angenommenen Umrechnungsfaktor von 2 einem rechnerischen Bruttovergleichswert von 3,50 € pro Stunde. Der Faktor beruht auf einer vereinfachten Modellannahme für eine Musterperson (Steuerklasse I, kinderlos, gesetzlich sozialversichert; Berechnungsstand 2026).';
 export const STERN_SCHLUSS =
   'Der rechnerische Bruttovergleichswert ist kein tatsächlich ausgezahlter Bruttolohn und stellt keine Garantie für einen bestimmten individuellen Netto-Vorteil dar. Die tatsächlichen Nettoeffekte hängen von den individuellen steuerlichen und sozialversicherungsrechtlichen Verhältnissen sowie den Voraussetzungen der jeweiligen Leistungen ab.';
-/** Owner 26.10.2026: derselbe Satz auch bei den Helfern (dort im Hinweis und unter „Wichtig“). */
-export const ZUSCHLAEGE_NICHT_ENTHALTEN =
-  'Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld sind im dargestellten Vergleichswert nicht enthalten und können nach Maßgabe der geltenden tariflichen Regelungen und der jeweiligen Voraussetzungen zusätzlich hinzukommen.';
+/** Owner 28.10.2026: ersetzt den Zuschlaege-Satz ueberall (auch bei den Helfern), wortgleich, mit eigener Zwischenzeile. */
+export const ZUSCHLAEGE_TITEL = 'Zusätzliche Leistungen – on top!';
+export const ZUSCHLAEGE_TEXT =
+  'Nacht-, Sonn- und Feiertagszuschläge werden bei entsprechenden Einsätzen zusätzlich nach den geltenden Regelungen vergütet. Darüber hinaus erhalten unsere Mitarbeitenden Urlaubs- und Weihnachtsgeld nach Maßgabe der GVP-Tarifregelungen.';
+/** Steht nach einem fetten „Wichtig:“. */
+export const ZUSCHLAEGE_WICHTIG =
+  'Diese Leistungen sind im dargestellten rechnerischen Bruttovergleichswert noch nicht enthalten. Sie kommen zusätzlich obendrauf – on top!';
+export type SternAbsatz = { art: 'text' | 'beispiel' | 'ueberschrift' | 'wichtig'; text: string };
+export const ZUSCHLAEGE_ABSAETZE: SternAbsatz[] = [
+  { art: 'ueberschrift', text: ZUSCHLAEGE_TITEL },
+  { art: 'text', text: ZUSCHLAEGE_TEXT },
+  { art: 'wichtig', text: ZUSCHLAEGE_WICHTIG },
+];
+/** Absaetze als Fliesstext (FAQ, Schema): „wichtig“ bekommt sein „Wichtig:“ zurueck. */
+export const alsFliesstext = (absaetze: SternAbsatz[]) => absaetze.map((a) => (a.art === 'wichtig' ? `Wichtig: ${a.text}` : a.text)).join(' ');
 
 /** Owner 26.10.2026: ersetzt „Weitere Benefits“ der Fachkraefte (der 50-€-Betrag steht nicht mehr). Gedankenstriche = Owner-Wortlaut. */
 export const MEHR_TITEL = 'Und es kommt noch mehr dazu:';
@@ -37,11 +49,11 @@ export const EINKOMMEN_TEXT =
   'Damit du genau weißt, was für dich möglich ist, erhältst du eine persönliche Gehaltssimulation mit einer übersichtlichen Darstellung deiner vorgesehenen Vergütungsbestandteile und der zugrunde gelegten Berechnungsannahmen. So kannst du dir ein konkretes Bild von deinem individuellen Vergütungspaket machen.';
 
 /** Die Absaetze in Lesereihenfolge; `beispiel` wird kursiv gesetzt. Grauer Kasten im Aufklapper, Hinweis-Fenster, FAQ. */
-export const STERN_ABSAETZE: Array<{ art: 'text' | 'beispiel'; text: string }> = [
+export const STERN_ABSAETZE: SternAbsatz[] = [
   { art: 'text', text: STERN_TEXT },
   { art: 'beispiel', text: STERN_BEISPIEL },
   { art: 'text', text: STERN_SCHLUSS },
-  { art: 'text', text: ZUSCHLAEGE_NICHT_ENTHALTEN },
+  ...ZUSCHLAEGE_ABSAETZE,
 ];
 /** Nur im Hinweis-Fenster nach STERN_ABSAETZE; im Aufklapper stehen beide Abschnitte unten (Owner 26.10.2026). */
 export const STERN_ERGAENZUNG: Array<{ art: 'ueberschrift' | 'text'; text: string }> = [

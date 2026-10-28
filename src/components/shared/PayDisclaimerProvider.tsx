@@ -1,5 +1,5 @@
 import { STERN_TITEL, STERN_ABSAETZE, STERN_ERGAENZUNG, EINKOMMEN_ABSAETZE } from "@/data/pflegefachkraft-stern";
-import { LOHN, helferText } from "@/data/lohnbausteine";
+import { LOHN, helferAbsaetze } from "@/data/lohnbausteine";
 import { createContext, useContext, useState, useEffect, useCallback, lazy, Suspense, type ReactNode } from "react";
 
 // Bewusst lazy: PersosModal zieht framer-motion (~42 KB gz) nach. Der Provider
@@ -29,14 +29,14 @@ export const usePayDisclaimer = () => {
 const DISCLAIMER_TEXT =
   "Berechnet im Rahmen unseres Gesamtvergütungsmodells. Dieses setzt sich aus einem Grundlohn, außertariflichen Vergütungsbestandteilen sowie zusätzlichen steuerfreien Bausteinen zusammen. Hinzu kommen – je nach Einsatz und persönlicher Situation – Zuschüsse zum ÖPNV, GVP-konformes Urlaubs- und Weihnachtsgeld sowie Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die Angaben beziehen sich auf eine Tätigkeit im regulären, sozialversicherungspflichtigen Beschäftigungsverhältnis. Die Höhe der Gesamtvergütung richtet sich insbesondere nach Qualifikation, Einsatzbereich und einschlägiger Berufserfahrung, sodass sich je nach individuellem Profil unterschiedliche Einstiegsniveaus ergeben können.";
 
-type Absatz = { art: "text" | "beispiel" | "ueberschrift"; text: string };
+type Absatz = { art: "text" | "beispiel" | "ueberschrift" | "wichtig"; text: string };
 const HINWEISE: Record<PayDisclaimerVariante, { titel: string; absaetze: Absatz[] }> = {
   gesamt: { titel: "Hinweis zur Gesamtvergütung", absaetze: [{ art: "text", text: DISCLAIMER_TEXT }] },
   // Text 19.10.2026 (Formulierungsvorschlag Benjamin Haass), Fassung 26.10.2026 mit beiden Zusatz-Abschnitten: fuer jede
   // Fachkraft-Zahl, Sternchen am Begriff „Bruttovergleichswert“.
   "vergleichswert-pfk": { titel: STERN_TITEL, absaetze: [...STERN_ABSAETZE, ...STERN_ERGAENZUNG] },
   // Helfer 20,20 € = echter Lohn aus Tarif + Zulage, kein Netto-Vorteil (Owner 19.10.2026: „Echter Lohn, Text stimmt“).
-  "lohn-helfer": { titel: "Hinweis zur Vergütung", absaetze: [{ art: "text", text: helferText(LOHN.aph) }, ...EINKOMMEN_ABSAETZE] },
+  "lohn-helfer": { titel: "Hinweis zur Vergütung", absaetze: [...helferAbsaetze(LOHN.aph), ...EINKOMMEN_ABSAETZE] },
 };
 
 export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => {
@@ -91,6 +91,7 @@ export const PayDisclaimerProvider = ({ children }: { children: ReactNode }) => 
                 <p key={i} className="mt-5 text-[15px] font-semibold text-slate-900 leading-snug">{a.text}</p>
               ) : (
                 <p key={i} className={`text-[15px] text-slate-600 leading-relaxed${i ? " mt-3" : ""}${a.art === "beispiel" ? " italic" : ""}`}>
+                  {a.art === "wichtig" && <strong className="text-slate-900">Wichtig: </strong>}
                   {a.text}
                 </p>
               ),

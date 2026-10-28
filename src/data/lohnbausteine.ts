@@ -57,7 +57,7 @@ export const TARIF_QUELLE = {
   stand: '01.09.2026',
 } as const;
 
-import { FREIGABE, STERN_TITEL, STERN_ABSAETZE, STERN_BEISPIEL, ZUSCHLAEGE_NICHT_ENTHALTEN } from './pflegefachkraft-stern';
+import { FREIGABE, STERN_TITEL, STERN_ABSAETZE, STERN_BEISPIEL, ZUSCHLAEGE_ABSAETZE, alsFliesstext, type SternAbsatz } from './pflegefachkraft-stern';
 
 /** Netto-Vorteil (Text 19.10.2026): 1,75 € netto pro Stunde × Faktor 2 (Modellannahme Musterperson) = 3,50 €
  *  rechnerischer Bruttovergleichswert. */
@@ -108,15 +108,33 @@ export const sternVariante = (z: Lohnzeile): LohnSternVariante | null => (!z.ste
 
 /** Erklaerung eines Helfer-Werts aus seinen Bausteinen (Owner 19.10.2026), z. B. „16,08 € Tarif (GVP-Entgeltgruppe 2b) plus …“. */
 export const helferText = (z: Lohnzeile) =>
-  `${eur2(z.tarif)} € Tarif (GVP-Entgeltgruppe ${z.tarifEG}) plus bis zu ${eur2(z.qualifikation)} € Zulage nach Qualifikation und Berufserfahrung. ${ZUSCHLAEGE_NICHT_ENTHALTEN}`;
+  `${eur2(z.tarif)} € Tarif (GVP-Entgeltgruppe ${z.tarifEG}) plus bis zu ${eur2(z.qualifikation)} € Zulage nach Qualifikation und Berufserfahrung.`;
+/** Helfer-Hinweis mit dem Zuschlaege-Text (Owner 28.10.2026: derselbe Text wie bei den Fachkraeften). */
+export const helferAbsaetze = (z: Lohnzeile): SternAbsatz[] => [{ art: 'text', text: helferText(z) }, ...ZUSCHLAEGE_ABSAETZE];
 /** Sternchentext: Fachkraefte Text 19.10.2026 (Ueberschrift, Text, kursives Beispiel), Helfer aus den Bausteinen
  *  (Owner 19.10.2026). Steht im Aufklapper (erst nach dem Klick, Owner 20.10.2026) und im Hinweis-Fenster am Sternchen. */
-export const sternAbsaetze = (z: Lohnzeile): Array<{ art: 'titel' | 'text' | 'beispiel'; text: string }> =>
-  z.vma ? [{ art: 'titel', text: STERN_TITEL }, ...STERN_ABSAETZE] : [{ art: 'text', text: helferText(z) }];
+export const sternAbsaetze = (z: Lohnzeile): Array<{ art: 'titel' | SternAbsatz['art']; text: string }> =>
+  z.vma ? [{ art: 'titel', text: STERN_TITEL }, ...STERN_ABSAETZE] : helferAbsaetze(z);
 
 /** Rechenweg Schritt fuer Schritt (Text 19.10.2026, Punkt 3): was brutto ausgezahlt wird, was netto, was nur gerechnet.
  *  Eine Quelle fuer den Aufklapper auf jeder Seite und auf der Seite Pflegefachkraft. */
-export type Rechenschritt = { text: string; art: 'brutto' | 'netto' | 'rechenwert'; wert: number; block?: string; zwischensumme?: boolean };
+export type Rechenschritt = {
+  text: string;
+  /** Schild „brutto / netto / nur gerechnet“; ohne Schild (Umrechnungsfaktor) fehlt es. */
+  art?: 'brutto' | 'netto' | 'rechenwert';
+  wert: number;
+  /** Anzeige statt „<wert> €“, z. B. „bis zu 1,75 €“ oder „× 2“ (Owner 28.10.2026, Foto 4). */
+  wertText?: string;
+  /** Graue Zeile unter dem Text (Owner 28.10.2026, Foto 4). */
+  unterzeile?: string;
+  block?: string;
+  zwischensumme?: boolean;
+};
+/** Ueberschrift-Zusatz und Schlusszeile der Fachkraft-Rechnung (Owner 28.10.2026, Foto 1/2/4, wortgleich). */
+export const RECHNUNG_UNTERTITEL = 'Vergütung pro Stunde';
+export const GESAMT_TITEL = 'Rechnerischer Gesamtvergleichswert';
+export const gesamtFormel = (z: Lohnzeile) =>
+  `${eur2(z.qualifikation)} € reguläre Bruttovergütung + ${eur2(z.vma!.vergleichBisZu)} € rechnerischer Bruttovergleichswert des Netto-Vorteils`;
 export const rechenweg = (z: Lohnzeile): Rechenschritt[] =>
   z.qualifikationArt === 'zulage'
     ? [
@@ -124,12 +142,13 @@ export const rechenweg = (z: Lohnzeile): Rechenschritt[] =>
         { text: '+ Zulage nach Qualifikation und Berufserfahrung', art: 'brutto', wert: z.qualifikation },
       ]
     : [
+        // Owner 28.10.2026 (Fotos 1/2/4): Inhalt wortgleich, Layout (Tabelle, Schilder) bleibt.
         { block: 'Reguläre Bruttovergütung', text: `Tariflohn (GVP-Entgeltgruppe ${z.tarifEG})`, art: 'brutto', wert: z.tarif },
-        { text: '+ außertarifliche Vergütung nach Qualifikation und Berufserfahrung', art: 'brutto', wert: ausser(z) },
-        { text: '= reguläre Bruttovergütung', art: 'brutto', wert: z.qualifikation, zwischensumme: true },
-        // Owner 26.10.2026 (Foto 2): die Beschriftung mit der Herleitung ist gestrichen; Owner 28.10.2026: „nur bis zu“.
-        { block: 'Zusätzlicher Netto-Vorteil', text: 'bis zu', art: 'netto', wert: nettoProStunde(z) },
-        { text: `× Umrechnungsfaktor ${UMRECHNUNGSFAKTOR}`, art: 'rechenwert', wert: z.vma!.vergleichBisZu },
+        { text: 'Außertarifliche Vergütung nach Qualifikation und Berufserfahrung', art: 'brutto', wert: ausser(z) },
+        { text: 'Reguläre Bruttovergütung', unterzeile: 'Tatsächlicher Bruttolohn pro Stunde', art: 'brutto', wert: z.qualifikation, zwischensumme: true },
+        { block: 'Zusätzlicher Netto-Vorteil', text: 'Möglicher Netto-Vorteil', unterzeile: 'Abhängig von den gesetzlichen Voraussetzungen', art: 'netto', wert: nettoProStunde(z), wertText: `bis zu ${eur2(nettoProStunde(z))} €` },
+        { text: 'Umrechnungsfaktor', unterzeile: 'Vereinfachte rechnerische Vergleichsgröße', wert: UMRECHNUNGSFAKTOR, wertText: `× ${UMRECHNUNGSFAKTOR}` },
+        { text: 'Rechnerischer Bruttovergleichswert des Netto-Vorteils', unterzeile: 'Keine zusätzliche Bruttoauszahlung', art: 'rechenwert', wert: z.vma!.vergleichBisZu },
       ];
 /** Daten fuer scripts/gate-lohn-alle-seiten.mjs an der Rechnungstabelle. */
 export const rechnungDaten = (gruppe: Lohngruppe, z: Lohnzeile) => ({
@@ -142,7 +161,7 @@ export const rechnungDaten = (gruppe: Lohngruppe, z: Lohnzeile) => ({
   'data-lb-summe': eur2(summe(z)),
 });
 /** Beschriftung der Ausgezahlt-Spalte. */
-export const ART_TEXT: Record<Rechenschritt['art'], string> = { brutto: 'brutto', netto: 'netto', rechenwert: 'nur gerechnet' };
+export const ART_TEXT: Record<NonNullable<Rechenschritt['art']>, string> = { brutto: 'brutto', netto: 'netto', rechenwert: 'nur gerechnet' };
 
 /**
  * Gespeicherte Vorlage „echter Lohn, Sternchen mit eigenem Text“ (Owner 19.10.2026) fuer die Fachkraefte: fuer die
@@ -153,7 +172,7 @@ export const ART_TEXT: Record<Rechenschritt['art'], string> = { brutto: 'brutto'
 export const VORLAGE_ECHTER_LOHN: Record<Lohngruppe, { zeile: string; sternText: string }> = Object.fromEntries(
   (Object.entries(LOHN) as Array<[Lohngruppe, Lohnzeile]>).map(([g, z]) => {
     if (z.qualifikationArt === 'zulage') {
-      return [g, { zeile: `Bis zu ${eur2(z.hoechstwert)} € brutto pro Stunde${z.stern ? '*' : ''}`, sternText: helferText(z) }];
+      return [g, { zeile: `Bis zu ${eur2(z.hoechstwert)} € brutto pro Stunde${z.stern ? '*' : ''}`, sternText: `${helferText(z)} ${alsFliesstext(ZUSCHLAEGE_ABSAETZE)}` }];
     }
     return [g, {
       zeile: `Bis zu ${eur2(z.qualifikation)} € brutto pro Stunde*`,

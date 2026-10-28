@@ -28,7 +28,7 @@
  * Belege der Fakten (Datei:Zeile) stehen am jeweiligen Eintrag.
  */
 import type { OrtIconName, ExtraIconName } from '@/components/pflegefachkraft/pfk-icon-namen';
-import { STERN_TITEL, STERN_TEXT, STERN_SCHLUSS, STERN_ABSAETZE, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from './pflegefachkraft-stern';
+import { STERN_TITEL, STERN_TEXT, STERN_SCHLUSS, STERN_ABSAETZE, alsFliesstext, MEHR_TITEL, MEHR_TEXT, EINKOMMEN_TITEL, EINKOMMEN_TEXT } from './pflegefachkraft-stern';
 import { LOHN, TARIF_QUELLE, sternAbsaetze, nettoProStunde, EINORDNUNG_FACHKRAFT_STERN, UMRECHNUNGSFAKTOR } from './lohnbausteine';
 
 export const SEITE = {
@@ -444,7 +444,7 @@ export const FAQ = {
     {
       /** Text 19.10.2026: ersetzt „Was bedeutet …?“, Antwort = Sternchentext (Fassung 26.10.2026, ohne die zwei Zusatz-Abschnitte). */
       frage: STERN_TITEL,
-      antwort: STERN_ABSAETZE.map((a) => a.text).join(' '),
+      antwort: alsFliesstext(STERN_ABSAETZE),
       schemaAntwort: [STERN_TEXT, STERN_SCHLUSS].join(' '),
     },
   ] satisfies FaqEintrag[],
