@@ -34,7 +34,6 @@ export default function VerguetungAbschnitt({ gruppen, karteKlein, variante = "k
     <LohnbausteineAufklapper
       gruppen={gruppen}
       namen={namen}
-      bezug={zahl ? undefined : karteKlein}
       hinweis={hinweis}
       angehaengt={zahl}
       zahlZeile={zahlImAufklapper}

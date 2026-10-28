@@ -300,6 +300,12 @@ for (const { route, datei } of seiten) {
     if (!/Entgeltumwandlung/.test(text.slice(m.index, m.index + 140))) befund(route, '„Altersvorsorge“ ohne „… im Rahmen einer Entgeltumwandlung“');
   }
 
+  // (23) Owner 28.10.2026: im geoeffneten Teil steht nach „Weniger anzeigen“ keine Bezugszeile „Vergütung …“ mehr.
+  for (const d of lohnAufklapper) {
+    const nach = sichtbar(d).split('Weniger anzeigen')[1]?.trim() ?? '';
+    if (/^Vergütung\b/.test(nach)) befund(route, `Bezugszeile im Aufklapper („${nach.slice(0, 50)}…“)`);
+  }
+
   // (22) Owner 28.10.2026: unter der Fachkraft-Lohnzeile im Kopf genau ein Link „Info zum Bruttovergleichswert“ auf #lohnbausteine
   // (Startseite, Fachkraft-Stellen, Seite Pflegefachkraft).
   const einzel = SOLL[route]?.length === 1 ? SHEET[SOLL[route][0]] : null;

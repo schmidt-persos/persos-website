@@ -141,16 +141,14 @@ function NettoVorteilPunkt({ nr, z }: { nr: number; z: Lohnzeile }) {
  * Lohnbausteine einer oder mehrerer Berufsgruppen.
  * @param gruppen    Sheet-Zeilen (src/data/lohnbausteine.ts), Reihenfolge = Anzeige
  * @param namen      Anzeigename je Gruppe auf Uebersichtsseiten, z. B. { ks: "Fachweiterbildung" }
- * @param bezug      kleine Zeile ueber dem offenen Teil: wofuer der Wert gilt (z. B. „Höchster Wert: OTA, ATA (Funktionsdienst)“)
  * @param hinweis    Satz am Ende des offenen Teils (Stellen: Beschaeftigungsverhaeltnis)
  * @param angehaengt im Kasten unter einer Zahl-Zeile (VerguetungAbschnitt „zahl“): ohne eigenen Rahmen
- * @param zahlZeile  Hoechstwert mit Einordnung unter der Bezugszeile (Berlin-Reiter: die Zahl steht nur beim aktiven Reiter
+ * @param zahlZeile  Hoechstwert mit Einordnung oben im offenen Teil (Berlin-Reiter: die Zahl steht nur beim aktiven Reiter
  *                   darueber; so steht jeder Wert einmal im HTML)
  */
 export default function LohnbausteineAufklapper({
   gruppen,
   namen,
-  bezug,
   hinweis,
   angehaengt,
   zahlZeile,
@@ -158,7 +156,6 @@ export default function LohnbausteineAufklapper({
 }: {
   gruppen: Lohngruppe[];
   namen?: Partial<Record<Lohngruppe, string>>;
-  bezug?: string;
   hinweis?: string;
   angehaengt?: boolean;
   zahlZeile?: boolean;
@@ -193,7 +190,7 @@ export default function LohnbausteineAufklapper({
       </summary>
 
       <div className="lb-inhalt px-5 pb-6 pt-1 text-[15px] leading-relaxed text-slate-700 md:px-8 md:pb-8">
-        {bezug && <p className="text-[13px] font-semibold text-slate-500">{bezug}</p>}
+        {/* Owner 28.10.2026: keine Bezugszeile „Vergütung …“ mehr ueber dem Kasten; er beginnt mit „Wie berechnet sich …?“. */}
         {zahlZeile && einzeln && (
           <p className="mt-1 font-heading text-[16px] text-slate-900">
             Bis zu <strong>{eurKurz(erste.hoechstwert)}</strong>
@@ -202,13 +199,13 @@ export default function LohnbausteineAufklapper({
         )}
 
         {erklaerungTitel && (
-          <div className={`rounded-2xl bg-slate-50 px-4 py-4 text-[14px] leading-relaxed md:px-5 ${bezug ? "mt-3" : ""}`}>
+          <div className={`rounded-2xl bg-slate-50 px-4 py-4 text-[14px] leading-relaxed md:px-5 ${zahlZeile && einzeln ? "mt-3" : ""}`}>
             <h3 className="font-heading text-[16px] font-bold text-slate-900"><span aria-hidden="true">*</span>{erklaerungTitel.text}</h3>
             {erklaerung.map((a) => <Absatz key={a.text} a={a} />)}
           </div>
         )}
 
-        <h3 className={`font-heading text-[20px] font-extrabold tracking-[-0.01em] text-slate-900 ${erklaerungTitel || bezug ? "mt-6" : ""}`}>{titel}</h3>
+        <h3 className={`font-heading text-[20px] font-extrabold tracking-[-0.01em] text-slate-900 ${erklaerungTitel || (zahlZeile && einzeln) ? "mt-6" : ""}`}>{titel}</h3>
 
         {liste.map(([g, z]) => (
           <section key={g} className={einzeln ? "" : "mt-6 border-t border-slate-200 pt-5 first-of-type:border-t-0 first-of-type:pt-0"}>
