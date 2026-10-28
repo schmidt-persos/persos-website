@@ -2,7 +2,7 @@
 //
 // WARUM (Konzept 19.10.2026, Garantie 4): gate-lohn-alle-seiten.mjs liest das ausgelieferte HTML. Quiz-Ergebnis und
 // Danke-Seite rendert React erst im Browser; ohne diesen Pruefer waeren sie die einzigen Lohn-Bildschirme ohne Messung.
-// Geprueft wird am fertigen Bildschirm: Profil Krankenpflege (30 € und Pflegefachmann/-frau 27 €) und Altenpflege (28 €)
+// Geprueft wird am fertigen Bildschirm: Profil Krankenpflege (30 € und Pflegefachmann/-frau 28 €, Sheet 28.10.2026) und Altenpflege (28 €)
 // — Rechnung = Sheet, Sternchen am Begriff „Bruttovergleichswert“, keine Woerter VMA/Verpflegungsmehraufwand,
 // Sternchentext „Wie berechnet sich …?“ im Aufklapper, nie offen daneben (Owner 20.10.2026).
 //
@@ -25,7 +25,7 @@ const HTTP = 4573, CDP = 9573;
 // Sheet 18.10.2026 (unabhaengig von src/data/lohnbausteine.ts): Summe und Teilbetraege je Gruppe.
 const SHEET = {
   gkp: { tarif: '20,27', ausser: '6,23', qualifikation: '26,50', netto: '1,75', vergleich: '3,50', summe: '30,00' },
-  pfm: { tarif: '20,27', ausser: '3,23', qualifikation: '23,50', netto: '1,75', vergleich: '3,50', summe: '27,00' },
+  pfm: { tarif: '20,27', ausser: '4,23', qualifikation: '24,50', netto: '1,75', vergleich: '3,50', summe: '28,00' },
   ap: { tarif: '20,27', ausser: '4,23', qualifikation: '24,50', netto: '1,75', vergleich: '3,50', summe: '28,00' },
 };
 const FAELLE = [

@@ -44,7 +44,8 @@ const VMA = { nettoProStunde: 1.75, vergleichBisZu: 3.5 } as const;
 export const LOHN: Record<Lohngruppe, Lohnzeile> = {
   ph: { bezeichnung: 'Pflegehelfer (PH), Pflegehelfer mit Pflegebasiskurs (PH200)', hoechstwert: 17.8, stern: false, tarif: 15.67, tarifEG: '2a', qualifikation: 2.13, qualifikationArt: 'zulage', oepnv: 'moeglich' },
   aph: { bezeichnung: 'Altenpflegehelfer (APH), Krankenpflegehelfer (KPH), Pflegeassistenz (PA), Pflegefachassistenz (PfA), Rettungssanitäter (RS), Sozialassistenz', hoechstwert: 20.2, stern: true, tarif: 16.08, tarifEG: '2b', qualifikation: 4.12, qualifikationArt: 'zulage', oepnv: 'moeglich' },
-  pfm: { bezeichnung: 'Pflegefachmann / Pflegefachfrau (PFM/PFF)', hoechstwert: 27, stern: true, tarif: 20.27, tarifEG: '5', qualifikation: 23.5, qualifikationArt: 'gesamt', oepnv: OEPNV_FK, vma: VMA },
+  // Sheet 28.10.2026 14:19 (Owner): Qualifikation 24,50 €, Endlohn 28 € (vorher 23,50 € / 27 €).
+  pfm: { bezeichnung: 'Pflegefachmann / Pflegefachfrau (PFM/PFF)', hoechstwert: 28, stern: true, tarif: 20.27, tarifEG: '5', qualifikation: 24.5, qualifikationArt: 'gesamt', oepnv: OEPNV_FK, vma: VMA },
   gkp: { bezeichnung: 'Gesundheits- und Krankenpfleger/in (GKP)', hoechstwert: 30, stern: true, tarif: 20.27, tarifEG: '5', qualifikation: 26.5, qualifikationArt: 'gesamt', oepnv: OEPNV_FK, vma: VMA },
   ap: { bezeichnung: 'Altenpfleger/in (AP)', hoechstwert: 28, stern: true, tarif: 20.27, tarifEG: '5', qualifikation: 24.5, qualifikationArt: 'gesamt', oepnv: OEPNV_FK, vma: VMA },
   ks: { bezeichnung: 'Krankenschwester / Krankenpfleger (KS/KP)', hoechstwert: 32, stern: true, tarif: 20.27, tarifEG: '5', qualifikation: 28.5, qualifikationArt: 'gesamt', oepnv: OEPNV_FK, vma: VMA },

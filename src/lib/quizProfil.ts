@@ -29,7 +29,7 @@ export type Profil = {
   jobLabel: string;
   isFachkraft: boolean;
   /** Nennt das Profil einen Hoechstwert, zeigt das Ergebnis die Lohnbausteine dieser Sheet-Zeilen (Owner 19.10.2026).
-   *  Erste Gruppe = die Zahl des Profils; die Option „GKP / Pflegefachmann/-frau“ zeigt GKP (30 €) und PFM/PFF (27 €). */
+   *  Erste Gruppe = die Zahl des Profils; die Option „GKP / Pflegefachmann/-frau“ zeigt GKP (30 €) und PFM/PFF (28 €, Sheet 28.10.2026). */
   lohngruppen?: Lohngruppe[];
 };
 

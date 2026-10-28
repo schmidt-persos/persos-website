@@ -29,7 +29,8 @@ const BASIS = 'https://www.persos-personal.de';
 const SHEET = {
   ph: { tarif: 15.67, eg: '2a', qualifikation: 2.13, art: 'zulage', vma: 0, summe: 17.8 },
   aph: { tarif: 16.08, eg: '2b', qualifikation: 4.12, art: 'zulage', vma: 0, summe: 20.2 },
-  pfm: { tarif: 20.27, eg: '5', qualifikation: 23.5, art: 'gesamt', vma: 3.5, summe: 27 },
+  // Sheet 28.10.2026 14:19: Pflegefachmann/-frau Qualifikation 24,50 €, Endlohn 28 € (vorher 23,50 € / 27 €).
+  pfm: { tarif: 20.27, eg: '5', qualifikation: 24.5, art: 'gesamt', vma: 3.5, summe: 28 },
   gkp: { tarif: 20.27, eg: '5', qualifikation: 26.5, art: 'gesamt', vma: 3.5, summe: 30 },
   ap: { tarif: 20.27, eg: '5', qualifikation: 24.5, art: 'gesamt', vma: 3.5, summe: 28 },
   ks: { tarif: 20.27, eg: '5', qualifikation: 28.5, art: 'gesamt', vma: 3.5, summe: 32 },
@@ -74,7 +75,7 @@ const SOLL = {
  *  Ueberschrift/jeder Titel mit Preis, Stand 19.10.2026 (= live, gemessen gegen persos-personal.de; Berlin zeigt im
  *  Zweig zusaetzlich die 17,80 € der Pflegehilfe). Aendert sich hier etwas, entscheidet der Owner — nie nebenbei. */
 const PREIS_UEBERSCHRIFTEN = { '/': 'Pflege-Jobs in Berlin – bis zu 32 € /Std.' };
-const PREISE = Object.fromEntries(Object.entries(SOLL).map(([r, g]) => [r, [...new Set(g.map((x) => ({ ph: 1780, aph: 2020, pfm: 2700, gkp: 3000, ap: 2800, ks: 3200, mfa: 3000, ota: 3500 })[x]))].sort((a, b) => a - b)]));
+const PREISE = Object.fromEntries(Object.entries(SOLL).map(([r, g]) => [r, [...new Set(g.map((x) => ({ ph: 1780, aph: 2020, pfm: 2800, gkp: 3000, ap: 2800, ks: 3200, mfa: 3000, ota: 3500 })[x]))].sort((a, b) => a - b)]));
 
 /** Hoechstwerte mit Sternchen laut Sheet (alle ausser Pflegehelfer 17,80 €) — fuer diese muss die Zusammensetzung auf der Seite stehen. */
 const MIT_STERN = new Set(Object.entries(SHEET).filter(([k]) => k !== 'ph').map(([, z]) => cent(z.summe)));
