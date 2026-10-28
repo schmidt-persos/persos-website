@@ -270,8 +270,8 @@ export const VERGUETUNG = {
     { icon: 'urlaub', titel: 'Urlaubs- und Weihnachtsgeld', text: 'Zusätzlich zum Monatsgehalt.' },
     /** Owner 16.10.: OePNV-Leistungen „können … gewährt werden“; „komplett übernommen“ widersprach dem. */
     { icon: 'ticket', titel: 'ÖPNV-Zuschuss möglich', text: 'Abhängig von deiner Vereinbarung.' },
-    /** Owner 26.10.2026: mit „möglich im Rahmen einer Entgeltumwandlung“ (wie BenefitsShowcase). */
-    { icon: 'vorsorge', titel: 'Betriebliche Altersvorsorge', text: 'Vorsorge fürs Alter, direkt über deinen Arbeitgeber. Möglich im Rahmen einer Entgeltumwandlung.' },
+    /** Owner 28.10.2026: „klipp und klar“ nur der Titel und die Klammer, kein zweiter Satz. */
+    { icon: 'vorsorge', titel: 'Betriebliche Altersvorsorge', text: '(möglich im Rahmen einer Entgeltumwandlung)' },
     { icon: 'kita', titel: 'Kita-Zuschuss möglich', text: 'Für Eltern: Zuschuss zu den Betreuungskosten möglich.' },
   ] as { icon: ExtraIconName; titel: string; text: string }[],
   /** Abschluss mit Wortmarke (Runde 5, Ben 09.10.2026 abgesegnet). Steht seit 16.10.2026 am Ende der Vorteile (PfkAbschluss). */

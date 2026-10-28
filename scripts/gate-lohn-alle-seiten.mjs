@@ -190,6 +190,9 @@ for (const { route, datei } of seiten) {
     const zeigen = g.art === 'zulage' ? [g.tarif, g.qualifikation, g.summe]
       : [g.tarif, g.qualifikation - g.tarif, g.qualifikation, NETTO.stunde, g.vma, g.summe];
     const fehlt = zeigen.filter((n) => !tabText.includes(fmt(n)));
+    // Owner 28.10.2026: die Zeile mit 1,75 € heisst nur „bis zu“.
+    if (g.art === 'gesamt' && !/ZUSÄTZLICHER NETTO-VORTEIL|Zusätzlicher Netto-Vorteil/.test(tabText)) befund(route, `${m[1]}: Bereichskopf „Zusätzlicher Netto-Vorteil“ fehlt`);
+    if (g.art === 'gesamt' && /Netto-Vorteil pro Stunde/.test(tabText)) befund(route, `${m[1]}: Rechnungszeile heißt noch „Netto-Vorteil pro Stunde (bis zu)“ statt „bis zu“`);
     if (fehlt.length) befund(route, `${m[1]}: sichtbar fehlt ${fehlt.map(fmt).join(' · ')} in der Rechnung`);
   }
 
@@ -279,7 +282,9 @@ for (const { route, datei } of seiten) {
     if (!t.includes(PUNKT2_ZUSATZ)) befund(route, `Punkt ② ohne „${PUNKT2_ZUSATZ}“`);
     if (t.includes(PUNKT2_ALT)) befund(route, `Punkt ② noch mit „(außertariflich)“ in der Überschrift`);
   }
-  // (21) Owner 26.10.2026: Betriebliche Altersvorsorge nie ohne „Entgeltumwandlung“.
+  // (21) Owner 26.10.2026: Betriebliche Altersvorsorge nie ohne „Entgeltumwandlung“; Owner 28.10.2026: nur
+  // „Betriebliche Altersvorsorge (möglich im Rahmen einer Entgeltumwandlung)“, kein „Vorsorge fürs Alter …“ daneben.
+  if (/Vorsorge fürs Alter/.test(text)) befund(route, '„Vorsorge fürs Alter …“ steht noch (Owner 28.10.: nur Klammer mit Entgeltumwandlung)');
   for (const m of text.matchAll(/Altersvorsorge/g)) {
     if (!/Entgeltumwandlung/.test(text.slice(m.index, m.index + 140))) befund(route, '„Altersvorsorge“ ohne „… im Rahmen einer Entgeltumwandlung“');
   }

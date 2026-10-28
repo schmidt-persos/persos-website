@@ -354,7 +354,7 @@ const weitereVorteile = [
 {
   emoji: "🛡",
   title: "Betriebliche Altersvorsorge",
-  desc: "Möglich im Rahmen einer Entgeltumwandlung."
+  desc: "(möglich im Rahmen einer Entgeltumwandlung)"
 },
 {
   emoji: "🤝",

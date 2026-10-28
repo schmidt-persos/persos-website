@@ -127,8 +127,8 @@ export const rechenweg = (z: Lohnzeile): Rechenschritt[] =>
         { block: 'Reguläre Bruttovergütung', text: `Tariflohn (GVP-Entgeltgruppe ${z.tarifEG})`, art: 'brutto', wert: z.tarif },
         { text: '+ außertarifliche Vergütung nach Qualifikation und Berufserfahrung', art: 'brutto', wert: ausser(z) },
         { text: '= reguläre Bruttovergütung', art: 'brutto', wert: z.qualifikation, zwischensumme: true },
-        // Owner 26.10.2026 (Foto 2): die Beschriftung mit der Herleitung ist gestrichen.
-        { block: 'Zusätzlicher Netto-Vorteil', text: 'Netto-Vorteil pro Stunde (bis zu)', art: 'netto', wert: nettoProStunde(z) },
+        // Owner 26.10.2026 (Foto 2): die Beschriftung mit der Herleitung ist gestrichen; Owner 28.10.2026: „nur bis zu“.
+        { block: 'Zusätzlicher Netto-Vorteil', text: 'bis zu', art: 'netto', wert: nettoProStunde(z) },
         { text: `× Umrechnungsfaktor ${UMRECHNUNGSFAKTOR}`, art: 'rechenwert', wert: z.vma!.vergleichBisZu },
       ];
 /** Daten fuer scripts/gate-lohn-alle-seiten.mjs an der Rechnungstabelle. */
