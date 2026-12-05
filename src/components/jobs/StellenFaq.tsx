@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { stellenFaq } from "@/data/stellenFaq";
+import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
 
 // Native <details>: Antworten stehen im HTML, funktionieren ohne JavaScript.
 const StellenFaq = ({ job }: { job: { title: string } }) => {
@@ -22,7 +23,8 @@ const StellenFaq = ({ job }: { job: { title: string } }) => {
                     <ChevronDown className="w-5 h-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
                   </summary>
                   <div className="px-5 pb-5 -mt-1">
-                    <p className="text-slate-600 leading-relaxed">{e.antwort}</p>
+                    {/* Sichtbar mit Sternchen hinter „außertarifliche Bezahlung“ (Owner 19.10.); das FAQ-Schema bleibt ohne. */}
+                    <p className="text-slate-600 leading-relaxed"><MitSternen text={e.antwort.replace("außertarifliche Bezahlung", "außertarifliche Bezahlung*")} /></p>
                   </div>
                 </details>
               </div>

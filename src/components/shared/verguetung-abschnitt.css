@@ -1,0 +1,24 @@
+/*
+ * Vergütung auf jeder Seite mit Höchstsatz (Owner 20.10.2026): die Summe steht oben, darunter EIN Knopf, erst nach dem
+ * Klick Erklärung + Zusammensetzung. Höchstens 880 px breit (lesbare Zeilen, keine leere rechte Hälfte).
+ * Nichts ist von JavaScript abhängig: natives <details>.
+ */
+.va { max-width: 880px; text-align: left; }
+
+/* „zahl“: schmale Zahl-Zeile, der Knopf hängt darunter im selben Kasten */
+.va__kasten {
+  overflow: hidden; border-radius: 20px; background: #fff;
+  border: 1px solid hsl(var(--slate-200)); box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+}
+.va__zahl { padding: 18px 20px 16px; }
+@media (min-width: 768px) { .va__zahl { padding: 22px 32px 18px; } }
+.va__klein { font-size: 13px; font-weight: 600; color: hsl(var(--slate-500)); }
+.va__zeile { margin-top: 4px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.35; color: hsl(var(--slate-900)); }
+@media (min-width: 768px) { .va__zeile { font-size: 20px; } }
+.va__betrag { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: hsl(var(--blue-600)); }
+@media (min-width: 768px) { .va__betrag { font-size: 24px; } }
+
+/* Der offene Teil blendet ein (Owner 10.10.: „alles antwortet“); kein Höhen-Gleiten, das Safari/Firefox nicht können. */
+.lb-auf[open] > .lb-inhalt { animation: lb-ein 180ms ease-out; }
+@keyframes lb-ein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lb-auf[open] > .lb-inhalt { animation: none; } }

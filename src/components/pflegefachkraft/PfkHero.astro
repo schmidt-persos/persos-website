@@ -81,7 +81,13 @@ const h1Akzent = HERO.h1[HERO.h1.length - 1];
             <span class="block pfk-hero__h1-akzent">{h1Akzent}</span>
           </h1>
           <div class="pfk-hero__pitch">
-            <p class="pfk-hero__lohn" data-lb-hero={HERO.pitch.wert.toLocaleString('de-DE', { minimumFractionDigits: 2 })}><strong class="pfk-hero__lohn-betrag"><PfkText text={HERO.pitch.betrag} /></strong> {HERO.pitch.satz}</p>
+            <p class="pfk-hero__lohn" data-lb-hero={HERO.pitch.wert.toLocaleString('de-DE', { minimumFractionDigits: 2 })}><strong class="pfk-hero__lohn-betrag"><PfkText text={HERO.pitch.betrag} /></strong> <PfkText text={HERO.pitch.satz} /></p>
+            {/* Owner 28.10.2026: Sprung zur Verguetung, klappt „Mehr zur Vergütung“ auf (pflegefachkraft-seite.ts). */}
+            <a href="#lohnbausteine" class="pfk-hero__info">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+              <span>* Info zum Bruttovergleichswert</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </a>
           </div>
           <div class="pfk-hero__ctas">
             <a href={HERO.ctaPrimaer.href} class="pfk-btn pfk-btn--blau pfk-hero__cta">

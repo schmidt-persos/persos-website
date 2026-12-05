@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
-import { bisZu, WERT } from '@/data/gehaelter';
+import { bisZu, WERT, GRUPPE } from '@/data/gehaelter';
+import PayDisclaimerWrapper from '@/components/shared/PayDisclaimerWrapper.tsx';
+import VerguetungAbschnitt from '@/components/shared/VerguetungAbschnitt.tsx';
+import { LOHN, einordnung, sternVariante } from '@/data/lohnbausteine';
 import schriftlogo from '@/assets/persos-logo.webp';
 
 // Blaues Schriftlogo auf weißer Fläche (Owner 14.10.: überall das Schriftlogo, kein 3D-Logo).
@@ -14,15 +17,18 @@ const BASE = "https://www.persos-personal.de";
 const jobs = [
   {
     emoji: "🩺",
-    title: "GKP / Pflegefachkraft",
-    sub: `${bisZu(WERT.gkp)}* pro Std.`,
+    // Owner 19.10.2026 „Titel = Stelle“: „Pflegefachkraft“ reicht laut Sheet bis 32 € (KS), die Karte fuehrt zur GKP-Stelle (30 €).
+    title: "Gesundheits- & Krankenpfleger/in",
+    sub: `${bisZu(WERT.gkp)} pro Std.`,
+    gruppe: GRUPPE.gkp,
     href: `${BASE}/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/`,
     accent: "#38bdf8",
   },
   {
     emoji: "👴",
     title: "Altenpfleger/in",
-    sub: `${bisZu(WERT.ap)}* pro Std.`,
+    sub: `${bisZu(WERT.ap)} pro Std.`,
+    gruppe: GRUPPE.ap,
     href: `${BASE}/jobs/job-als-examinierte-altenpfleger-in-ap/`,
     accent: "#a78bfa",
   },
@@ -43,7 +49,8 @@ const jobs = [
   {
     emoji: "🚑",
     title: "Rettungsdienst",
-    sub: `${bisZu(WERT.rettung)}* pro Std.`,
+    sub: `${bisZu(WERT.rettung)}* brutto pro Std.`,
+    gruppe: GRUPPE.rettung,
     href: `${BASE}/jobs/job-als-rettungssanitaeter-in/`,
     accent: "#f87171",
   },
@@ -62,6 +69,8 @@ const jobs = [
     accent: "#e2e8f0",
   },
 ];
+/** Karten mit Hoechstwert; ihre Zusammensetzung steht im einen Aufklapper unter der Liste (Owner 20.10.2026). */
+const lohnKarten = jobs.flatMap((j) => ('gruppe' in j && j.gruppe ? [{ title: j.title, gruppe: j.gruppe }] : []));
 
 const ctaLinks = [
   {
@@ -427,6 +436,17 @@ const ctaLinks = [
         margin-left: auto;
       }
 
+      .job-link { color: inherit; text-decoration: none; }
+      .job-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
+      .job-link:focus-visible { outline: none; }
+      .job-card:has(.job-link:focus-visible) { outline: 2px solid hsl(199, 89%, 48%); outline-offset: 2px; }
+      .job-stern {
+        position: relative; z-index: 2; background: none; border: 0; padding: 0 1px; margin: 0;
+        font: inherit; color: inherit; cursor: pointer; vertical-align: super; font-size: 0.85em; line-height: 0;
+      }
+      .lohn { width: 100%; margin-top: 20px; animation: fadeUp 0.6s 0.25s ease both; }
+      .job-einordnung { font-size: 10px; line-height: 1.3; color: var(--leise); margin-top: 1px; }
+
       /* ── Footer ── */
       .footer {
         margin-top: 36px;
@@ -544,20 +564,38 @@ const ctaLinks = [
         {jobs.map((job, i) => {
           const isLast = i === jobs.length - 1 && jobs.length % 2 !== 0;
           return (
-            <a
-              href={job.href}
+            <div
               class={`job-card ${isLast ? 'full' : ''}`}
               style={`--accent: ${job.accent}`}
             >
               <span class="job-emoji">{job.emoji}</span>
               <div>
-                <p class="job-title">{job.title}</p>
-                <p class={`job-sub${job.sub.includes("€") ? " preis" : ""}`}>{job.sub.endsWith(" Std.") ? <>{job.sub.slice(0, -4)}<abbr title="Stunde">Std.</abbr></> : job.sub}</p>
+                {/* Ganze Karte klickbar ueber .job-link::after; das Sternchen liegt darueber und oeffnet das Hinweis-Fenster
+                    (Owner 19.10.2026: kein Sternchen ohne Fenster, nie ein Knopf im Link). */}
+                <a href={job.href} class="job-link"><p class="job-title">{job.title}</p></a>
+                <p class={`job-sub${job.sub.includes("€") ? " preis" : ""}`}>
+                  {job.sub.includes("*") ? (
+                    <>{job.sub.split("*")[0]}<button type="button" class="job-stern" data-pay-stern={sternVariante(LOHN[job.gruppe])} aria-label={sternVariante(LOHN[job.gruppe]) === 'lohn-helfer' ? 'Hinweis zur Vergütung' : 'Hinweis zum rechnerischen Bruttovergleichswert'}>*</button>{job.sub.split("*")[1].replace(/ Std\.$/, " ")}{job.sub.endsWith(" Std.") && <abbr title="Stunde">Std.</abbr>}</>
+                  ) : job.sub}
+                </p>
+                {/* Einordnung direkt an der Zahl (Owner 16.10./19.10.2026); Sternchen am Begriff (Text 19.10.2026), ueber dem Kartenlink */}
+                {'gruppe' in job && job.gruppe && LOHN[job.gruppe].qualifikationArt === 'gesamt' && <p class="job-einordnung">(rechnerischer Bruttovergleichswert<button type="button" class="job-stern" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert">*</button>)</p>}
               </div>
-              <span class="job-arrow">›</span>
-            </a>
+              <span class="job-arrow" aria-hidden="true">›</span>
+            </div>
           );
         })}
+      </div>
+
+      <!-- Zusammensetzung der Hoechstwerte aller Karten (Owner 19.10.2026): EIN Knopf unter der Liste, erst nach dem Klick
+           Erklaerung + Rechnung je Karte (Owner 20.10.2026: nichts doppelt, kein Block je Karte) -->
+      <div class="lohn">
+        <VerguetungAbschnitt
+          id="verguetung"
+          gruppen={lohnKarten.map((j) => j.gruppe)}
+          namen={Object.fromEntries(lohnKarten.map((j) => [j.gruppe, j.title]))}
+          karteKlein={`Vergütung: ${lohnKarten.map((j) => j.title).join(' · ')}`}
+        />
       </div>
 
       <!-- Footer -->
@@ -569,5 +607,6 @@ const ctaLinks = [
       </footer>
 
     </div>
+    <PayDisclaimerWrapper client:load />
   </body>
 </html>

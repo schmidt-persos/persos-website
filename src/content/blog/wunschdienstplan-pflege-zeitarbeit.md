@@ -7,6 +7,7 @@ category: "Arbeitsalltag"
 readingTime: "5 Min."
 heroImage: "../../assets/jobs/pflegekraefte-outdoor.webp"
 keywords: ["Wunschdienstplan Pflege", "Dienstplan Pflege selbst bestimmen", "Zeitarbeit Pflege Flexibilität", "Pflege Schichten selbst wählen"]
+lohngruppen: ["gkp"]
 ---
 
 Du gibst uns deinen Wunschdienstplan – wir kümmern uns um passende Einsätze. Das ist keine Marketingphrase. Das ist wie Persos arbeitet. Was das konkret bedeutet, was es nicht bedeutet und für wen es funktioniert – hier die ehrliche Antwort.
@@ -58,7 +59,7 @@ Das klingt übertrieben. Ist es nicht.
 
 Stell dir vor: Du arbeitest vier Tage pro Woche, verdienst dabei mehr als in deiner aktuellen Vollzeitstelle und weißt vier Wochen im Voraus wann du arbeitest. Das ist keine Fantasie – das sind Pflegekräfte bei Persos.
 
-Der Wunschdienstplan alleine wäre schon ein Upgrade. Die [außertarifliche Bezahlung bis zu 30 € pro Stunde](/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/)<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.
+Der Wunschdienstplan alleine wäre schon ein Upgrade. Die [außertarifliche Bezahlung bis zu 30 € pro Stunde](/jobs/job-als-examinierte-r-gesundheits-krankenpfleger-in-gkp/) (rechnerischer Bruttovergleichswert<button type="button" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>) ist das zweite. Beides zusammen verändert wie du deinen Beruf erlebst.
 
 ---
 
@@ -104,7 +105,7 @@ Ruf Lara an: **030 208 475 040**. Klingt gut, oder?
 
 ---
 
-> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
+> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung<button type="button" data-pay-stern="gesamt" aria-label="Hinweis zur Vergütung" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>.
 > [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit/)
 
 <!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->

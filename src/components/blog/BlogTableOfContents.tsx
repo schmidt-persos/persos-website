@@ -11,7 +11,7 @@ const BlogTableOfContents = () => {
   const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll("#article-content h2, #article-content h3"));
+    const els = Array.from(document.querySelectorAll("#article-content .blog-prose h2, #article-content .blog-prose h3"));
     const extracted: Heading[] = els.map((el, i) => {
       if (!el.id) el.id = `section-${i}`;
       return { id: el.id, text: el.textContent || "", level: el.tagName === "H2" ? 2 : 3 };

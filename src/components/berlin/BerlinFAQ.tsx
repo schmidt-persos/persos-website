@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Plus, Minus } from "lucide-react";
-import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
+import { PayAsterisk, MitSternen } from "@/components/shared/PayDisclaimerProvider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { imgSrc } from "@/lib/imageHelper";
@@ -10,7 +10,7 @@ import laraImg from "@/assets/team/lara.webp";
 const FAQS: { q: string; a: ReactNode }[] = [
   {
     q: "Was verdiene ich als GKP in der Berliner Zeitarbeit?",
-    a: <>Als GKP bekommst du bei Persos eine außertarifliche Bezahlung, dazu steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich nach Qualifikation und Erfahrung; den Höchstwert nennt jede Stellenseite.</>,
+    a: <>Als GKP bekommst du bei Persos eine außertarifliche Bezahlung<PayAsterisk />, dazu steuerfreie Zuschläge für Nacht-, Sonn- und Feiertagsdienste. Die Höhe richtet sich nach Qualifikation und Erfahrung; den Höchstwert nennt jede Stellenseite.</>,
   },
   {
     q: "Kostet mich die Vermittlung etwas?",
@@ -26,7 +26,7 @@ const FAQS: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Gilt bei Persos der TV GVP Tarifvertrag?",
-    a: "Ja. TV GVP ist der gesetzliche Mindeststandard für Pflegezeitarbeit in Deutschland – und unsere Untergrenze. Darüber zahlen wir außertariflich. Du bekommst eine klare Gehaltssimulation bevor du unterschreibst.",
+    a: "Ja. TV GVP ist der gesetzliche Mindeststandard für Pflegezeitarbeit in Deutschland – und unsere Untergrenze. Darüber zahlen wir außertariflich*. Du bekommst eine klare Gehaltssimulation bevor du unterschreibst.",
   },
   {
     q: "Was passiert wenn ich krank bin oder absagen muss?",
@@ -38,7 +38,7 @@ const FAQS: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Was ist der Unterschied zwischen Persos und anderen Zeitarbeitsfirmen?",
-    a: "Wir sind ausschließlich auf Pflege und Medizin spezialisiert. Kein Bau, keine Logistik. Deine Ansprechpartnerin Lara kommt selbst aus dem Gesundheitsbereich. Wir zahlen außertariflich – nicht nur TV GVP-Minimum. Und du wirst nicht vermittelt, sondern betreut.",
+    a: "Wir sind ausschließlich auf Pflege und Medizin spezialisiert. Kein Bau, keine Logistik. Deine Ansprechpartnerin Lara kommt selbst aus dem Gesundheitsbereich. Wir zahlen außertariflich* – nicht nur TV GVP-Minimum. Und du wirst nicht vermittelt, sondern betreut.",
   },
   {
     q: "Wie funktioniert der Wunschdienstplan genau?",
@@ -91,7 +91,7 @@ const BerlinFAQ = () => {
                   <div className={`overflow-hidden transition-all duration-300 ${open === i ? "max-h-48" : "max-h-0"}`}>
                     <div className="px-5 pb-5">
                       <div className="w-full h-px bg-slate-100 mb-4" />
-                      <p className="text-slate-600 text-[14px] font-body leading-relaxed">{f.a}</p>
+                      <p className="text-slate-600 text-[14px] font-body leading-relaxed">{typeof f.a === "string" ? <MitSternen text={f.a} /> : f.a}</p>
                     </div>
                   </div>
                 </div>

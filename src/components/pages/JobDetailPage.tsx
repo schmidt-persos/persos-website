@@ -15,8 +15,11 @@ import GradientButton from "@/components/ui/GradientButton";
 import SkillBar from "@/components/jobs/SkillBar";
 import KarriereBewerbung from "@/components/karriere/KarriereBewerbung";
 import RelatedJobs from "@/components/jobs/RelatedJobs";
-import VerguetungAufklapper from "@/components/jobs/VerguetungAufklapper";
-import { hoechstwertFuer, euroKurz } from "@/data/gehaelter";
+import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
+import LohnZeile from "@/components/shared/LohnZeile";
+import InfoVergleichswert from "@/components/shared/InfoVergleichswert";
+import { hoechstwertFuer } from "@/data/gehaelter";
+import { LOHN } from "@/data/lohnbausteine";
 import StellenFaq from "@/components/jobs/StellenFaq";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import JobBenefitsShowcase from "@/components/jobs/JobBenefitsShowcase";
@@ -129,18 +132,36 @@ const JobDetailPage = ({ job }: Props) => {
             {(job as any).subtitle && (
               <p className="mt-2 text-white/70 text-[16px] font-heading font-medium">{(job as any).subtitle}</p>
             )}
-            {/* Ruhige Unterzeile (Owner 14.10.): kleiner und leichter als der Titel, nur der Betrag fett. */}
+            {/* Lohnzeile der Hierarchie (Owner 16.10. Seite Pflegefachkraft, seit 19.10. jede Seite mit Hoechstsatz):
+                ein Satz, nur der Betrag fett, Sternchen am Betrag, Einordnung dahinter. */}
             {hoechst && (
-              <p className="mt-4 font-heading font-medium text-[18px] md:text-[22px] leading-snug text-white/85">
-                Bis zu <strong className="font-bold text-white">{euroKurz(hoechst.wert)}</strong> pro Stunde
-                {hoechst.stern && (
-                  <PayAsterisk variante="vergleichswert" className="ml-0.5 align-super text-[0.6em] leading-none text-white/85 hover:text-white cursor-pointer" />
-                )}
-              </p>
+              <LohnZeile
+                gruppe={hoechst.gruppe}
+                className="mt-4 font-heading font-medium text-[18px] md:text-[22px] leading-snug text-white/85"
+                betragClassName="font-bold text-white whitespace-nowrap"
+                sternClassName="ml-0.5 align-super text-[0.6em] leading-none text-white/85 hover:text-white cursor-pointer"
+              />
             )}
+            {/* Owner 28.10.2026: unter „(rechnerischer Bruttovergleichswert*)“ der Sprung zur Verguetung (nur Fachkraefte). */}
+            {hoechst && LOHN[hoechst.gruppe]?.qualifikationArt === "gesamt" && <InfoVergleichswert className="mt-1" />}
           </AnimatedSection>
         </div>
       </section>
+
+      {/* Verguetung an zweiter Stelle, direkt nach dem Hero (Owner 19.10.2026, ersetzt GF 14.10. „weiter unten“).
+          Owner 20.10.2026: die Zahl steht im Hero, hier nur der Knopf — Erklaerung und Zusammensetzung erst nach dem Klick. */}
+      {hoechst && (
+        <div className="py-8 md:py-10">
+          <div className="container mx-auto px-4">
+            <VerguetungAbschnitt
+              id="verguetung"
+              gruppen={[hoechst.gruppe]}
+              karteKlein={`Vergütung ${titelOhneMwd}${hatMwd ? " (m/w/d)" : ""}`}
+              hinweis="Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen."
+            />
+          </div>
+        </div>
+      )}
 
       <JobBenefitsShowcase job={job} />
 
@@ -217,7 +238,8 @@ const JobDetailPage = ({ job }: Props) => {
         </div>
       </section>
 
-      {/* Disclaimer */}
+      {/* Disclaimer — nur noch fuer Stellen ohne Hoechstwert; sonst steht der Text im Verguetungsabschnitt (Owner 19.10.2026). */}
+      {!hoechst && (
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
@@ -226,13 +248,14 @@ const JobDetailPage = ({ job }: Props) => {
               <div className="persos-gradient-border-inner p-5 md:p-6">
                 <p className="text-[12px] md:text-[13px] text-slate-500 leading-relaxed">
                   <span className="font-heading font-semibold text-slate-600">* Transparenz ist uns wichtig:</span>{" "}
-                  Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. Sie umfasst neben dem Grundgehalt auch steuerfreie Zuschläge (z.B. Verpflegungsmehraufwand gemäß § 9 Abs. 4a EStG), TV GVP-konformes Urlaubs- und Weihnachtsgeld sowie Schichtzulagen für Nacht-, Sonn- und Feiertagsarbeit. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen.
+                  Die genannte Vergütung bezieht sich auf eine Tätigkeit im regulären sozialversicherungspflichtigen Beschäftigungsverhältnis. Zuschläge für Nacht-, Sonn- und Feiertagsarbeit sowie Urlaubs- und Weihnachtsgeld sind nicht enthalten und können zusätzlich hinzukommen. Die Höhe der Gesamtvergütung richtet sich immer nach Qualifikation, Einsatzort, einschlägiger Berufserfahrung und Fachweiterbildungen.
                 </p>
               </div>
             </div>
           </div>
         </div>
       </section>
+      )}
 
       {/* Mobile: Zweite Form */}
       <div className="md:hidden">
@@ -242,8 +265,6 @@ const JobDetailPage = ({ job }: Props) => {
           </div>
         </section>
       </div>
-
-      <VerguetungAufklapper slug={job.slug} />
 
       <StellenFaq job={job} />
 

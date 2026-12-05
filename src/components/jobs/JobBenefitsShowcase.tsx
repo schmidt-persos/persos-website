@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
-import { JobData } from "@/data/jobsData";
-import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
+import type { JobData } from "@/data/jobsData";
+import { PayAsterisk, MitSternen } from "@/components/shared/PayDisclaimerProvider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import StickyCardStack from "@/components/ui/StickyCardStack";
 import {
@@ -95,7 +95,7 @@ const JobBenefitsShowcase = ({ job }: JobBenefitsShowcaseProps) => {
             <span>Deine Vorteile bei Persos</span>
           </div>
           <p className="text-base md:text-lg text-slate-500 leading-relaxed mt-3 mb-2 max-w-2xl">
-            {job.benefitsIntro || job.heroTagline}
+            <MitSternen text={job.benefitsIntro || job.heroTagline || ""} />
           </p>
           <p className="font-heading font-bold text-slate-900 text-base md:text-lg mb-8">
             Dann bieten wir dir:

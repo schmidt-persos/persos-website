@@ -68,6 +68,16 @@ const lohnbausteineOeffnen = () => {
 };
 lohnbausteineOeffnen();
 window.addEventListener('hashchange', lohnbausteineOeffnen);
+// Owner 28.10.2026: „Info zum Bruttovergleichswert“ oeffnet den Aufklapper auch, wenn #lohnbausteine schon in der Adresse steht.
+document.addEventListener('click', (e) => {
+  if (!(e.target as HTMLElement | null)?.closest?.('a[href="#lohnbausteine"]')) return;
+  const aufklapper = document.getElementById('lohnbausteine');
+  if (!(aufklapper instanceof HTMLDetailsElement)) return;
+  e.preventDefault();
+  aufklapper.open = true;
+  if (location.hash !== '#lohnbausteine') history.pushState(null, '', '#lohnbausteine');
+  aufklapper.scrollIntoView({ block: 'start' });
+});
 
 /**
  * "So einfach geht's".

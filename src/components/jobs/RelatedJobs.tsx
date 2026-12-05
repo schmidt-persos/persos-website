@@ -5,6 +5,7 @@ import { jobHeroImages } from "@/data/jobImages";
 import GlassCard from "@/components/ui/GlassCard";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import SectionLabel from "@/components/ui/SectionLabel";
+import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
 
 interface RelatedJobsProps {
   currentSlug: string;
@@ -36,10 +37,9 @@ const RelatedJobs = ({ currentSlug, categorySlug, category }: RelatedJobsProps) 
             const imgSrc = typeof img === "string" ? img : (img as any)?.src;
             return (
               <AnimatedSection key={job.slug} delay={i * 80}>
-                <a
-                  href={`/jobs/${job.slug}/`}
-                  className="block persos-card overflow-hidden group h-full"
-                >
+                {/* Ganze Karte klickbar ueber den Titel-Link (::after); das Sternchen im Untertitel liegt darueber und oeffnet
+                    das Hinweis-Fenster — nie ein Knopf im Link (Owner 19.10.2026, Muster /links). */}
+                <div className="relative block persos-card overflow-hidden group h-full">
                   <div className="relative h-[180px] overflow-hidden">
                     <img
                       src={imgSrc}
@@ -55,13 +55,15 @@ const RelatedJobs = ({ currentSlug, categorySlug, category }: RelatedJobsProps) 
                       {job.category}
                     </p>
                     <h3 className="font-heading font-bold text-[16px] text-slate-900 mb-2 leading-snug">
-                      {job.title}
+                      <a href={`/jobs/${job.slug}/`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+                        {job.title}
+                      </a>
                     </h3>
                     <p className="text-[13px] text-slate-500 line-clamp-2 leading-relaxed">
-                      {job.heroTagline}
+                      <MitSternen text={job.heroTagline ?? ""} />
                     </p>
                   </div>
-                </a>
+                </div>
               </AnimatedSection>
             );
           })}

@@ -1,6 +1,9 @@
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { PayAsterisk } from '@/components/shared/PayDisclaimerProvider';
+import VerguetungAbschnitt from '@/components/shared/VerguetungAbschnitt';
+import { STARTSEITE_GRUPPE } from '@/data/gehaelter';
+import { LOHN } from '@/data/lohnbausteine';
 import ResponsiveImg, { ImageVariantsProvider, type ImageVariantMap } from '@/components/shared/ImageVariants';
 import { imgSrc } from '@/lib/imageHelper';
 import { BENEFITS, BENEFITS_KOPF, type BenefitEintrag } from '@/data/trust';
@@ -78,7 +81,8 @@ const Karte = ({ eintrag }: { eintrag: BenefitEintrag }) => {
         </p>
         {eintrag.sternchen && (
           <span className="mt-1 block text-[13px] text-slate-500">
-            Gesamtvergütung<PayAsterisk />
+            {/* Owner 19.10.2026: die Zahl ist ein Vergleichswert, kein Gesamtgehalt — Sternchen auf den passenden Hinweis. */}
+            rechnerischer Bruttovergleichswert<PayAsterisk variante="vergleichswert-pfk" />
           </span>
         )}
         <p className="mt-3 text-[14px] leading-relaxed text-slate-500">{eintrag.text}</p>
@@ -142,6 +146,16 @@ const TrustBadgesV2 = ({ imageVariants }: { imageVariants?: ImageVariantMap } = 
             <Karte eintrag={eintrag} />
           </AnimatedSection>
         ))}
+      </div>
+
+      {/* Zusammensetzung der 32 € (Owner 28.10.2026: Krankenschwester/-pfleger) direkt unter der Karte (Owner 19.10.2026: Startseiten-Reihenfolge vom 14.10. bleibt);
+          Owner 20.10.2026: nur der Knopf, die Zahl steht in der Karte darueber. */}
+      <div className="mt-8">
+        <VerguetungAbschnitt
+          id="verguetung"
+          gruppen={[STARTSEITE_GRUPPE]}
+          karteKlein={`Vergütung ${LOHN[STARTSEITE_GRUPPE].bezeichnung}`}
+        />
       </div>
 
       <div className="mt-10 flex justify-center">

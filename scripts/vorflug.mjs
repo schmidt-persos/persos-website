@@ -29,6 +29,11 @@ const SCHRITTE = [
   // Seite Pflegefachkraft: Lohnangabe rechtssicher (Owner 16.10.2026) — Rechnung geht auf,
   // Einordnung an jeder Zahl, Lohnbausteine im Aufklapper, Zuschlaege nie als Teil der Zahl.
   { name: 'Lohnangabe Pflegefachkraft', cmd: 'node', args: ['scripts/gate-pfk-lohn.mjs'] },
+  // Goldene Regel (Owner 19.10.2026): jeder Hoechstwert mit Sternchen hat auf derselben Seite seine Zusammensetzung,
+  // jede Rechnung = Owner-Sheet, kein Sternchen ohne Hinweis-Fenster.
+  { name: 'Lohn auf allen Seiten', cmd: 'node', args: ['scripts/gate-lohn-alle-seiten.mjs'] },
+  // Quiz-Ergebnis und Danke-Seite entstehen erst im Browser: Rechnung, Sternchen am Begriff, keine alten Woerter (Konzept 19.10.2026).
+  { name: 'Lohn in Quiz und Danke-Seite', cmd: 'node', args: ['scripts/gate-lohn-quiz.mjs'] },
   { name: 'Formular-Inventur',cmd: 'node', args: ['scripts/scan-formulare.mjs'] },
   // Jedes Bild muss eine Herkunft haben. Ohne diesen Schritt haengt die
   // KI-Kennzeichnung daran, dass jemand daran denkt.

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
 import QuickApplyModal from "@/components/ui/QuickApplyModal";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
@@ -11,6 +12,10 @@ import { initials } from "@/lib/reviews";
 import stepImg1 from "@/assets/process-step-1-bewerbung.webp";
 import stepImg2 from "@/assets/process-step-2-gespraech.webp";
 import stepImg3 from "@/assets/process-step-3-einsatz.webp";
+
+/** Erste Gehaltsaussage „außertarifliche(n) …“ bekommt ihr Sternchen (Owner 19.10.2026); das FAQ-Schema bleibt ohne. */
+const mitTarifStern = (a: string) =>
+  a.replace(/außertarifl\w*(?: (?:Vergütungsbestandteil|Bestandteil|Bezahlung|Vergütung)\w*)?/, (m) => `${m}*`);
 
 interface AdsLandingSectionProps {
   keyword: string;
@@ -186,7 +191,7 @@ const AdsLandingSection = ({
                     >
                       <div style={{ borderLeft: "2px solid rgba(249,115,22,0.4)", paddingLeft: 16 }}>
                         <p style={{ fontFamily: "var(--font-heading,'Plus Jakarta Sans',sans-serif)", fontSize: 14, lineHeight: 1.72, color: "rgba(255,255,255,0.58)" }}>
-                          {faq.a}
+                          <MitSternen text={mitTarifStern(faq.a)} />
                         </p>
                       </div>
                     </motion.div>

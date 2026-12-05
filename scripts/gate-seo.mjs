@@ -644,7 +644,8 @@ function flaggschiff(html, { sitemapPfade, seiten }) {
   // Owner 16.10.2026 (ersetzt „Bis zu ca. 33,05 €“ vom 08.10.): Zahl mit Einordnung direkt dahinter.
   // Runde 2/3 (16.10.): ein Satz unter dem Titel, die Einordnung direkt an der Zahl, in Klammern (Owner-Wahl).
   const heroText = sichtbarerText(ohneSkripte.match(/<section class="pfk-hero"[\s\S]*?<\/section>/)?.[0] ?? '');
-  punkt(18, /Bis zu 32,00 € ?\* ?pro Stunde \(rechnerischer Bruttovergleichswert\)/.test(heroText), 'Lohn-Satz im Hero „Bis zu 32,00 €* pro Stunde (rechnerischer Bruttovergleichswert)“');
+  // Text 19.10.2026: das Sternchen steht am Begriff „Bruttovergleichswert“, nicht an der Zahl.
+  punkt(18, /Bis zu 32,00 € ?pro Stunde \(rechnerischer Bruttovergleichswert ?\* ?\)/.test(heroText), 'Lohn-Satz im Hero „Bis zu 32,00 € pro Stunde (rechnerischer Bruttovergleichswert*)“');
 
   // Owner 16.10.2026 (ersetzt Bens Nein vom 09.10.): die Lohnbausteine stehen im Aufklapper, der alte
   // tatsaechliche Lohn 27,75 € nicht mehr. Die Werte selbst prueft scripts/gate-pfk-lohn.mjs.

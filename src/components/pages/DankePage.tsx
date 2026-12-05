@@ -28,7 +28,9 @@ import { ArrowRight, Phone, Check, Star, MapPin } from "lucide-react";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import GradientButton from "@/components/ui/GradientButton";
 import GradientText from "@/components/ui/GradientText";
-import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
+import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
+import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
+import { LOHN, einordnungMitStern } from "@/data/lohnbausteine";
 import {
   getProfil,
   PAIN_ANTWORTEN,
@@ -47,16 +49,8 @@ interface QuizErgebnis {
 const TELEFON = "+4930208475040";
 const TELEFON_TEXT = "030 20847504-0";
 
-/** Vergütungsaussagen enden auf "*" — der Stern ist die Pflichtangabe. */
-const mitStern = (text: string) =>
-  text.endsWith("*") ? (
-    <>
-      {text.slice(0, -1)}
-      <PayAsterisk />
-    </>
-  ) : (
-    text
-  );
+/** Vergütungsaussagen tragen "*" — jedes wird ein Sternchen mit Hinweis-Fenster (Owner 19.10.2026). */
+const mitStern = (text: string) => <MitSternen text={text} />;
 
 /** Zweizeilige Headline aus quizProfil: zweite Zeile im Markengradient. */
 const Headline = ({ text }: { text: string }) => {
@@ -240,6 +234,10 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
         </span>
         <div className="mt-3">
           <Headline text={profil.headline} />
+          {/* Einordnung direkt an der Zahl der Ueberschrift (Owner 16.10./19.10.2026) */}
+          {profil.lohngruppen && /€/.test(profil.headline) && (
+            <p className="mt-2 font-heading font-medium text-[16px] md:text-[18px] text-slate-600"><MitSternen text={einordnungMitStern(LOHN[profil.lohngruppen[0]])} /></p>
+          )}
         </div>
         <p className="mt-3 text-[16px] text-slate-500 max-w-[520px] mx-auto leading-relaxed">
           {profil.subline}
@@ -257,11 +255,18 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
           </p>
           <ul className="space-y-3">
             {profil.vorteile.map((v) => (
-              <Punkt key={v}>{v}</Punkt>
+              <Punkt key={v}>{mitStern(v)}</Punkt>
             ))}
           </ul>
         </Karte>
       </AnimatedSection>
+
+      {/* Goldene Regel (Owner 19.10.2026): nennt das Ergebnis einen Hoechstwert, steht seine Zusammensetzung dabei. */}
+      {profil.lohngruppen && (
+        <AnimatedSection className="mt-6" delay={150}>
+          <VerguetungAbschnitt gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
+        </AnimatedSection>
+      )}
 
       {schmerzpunkte.length > 0 && (
         <AnimatedSection className="mt-6" delay={180}>
@@ -271,7 +276,7 @@ const ErgebnisPflegekraft = ({ ergebnis }: { ergebnis: QuizErgebnis }) => {
             </h3>
             <ul className="space-y-3">
               {schmerzpunkte.map((p) => (
-                <Punkt key={p}>{PAIN_ANTWORTEN[p]}</Punkt>
+                <Punkt key={p}>{mitStern(PAIN_ANTWORTEN[p])}</Punkt>
               ))}
             </ul>
           </div>

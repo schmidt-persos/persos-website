@@ -159,12 +159,25 @@ if (BILDER) {
   writeFileSync(join(OUT, 'ki-hinweis-jobseite.png'), Buffer.from(shot.result.data, 'base64'));
 }
 
-// Gegenprobe: auf einem Team-Foto (echte Person) darf KEIN Hinweis stehen.
+// Gegenprobe: auf einem echten Foto (Team, eigenes-foto in bildherkunft.ts) darf KEIN Hinweis stehen.
+// Gezaehlt werden nur Hinweise an echten Fotos: /ueber-uns zeigt seit 14.10.2026 auch den Abschnitt
+// „Zahlen, die fuer sich sprechen“ mit dem KI-Bild persos-trust-team — dort ist der Hinweis richtig.
+const ECHT = [...readFileSync(join(ROOT, 'src/data/bildherkunft.ts'), 'utf8')
+  .matchAll(/"([^"]+)":\s*\{\s*herkunft:\s*"eigenes-foto"/g)].map((m) => m[1]);
 await goto('/ueber-uns');
-const falschPositiv = await ev(`document.querySelectorAll('.ki-hinweis').length`);
-const okGegen = falschPositiv === 0;
+const anEchtem = await ev(`(function(){
+  var echt = ${JSON.stringify(ECHT)};
+  return [].slice.call(document.querySelectorAll('.ki-hinweis')).map(function(h){
+    var box = h.parentElement, img = null;
+    while (box && !(img = box.querySelector('img'))) box = box.parentElement;
+    var datei = img ? (img.currentSrc || img.src).split('/').pop() : '';
+    return echt.some(function(n){ return datei.indexOf(n + '.') === 0 || datei.indexOf(n + '-') === 0; }) ? datei : null;
+  }).filter(Boolean);
+})()`);
+const kiGesamt = await ev(`document.querySelectorAll('.ki-hinweis').length`);
+const okGegen = Array.isArray(anEchtem) && anEchtem.length === 0 && ECHT.length > 0;
 if (!okGegen) fails++;
-console.log(`  ${okGegen ? '✅' : '❌'} Gegenprobe /ueber-uns              ${falschPositiv} Hinweis(e) — echte Fotos duerfen keinen tragen`);
+console.log(`  ${okGegen ? '✅' : '❌'} Gegenprobe /ueber-uns              ${anEchtem?.length ?? '?'} Hinweis(e) an echten Fotos (${kiGesamt} an KI-Bildern gesamt) — echte Fotos duerfen keinen tragen${anEchtem?.length ? ': ' + anEchtem.join(', ') : ''}`);
 
 console.log(BILDER ? `\n  Screenshots: docs/screenshots/danke-*.png` : `\n  (Screenshots mit --bilder)`);
 console.log(fails === 0 ? '\n  ✅ alle drei Zustaende stimmen, Anker stehen\n' : `\n  ❌ ${fails} Befund(e)\n`);

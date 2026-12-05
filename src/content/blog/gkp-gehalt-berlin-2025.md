@@ -7,9 +7,10 @@ category: "Gehalt & Karriere"
 readingTime: "7 Min."
 heroImage: "../../assets/jobs/fachkraefte-gkp.webp"
 keywords: ["GKP Gehalt Berlin", "Krankenpfleger Gehalt Berlin", "TV GVP Gehalt 2025", "Pflege Zeitarbeit Gehalt"]
+lohngruppen: ["gkp"]
 ---
 
-Als GKP in Berlin verdienst du nach TV GVP zwischen 3.100 und 4.200 Euro brutto im Monat – je nach Erfahrung und Einrichtung. Bei Persos sind es bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde (rechnerischer Bruttovergleichswert). Der Unterschied entsteht nicht durch mehr Arbeit – sondern durch den richtigen Arbeitgeber.
+Als GKP in Berlin verdienst du nach TV GVP zwischen 3.100 und 4.200 Euro brutto im Monat – je nach Erfahrung und Einrichtung. Bei Persos sind es bis zu 30 € pro Stunde (rechnerischer Bruttovergleichswert<button type="button" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>). Der Unterschied entsteht nicht durch mehr Arbeit – sondern durch den richtigen Arbeitgeber.
 
 ---
 
@@ -47,7 +48,7 @@ Das unterschätzen die meisten: Zuschläge für Nacht-, Sonn- und Feiertagsdiens
 Wer keine Nacht- und Wochenenddienste macht, verzichtet auf echtes Geld. Wer die Schichten selbst wählen kann, wählt gezielt die lukrativen – wenn er das will.
 
 > 💡 **Du arbeitest als GKP in Berlin?**
-> Bei Persos bekommst du bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde – plus Wunschdienstplan.
+> Bei Persos bekommst du bis zu 30 € pro Stunde (rechnerischer Bruttovergleichswert<button type="button" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>) – plus Wunschdienstplan.
 > [Jetzt kostenlos bewerben →](/pflegekraefte/) oder ruf an: **030 208 475 040**
 
 ---
@@ -56,7 +57,7 @@ Wer keine Nacht- und Wochenenddienste macht, verzichtet auf echtes Geld. Wer die
 
 | | Festanstellung | Zeitarbeit (Persos) |
 |---|---|---|
-| Grundgehalt | TV GVP / TVöD | Außertariflich – bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde |
+| Vergütung | TV GVP / TVöD | Außertariflich – bis zu 30 € pro Stunde (rechnerischer Bruttovergleichswert<button type="button" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>) |
 | Nachtschicht | +25–30% | +30% steuerfrei (§3 Nr.31 EStG) |
 | Sonntagszuschlag | +35% | +35% steuerfrei |
 | Feiertagszuschlag | +100% | +100% steuerfrei |
@@ -109,7 +110,7 @@ Für dich ist das komplett kostenlos – immer.
 Nach TV GVP EG 7 Stufe 1 sind das rund 3.100 Euro brutto im Grundgehalt. Mit steuerfreien Zuschlägen für Nacht- und Wochenenddienste kommen realistisch 3.400–3.700 Euro zusammen. In der Zeitarbeit bei Persos liegt das außertariflich deutlich höher.
 
 ### Ist Zeitarbeit in der Pflege wirklich besser bezahlt als Festanstellung?
-Ja – wenn der Zeitarbeitgeber seriös ist und TV GVP plus außertarifliche Anteile zahlt. Bei Persos verdienen GKP bis zu 30 €<button type="button" data-pay-stern="vergleichswert" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button> pro Stunde (rechnerischer Bruttovergleichswert), weil wir außertarifliche Vergütungsbestandteile drauflegen.
+Ja – wenn der Zeitarbeitgeber seriös ist und TV GVP plus außertarifliche Anteile zahlt. Bei Persos verdienen GKP bis zu 30 € pro Stunde (rechnerischer Bruttovergleichswert<button type="button" data-pay-stern="vergleichswert-pfk" aria-label="Hinweis zum rechnerischen Bruttovergleichswert" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>), weil wir außertarifliche Vergütungsbestandteile drauflegen.
 
 ### Was ist der Unterschied zwischen TV GVP und TVöD in der Pflege?
 TV GVP ist der Tarifvertrag speziell für die Arbeitnehmerüberlassung in Pflege und Medizin – seit 2021 gesetzlicher Mindeststandard. TVöD-K gilt für festangestellte Mitarbeiter im öffentlichen Krankenhausbereich. Die Grundgehälter sind ähnlich, die Systematik unterscheidet sich.
@@ -129,7 +130,7 @@ Du arbeitest genauso hart wie vor drei Jahren – aber dein Gehalt fühlt sich k
 
 ---
 
-> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung.
+> 🐻 **Du arbeitest in Berlin?** Persos Personal ist seit 2017 ausschließlich in Berlin aktiv – 200+ Einrichtungen, Wunschdienstplan, außertarifliche Bezahlung<button type="button" data-pay-stern="gesamt" aria-label="Hinweis zur Vergütung" style="background:none;border:0;padding:0;margin:0;font:inherit;font-size:.75em;line-height:1;vertical-align:super;color:inherit;cursor:pointer">*</button>.
 > [→ Alles über Pflege-Zeitarbeit in Berlin](/berlin/pflege-zeitarbeit/)
 
 <!-- Wert aus src/data/gehaelter.ts (GKP, Höchstwert mit Sternchen); bei Änderung dort hier nachziehen. -->

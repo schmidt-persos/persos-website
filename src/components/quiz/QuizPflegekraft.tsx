@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { useTrackingParams } from "@/hooks/useTrackingParams";
 import { berufsgruppeNote, meldeSendefehler } from "@/lib/hubspot";
-import { PayAsterisk } from "@/components/shared/PayDisclaimerProvider";
+import { MitSternen } from "@/components/shared/PayDisclaimerProvider";
+import VerguetungAbschnitt from "@/components/shared/VerguetungAbschnitt";
+import { LOHN, einordnungMitStern } from "@/data/lohnbausteine";
 import { ProgressDots, QuizShell, type AnswerMap } from "./QuizShared";
 
 interface Option { value: string; label: string; icon: string; sub?: string; }
@@ -157,12 +159,6 @@ const STEPS: Step[] = [
 
 // ── Pain → Vorteil Mapping ────────────────────────────────────────────────────
 
-function injectPayAsterisk(text: string): React.ReactNode {
-  if (!text.endsWith("*")) return text;
-  return <>{text.slice(0, -1)}<PayAsterisk /></>;
-}
-
-
 // ── Zod-Schema für LeadForm ────────────────────────────────────────────────
 const leadSchema = z.object({
   vorname:  z.string().trim().min(1).max(50).refine(v => sanitizeField(v, 50) !== null, { message: "Ungültige Eingabe" }),
@@ -251,7 +247,7 @@ function LeadForm({ answers, onSubmit, loading }: {
           Dein Profil als {profil.label}
         </p>
         <p className="text-white font-heading font-extrabold text-[20px] leading-tight mb-3">
-          {injectPayAsterisk(profil.vergütung)}
+          <MitSternen text={profil.vergütung} />
         </p>
         <div className="space-y-1.5">
           {profil.vorteile.slice(0, 3).map(v => (
@@ -259,11 +255,19 @@ function LeadForm({ answers, onSubmit, loading }: {
               <span className="w-4 h-4 rounded-full bg-emerald-400/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
                 <Check className="w-2.5 h-2.5 text-emerald-400" strokeWidth={3} />
               </span>
-              <span className="text-white/75 text-[12px] font-heading">{v}</span>
+              <span className="text-white/75 text-[12px] font-heading"><MitSternen text={v} /></span>
             </div>
           ))}
         </div>
       </div>
+
+      {/* Goldene Regel (Owner 19.10.2026): der Hoechstwert der Profil-Vorschau mit seiner Zusammensetzung.
+          Hier sieht ihn jeder — nach dem Absenden geht es direkt zur Danke-Seite. */}
+      {profil.lohngruppen && (
+        <div className="mb-5">
+          <VerguetungAbschnitt gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
+        </div>
+      )}
 
       <p className="text-white/60 text-[13px] font-body mb-5 leading-relaxed">
         Fast geschafft. Team Persos stellt jetzt dein persönliches Angebot zusammen –
@@ -351,11 +355,14 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
       <div className="rounded-2xl border border-white/12 p-4 mb-3 text-center"
         style={{ background: "linear-gradient(135deg, rgba(37,99,235,0.12), rgba(249,115,22,0.06))" }}>
         <h2 className="font-heading font-extrabold text-[20px] md:text-[24px] text-white leading-tight mb-1.5">
-          {headlineLines[0]}<br />
+          <MitSternen text={headlineLines[0]} /><br />
           <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
-            {headlineLines[1]}
+            <MitSternen text={headlineLines[1] ?? ""} />
           </span>
         </h2>
+        {profil.lohngruppen && /€/.test(profil.headline) && (
+          <p className="text-white/70 text-[13px] font-heading mb-1.5"><MitSternen text={einordnungMitStern(LOHN[profil.lohngruppen[0]])} /></p>
+        )}
         <p className="text-white/60 text-[14px] font-body">{profil.subline}</p>
       </div>
 
@@ -371,7 +378,7 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
                 <div className="w-4 h-4 rounded-full bg-emerald-400/20 border border-emerald-400/40 flex items-center justify-center shrink-0 mt-0.5">
                   <Check className="w-2.5 h-2.5 text-emerald-400" strokeWidth={3} />
                 </div>
-                <span className="text-white/80 text-[13px] font-heading leading-snug">{PAIN_ANTWORTEN[p]}</span>
+                <span className="text-white/80 text-[13px] font-heading leading-snug"><MitSternen text={PAIN_ANTWORTEN[p]} /></span>
               </div>
             ))}
           </div>
@@ -387,11 +394,18 @@ function ResultScreen({ answers, contact }: { answers: AnswerMap; contact: { vor
           {profil.vorteile.map(v => (
             <div key={v} className="flex items-center gap-2.5">
               <span className="text-orange-400 text-sm shrink-0">→</span>
-              <span className="text-white/75 text-[13px] font-heading">{v}</span>
+              <span className="text-white/75 text-[13px] font-heading"><MitSternen text={v} /></span>
             </div>
           ))}
         </div>
       </div>
+
+      {/* Goldene Regel (Owner 19.10.2026): nennt das Ergebnis einen Hoechstwert, steht seine Zusammensetzung dabei. */}
+      {profil.lohngruppen && (
+        <div className="mb-3">
+          <VerguetungAbschnitt gruppen={profil.lohngruppen} karteKlein={`Vergütung ${profil.label}`} namen={{ gkp: "Gesundheits- und Krankenpfleger/in", pfm: "Pflegefachmann / Pflegefachfrau" }} />
+        </div>
+      )}
 
       {/* BLOCK 5 – Trust-Anker */}
       <div className="flex items-center justify-center gap-4 mb-3">

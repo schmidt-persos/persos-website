@@ -298,16 +298,19 @@
   }
 
   /* ── PERSOS Modal System ──────────────────────────────────────────────────── */
+  /* Ueber Kopfleiste und Cookie-Hinweis (beide z-50) und nie hoeher als der Bildschirm: am Handy schnitt die
+     Kopfleiste sonst den Titel ab (Sternchentext 26.10.2026, Bild bilder-runde5). */
   .persos-modal-overlay {
-    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    @apply fixed inset-0 z-[60] flex items-center justify-center p-4;
     background: rgba(9,15,30,0.82);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
   }
 
   .persos-modal-panel {
-    @apply relative bg-white rounded-3xl w-full overflow-hidden;
+    @apply relative bg-white rounded-3xl w-full overflow-hidden flex flex-col;
     max-width: 560px;
+    max-height: calc(100dvh - 2rem);
     box-shadow: 0 32px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.05);
   }
 
